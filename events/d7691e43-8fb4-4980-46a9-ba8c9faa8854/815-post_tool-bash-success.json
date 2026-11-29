@@ -1,0 +1,62 @@
+{
+  "seq": 815,
+  "received_at": "2026-11-29T17:29:28.984032+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FTiMOARpU",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && f=src/test/java/com/promptpack/order/OrderControllerTest.java && sed -i \\",
+        " -e 's|post(\"/api/orders\".header|post(\"/api/orders\").header|g' \\",
+        " -e 's|get(\"/api/orders\".header|get(\"/api/orders\").header|g' \\",
+        " -e 's|download\".header|download\").header|g' \\",
+        " -e 's|mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\"))|mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))|g' \\",
+        " -e 's|mvc.perform(get(\"/api/orders/\" + id))|mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\")))|' \\",
+        " -e 's|mvc.perform(post(\"/api/orders/\" + id + \"/pay\"))|mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\")))|' \\",
+        " -e 's|get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))|get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))|' \\",
+        " $f && grep -n 'perform' $f | head -12"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && f=src/test/java/com/promptpack/order/OrderControllerTest.java && sed -i \\",
+        " -e 's|post(\"/api/orders\".header|post(\"/api/orders\").header|g' \\",
+        " -e 's|get(\"/api/orders\".header|get(\"/api/orders\").header|g' \\",
+        " -e 's|download\".header|download\").header|g' \\",
+        " -e 's|mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\"))|mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))|g' \\",
+        " -e 's|mvc.perform(get(\"/api/orders/\" + id))|mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\")))|' \\",
+        " -e 's|mvc.perform(post(\"/api/orders/\" + id + \"/pay\"))|mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\")))|' \\",
+        " -e 's|get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))|get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))|' \\",
+        " $f && grep -n 'perform' $f | head -12"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "69:        mvc.perform(post(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))",
+        "82:        mvc.perform(post(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))",
+        "90:        MvcResult created = mvc.perform(post(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))",
+        "98:        mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))",
+        "103:        mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))",
+        "107:        mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))",
+        "113:        mvc.perform(get(\"/api/packs/skill-revue-code/download\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))",
+        "121:        mvc.perform(get(\"/api/packs/skill-revue-code/download\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))",
+        "144:        mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isNotFound());",
+        "145:        mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isNotFound());",
+        "146:        mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)));",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5714
+  }
+}

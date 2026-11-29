@@ -49,6 +49,14 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ### Phase 3 — Panier & commandes
 
+**Ce qui va**
+- Back : Order/OrderItem (prix figé en snapshot), create/pay/list/get avec vérification propriétaire (404 pour ne pas fuiter), download 403 sans achat / 200 avec pièce jointe markdown ; testé en live avec curl
+- 5 tests MockMvc verts ; front : panier (signals), checkout create+pay enchaînés, page mes commandes avec téléchargement via blob + object URL, `ng build` OK
+
+**Ce qui ne va pas**
+- `@WithMockUser` ne marche pas avec notre filtre JWT custom (`@AuthenticationPrincipal String` reçoit un UserDetails, pas l'email) → dans les tests, générer de vrais tokens via `JwtService` et passer le header `Authorization`
+- Ne pas éditer du Java avec des regex perl/sed à l'aveugle : `@` interpolé comme variable perl, parenthèses cassées — préférer des remplacements exacts
+
 ### Phase 4 — Avis
 
 ### Phase 5 — MCP

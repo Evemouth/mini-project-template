@@ -1,0 +1,51 @@
+{
+  "seq": 790,
+  "received_at": "2026-11-29T17:28:05.258707+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Juc9WiPPz",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && python3 - <<'EOF'",
+        "import re",
+        "p = 'src/test/java/com/promptpack/order/OrderControllerTest.java'",
+        "s = open(p).read()",
+        "s = s.replace('import org.springframework.security.test.context.support.WithMockUser;\\n', '')",
+        "s = s.replace('import com.promptpack.pack.PackRepository;', 'import com.promptpack.pack.PackRepository;\\nimport com.promptpack.security.JwtService;')",
+        "s = s.replace('''    @Autowired",
+        "    PackRepository packs;",
+        "''', '''    @Autowired",
+        "    PackRepository packs;",
+        "",
+        "    @Autowired",
+        "    JwtService jwt;",
+        "",
+        "    String token(String email) {",
+        "        return jwt.generateToken(email, \"USER\");",
+        "    }",
+        "''')",
+        "s = re.sub(r'    @Test\\n    @WithMockUser\\(username = \"([^\"]+)\"\\)\\n', '    @Test\\n', s)",
+        "# ajoute le header Authorization à chaque perform(...)",
+        "s = s.replace('.contentType(MediaType.APPLICATION_JSON)', '.header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))\\n                        .contentType(MediaType.APPLICATION_JSON)')",
+        "s = s.replace('mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\"))', 'mvc.perform(post(\"/api/orders/\" + orderId + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))')",
+        "s = s.replace('mvc.perform(get(\"/api/orders\"))', 'mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))')",
+        "s = s.replace('mvc.perform(get(\"/api/packs/skill-revue-code/download\"))', 'mvc.perform(get(\"/api/packs/skill-revue-code/download\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\")))')",
+        "# test bob",
+        "s = s.replace('mvc.perform(get(\"/api/orders/\" + id)).andExpect', 'mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect')",
+        "s = s.replace('mvc.perform(post(\"/api/orders/\" + id + \"/pay\")).andExpect', 'mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect')",
+        "s = s.replace('mvc.perform(get(\"/api/orders\")).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))', 'mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)))')",
+        "open(p, 'w').write(s)",
+        "print(\"ok\")",
+        "EOF",
+        "grep -c \"WithMockUser\" src/test/java/com/promptpack/order/OrderControllerTest.java; grep -c 'Bearer' src/test/java/com/promptpack/order/OrderControllerTest.java"
+      ]
+    }
+  }
+}

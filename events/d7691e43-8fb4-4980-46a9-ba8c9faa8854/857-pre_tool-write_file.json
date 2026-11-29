@@ -1,0 +1,50 @@
+{
+  "seq": 857,
+  "received_at": "2026-11-29T17:31:31.196890+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "DbUjJKVwa",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/cart.service.ts",
+      "content": [
+        "import { Injectable, computed, signal } from '@angular/core';",
+        "import { PackSummary } from './pack.service';",
+        "",
+        "@Injectable({ providedIn: 'root' })",
+        "export class CartService {",
+        "  readonly items = signal<PackSummary[]>([]);",
+        "",
+        "  readonly count = computed(() => this.items().length);",
+        "  readonly total = computed(() =>",
+        "    this.items().reduce((sum, p) => sum + p.prix, 0)",
+        "  );",
+        "",
+        "  has(slug: string): boolean {",
+        "    return this.items().some((p) => p.slug === slug);",
+        "  }",
+        "",
+        "  add(pack: PackSummary): void {",
+        "    if (!this.has(pack.slug)) {",
+        "      this.items.update((items) => [...items, pack]);",
+        "    }",
+        "  }",
+        "",
+        "  remove(slug: string): void {",
+        "    this.items.update((items) => items.filter((p) => p.slug !== slug));",
+        "  }",
+        "",
+        "  clear(): void {",
+        "    this.items.set([]);",
+        "  }",
+        "}",
+        ""
+      ]
+    }
+  }
+}

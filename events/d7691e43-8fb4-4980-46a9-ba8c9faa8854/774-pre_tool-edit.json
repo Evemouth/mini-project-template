@@ -1,0 +1,45 @@
+{
+  "seq": 774,
+  "received_at": "2026-11-29T17:26:27.135951+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "IhWG3cqIW",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackController.java",
+      "old_string": [
+        "    @GetMapping(\"/api/packs/{slug}\")",
+        "    public PackDetail detail(@PathVariable String slug) {",
+        "        return packService.detail(slug);",
+        "    }",
+        "}"
+      ],
+      "new_string": [
+        "    @GetMapping(\"/api/packs/{slug}\")",
+        "    public PackDetail detail(@PathVariable String slug) {",
+        "        return packService.detail(slug);",
+        "    }",
+        "",
+        "    /** Téléchargement du contenu d'un pack — réservé aux utilisateurs l'ayant acheté (commande PAID). */",
+        "    @GetMapping(\"/api/packs/{slug}/download\")",
+        "    public ResponseEntity<Resource> download(@PathVariable String slug,",
+        "                                             @AuthenticationPrincipal String email) {",
+        "        if (!downloadService.canDownload(email, slug)) {",
+        "            throw new ResponseStatusException(HttpStatus.FORBIDDEN, \"Achat de ce pack requis\");",
+        "        }",
+        "        Resource resource = new FileSystemResource(downloadService.fileFor(slug));",
+        "        return ResponseEntity.ok()",
+        "                .contentType(MediaType.parseMediaType(\"text/markdown;charset=UTF-8\"))",
+        "                .header(HttpHeaders.CONTENT_DISPOSITION, \"attachment; filename=\\\"\" + slug + \".md\\\"\")",
+        "                .body(resource);",
+        "    }",
+        "}"
+      ]
+    }
+  }
+}

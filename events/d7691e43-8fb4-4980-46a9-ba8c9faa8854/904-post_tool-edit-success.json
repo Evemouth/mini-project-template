@@ -1,0 +1,37 @@
+{
+  "seq": 904,
+  "received_at": "2026-11-29T17:32:25.855118+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "7MhroQkYx",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md",
+      "new_string": [
+        "### Phase 3 — Panier & commandes",
+        "",
+        "**Ce qui va**",
+        "- Back : Order/OrderItem (prix figé en snapshot), create/pay/list/get avec vérification propriétaire (404 pour ne pas fuiter), download 403 sans achat / 200 avec pièce jointe markdown ; testé en live avec curl",
+        "- 5 tests MockMvc verts ; front : panier (signals), checkout create+pay enchaînés, page mes commandes avec téléchargement via blob + object URL, `ng build` OK",
+        "",
+        "**Ce qui ne va pas**",
+        "- `@WithMockUser` ne marche pas avec notre filtre JWT custom (`@AuthenticationPrincipal String` reçoit un UserDetails, pas l'email) → dans les tests, générer de vrais tokens via `JwtService` et passer le header `Authorization`",
+        "- Ne pas éditer du Java avec des regex perl/sed à l'aveugle : `@` interpolé comme variable perl, parenthèses cassées — préférer des remplacements exacts"
+      ],
+      "old_string": "### Phase 3 — Panier & commandes"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 86
+  }
+}

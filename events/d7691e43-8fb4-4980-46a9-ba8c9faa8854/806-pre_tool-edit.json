@@ -1,0 +1,29 @@
+{
+  "seq": 806,
+  "received_at": "2026-11-29T17:28:50.542217+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "UuVddEX1K",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/order/OrderControllerTest.java",
+      "old_string": [
+        "        // bob ne voit ni ne peut payer la commande d'alice → 404 (pas de fuite d'existence)",
+        "        mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))).andExpect(status().isNotFound());",
+        "        mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))).andExpect(status().isNotFound());",
+        "        mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)));"
+      ],
+      "new_string": [
+        "        // bob ne voit ni ne peut payer la commande d'alice → 404 (pas de fuite d'existence)",
+        "        mvc.perform(get(\"/api/orders/\" + id).header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isNotFound());",
+        "        mvc.perform(post(\"/api/orders/\" + id + \"/pay\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isNotFound());",
+        "        mvc.perform(get(\"/api/orders\").header(\"Authorization\", \"Bearer \" + token(\"bob@example.com\"))).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)));"
+      ]
+    }
+  }
+}

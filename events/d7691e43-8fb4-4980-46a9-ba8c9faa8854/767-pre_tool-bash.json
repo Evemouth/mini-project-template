@@ -1,0 +1,18 @@
+{
+  "seq": 767,
+  "received_at": "2026-11-29T17:25:55.203524+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rkwnezc6a",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/order && git commit -m \"feat(back): POST /api/orders (panier→commande, prix figé), POST /{id}/pay (paiement fictif), GET liste/détail avec vérification propriétaire\" && cd app/back && ./mvnw -q -DskipTests compile 2>&1 | tail -5; echo \"compile-exit=$?\""
+    }
+  }
+}

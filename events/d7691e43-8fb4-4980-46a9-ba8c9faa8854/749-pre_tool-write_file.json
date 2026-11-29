@@ -1,0 +1,50 @@
+{
+  "seq": 749,
+  "received_at": "2026-11-29T17:25:21.432589+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "fmOKJAS5d",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java",
+      "content": [
+        "package com.promptpack.order;",
+        "",
+        "import com.promptpack.user.User;",
+        "import java.util.List;",
+        "import java.util.Optional;",
+        "import org.springframework.data.jpa.repository.JpaRepository;",
+        "import org.springframework.data.jpa.repository.Query;",
+        "import org.springframework.data.repository.query.Param;",
+        "",
+        "public interface OrderRepository extends JpaRepository<Order, Long> {",
+        "",
+        "    List<Order> findByUserOrderByCreatedAtDesc(User user);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT o FROM Order o",
+        "            JOIN FETCH o.user",
+        "            LEFT JOIN FETCH o.items i",
+        "            LEFT JOIN FETCH i.pack",
+        "            WHERE o.id = :id",
+        "            \"\"\")",
+        "    Optional<Order> findWithItemsById(@Param(\"id\") Long id);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT COUNT(o) > 0 FROM Order o",
+        "            JOIN o.items i",
+        "            WHERE o.user = :user AND o.status = com.promptpack.order.OrderStatus.PAID",
+        "              AND i.pack.slug = :slug",
+        "            \"\"\")",
+        "    boolean hasPaidPack(@Param(\"user\") User user, @Param(\"slug\") String slug);",
+        "}",
+        ""
+      ]
+    }
+  }
+}

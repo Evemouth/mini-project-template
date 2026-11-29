@@ -1,0 +1,35 @@
+{
+  "seq": 821,
+  "received_at": "2026-11-29T17:30:13.471820+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WUyJWLyRr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/test && git commit -m \"test(back): tests commandes avec vrais tokens JWT (create 200/404, pay 200/409, historique, download 200 après achat/403 sans, commande d'autrui 404)\" && kill $(pgrep -f PromptPackApplication | head -1) 2>/dev/null; sleep 2; echo stoppé"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/test && git commit -m \"test(back): tests commandes avec vrais tokens JWT (create 200/404, pay 200/409, historique, download 200 après achat/403 sans, commande d'autrui 404)\" && kill $(pgrep -f PromptPackApplication | head -1) 2>/dev/null; sleep 2; echo stoppé",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[feat/back-orders d99b0b9] test(back): tests commandes avec vrais tokens JWT (create 200/404, pay 200/409, historique, download 200 après achat/403 sans, commande d'autrui 404)",
+        " 1 file changed, 148 insertions(+)",
+        " create mode 100644 app/back/src/test/java/com/promptpack/order/OrderControllerTest.java",
+        "stoppé",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 12858
+  }
+}

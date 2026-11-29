@@ -1,0 +1,18 @@
+{
+  "seq": 803,
+  "received_at": "2026-11-29T17:28:31.628110+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mHJwpmLzM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && perl -0pi -e 's/mvc\\.perform\\((post|get)\\(/mvc.perform($1(/g; s/(mvc\\.perform\\((?:post|get)\\(\"[^\"]+\")\\)/$1.header(\"Authorization\", \"Bearer \" + token(\"alice@example.com\"))/g' src/test/java/com/promptpack/order/OrderControllerTest.java && grep -c 'Bearer' src/test/java/com/promptpack/order/OrderControllerTest.java"
+    }
+  }
+}

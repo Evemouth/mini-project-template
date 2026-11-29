@@ -1,0 +1,18 @@
+{
+  "seq": 851,
+  "received_at": "2026-11-29T17:30:47.871299+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7TMVrIXWS",
+    "tool_input": {
+      "timeout": 60,
+      "command": "TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}' | python3 -c \"import sys,json;print(json.load(sys.stdin)['token'])\"); AUTH=\"Authorization: Bearer $TOKEN\"; echo \"--- download sans achat (403 attendu) ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" \"http://localhost:8080/api/packs/skill-revue-code/download\" -H \"$AUTH\"; echo \"--- créer commande ---\"; ORDER=$(curl -s -X POST http://localhost:8080/api/orders -H \"$AUTH\" -H \"Content-Type: application/json\" -d '{\"packSlugs\":[\"skill-revue-code\",\"skill-doc-api\"]}'); echo \"$ORDER\" | python3 -m json.tool | head -12; OID=$(echo \"$ORDER\" | python3 -c \"import sys,json;print(json.load(sys.stdin)['id'])\"); echo \"--- payer ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST \"http://localhost:8080/api/orders/$OID/pay\" -H \"$AUTH\"; echo \"--- download après achat (200 attendu) ---\"; curl -s -D - -o /tmp/dl.md \"http://localhost:8080/api/packs/skill-revue-code/download\" -H \"$AUTH\" | grep -iE \"HTTP/|content-disposition\"; head -3 /tmp/dl.md; echo \"--- historique ---\"; curl -s http://localhost:8080/api/orders -H \"$AUTH\" | python3 -c \"import sys,json; d=json.load(sys.stdin); print([(o['id'],o['status'],o['total']) for o in d])\""
+    }
+  }
+}

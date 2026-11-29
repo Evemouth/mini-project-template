@@ -1,0 +1,27 @@
+{
+  "seq": 757,
+  "received_at": "2026-11-29T17:25:50.223756+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "tZeLe1Fi0",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/CreateOrderRequest.java",
+      "content": [
+        "package com.promptpack.order.dto;",
+        "",
+        "import jakarta.validation.constraints.NotEmpty;",
+        "import java.util.List;",
+        "",
+        "public record CreateOrderRequest(@NotEmpty List<String> packSlugs) {",
+        "}",
+        ""
+      ]
+    }
+  }
+}

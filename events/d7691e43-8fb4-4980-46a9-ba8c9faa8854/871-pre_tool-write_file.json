@@ -1,0 +1,44 @@
+{
+  "seq": 871,
+  "received_at": "2026-11-29T17:31:45.928301+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "YmLdQ06ej",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.routes.ts",
+      "content": [
+        "import { Routes } from '@angular/router';",
+        "import { authGuard } from './auth/auth.guard';",
+        "import { adminGuard } from './auth/admin.guard';",
+        "import { Login } from './auth/login/login';",
+        "import { Register } from './auth/register/register';",
+        "import { Catalog } from './catalog/catalog';",
+        "import { PackDetailPage } from './pack-detail/pack-detail';",
+        "import { Cart } from './cart/cart';",
+        "import { Orders } from './orders/orders';",
+        "import { AdminPackList } from './admin/admin-pack-list';",
+        "import { AdminPackForm } from './admin/admin-pack-form';",
+        "",
+        "export const routes: Routes = [",
+        "  { path: 'login', component: Login },",
+        "  { path: 'register', component: Register },",
+        "  { path: '', component: Catalog, canActivate: [authGuard] },",
+        "  { path: 'packs/:slug', component: PackDetailPage, canActivate: [authGuard] },",
+        "  { path: 'cart', component: Cart, canActivate: [authGuard] },",
+        "  { path: 'orders', component: Orders, canActivate: [authGuard] },",
+        "  { path: 'admin/packs', component: AdminPackList, canActivate: [authGuard, adminGuard] },",
+        "  { path: 'admin/packs/new', component: AdminPackForm, canActivate: [authGuard, adminGuard] },",
+        "  { path: 'admin/packs/:id/edit', component: AdminPackForm, canActivate: [authGuard, adminGuard] },",
+        "  { path: '**', redirectTo: '' }",
+        "];",
+        ""
+      ]
+    }
+  }
+}

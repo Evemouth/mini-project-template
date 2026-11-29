@@ -1,0 +1,39 @@
+{
+  "seq": 769,
+  "received_at": "2026-11-29T17:26:07.729373+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rkwnezc6a",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/order && git commit -m \"feat(back): POST /api/orders (panier→commande, prix figé), POST /{id}/pay (paiement fictif), GET liste/détail avec vérification propriétaire\" && cd app/back && ./mvnw -q -DskipTests compile 2>&1 | tail -5; echo \"compile-exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/order && git commit -m \"feat(back): POST /api/orders (panier→commande, prix figé), POST /{id}/pay (paiement fictif), GET liste/détail avec vérification propriétaire\" && cd app/back && ./mvnw -q -DskipTests compile 2>&1 | tail -5; echo \"compile-exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[feat/back-orders 31eb47e] feat(back): POST /api/orders (panier→commande, prix figé), POST /{id}/pay (paiement fictif), GET liste/détail avec vérification propriétaire",
+        " 5 files changed, 179 insertions(+)",
+        " create mode 100644 app/back/src/main/java/com/promptpack/order/OrderController.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/order/OrderService.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/order/dto/CreateOrderRequest.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/order/dto/OrderItemView.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/order/dto/OrderView.java",
+        "compile-exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 12282
+  }
+}

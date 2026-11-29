@@ -1,0 +1,63 @@
+{
+  "seq": 781,
+  "received_at": "2026-11-29T17:27:21.195986+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "T2xhW9lzj",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/order/OrderControllerTest.java",
+      "old_string": [
+        "    @Test",
+        "    @WithMockUser(username = \"bob@example.com\")",
+        "    void cannotSeeSomeoneElseOrder() throws Exception {",
+        "        // alice crée une commande",
+        "        users.findByEmail(\"alice@example.com\").orElseThrow();",
+        "        mvc.perform(post(\"/api/orders\")",
+        "                        .contentType(MediaType.APPLICATION_JSON)",
+        "                        .content(om.writeValueAsString(Map.of(\"packSlugs\", List.of(\"skill-doc-api\")))))",
+        "                .andExpect(status().isOk());",
+        "",
+        "        // bob tente de payer la commande d'alice : il ne la trouve pas (404, pas 403)",
+        "        MvcResult list = mvc.perform(get(\"/api/orders\")).andExpect(status().isOk()).andReturn();",
+        "        // bob n'a aucune commande",
+        "        org.hamcrest.MatcherAssert.assertThat(",
+        "                om.readTree(list.getResponse().getContentAsString()).size(), is(0));",
+        "    }",
+        "}"
+      ],
+      "new_string": [
+        "    @Test",
+        "    @WithMockUser(username = \"bob@example.com\")",
+        "    void cannotAccessSomeoneElseOrder() throws Exception {",
+        "        // alice a une commande PAID (créée directement en BDD)",
+        "        User alice = users.findByEmail(\"alice@example.com\").orElseThrow();",
+        "        Pack pack = packs.findBySlug(\"skill-doc-api\").orElseThrow();",
+        "        Order o = new Order();",
+        "        o.setUser(alice);",
+        "        o.setStatus(OrderStatus.PAID);",
+        "        o.setTotal(pack.getPrix());",
+        "        OrderItem it = new OrderItem();",
+        "        it.setOrder(o);",
+        "        it.setPack(pack);",
+        "        it.setPackSlugSnapshot(pack.getSlug());",
+        "        it.setPackNameSnapshot(pack.getName());",
+        "        it.setPrixSnapshot(pack.getPrix());",
+        "        o.getItems().add(it);",
+        "        long id = orders.save(o).getId();",
+        "",
+        "        // bob ne voit ni ne peut payer la commande d'alice → 404 (pas de fuite d'existence)",
+        "        mvc.perform(get(\"/api/orders/\" + id)).andExpect(status().isNotFound());",
+        "        mvc.perform(post(\"/api/orders/\" + id + \"/pay\")).andExpect(status().isNotFound());",
+        "        mvc.perform(get(\"/api/orders\")).andExpect(status().isOk()).andExpect(jsonPath(\"$\", hasSize(0)));",
+        "    }",
+        "}"
+      ]
+    }
+  }
+}

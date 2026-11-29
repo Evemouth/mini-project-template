@@ -76,6 +76,15 @@ public class OrderService {
         return OrderView.from(ownedOrder(email, orderId));
     }
 
+    /**
+     * Vérifie si un utilisateur a acheté un pack spécifique (commande PAID).
+     */
+    @Transactional(readOnly = true)
+    public boolean hasPurchased(String email, String packSlug) {
+        User user = userOrThrow(email);
+        return orders.hasPaidPack(user, packSlug);
+    }
+
     private Order ownedOrder(String email, Long orderId) {
         Order order = orders.findWithItemsById(orderId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Commande introuvable"));

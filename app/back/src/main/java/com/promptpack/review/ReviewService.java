@@ -1,0 +1,119 @@
+package com.promptpack.review;
+
+import com.promptpack.order.OrderService;
+import com.promptpack.pack.Pack;
+import com.promptpack.pack.PackRepository;
+import com.promptpack.review.dto.ReviewRequest;
+import com.promptpack.review.dto.ReviewView;
+import com.promptpack.user.User;
+import com.promptpack.user.UserRepository;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+/**
+ * Service pour la gestion des avis sur les packs.
+ * Gère la création, la liste, et la vérification des permissions (achat requis).
+ */
+@Service
+public class ReviewService {
+
+    private final ReviewRepository reviews;
+    private final PackRepository packs;
+    private final UserRepository users;
+    private final OrderService orderService;
+
+    public ReviewService(ReviewRepository reviews, PackRepository packs,
+                         UserRepository users, OrderService orderService) {
+        this.reviews = reviews;
+        this.packs = packs;
+        this.users = users;
+        this.orderService = orderService;
+    }
+
+    /**
+     * Crée un nouvel avis pour un pack.
+     * Vérifie que :
+     * 1. L'utilisateur existe
+     * 2. Le pack existe
+     * 3. L'utilisateur a acheté le pack (commande PAID)
+     * 4. L'utilisateur n'a pas déjà noté ce pack
+     *
+     * @param email Email de l'utilisateur
+     * @param slug  Slug du pack
+     * @param request Requête avec note (1-5) et commentaire optionnel
+     * @return ReviewView de l'avis créé
+     */
+    @Transactional
+    public ReviewView createReview(String email, String slug, ReviewRequest request) {
+        User user = users.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
+        Pack pack = packs.findBySlug(slug)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
+
+        // Vérification 1: L'utilisateur a-t-il acheté ce pack ?
+        if (!orderService.hasPurchased(email, slug)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Vous devez acheter ce pack avant de laisser un avis");
+        }
+
+        // Vérification 2: L'utilisateur n'a-t-il pas déjà noté ce pack ?
+        if (reviews.existsByUserAndPack(user, pack)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Vous avez déjà laissé un avis pour ce pack");
+        }
+
+        // Création de l'avis
+        Review review = new Review();
+        review.setUser(user);
+        review.setPack(pack);
+        review.setRating(request.rating());
+        review.setComment(request.comment());
+
+        Review savedReview = reviews.save(review);
+
+        // Mise à jour de la note moyenne et du compteur du pack
+        updatePackRating(pack);
+
+        return ReviewView.from(savedReview);
+    }
+
+    /**
+     * Récupère tous les avis pour un pack.
+     *
+     * @param slug Slug du pack
+     * @return Liste des avis (triés par date décroissante)
+     */
+    @Transactional(readOnly = true)
+    public List<ReviewView> listReviews(String slug) {
+        Pack pack = packs.findBySlug(slug)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
+
+        return reviews.findByPackOrderByCreatedAtDesc(pack).stream()
+                .map(ReviewView::from)
+                .toList();
+    }
+
+    /**
+     * Met à jour la note moyenne et le compteur d'avis d'un pack.
+     * Appelé automatiquement après la création d'un nouvel avis.
+     */
+    private void updatePackRating(Pack pack) {
+        List<Review> packReviews = reviews.findByPackOrderByCreatedAtDesc(pack);
+        
+        if (packReviews.isEmpty()) {
+            pack.setAverageRating(0.0);
+            pack.setReviewCount(0);
+        } else {
+            double sum = packReviews.stream()
+                    .mapToInt(Review::getRating)
+                    .sum();
+            double average = sum / packReviews.size();
+            pack.setAverageRating(average);
+            pack.setReviewCount(packReviews.size());
+        }
+    }
+}

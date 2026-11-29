@@ -1,0 +1,21 @@
+<p><a routerLink="/">← Retour au catalogue</a></p>
+
+@if (error(); as msg) {
+  <p class="error">{{ msg }}</p>
+} @else if (pack(); as p) {
+  <h2>{{ p.name }}</h2>
+  <p class="prix">{{ p.prix === 0 ? 'Gratuit' : (p.prix + ' €') }}</p>
+  <p>★ {{ p.averageRating.toFixed(1) }} ({{ p.reviewCount }} avis) — v{{ p.version }}</p>
+  <p>{{ p.description }}</p>
+  @if (p.extrait) {
+    <blockquote>{{ p.extrait }}</blockquote>
+  }
+  <div class="tags">
+    @for (t of p.tags; track t) {
+      <span class="tag">{{ t }}</span>
+    }
+  </div>
+  <p><em>L'achat et le téléchargement arrivent à l'étape suivante (panier & commandes).</em></p>
+} @else {
+  <p>Chargement…</p>
+}

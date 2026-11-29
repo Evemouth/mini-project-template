@@ -25,6 +25,12 @@ export interface ReviewPage {
   number: number;
 }
 
+export interface LikeStatus {
+  reviewId: number;
+  likeCount: number;
+  likedByCurrentUser: boolean;
+}
+
 const API = 'http://localhost:8080/api';
 
 @Injectable({ providedIn: 'root' })
@@ -69,5 +75,19 @@ export class ReviewService {
    */
   delete(slug: string, reviewId: number): Observable<void> {
     return this.http.delete<void>(`${API}/packs/${slug}/reviews/${reviewId}`);
+  }
+
+  /**
+   * Like/unlike un avis (toggle).
+   */
+  toggleLike(slug: string, reviewId: number): Observable<LikeStatus> {
+    return this.http.post<LikeStatus>(`${API}/packs/${slug}/reviews/${reviewId}/like`, {});
+  }
+
+  /**
+   * Récupère le statut de like pour un avis.
+   */
+  getLikeStatus(slug: string, reviewId: number): Observable<LikeStatus> {
+    return this.http.get<LikeStatus>(`${API}/packs/${slug}/reviews/${reviewId}/like`);
   }
 }

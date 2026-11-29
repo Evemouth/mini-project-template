@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, input, signal, effect, output } from '@angular/core';
-import { ReviewService, ReviewView } from '../review.service';
+import { ReviewService, ReviewView, LikeStatus } from '../review.service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
@@ -29,6 +29,9 @@ export class PackReviews implements OnInit {
   readonly pageSize = signal(5);
   readonly totalElements = signal(0);
   readonly totalPages = signal(0);
+  
+  // Like status pour chaque avis
+  readonly likeStatus = signal<Map<number, LikeStatus>>(new Map());
 
   constructor() {
     effect(() => {
@@ -54,6 +57,11 @@ export class PackReviews implements OnInit {
         this.totalElements.set(response.totalElements);
         this.totalPages.set(response.totalPages);
         this.loading.set(false);
+        
+        // Charger le statut de like pour chaque avis si connecté
+        if (this.auth.isLoggedIn()) {
+          this.loadLikeStatuses(response.content);
+        }
       },
       error: () => {
         this.error.set('Impossible de charger les avis');
@@ -68,6 +76,51 @@ export class PackReviews implements OnInit {
   
   onPageSizeChange(size: number): void {
     this.loadReviews(0, size);
+  }
+
+  loadLikeStatuses(reviews: ReviewView[]): void {
+    const slug = this.slug();
+    const statuses = new Map<number, LikeStatus>(this.likeStatus());
+    
+    // Pour chaque avis, charger le statut de like
+    reviews.forEach(review => {
+      this.reviewService.getLikeStatus(slug, review.id).subscribe({
+        next: (status) => {
+          statuses.set(review.id, status);
+          this.likeStatus.set(new Map(statuses));
+        }
+      });
+    });
+  }
+
+  toggleLike(reviewId: number, event: Event): void {
+    event.stopPropagation();
+    if (!this.auth.isLoggedIn()) {
+      alert('Vous devez être connecté pour liker un avis');
+      return;
+    }
+    
+    const slug = this.slug();
+    this.reviewService.toggleLike(slug, reviewId).subscribe({
+      next: (status) => {
+        const statuses = new Map<number, LikeStatus>(this.likeStatus());
+        statuses.set(reviewId, status);
+        this.likeStatus.set(new Map(statuses));
+      },
+      error: () => {
+        alert('Erreur lors du like/unlike');
+      }
+    });
+  }
+
+  getLikeCount(reviewId: number): number {
+    const status = this.likeStatus().get(reviewId);
+    return status ? status.likeCount : 0;
+  }
+
+  isLikedByCurrentUser(reviewId: number): boolean {
+    const status = this.likeStatus().get(reviewId);
+    return status ? status.likedByCurrentUser : false;
   }
 
   openEditForm(review: ReviewView): void {

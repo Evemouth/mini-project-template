@@ -30,6 +30,15 @@
             <div class="review-comment">{{ review.comment }}</div>
           }
           
+          <!-- Bouton Like -->
+          <div class="review-like" (click)="toggleLike(review.id, $event)">
+            @if (isLikedByCurrentUser(review.id)) {
+              <span class="like-button liked">❤️ {{ getLikeCount(review.id) }}</span>
+            } @else {
+              <span class="like-button">🤍 {{ getLikeCount(review.id) }}</span>
+            }
+          </div>
+          
           <!-- Composant des réponses aux avis -->
           <app-review-comment
             [slug]="slug()"

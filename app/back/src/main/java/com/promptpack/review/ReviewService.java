@@ -27,15 +27,18 @@ public class ReviewService {
     private final UserRepository users;
     private final OrderService orderService;
     private final ReviewCommentRepository reviewCommentRepository;
+    private final ReviewLikeRepository reviewLikeRepository;
 
     public ReviewService(ReviewRepository reviews, PackRepository packs,
                          UserRepository users, OrderService orderService,
-                         ReviewCommentRepository reviewCommentRepository) {
+                         ReviewCommentRepository reviewCommentRepository,
+                         ReviewLikeRepository reviewLikeRepository) {
         this.reviews = reviews;
         this.packs = packs;
         this.users = users;
         this.orderService = orderService;
         this.reviewCommentRepository = reviewCommentRepository;
+        this.reviewLikeRepository = reviewLikeRepository;
     }
 
     /**
@@ -160,7 +163,7 @@ public class ReviewService {
     /**
      * Supprime un avis.
      * Vérifie que l'utilisateur est bien le propriétaire de l'avis.
-     * Supprime aussi les commentaires associés à cet avis.
+     * Supprime aussi les commentaires et les likes associés à cet avis.
      */
     @Transactional
     public void deleteReview(Long reviewId, String email) {
@@ -170,6 +173,9 @@ public class ReviewService {
         
         // Supprimer les commentaires associés à cet avis
         reviewCommentRepository.deleteByReviewId(reviewId);
+        
+        // Supprimer les likes associés à cet avis
+        reviewLikeRepository.deleteByReviewId(reviewId);
         
         reviews.deleteByIdAndUserEmail(reviewId, email);
     }

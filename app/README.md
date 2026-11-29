@@ -23,12 +23,26 @@ télécharger son contenu). Cela répond au critère "application utilisable par
 - **Paiement** : fictif (validation de commande simulée)
 - **Stockage des packs** : fichiers (Markdown/JSON) servis uniquement après achat
 
-## Lancer la base de données
+## Lancer l'application
+
+Trois terminaux, depuis la racine du repo :
 
 ```bash
-cd app
-docker compose up -d        # PostgreSQL sur localhost:5432
+# 1. Base de données PostgreSQL (localhost:5432)
+cd app && docker compose up -d
+
+# 2. Back Spring Boot — API sur http://localhost:8080
+cd app/back && ./mvnw spring-boot:run
+
+# 3. Front Angular — UI sur http://localhost:4200
+cd app/front && ng serve
 ```
+
+- Front : http://localhost:4200 (dev server Angular, rechargement à chaud)
+- Back : http://localhost:8080 — renvoie 401 tant que la sécurité JWT n'est pas configurée (phase 1), c'est normal
+- Arrêter proprement : `docker compose down` dans `app/`, `Ctrl+C` dans les deux autres terminaux
+
+Configuration Spring Boot (`application.properties`) :
 
 Configuration Spring Boot prévue (`application.properties`) :
 

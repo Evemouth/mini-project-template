@@ -92,3 +92,39 @@ Outils exposés :
 - Serveur MCP + outils agent
 - Back-office admin complet, polish UI
 - Rédaction de `report.md` (retour d'expérience)
+
+## Organisation des commits (~50 commits)
+
+**Règles**
+- Convention **Conventional Commits** : `feat(back): ...`, `feat(front): ...`, `fix:`, `docs:`, `chore:`, `build:`, `test:`, `refactor:`
+- Un commit = une unité logique petite, qui compile, réversible (pas de "WIP", pas de fichiers mélangés)
+- Branches courtes par fonctionnalité (`feat/back-auth`, `feat/front-catalog`...), merge sur `main` ; `main` doit toujours build
+- Ne jamais committer de secrets ni le volume Docker (`app_promptpack-data`)
+
+**Découpage prévu**
+
+| Phase | Contenu | ~commits |
+|-------|---------|----------|
+| 0. Setup | README, docker-compose, init Spring Boot + config datasource, init Angular, .gitignore | 6 |
+| 1. Auth | User entity, register, login + JWT, filtre JWT + security config, tests, pages login/register front, guard + interceptor | 8 |
+| 2. Catalogue | Pack entity, CRUD admin, liste publique (recherche/filtres/tri), seed data, page catalogue + cartes, barre de recherche, page détail, admin packs | 9 |
+| 3. Panier & commandes | Order/OrderItem, création commande (prix figé), paiement fictif, historique + vérification propriétaire, téléchargement si achat, panier front, checkout, page commandes | 9 |
+| 4. Avis | Review entity, endpoints (création si achat, liste), note moyenne, form + liste avis front | 5 |
+| 5. MCP | dépendance Spring AI MCP, outils `search_packs`/`get_pack`, outils `buy_pack`/`download_pack`/`my_packs`, tests, doc d'usage | 6 |
+| 6. Admin & polish | dashboard admin (commandes, modération avis), corrections, style | 5 |
+| 7. Docs | doc API, `report.md`, nettoyage final | 3 |
+
+Total : ~51 commits.
+
+## Méthodologie de travail avec l'agent (Vibe)
+
+Le README sert de **contrat/spec vivante** : avant chaque phase, on y précise les endpoints et composants prévus, et l'agent s'y tient.
+
+1. **Une feature = une boucle plan → code → test → commit** : découpage en todos, implémentation par couche (entity → repository → service → controller → test → page front), un commit par couche. Après chaque couche, le back passe `./mvnw test` et le front `ng build` ; on corrige avant d'avancer.
+2. **Parallélisation par sous-agents** sur des périmètres disjoints et des branches séparées (back / front / MCP+tests+doc), avec merge coordonné.
+3. **Dogfooding du MCP** : dès que le serveur MCP tourne, on l'utilise pour valider le parcours agent (`search_packs` → `buy_pack` → `download_pack`) — test e2e réel et preuve du critère "utilisable par un agent".
+4. **Tâches répétitives scriptées** (seed data, fixtures, vérifications) plutôt que faites à la main.
+5. **Traçabilité** : sessions courtes et commitées (le hook `events/` enregistre tout).
+6. **Ce que l'agent ne fait pas** : générer beaucoup de code d'un coup sans le faire compiler, ignorer les conventions de ce README, avancer sans tests.
+
+Le retour d'expérience sur cette méthodologie (ce qui va / ne va pas) est tenu à jour dans **`agent-feedback.md`** (séparé de `report.md`, qui reste la réflexion personnelle du groupe).

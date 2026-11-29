@@ -29,11 +29,22 @@
           @if (review.comment) {
             <div class="review-comment">{{ review.comment }}</div>
           }
-          @if (review.userEmail === auth.email()) {
-            <div class="review-actions">
+          
+          <!-- Composant des réponses aux avis -->
+          <app-review-comment
+            [slug]="slug()"
+            [reviewId]="review.id"
+          />
+          
+          <div class="review-actions">
+            @if (review.userEmail === auth.email()) {
               <button (click)="openEditForm(review)">✏️ Modifier</button>
-            </div>
-          }
+            } @else if (auth.isLoggedIn()) {
+              <button (click)="openMessageModal(review.userEmail)" title="Envoyer un message privé">
+                💌 Message
+              </button>
+            }
+          </div>
         </div>
       }
     </div>

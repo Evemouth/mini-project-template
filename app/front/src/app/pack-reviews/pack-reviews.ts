@@ -3,10 +3,11 @@ import { ReviewService, ReviewView } from '../review.service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
+import { ReviewComment } from '../review-comment/review-comment';
 
 @Component({
   selector: 'app-pack-reviews',
-  imports: [DatePipe],
+  imports: [DatePipe, ReviewComment],
   templateUrl: './pack-reviews.html',
   standalone: true
 })

@@ -42,8 +42,6 @@ cd app/front && ng serve
 - Back : http://localhost:8080 — renvoie 401 tant que la sécurité JWT n'est pas configurée (phase 1), c'est normal
 - Arrêter proprement : `docker compose down` dans `app/`, `Ctrl+C` dans les deux autres terminaux
 
-Configuration Spring Boot (`application.properties`) :
-
 Configuration Spring Boot prévue (`application.properties`) :
 
 ```properties

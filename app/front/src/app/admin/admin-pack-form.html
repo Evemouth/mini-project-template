@@ -1,0 +1,18 @@
+<h2>{{ packId ? 'Éditer' : 'Nouveau' }} pack</h2>
+
+@if (error(); as msg) {
+  <p class="error">{{ msg }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Nom <input formControlName="name" /></label>
+  <label>Slug (minuscules, tirets) <input formControlName="slug" /></label>
+  <label>Description <textarea formControlName="description" rows="4"></textarea></label>
+  <label>Extrait public <textarea formControlName="extrait" rows="2"></textarea></label>
+  <label>Prix (€) <input type="number" step="0.01" min="0" formControlName="prix" /></label>
+  <label>Tags (séparés par des virgules) <input formControlName="tags" /></label>
+  <label>Fichier de contenu (dans app/back/packs) <input formControlName="contentPath" /></label>
+  <label>Version <input formControlName="version" /></label>
+  <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+  <a routerLink="/admin/packs">Annuler</a>
+</form>

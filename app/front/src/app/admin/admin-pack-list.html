@@ -1,0 +1,23 @@
+<h2>Admin — Packs</h2>
+<p><a routerLink="/admin/packs/new">+ Nouveau pack</a></p>
+
+<table>
+  <thead>
+    <tr><th>Nom</th><th>Slug</th><th>Prix</th><th>Version</th><th>Fichier</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (p of items(); track p.id) {
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.slug }}</td>
+        <td>{{ p.prix }} €</td>
+        <td>{{ p.version }}</td>
+        <td>{{ p.contentPath }}</td>
+        <td>
+          <a [routerLink]="['/admin/packs', p.id, 'edit']">Éditer</a>
+          <button (click)="remove(p)">Supprimer</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

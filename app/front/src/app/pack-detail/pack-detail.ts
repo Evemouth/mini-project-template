@@ -6,7 +6,7 @@ import { PackReviews } from '../pack-reviews/pack-reviews';
 import { ReviewForm } from '../review-form/review-form';
 import { OrderService } from '../order.service';
 import { AuthService } from '../auth/auth.service';
-import { ReviewView } from '../review.service';
+import { ReviewService, ReviewView } from '../review.service';
 
 @Component({
   selector: 'app-pack-detail',
@@ -19,11 +19,13 @@ export class PackDetailPage implements OnInit {
   protected readonly cart = inject(CartService);
   private readonly orders = inject(OrderService);
   private readonly auth = inject(AuthService);
+  private readonly reviewService = inject(ReviewService);
 
   readonly pack = signal<PackDetail | null>(null);
   readonly error = signal<string | null>(null);
   readonly showReviewForm = signal(false);
   readonly hasPurchased = signal(false);
+  readonly hasReview = signal(false);
   readonly reviewSubmittedCount = signal(0);
   readonly editingReview = signal<ReviewView | null>(null);
 
@@ -45,6 +47,7 @@ export class PackDetailPage implements OnInit {
       next: (p) => {
         this.pack.set(p);
         this.checkIfPurchased(p.slug);
+        this.checkIfHasReview(p.slug);
       },
       error: () => this.error.set('Pack introuvable')
     });
@@ -57,10 +60,25 @@ export class PackDetailPage implements OnInit {
     });
   }
 
+  private checkIfHasReview(slug: string): void {
+    const userEmail = this.auth.email();
+    if (!userEmail) {
+      this.hasReview.set(false);
+      return;
+    }
+    this.reviewService.list(slug).subscribe({
+      next: (reviews) => {
+        this.hasReview.set(reviews.some(r => r.userEmail === userEmail));
+      },
+      error: () => this.hasReview.set(false)
+    });
+  }
+
   refreshPurchaseStatus(): void {
     const slug = this.pack()?.slug;
     if (slug) {
       this.checkIfPurchased(slug);
+      this.checkIfHasReview(slug);
     }
   }
 
@@ -81,6 +99,7 @@ export class PackDetailPage implements OnInit {
         this.showReviewForm.set(false);
         this.editingReview.set(null);
         this.checkIfPurchased(p.slug);
+        this.checkIfHasReview(p.slug);
         this.reviewSubmittedCount.update(v => v + 1);
       }
     });

@@ -20,8 +20,8 @@ public class PackService {
     }
 
     public List<PackSummary> search(String query, String tag, String sort) {
-        String q = (query == null || query.isBlank()) ? null : query.trim();
-        String t = (tag == null || tag.isBlank()) ? null : tag.trim();
+        String q = (query == null || query.isBlank()) ? "" : query.trim();
+        String t = (tag == null || tag.isBlank()) ? "" : tag.trim();
         List<Pack> result = packs.search(q, t);
         Comparator<Pack> comparator = switch (sort == null ? "recent" : sort) {
             case "prix_asc" -> Comparator.comparing(Pack::getPrix);

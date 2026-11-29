@@ -29,11 +29,11 @@ public class Pack {
     @Column(nullable = false, unique = true)
     private String slug;
 
-    @Column(nullable = false, length = 4000)
+    @Column(nullable = false, columnDefinition = "text")
     private String description;
 
     /** Extrait public affiché sur la fiche produit (le contenu complet reste payant). */
-    @Column(length = 1000)
+    @Column(columnDefinition = "text")
     private String extrait;
 
     @Column(nullable = false, precision = 10, scale = 2)

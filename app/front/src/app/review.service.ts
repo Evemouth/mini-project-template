@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface ReviewView {
@@ -13,6 +13,16 @@ export interface ReviewView {
 export interface ReviewRequest {
   rating: number;
   comment?: string;
+}
+
+export interface ReviewPage {
+  content: ReviewView[];
+  totalElements: number;
+  totalPages: number;
+  last: boolean;
+  first: boolean;
+  size: number;
+  number: number;
 }
 
 const API = 'http://localhost:8080/api';
@@ -31,10 +41,20 @@ export class ReviewService {
   }
 
   /**
-   * Récupère tous les avis pour un pack.
+   * Récupère tous les avis pour un pack (avec pagination).
    */
-  list(slug: string): Observable<ReviewView[]> {
-    return this.http.get<ReviewView[]>(`${API}/packs/${slug}/reviews`);
+  list(slug: string, page: number = 0, size: number = 10): Observable<ReviewPage> {
+    const params = new HttpParams()
+      .set('page', page.toString())
+      .set('size', size.toString());
+    return this.http.get<ReviewPage>(`${API}/packs/${slug}/reviews`, { params });
+  }
+
+  /**
+   * Récupère tous les avis pour un pack (sans pagination).
+   */
+  listAll(slug: string): Observable<ReviewView[]> {
+    return this.http.get<ReviewView[]>(`${API}/packs/${slug}/reviews/all`);
   }
 
   /**

@@ -66,9 +66,9 @@ export class PackDetailPage implements OnInit {
       this.hasReview.set(false);
       return;
     }
-    this.reviewService.list(slug).subscribe({
-      next: (reviews) => {
-        this.hasReview.set(reviews.some(r => r.userEmail === userEmail));
+    this.reviewService.listAll(slug).subscribe({
+      next: (reviews: any[]) => {
+        this.hasReview.set(reviews.some((r: any) => r.userEmail === userEmail));
       },
       error: () => this.hasReview.set(false)
     });

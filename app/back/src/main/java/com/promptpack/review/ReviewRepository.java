@@ -4,6 +4,8 @@ import com.promptpack.pack.Pack;
 import com.promptpack.user.User;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -19,6 +21,11 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
      * Récupère tous les avis pour un pack, triés par date de création décroissante.
      */
     List<Review> findByPackOrderByCreatedAtDesc(Pack pack);
+
+    /**
+     * Récupère tous les avis pour un pack avec pagination, triés par date de création décroissante.
+     */
+    Page<Review> findByPackOrderByCreatedAtDesc(Pack pack, Pageable pageable);
 
     /**
      * Récupère l'avis d'un utilisateur pour un pack spécifique.

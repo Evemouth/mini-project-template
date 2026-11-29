@@ -23,6 +23,12 @@ export class PackReviews implements OnInit {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly editReview = output<ReviewView>();
+  
+  // Pagination
+  readonly page = signal(0);
+  readonly pageSize = signal(5);
+  readonly totalElements = signal(0);
+  readonly totalPages = signal(0);
 
   constructor() {
     effect(() => {
@@ -36,12 +42,17 @@ export class PackReviews implements OnInit {
     this.loadReviews();
   }
 
-  loadReviews(): void {
+  loadReviews(page: number = 0, size: number = 5): void {
     this.loading.set(true);
     this.error.set(null);
-    this.reviewService.list(this.slug()).subscribe({
-      next: (reviews) => {
-        this.reviews.set(reviews);
+    this.page.set(page);
+    this.pageSize.set(size);
+    
+    this.reviewService.list(this.slug(), page, size).subscribe({
+      next: (response) => {
+        this.reviews.set(response.content);
+        this.totalElements.set(response.totalElements);
+        this.totalPages.set(response.totalPages);
         this.loading.set(false);
       },
       error: () => {
@@ -49,6 +60,14 @@ export class PackReviews implements OnInit {
         this.loading.set(false);
       }
     });
+  }
+
+  onPageChange(page: number): void {
+    this.loadReviews(page, this.pageSize());
+  }
+  
+  onPageSizeChange(size: number): void {
+    this.loadReviews(0, size);
   }
 
   openEditForm(review: ReviewView): void {

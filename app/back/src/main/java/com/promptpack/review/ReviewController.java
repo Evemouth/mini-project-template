@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -57,14 +59,26 @@ public class ReviewController {
     }
 
     /**
-     * Récupère tous les avis pour un pack.
+     * Récupère tous les avis pour un pack (avec pagination).
      *
      * @param slug Slug du pack
-     * @return Liste des avis (triés par date décroissante)
+     * @param pageable Paramètres de pagination (page, size, sort)
+     * @return Page d'avis
      */
     @GetMapping
-    public List<ReviewView> listReviews(@PathVariable String slug) {
-        return reviewService.listReviews(slug);
+    public Page<ReviewView> listReviews(@PathVariable String slug, Pageable pageable) {
+        return reviewService.listReviews(slug, pageable);
+    }
+
+    /**
+     * Récupère tous les avis pour un pack (sans pagination, pour compatibilité).
+     *
+     * @param slug Slug du pack
+     * @return Liste des avis
+     */
+    @GetMapping("/all")
+    public List<ReviewView> listAllReviews(@PathVariable String slug) {
+        return reviewService.listAllReviews(slug);
     }
 
     /**

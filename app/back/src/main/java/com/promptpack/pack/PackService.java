@@ -41,7 +41,7 @@ public class PackService {
     public PackDetail detail(String slug) {
         Pack pack = packs.findBySlug(slug)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
-        List<ReviewView> reviews = reviewService.listReviews(slug);
+        List<ReviewView> reviews = reviewService.listAllReviews(slug);
         return PackDetail.from(pack, reviews);
     }
 

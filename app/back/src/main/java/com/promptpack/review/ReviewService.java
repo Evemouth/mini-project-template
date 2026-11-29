@@ -8,6 +8,8 @@ import com.promptpack.review.dto.ReviewView;
 import com.promptpack.user.User;
 import com.promptpack.user.UserRepository;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -85,13 +87,29 @@ public class ReviewService {
     }
 
     /**
-     * Récupère tous les avis pour un pack.
+     * Récupère tous les avis pour un pack (avec pagination).
      *
      * @param slug Slug du pack
-     * @return Liste des avis (triés par date décroissante)
+     * @param pageable Paramètres de pagination
+     * @return Page d'avis
      */
     @Transactional(readOnly = true)
-    public List<ReviewView> listReviews(String slug) {
+    public Page<ReviewView> listReviews(String slug, org.springframework.data.domain.Pageable pageable) {
+        Pack pack = packs.findBySlug(slug)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
+
+        return reviews.findByPackOrderByCreatedAtDesc(pack, pageable)
+                .map(ReviewView::from);
+    }
+
+    /**
+     * Récupère tous les avis pour un pack (sans pagination, pour compatibilité).
+     *
+     * @param slug Slug du pack
+     * @return Liste des avis
+     */
+    @Transactional(readOnly = true)
+    public List<ReviewView> listAllReviews(String slug) {
         Pack pack = packs.findBySlug(slug)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
 

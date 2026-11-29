@@ -1,0 +1,27 @@
+<h2>Mes commandes</h2>
+
+@if (error(); as msg) {
+  <p class="error">{{ msg }}</p>
+}
+@if (orders().length === 0) {
+  <p>Aucune commande. <a routerLink="/">Voir le catalogue</a></p>
+} @else {
+  @for (o of orders(); track o.id) {
+    <section class="order">
+      <h3>Commande #{{ o.id }} — {{ o.status === 'PAID' ? 'Payée' : 'En attente' }}
+        <small>({{ o.createdAt | date: 'short' }})</small></h3>
+      <ul>
+        @for (item of o.items; track item.id) {
+          <li>
+            <a [routerLink]="['/packs', item.packSlug]">{{ item.packName }}</a>
+            — {{ item.prix }} €
+            @if (o.status === 'PAID') {
+              <button (click)="download(item.packSlug, item.packName)">Télécharger</button>
+            }
+          </li>
+        }
+      </ul>
+      <p><strong>Total : {{ o.total }} €</strong></p>
+    </section>
+  }
+}

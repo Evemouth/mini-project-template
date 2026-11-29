@@ -15,7 +15,11 @@
       <span class="tag">{{ t }}</span>
     }
   </div>
-  <p><em>L'achat et le téléchargement arrivent à l'étape suivante (panier & commandes).</em></p>
+  @if (cart.has(p.slug)) {
+    <p><a routerLink="/cart">Déjà dans le panier → voir le panier</a></p>
+  } @else {
+    <button (click)="addToCart(p)">Ajouter au panier</button>
+  }
 } @else {
   <p>Chargement…</p>
 }

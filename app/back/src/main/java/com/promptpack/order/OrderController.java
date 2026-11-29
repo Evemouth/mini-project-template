@@ -42,4 +42,13 @@ public class OrderController {
     public OrderView get(@AuthenticationPrincipal String email, @PathVariable Long id) {
         return orderService.get(email, id);
     }
+
+    /**
+     * Vérifie si l'utilisateur a acheté un pack spécifique.
+     */
+    @GetMapping("/has-purchased")
+    public boolean hasPurchased(@AuthenticationPrincipal String email, 
+                               @RequestParam String slug) {
+        return orderService.hasPurchased(email, slug);
+    }
 }

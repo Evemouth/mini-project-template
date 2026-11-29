@@ -39,4 +39,9 @@ export class OrderService {
   download(slug: string): Observable<Blob> {
     return this.http.get(`${API}/packs/${slug}/download`, { responseType: 'blob' });
   }
+
+  /** Vérifie si l'utilisateur a acheté un pack. */
+  hasPurchased(slug: string): Observable<boolean> {
+    return this.http.get<boolean>(`${API}/orders/has-purchased?slug=${slug}`);
+  }
 }

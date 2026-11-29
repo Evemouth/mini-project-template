@@ -47,7 +47,7 @@ export class ReviewForm {
           this.submitted.emit();
         },
         error: (err) => {
-          this.error.set(err.error || err.message || 'Erreur lors de la modification');
+          this.error.set(this.getErrorMessage(err));
           this.busy.set(false);
         }
       });
@@ -59,10 +59,30 @@ export class ReviewForm {
           this.submitted.emit();
         },
         error: (err) => {
-          this.error.set(err.error || err.message || 'Erreur lors de l\'envoi de l\'avis');
+          this.error.set(this.getErrorMessage(err));
           this.busy.set(false);
         }
       });
     }
+  }
+
+  private getErrorMessage(err: any): string {
+    // Si c'est un objet avec un champ 'error'
+    if (typeof err.error === 'object' && err.error !== null) {
+      if (err.error.error) return err.error.error;
+      if (err.error.message) return err.error.message;
+    }
+    // Si c'est une string
+    if (typeof err.error === 'string') return err.error;
+    if (typeof err.message === 'string') return err.message;
+    
+    // Messages par défaut selon le status
+    if (err.status === 409) {
+      return 'Vous avez déjà laissé un avis pour ce pack. Vous pouvez le modifier.';
+    }
+    if (err.status === 403) {
+      return 'Vous devez acheter ce pack avant de pouvoir laisser un avis.';
+    }
+    return 'Une erreur est survenue.';
   }
 }

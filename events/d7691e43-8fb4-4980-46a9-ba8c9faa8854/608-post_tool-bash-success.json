@@ -1,0 +1,43 @@
+{
+  "seq": 608,
+  "received_at": "2026-11-29T17:16:03.656877+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Nz7wVe3Xl",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -B2 -A8 \"FAILURE!\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -B2 -A8 \"FAILURE!\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Test set: com.promptpack.pack.PackControllerTest",
+        "-------------------------------------------------------------------------------",
+        "Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 12.12 s <<< FAILURE! -- in com.promptpack.pack.PackControllerTest",
+        "com.promptpack.pack.PackControllerTest.listReturnsSeededPacks -- Time elapsed: 0.064 s <<< FAILURE!",
+        "java.lang.AssertionError: ",
+        "JSON path \"$\"",
+        "Expected: a collection with size <6>",
+        "     but: collection size was <7>",
+        "\tat org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)",
+        "\tat org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:107)",
+        "\tat org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$0(JsonPathResultMatchers.java:87)",
+        "\tat org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 85
+  }
+}

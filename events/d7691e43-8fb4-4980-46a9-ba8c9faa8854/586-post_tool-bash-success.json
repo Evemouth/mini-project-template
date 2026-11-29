@@ -1,0 +1,42 @@
+{
+  "seq": 586,
+  "received_at": "2026-11-29T17:12:51.513211+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gQO75SaD1",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=PackControllerTest 2>&1 | grep -E \"Tests run|ERROR|FAIL\" | head -10; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=PackControllerTest 2>&1 | grep -E \"Tests run|ERROR|FAIL\" | head -10; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-29T18:12:50.527+01:00  WARN 63708 --- [PromptPack] [           main] org.hibernate.orm.jdbc.error             : ERROR: function lower(bytea) does not exist",
+        "2026-11-29T18:12:50.588+01:00  WARN 63708 --- [PromptPack] [           main] org.hibernate.orm.jdbc.error             : ERROR: function lower(bytea) does not exist",
+        "2026-11-29T18:12:51.016+01:00  WARN 63708 --- [PromptPack] [           main] org.hibernate.orm.jdbc.error             : ERROR: function lower(bytea) does not exist",
+        "2026-11-29T18:12:51.068+01:00  WARN 63708 --- [PromptPack] [           main] org.hibernate.orm.jdbc.error             : ERROR: function lower(bytea) does not exist",
+        "[ERROR] Tests run: 9, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 11.01 s <<< FAILURE! -- in com.promptpack.pack.PackControllerTest",
+        "[ERROR] com.promptpack.pack.PackControllerTest.listSortsByPriceAscending -- Time elapsed: 0.746 s <<< ERROR!",
+        "Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "Caused by: org.postgresql.util.PSQLException: ERROR: function lower(bytea) does not exist",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26869
+  }
+}

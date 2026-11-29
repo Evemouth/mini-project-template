@@ -1,0 +1,32 @@
+{
+  "seq": 613,
+  "received_at": "2026-11-29T17:17:12.548356+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PlQgXbB4b",
+    "tool_input": {
+      "timeout": 300,
+      "command": "docker exec promptpack-db psql -U promptpack -d promptpack -c \"DELETE FROM packs WHERE slug LIKE 'pack-test-%';\" && cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=PackControllerTest 2>&1 | grep -E \"Tests run:\" | tail -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "docker exec promptpack-db psql -U promptpack -d promptpack -c \"DELETE FROM packs WHERE slug LIKE 'pack-test-%';\" && cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=PackControllerTest 2>&1 | grep -E \"Tests run:\" | tail -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "DELETE 2",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 51733
+  }
+}

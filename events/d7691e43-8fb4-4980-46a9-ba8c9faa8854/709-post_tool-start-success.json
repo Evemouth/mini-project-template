@@ -1,0 +1,25 @@
+{
+  "seq": 709,
+  "received_at": "2026-11-29T17:21:14.106583+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:401:pNXjAeoLF:0:tool:0",
+    "tool_input": {
+      "command": "ng build 2>&1",
+      "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-2920e95ad84c-934be96901ed4da0b64bb426",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 6350
+  }
+}

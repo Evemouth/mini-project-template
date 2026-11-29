@@ -1,0 +1,19 @@
+{
+  "seq": 705,
+  "received_at": "2026-11-29T17:21:01.725855+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "8BJWb8mg2",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/admin/admin-pack-form.ts",
+      "old_string": "  private packId: number | null = null;",
+      "new_string": "  protected packId: number | null = null;"
+    }
+  }
+}

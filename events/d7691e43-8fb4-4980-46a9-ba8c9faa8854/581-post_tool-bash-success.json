@@ -1,0 +1,41 @@
+{
+  "seq": 581,
+  "received_at": "2026-11-29T17:12:06.165596+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Yu601RyXC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/DataSeeder.java app/back/packs app/back/src/main/resources/application.properties && git commit -m \"feat(back): seed de 6 packs de démo (DataSeeder + fichiers .md dans app/back/packs)\" && git add app/back/packs 2>/dev/null; git status --short | grep -v events | head -3; echo OK"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/DataSeeder.java app/back/packs app/back/src/main/resources/application.properties && git commit -m \"feat(back): seed de 6 packs de démo (DataSeeder + fichiers .md dans app/back/packs)\" && git add app/back/packs 2>/dev/null; git status --short | grep -v events | head -3; echo OK",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[feat/back-catalog 0b9e08d] feat(back): seed de 6 packs de démo (DataSeeder + fichiers .md dans app/back/packs)",
+        " 8 files changed, 178 insertions(+)",
+        " create mode 100644 app/back/packs/agent-veille-techno.md",
+        " create mode 100644 app/back/packs/pack-prompts-emails-pro.md",
+        " create mode 100644 app/back/packs/prompts-expert-sql.md",
+        " create mode 100644 app/back/packs/skill-doc-api.md",
+        " create mode 100644 app/back/packs/skill-revue-code.md",
+        " create mode 100644 app/back/packs/skill-tests-unitaires.md",
+        " create mode 100644 app/back/src/main/java/com/promptpack/DataSeeder.java",
+        "OK",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3660
+  }
+}

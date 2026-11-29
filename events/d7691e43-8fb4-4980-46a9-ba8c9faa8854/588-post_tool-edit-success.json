@@ -1,0 +1,41 @@
+{
+  "seq": 588,
+  "received_at": "2026-11-29T17:12:56.377892+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "QC5uEFXZ5",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/Pack.java",
+      "new_string": [
+        "    @Column(nullable = false, columnDefinition = \"text\")",
+        "    private String description;",
+        "",
+        "    /** Extrait public affiché sur la fiche produit (le contenu complet reste payant). */",
+        "    @Column(columnDefinition = \"text\")",
+        "    private String extrait;"
+      ],
+      "old_string": [
+        "    @Column(nullable = false, length = 4000)",
+        "    private String description;",
+        "",
+        "    /** Extrait public affiché sur la fiche produit (le contenu complet reste payant). */",
+        "    @Column(length = 1000)",
+        "    private String extrait;"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/Pack.java",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 71
+  }
+}

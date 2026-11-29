@@ -1,0 +1,47 @@
+{
+  "seq": 725,
+  "received_at": "2026-11-29T17:21:21.269980+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:401:pNXjAeoLF:8:tool:8",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 8000,
+      "processId": "process-2920e95ad84c-934be96901ed4da0b64bb426",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 935,
+      "exitCode": 0,
+      "hasMore": false,
+      "nextCursor": 935,
+      "output": [
+        "\u001b[?25l\u001b[0m\u001b[2K\u001b[G\u001b[?25h\u001b[1mInitial chunk files\u001b[22m  \u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m \u001b[1mRaw size\u001b[22m\u001b[2m | \u001b[22m\u001b[1mEstimated transfer size\u001b[22m\r",
+        "\u001b[32mmain-HDJVV2EU.js\u001b[39m     \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m292.54 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m76.09 kB\u001b[39m\r",
+        "\u001b[32mpolyfills-5CFQRCPP.js\u001b[39m\u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m \u001b[36m34.59 kB\u001b[39m\u001b[2m | \u001b[22m               \u001b[36m11.33 kB\u001b[39m\r",
+        "\u001b[32mstyles-5VB4OM67.css\u001b[39m  \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m  \u001b[36m1.58 kB\u001b[39m\u001b[2m | \u001b[22m              \u001b[36m518 bytes\u001b[39m\r",
+        "\r",
+        "\u001b[1m \u001b[22m                    \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m328.70 kB\u001b[22m\u001b[2m | \u001b[22m               \u001b[1m87.94 kB\u001b[22m\r",
+        "\r",
+        "Application bundle generation complete. [5.246 seconds] - 2026-11-29T17:21:20.739Z\r",
+        "\r",
+        "Output location: /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/dist/front\r",
+        "\r",
+        "\u001b[?25h"
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-934be96901ed4da0b64bb426",
+      "status": "completed",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 171
+  }
+}

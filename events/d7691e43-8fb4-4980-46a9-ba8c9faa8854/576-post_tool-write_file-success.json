@@ -1,0 +1,47 @@
+{
+  "seq": 576,
+  "received_at": "2026-11-29T17:11:55.177716+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "jhMUll7uY",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/packs/skill-doc-api.md",
+      "content": [
+        "# Skill : Documentation d'API",
+        "",
+        "## Rôle",
+        "À partir du code d'un contrôleur, tu produis une doc d'API complète.",
+        "",
+        "## Format (OpenAPI 3.1 par endpoint)",
+        "- path + méthode HTTP",
+        "- paramètres (path, query, header) avec types et contraintes",
+        "- body de requête avec schéma JSON et exemple",
+        "- réponses : 2xx avec schéma, 4xx/5xx avec codes d'erreur métier",
+        "- exemple `curl` copiable",
+        "",
+        "## Exemple curl",
+        "```bash",
+        "curl -X POST http://localhost:8080/api/orders \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -d '{\"items\": [{\"packSlug\": \"skill-revue-code\", \"prix\": 9.90}]}'",
+        "```",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 599,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/packs/skill-doc-api.md"
+    },
+    "tool_error": null,
+    "duration_ms": 544
+  }
+}

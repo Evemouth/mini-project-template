@@ -1,0 +1,32 @@
+{
+  "seq": 615,
+  "received_at": "2026-11-29T17:17:24.224134+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Rubvb4Hp6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -h \"Tests run\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -h \"Tests run\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.41 s -- in com.promptpack.pack.PackControllerTest",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

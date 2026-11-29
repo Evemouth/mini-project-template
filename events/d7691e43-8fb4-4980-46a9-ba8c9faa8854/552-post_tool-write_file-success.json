@@ -1,0 +1,56 @@
+{
+  "seq": 552,
+  "received_at": "2026-11-29T17:10:28.082895+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "EB2KuwvYm",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackAdminView.java",
+      "content": [
+        "package com.promptpack.pack.dto;",
+        "",
+        "import com.promptpack.pack.Pack;",
+        "import java.math.BigDecimal;",
+        "import java.time.Instant;",
+        "import java.util.List;",
+        "",
+        "public record PackAdminView(",
+        "        Long id,",
+        "        String name,",
+        "        String slug,",
+        "        String description,",
+        "        String extrait,",
+        "        BigDecimal prix,",
+        "        List<String> tags,",
+        "        String version,",
+        "        String contentPath,",
+        "        double averageRating,",
+        "        int reviewCount,",
+        "        Instant createdAt) {",
+        "",
+        "    public static PackAdminView from(Pack p) {",
+        "        return new PackAdminView(",
+        "                p.getId(), p.getName(), p.getSlug(), p.getDescription(), p.getExtrait(), p.getPrix(),",
+        "                PackSummary.from(p).tags(), p.getVersion(), p.getContentPath(),",
+        "                p.getAverageRating(), p.getReviewCount(), p.getCreatedAt());",
+        "    }",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 823,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackAdminView.java"
+    },
+    "tool_error": null,
+    "duration_ms": 215
+  }
+}

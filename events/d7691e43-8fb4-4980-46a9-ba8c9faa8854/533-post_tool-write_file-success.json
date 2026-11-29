@@ -1,0 +1,48 @@
+{
+  "seq": 533,
+  "received_at": "2026-11-29T17:09:12.914013+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "SO1SyMh0p",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackRepository.java",
+      "content": [
+        "package com.promptpack.pack;",
+        "",
+        "import java.util.List;",
+        "import java.util.Optional;",
+        "import org.springframework.data.jpa.repository.JpaRepository;",
+        "import org.springframework.data.jpa.repository.Query;",
+        "import org.springframework.data.repository.query.Param;",
+        "",
+        "public interface PackRepository extends JpaRepository<Pack, Long> {",
+        "",
+        "    Optional<Pack> findBySlug(String slug);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT p FROM Pack p",
+        "            WHERE (:q IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :q, '%'))",
+        "                   OR LOWER(p.description) LIKE LOWER(CONCAT('%', :q, '%')))",
+        "              AND (:tag IS NULL OR LOWER(p.tags) LIKE LOWER(CONCAT('%', :tag, '%')))",
+        "            \"\"\")",
+        "    List<Pack> search(@Param(\"q\") String q, @Param(\"tag\") String tag);",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 747,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackRepository.java"
+    },
+    "tool_error": null,
+    "duration_ms": 299
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "seq": 596,
+  "received_at": "2026-11-29T17:14:25.364599+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mjdvxN7qk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -A5 \"ERROR!\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && grep -A5 \"ERROR!\" target/surefire-reports/com.promptpack.pack.PackControllerTest.txt | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "com.promptpack.pack.PackControllerTest.listSortsByPriceAscending -- Time elapsed: 0.864 s <<< ERROR!",
+        "jakarta.servlet.ServletException: ",
+        "Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "  Indice : No function matches the given name and argument types. You might need to add explicit type casts.",
+        "  Position : 230] [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]; SQL [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]",
+        "\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)",
+        "--",
+        "com.promptpack.pack.PackControllerTest.listFiltersByQuery -- Time elapsed: 0.040 s <<< ERROR!",
+        "jakarta.servlet.ServletException: ",
+        "Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "  Indice : No function matches the given name and argument types. You might need to add explicit type casts.",
+        "  Position : 368] [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]; SQL [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]",
+        "\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)",
+        "--",
+        "com.promptpack.pack.PackControllerTest.listReturnsSeededPacks -- Time elapsed: 0.018 s <<< ERROR!",
+        "jakarta.servlet.ServletException: ",
+        "Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "  Indice : No function matches the given name and argument types. You might need to add explicit type casts.",
+        "  Position : 230] [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]; SQL [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]",
+        "\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)",
+        "--",
+        "com.promptpack.pack.PackControllerTest.listFiltersByTag -- Time elapsed: 0.025 s <<< ERROR!",
+        "jakarta.servlet.ServletException: ",
+        "Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [ERROR: function lower(bytea) does not exist",
+        "  Indice : No function matches the given name and argument types. You might need to add explicit type casts.",
+        "  Position : 230] [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]; SQL [select p1_0.id,p1_0.average_rating,p1_0.content_path,p1_0.created_at,p1_0.description,p1_0.extrait,p1_0.name,p1_0.prix,p1_0.review_count,p1_0.slug,p1_0.tags,p1_0.version from packs p1_0 where (? is null or lower(p1_0.name) like lower(('%'||?||'%')) escape '' or lower(p1_0.description) like lower(('%'||?||'%')) escape '') and (? is null or lower(p1_0.tags) like lower(('%'||?||'%')) escape '')]",
+        "\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 81
+  }
+}

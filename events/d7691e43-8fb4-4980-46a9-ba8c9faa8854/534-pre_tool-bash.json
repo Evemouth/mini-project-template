@@ -1,0 +1,18 @@
+{
+  "seq": 534,
+  "received_at": "2026-11-29T17:09:15.294638+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OXrMq3rV7",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/pack && git commit -m \"feat(back): entité Pack (slug, prix, tags, contentPath, note moyenne) + recherche query/tag\""
+    }
+  }
+}

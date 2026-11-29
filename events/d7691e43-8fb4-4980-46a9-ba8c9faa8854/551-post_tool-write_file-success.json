@@ -1,0 +1,47 @@
+{
+  "seq": 551,
+  "received_at": "2026-11-29T17:10:27.921580+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "8viTRtyg7",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackRequest.java",
+      "content": [
+        "package com.promptpack.pack.dto;",
+        "",
+        "import jakarta.validation.constraints.NotBlank;",
+        "import jakarta.validation.constraints.NotNull;",
+        "import jakarta.validation.constraints.Pattern;",
+        "import jakarta.validation.constraints.PositiveOrZero;",
+        "import java.math.BigDecimal;",
+        "",
+        "public record PackRequest(",
+        "        @NotBlank String name,",
+        "        @NotBlank @Pattern(regexp = \"^[a-z0-9-]+$\", message = \"slug en minuscules, chiffres et tirets\")",
+        "        String slug,",
+        "        @NotBlank String description,",
+        "        String extrait,",
+        "        @NotNull @PositiveOrZero BigDecimal prix,",
+        "        String tags,",
+        "        @NotBlank String contentPath,",
+        "        String version) {",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 642,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackRequest.java"
+    },
+    "tool_error": null,
+    "duration_ms": 353
+  }
+}

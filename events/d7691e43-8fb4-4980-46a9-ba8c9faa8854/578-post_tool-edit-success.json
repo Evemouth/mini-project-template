@@ -1,0 +1,36 @@
+{
+  "seq": 578,
+  "received_at": "2026-11-29T17:11:59.508558+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "CxhAL9HYW",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "new_string": [
+        "jwt.expiration-ms=86400000",
+        "",
+        "# Dossier de stockage des fichiers de packs (relatif au cwd du back)",
+        "packs.storage-dir=packs",
+        ""
+      ],
+      "old_string": [
+        "jwt.expiration-ms=86400000",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

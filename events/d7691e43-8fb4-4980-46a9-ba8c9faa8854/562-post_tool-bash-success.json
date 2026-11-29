@@ -1,0 +1,37 @@
+{
+  "seq": 562,
+  "received_at": "2026-11-29T17:11:02.017917+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "U9WQehBX2",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/pack app/back/src/main/java/com/promptpack/security/SecurityConfig.java && git commit -m \"feat(back): CRUD /api/admin/packs (POST/PUT/DELETE) + /api/admin/** réservé au rôle ADMIN\" && cd app/back && ./mvnw -q -DskipTests compile 2>&1 | tail -5; echo \"compile-exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back/src/main/java/com/promptpack/pack app/back/src/main/java/com/promptpack/security/SecurityConfig.java && git commit -m \"feat(back): CRUD /api/admin/packs (POST/PUT/DELETE) + /api/admin/** réservé au rôle ADMIN\" && cd app/back && ./mvnw -q -DskipTests compile 2>&1 | tail -5; echo \"compile-exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[feat/back-catalog 615fd85] feat(back): CRUD /api/admin/packs (POST/PUT/DELETE) + /api/admin/** réservé au rôle ADMIN",
+        " 5 files changed, 143 insertions(+)",
+        " create mode 100644 app/back/src/main/java/com/promptpack/pack/AdminPackController.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/pack/dto/PackAdminView.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/pack/dto/PackRequest.java",
+        "compile-exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 14754
+  }
+}

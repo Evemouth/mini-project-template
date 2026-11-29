@@ -1,0 +1,55 @@
+{
+  "seq": 673,
+  "received_at": "2026-11-29T17:20:18.869075+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "l5fslyc20",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/admin/admin-pack-list.ts",
+      "content": [
+        "import { Component, OnInit, inject, signal } from '@angular/core';",
+        "import { RouterLink } from '@angular/router';",
+        "import { PackService, PackAdminView } from '../pack.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-admin-pack-list',",
+        "  imports: [RouterLink],",
+        "  templateUrl: './admin-pack-list.html'",
+        "})",
+        "export class AdminPackList implements OnInit {",
+        "  private readonly packs = inject(PackService);",
+        "",
+        "  readonly items = signal<PackAdminView[]>([]);",
+        "",
+        "  ngOnInit(): void {",
+        "    this.refresh();",
+        "  }",
+        "",
+        "  refresh(): void {",
+        "    this.packs.adminList().subscribe((items) => this.items.set(items));",
+        "  }",
+        "",
+        "  remove(p: PackAdminView): void {",
+        "    if (!confirm(`Supprimer « ${p.name} » ?`)) return;",
+        "    this.packs.deletePack(p.id).subscribe(() => this.refresh());",
+        "  }",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 743,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/admin/admin-pack-list.ts"
+    },
+    "tool_error": null,
+    "duration_ms": 542
+  }
+}

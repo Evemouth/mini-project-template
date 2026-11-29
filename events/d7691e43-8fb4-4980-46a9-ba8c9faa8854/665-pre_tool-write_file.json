@@ -1,0 +1,29 @@
+{
+  "seq": 665,
+  "received_at": "2026-11-29T17:20:17.428212+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "aX9tKSDnT",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/admin.guard.ts",
+      "content": [
+        "import { inject } from '@angular/core';",
+        "import { CanActivateFn, Router } from '@angular/router';",
+        "import { AuthService } from './auth.service';",
+        "",
+        "export const adminGuard: CanActivateFn = () => {",
+        "  const auth = inject(AuthService);",
+        "  const router = inject(Router);",
+        "  return auth.role() === 'ADMIN' ? true : router.createUrlTree(['/']);",
+        "};",
+        ""
+      ]
+    }
+  }
+}

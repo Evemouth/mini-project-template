@@ -1,0 +1,44 @@
+{
+  "seq": 663,
+  "received_at": "2026-11-29T17:20:17.275597+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "m0lZG2hxa",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "content": [
+        "import { Component, OnInit, inject, signal } from '@angular/core';",
+        "import { ActivatedRoute, RouterLink } from '@angular/router';",
+        "import { PackService, PackDetail } from '../pack.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-pack-detail',",
+        "  imports: [RouterLink],",
+        "  templateUrl: './pack-detail.html'",
+        "})",
+        "export class PackDetailPage implements OnInit {",
+        "  private readonly route = inject(ActivatedRoute);",
+        "  private readonly packs = inject(PackService);",
+        "",
+        "  readonly pack = signal<PackDetail | null>(null);",
+        "  readonly error = signal<string | null>(null);",
+        "",
+        "  ngOnInit(): void {",
+        "    const slug = this.route.snapshot.paramMap.get('slug') ?? '';",
+        "    this.packs.detail(slug).subscribe({",
+        "      next: (p) => this.pack.set(p),",
+        "      error: () => this.error.set('Pack introuvable')",
+        "    });",
+        "  }",
+        "}",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 529,
+  "received_at": "2026-11-29T17:09:03.605551+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xn640w2CX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git checkout -b feat/back-catalog && mkdir -p app/back/src/main/java/com/promptpack/pack app/back/src/main/java/com/promptpack/pack/dto app/back/packs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git checkout -b feat/back-catalog && mkdir -p app/back/src/main/java/com/promptpack/pack app/back/src/main/java/com/promptpack/pack/dto app/back/packs",
+      "returncode": 0,
+      "stderr": [
+        "Basculement sur la nouvelle branche 'feat/back-catalog'",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 11244
+  }
+}

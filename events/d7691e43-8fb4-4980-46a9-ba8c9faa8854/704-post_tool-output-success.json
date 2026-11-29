@@ -1,0 +1,51 @@
+{
+  "seq": 704,
+  "received_at": "2026-11-29T17:20:57.023393+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:396:b0pfaVxC8:7:tool:7",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 8000,
+      "processId": "process-2920e95ad84c-85597a18c519bcb619edcb52",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 716,
+      "exitCode": 1,
+      "hasMore": false,
+      "nextCursor": 716,
+      "output": [
+        "\u001b[?25l\u001b[0m\u001b[2K\u001b[G\u001b[?25hApplication bundle generation failed. [3.865 seconds] - 2026-11-29T17:20:56.225Z\r",
+        "\r",
+        "\u001b[1m\u001b[31m\u001b[31m✘ \u001b[41;31m[\u001b[41;97mERROR\u001b[41;31m]\u001b[0m \u001b[1mTS2341: Property 'packId' is private and only accessible within class 'AdminPackForm'.\u001b[0m \u001b[1m\u001b[35m[plugin angular-compiler]\u001b[0m\r",
+        "\r",
+        "    src/app/admin/admin-pack-form.html:1:7:\r",
+        "\u001b[37m      1 │ <h2>{{ \u001b[32mpackId\u001b[37m ? 'Éditer' : 'Nouveau' }} pack</h2>\r",
+        "        ╵        \u001b[32m~~~~~~\u001b[0m\r",
+        "\r",
+        "  Error occurs in the template of component AdminPackForm.\r",
+        "\r",
+        "    src/app/admin/admin-pack-form.ts:9:15:\r",
+        "\u001b[37m      9 │   templateUrl: \u001b[32m'./admin-pack-form.html'\u001b[37m\r",
+        "        ╵                \u001b[32m~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r",
+        "\r",
+        "\u001b[39m\u001b[22m\r",
+        "\u001b[?25h"
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-85597a18c519bcb619edcb52",
+      "status": "completed",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 78
+  }
+}

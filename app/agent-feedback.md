@@ -38,6 +38,15 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ### Phase 2 — Catalogue
 
+**Ce qui va**
+- Back : entité Pack + recherche query/tag/sort, CRUD admin protégé par rôle ADMIN, seed de 6 packs (DataSeeder + fichiers `.md`), 9 tests MockMvc verts, testé en live (filtres/tri OK, `contentPath` jamais exposé dans les DTOs publics)
+- Front : catalogue (recherche/filtres/tri), page détail, admin liste+formulaire, `ng build` OK, front servi sur 4200
+
+**Ce qui ne va pas**
+- Hibernate/PostgreSQL : `@Column(length=4000)` → colonne `oid/bytea` et `lower(bytea)` en erreur ; fix `columnDefinition="text"` + drop de la table (ddl-auto=update ne migre pas les types)
+- Requête JPQL avec `:param IS NULL` → paramètre inféré `bytea` par PostgreSQL ; fix : filtre vide = `""` (LIKE '%%')
+- Test non transactionnel laissait fuiter des données entre tests → `@Transactional` sur la classe de test
+
 ### Phase 3 — Panier & commandes
 
 ### Phase 4 — Avis

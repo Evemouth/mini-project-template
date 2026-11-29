@@ -1,6 +1,8 @@
 package com.promptpack.pack;
 
+import com.promptpack.pack.dto.PackAdminView;
 import com.promptpack.pack.dto.PackDetail;
+import com.promptpack.pack.dto.PackRequest;
 import com.promptpack.pack.dto.PackSummary;
 import java.util.Comparator;
 import java.util.List;
@@ -44,5 +46,49 @@ public class PackService {
                 .distinct()
                 .sorted()
                 .toList();
+    }
+
+    public List<PackAdminView> listAllAdmin() {
+        return packs.findAll().stream()
+                .sorted(Comparator.comparing(Pack::getCreatedAt).reversed())
+                .map(PackAdminView::from)
+                .toList();
+    }
+
+    public PackAdminView create(PackRequest request) {
+        if (packs.findBySlug(request.slug()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Slug déjà utilisé");
+        }
+        Pack pack = new Pack();
+        apply(pack, request);
+        return PackAdminView.from(packs.save(pack));
+    }
+
+    public PackAdminView update(Long id, PackRequest request) {
+        Pack pack = packs.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
+        if (!pack.getSlug().equals(request.slug())
+                && packs.findBySlug(request.slug()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Slug déjà utilisé");
+        }
+        apply(pack, request);
+        return PackAdminView.from(packs.save(pack));
+    }
+
+    public void delete(Long id) {
+        Pack pack = packs.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
+        packs.delete(pack);
+    }
+
+    private void apply(Pack pack, PackRequest request) {
+        pack.setName(request.name());
+        pack.setSlug(request.slug());
+        pack.setDescription(request.description());
+        pack.setExtrait(request.extrait());
+        pack.setPrix(request.prix());
+        pack.setTags(request.tags() == null ? "" : request.tags());
+        pack.setContentPath(request.contentPath());
+        pack.setVersion(request.version() == null ? "1.0.0" : request.version());
     }
 }

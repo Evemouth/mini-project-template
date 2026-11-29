@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, input, signal, effect } from '@angular/core';
+import { Component, OnInit, inject, input, signal, effect, output } from '@angular/core';
 import { ReviewService, ReviewView } from '../review.service';
 import { DatePipe } from '@angular/common';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-pack-reviews',
@@ -10,6 +11,7 @@ import { DatePipe } from '@angular/common';
 })
 export class PackReviews implements OnInit {
   private readonly reviewService = inject(ReviewService);
+  private readonly auth = inject(AuthService);
 
   slug = input.required<string>();
   refreshTrigger = input(0);
@@ -17,6 +19,7 @@ export class PackReviews implements OnInit {
   readonly reviews = signal<ReviewView[]>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly editReview = output<ReviewView>();
 
   constructor() {
     effect(() => {
@@ -43,5 +46,9 @@ export class PackReviews implements OnInit {
         this.loading.set(false);
       }
     });
+  }
+
+  openEditForm(review: ReviewView): void {
+    this.editReview.emit(review);
   }
 }

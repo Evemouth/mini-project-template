@@ -24,6 +24,7 @@ export class PackDetailPage implements OnInit {
   readonly showReviewForm = signal(false);
   readonly hasPurchased = signal(false);
   readonly reviewSubmittedCount = signal(0);
+  readonly editingReview = signal<ReviewView | null>(null);
 
   // Calcul de la note moyenne pour affichage
   readonly averageRating = computed(() => {
@@ -66,12 +67,18 @@ export class PackDetailPage implements OnInit {
     this.cart.add(p);
   }
 
+  openEditForm(review: ReviewView): void {
+    this.editingReview.set(review);
+    this.showReviewForm.set(true);
+  }
+
   onReviewSubmitted(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.packs.detail(slug).subscribe({
       next: (p) => {
         this.pack.set(p);
         this.showReviewForm.set(false);
+        this.editingReview.set(null);
         this.checkIfPurchased(p.slug);
         this.reviewSubmittedCount.update(v => v + 1);
       }

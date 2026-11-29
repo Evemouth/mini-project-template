@@ -64,4 +64,22 @@ public class ReviewController {
     public List<ReviewView> listReviews(@PathVariable String slug) {
         return reviewService.listReviews(slug);
     }
+
+    /**
+     * Met à jour un avis existant.
+     *
+     * @param slug  Slug du pack
+     * @param id    ID de l'avis
+     * @param email Email de l'utilisateur (injected from JWT)
+     * @param request Requête avec note (1-5) et commentaire optionnel
+     * @return ReviewView de l'avis modifié
+     */
+    @PutMapping("/{id}")
+    public ReviewView updateReview(
+            @PathVariable String slug,
+            @PathVariable Long id,
+            @AuthenticationPrincipal String email,
+            @Valid @RequestBody ReviewRequest request) {
+        return reviewService.updateReview(id, email, request);
+    }
 }

@@ -44,4 +44,9 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
      * Récupère tous les avis d'un utilisateur.
      */
     List<Review> findByUserOrderByCreatedAtDesc(User user);
+
+    /**
+     * Récupère un avis par son ID et l'email de l'utilisateur (pour vérification).
+     */
+    Optional<Review> findByIdAndUserEmail(Long id, String email);
 }

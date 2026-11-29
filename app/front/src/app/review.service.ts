@@ -36,4 +36,11 @@ export class ReviewService {
   list(slug: string): Observable<ReviewView[]> {
     return this.http.get<ReviewView[]>(`${API}/packs/${slug}/reviews`);
   }
+
+  /**
+   * Met à jour un avis existant.
+   */
+  update(reviewId: number, rating: number, comment: string): Observable<ReviewView> {
+    return this.http.put<ReviewView>(`${API}/packs/reviews/${reviewId}`, { rating, comment });
+  }
 }

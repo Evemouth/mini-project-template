@@ -29,6 +29,11 @@
           @if (review.comment) {
             <div class="review-comment">{{ review.comment }}</div>
           }
+          @if (review.userEmail === auth.email()) {
+            <div class="review-actions">
+              <button (click)="openEditForm(review)">✏️ Modifier</button>
+            </div>
+          }
         </div>
       }
     </div>

@@ -98,8 +98,27 @@ public class ReviewService {
     }
 
     /**
+     * Met à jour un avis existant.
+     * Vérifie que l'utilisateur est bien le propriétaire de l'avis.
+     */
+    @Transactional
+    public ReviewView updateReview(Long reviewId, String email, ReviewRequest request) {
+        Review review = reviews.findByIdAndUserEmail(reviewId, email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Avis introuvable ou vous n'êtes pas autorisé"));
+
+        review.setRating(request.rating());
+        review.setComment(request.comment());
+        Review updatedReview = reviews.save(review);
+
+        updatePackRating(review.getPack());
+
+        return ReviewView.from(updatedReview);
+    }
+
+    /**
      * Met à jour la note moyenne et le compteur d'avis d'un pack.
-     * Appelé automatiquement après la création d'un nouvel avis.
+     * Appelé automatiquement après la création ou modification d'un avis.
      */
     private void updatePackRating(Pack pack) {
         List<Review> packReviews = reviews.findByPackOrderByCreatedAtDesc(pack);

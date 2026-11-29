@@ -45,7 +45,11 @@
     <hr>
 
     <div class="reviews-section">
-      <app-pack-reviews [slug]="p.slug" [refreshTrigger]="reviewSubmittedCount()" />
+      <app-pack-reviews 
+        [slug]="p.slug" 
+        [refreshTrigger]="reviewSubmittedCount()"
+        (editReview)="openEditForm($event)" 
+      />
     </div>
 
     <div class="review-form-section">
@@ -53,6 +57,7 @@
         @if (showReviewForm() && p) {
           <app-review-form 
             [slug]="p.slug" 
+            [review]="editingReview()"
             (submitted)="onReviewSubmitted()" 
           />
         } @else {

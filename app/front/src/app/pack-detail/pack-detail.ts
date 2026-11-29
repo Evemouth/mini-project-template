@@ -25,6 +25,12 @@ export class PackDetailPage implements OnInit {
     return p ? Math.round(p.averageRating * 10) / 10 : 0;
   });
 
+  // Note arrondie à l'entier pour les étoiles
+  readonly roundedRating = computed(() => {
+    const p = this.pack();
+    return p ? Math.round(p.averageRating) : 0;
+  });
+
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.packs.detail(slug).subscribe({

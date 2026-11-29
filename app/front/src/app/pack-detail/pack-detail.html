@@ -10,7 +10,7 @@
       <div class="pack-rating">
         @for (star of [1,2,3,4,5]; track star) {
           <span class="star">
-            @if (star <= Math.round(p.averageRating)) {
+            @if (star <= roundedRating()) {
               ★
             } @else {
               ☆

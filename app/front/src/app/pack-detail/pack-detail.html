@@ -54,19 +54,25 @@
 
     <div class="review-form-section">
       @if (hasPurchased()) {
-        @if (hasReview()) {
-          <!-- L'utilisateur a déjà un avis, il peut uniquement le modifier -->
-          <p class="info">Vous avez déjà laissé un avis pour ce pack. Utilisez le bouton "Modifier" ci-dessus pour le mettre à jour.</p>
-        } @else {
+        <!-- Afficher le formulaire si on est en mode édition OU si l'utilisateur n'a pas encore d'avis -->
+        @if (editingReview() || !hasReview()) {
           @if (showReviewForm() && p) {
             <app-review-form 
               [slug]="p.slug" 
               [review]="editingReview()"
               (submitted)="onReviewSubmitted()" 
             />
-          } @else {
-            <button (click)="showReviewForm.set(true)">Laisser un avis</button>
           }
+        }
+        
+        <!-- Afficher le bouton "Laisser un avis" uniquement si pas d'avis existant -->
+        @if (!hasReview() && !editingReview()) {
+          <button (click)="showReviewForm.set(true)">Laisser un avis</button>
+        }
+        
+        <!-- Afficher message informatif si avis existant et pas en mode édition -->
+        @if (hasReview() && !editingReview()) {
+          <p class="info">Vous avez déjà laissé un avis pour ce pack. Utilisez le bouton "Modifier" ci-dessus pour le mettre à jour.</p>
         }
       } @else {
         <div class="alert">

@@ -154,3 +154,14 @@ textarea {
   border-radius: 6px;
   font: inherit;
 }
+
+/* Alertes pour les avis */
+.alert {
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 4px;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  text-align: center;
+}

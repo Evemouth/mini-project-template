@@ -4,6 +4,8 @@ import { PackService, PackDetail } from '../pack.service';
 import { CartService } from '../cart.service';
 import { PackReviews } from '../pack-reviews/pack-reviews';
 import { ReviewForm } from '../review-form/review-form';
+import { OrderService } from '../order.service';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-pack-detail',
@@ -14,10 +16,14 @@ export class PackDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly packs = inject(PackService);
   protected readonly cart = inject(CartService);
+  private readonly orders = inject(OrderService);
+  private readonly auth = inject(AuthService);
 
   readonly pack = signal<PackDetail | null>(null);
   readonly error = signal<string | null>(null);
   readonly showReviewForm = signal(false);
+  readonly hasPurchased = signal(false);
+  readonly reviewSubmittedCount = signal(0);
 
   // Calcul de la note moyenne pour affichage
   readonly averageRating = computed(() => {
@@ -34,9 +40,26 @@ export class PackDetailPage implements OnInit {
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.packs.detail(slug).subscribe({
-      next: (p) => this.pack.set(p),
+      next: (p) => {
+        this.pack.set(p);
+        this.checkIfPurchased(p.slug);
+      },
       error: () => this.error.set('Pack introuvable')
     });
+  }
+
+  private checkIfPurchased(slug: string): void {
+    this.orders.hasPurchased(slug).subscribe({
+      next: (purchased) => this.hasPurchased.set(purchased),
+      error: () => this.hasPurchased.set(false)
+    });
+  }
+
+  refreshPurchaseStatus(): void {
+    const slug = this.pack()?.slug;
+    if (slug) {
+      this.checkIfPurchased(slug);
+    }
   }
 
   addToCart(p: PackDetail): void {
@@ -44,12 +67,13 @@ export class PackDetailPage implements OnInit {
   }
 
   onReviewSubmitted(): void {
-    // Recharger le pack pour mettre à jour la liste des avis
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.packs.detail(slug).subscribe({
       next: (p) => {
         this.pack.set(p);
         this.showReviewForm.set(false);
+        this.checkIfPurchased(p.slug);
+        this.reviewSubmittedCount.update(v => v + 1);
       }
     });
   }

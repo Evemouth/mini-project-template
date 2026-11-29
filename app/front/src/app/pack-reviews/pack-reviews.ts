@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal, effect } from '@angular/core';
 import { ReviewService, ReviewView } from '../review.service';
 import { DatePipe } from '@angular/common';
 
@@ -12,10 +12,19 @@ export class PackReviews implements OnInit {
   private readonly reviewService = inject(ReviewService);
 
   slug = input.required<string>();
+  refreshTrigger = input(0);
 
   readonly reviews = signal<ReviewView[]>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+
+  constructor() {
+    effect(() => {
+      this.slug();
+      this.refreshTrigger();
+      this.loadReviews();
+    });
+  }
 
   ngOnInit(): void {
     this.loadReviews();

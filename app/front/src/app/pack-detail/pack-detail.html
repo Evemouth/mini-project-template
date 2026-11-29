@@ -45,17 +45,24 @@
     <hr>
 
     <div class="reviews-section">
-      <app-pack-reviews [slug]="p.slug" />
+      <app-pack-reviews [slug]="p.slug" [refreshTrigger]="reviewSubmittedCount()" />
     </div>
 
     <div class="review-form-section">
-      @if (showReviewForm()) {
-        <app-review-form 
-          [slug]="p.slug" 
-          (submitted)="onReviewSubmitted()" 
-        />
+      @if (hasPurchased()) {
+        @if (showReviewForm() && p) {
+          <app-review-form 
+            [slug]="p.slug" 
+            (submitted)="onReviewSubmitted()" 
+          />
+        } @else {
+          <button (click)="showReviewForm.set(true)">Laisser un avis</button>
+        }
       } @else {
-        <button (click)="showReviewForm.set(true)">Laisser un avis</button>
+        <div class="alert">
+          ⚠️ <strong>Achetez ce pack pour laisser un avis !</strong>
+          <button (click)="refreshPurchaseStatus()">↻ Vérifier l'achat</button>
+        </div>
       }
     </div>
   </div>

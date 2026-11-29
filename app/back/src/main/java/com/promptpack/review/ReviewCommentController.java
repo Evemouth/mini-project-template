@@ -20,7 +20,7 @@ public class ReviewCommentController {
             @PathVariable Long reviewId,
             @AuthenticationPrincipal String email,
             @Valid @RequestBody CommentRequest request) {
-        return commentService.createComment(email, reviewId, request.getContent());
+        return commentService.createComment(email, reviewId, request.content());
     }
 
     @GetMapping

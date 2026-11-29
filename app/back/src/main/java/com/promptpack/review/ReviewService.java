@@ -24,13 +24,16 @@ public class ReviewService {
     private final PackRepository packs;
     private final UserRepository users;
     private final OrderService orderService;
+    private final ReviewCommentRepository reviewCommentRepository;
 
     public ReviewService(ReviewRepository reviews, PackRepository packs,
-                         UserRepository users, OrderService orderService) {
+                         UserRepository users, OrderService orderService,
+                         ReviewCommentRepository reviewCommentRepository) {
         this.reviews = reviews;
         this.packs = packs;
         this.users = users;
         this.orderService = orderService;
+        this.reviewCommentRepository = reviewCommentRepository;
     }
 
     /**
@@ -134,5 +137,22 @@ public class ReviewService {
             pack.setAverageRating(average);
             pack.setReviewCount(packReviews.size());
         }
+    }
+
+    /**
+     * Supprime un avis.
+     * Vérifie que l'utilisateur est bien le propriétaire de l'avis.
+     * Supprime aussi les commentaires associés à cet avis.
+     */
+    @Transactional
+    public void deleteReview(Long reviewId, String email) {
+        Review review = reviews.findByIdAndUserEmail(reviewId, email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Avis introuvable ou vous n'êtes pas autorisé"));
+        
+        // Supprimer les commentaires associés à cet avis
+        reviewCommentRepository.deleteByReviewId(reviewId);
+        
+        reviews.deleteByIdAndUserEmail(reviewId, email);
     }
 }

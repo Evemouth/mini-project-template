@@ -8,4 +8,5 @@ public interface ReviewCommentRepository extends JpaRepository<ReviewComment, Lo
     List<ReviewComment> findByReviewId(Long reviewId);
     Optional<ReviewComment> findByIdAndUserEmail(Long id, String userEmail);
     void deleteByIdAndUserEmail(Long id, String userEmail);
+    void deleteByReviewId(Long reviewId);
 }

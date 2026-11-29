@@ -18,7 +18,7 @@ public class MessageController {
     public MessageView sendMessage(
             @AuthenticationPrincipal String senderEmail,
             @Valid @RequestBody MessageRequest request) {
-        return messageService.sendMessage(senderEmail, request.getRecipientEmail(), request.getContent());
+        return messageService.sendMessage(senderEmail, request.recipientEmail(), request.content());
     }
 
     @GetMapping("/inbox")

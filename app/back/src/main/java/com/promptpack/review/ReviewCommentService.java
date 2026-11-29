@@ -35,13 +35,12 @@ public class ReviewCommentService {
     }
 
     public void deleteComment(Long commentId, String email) {
-        if (!commentRepository.existsByIdAndUserEmail(commentId, email)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Commentaire introuvable ou non autorisé");
-        }
-        commentRepository.deleteByIdAndUserEmail(commentId, email);
+        ReviewComment comment = commentRepository.findByIdAndUserEmail(commentId, email)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Commentaire introuvable ou non autorisé"));
+        commentRepository.delete(comment);
     }
 
     public long countByReview(Long reviewId) {
-        return commentRepository.countByReviewId(reviewId);
+        return commentRepository.findByReviewId(reviewId).size();
     }
 }

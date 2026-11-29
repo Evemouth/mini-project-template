@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -82,5 +83,20 @@ public class ReviewController {
             @AuthenticationPrincipal String email,
             @Valid @RequestBody ReviewRequest request) {
         return reviewService.updateReview(id, email, request);
+    }
+
+    /**
+     * Supprime un avis existant.
+     *
+     * @param slug  Slug du pack
+     * @param id    ID de l'avis
+     * @param email Email de l'utilisateur (injected from JWT)
+     */
+    @DeleteMapping("/{id}")
+    public void deleteReview(
+            @PathVariable String slug,
+            @PathVariable Long id,
+            @AuthenticationPrincipal String email) {
+        reviewService.deleteReview(id, email);
     }
 }

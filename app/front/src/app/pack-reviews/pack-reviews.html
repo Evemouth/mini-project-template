@@ -39,6 +39,7 @@
           <div class="review-actions">
             @if (review.userEmail === auth.email()) {
               <button (click)="openEditForm(review)">✏️ Modifier</button>
+              <button (click)="deleteReview(review.id, $event)" class="btn-delete">🗑️ Supprimer</button>
             } @else if (auth.isLoggedIn()) {
               <button (click)="openMessageModal(review.userEmail)" title="Envoyer un message privé">
                 💌 Message

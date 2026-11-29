@@ -47,14 +47,13 @@ public class MessageService {
     }
 
     public void deleteMessage(Long messageId, String recipientEmail) {
-        if (!messageRepository.existsByIdAndRecipientEmail(messageId, recipientEmail)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Message introuvable");
-        }
-        messageRepository.deleteByIdAndRecipientEmail(messageId, recipientEmail);
+        Message message = messageRepository.findByIdAndRecipientEmail(messageId, recipientEmail)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message introuvable"));
+        messageRepository.delete(message);
     }
 
     public long countUnread(String recipientEmail) {
-        return messageRepository.countByRecipientEmailAndIsReadFalse(recipientEmail);
+        return messageRepository.findByRecipientEmailAndIsReadFalse(recipientEmail).size();
     }
 
     public boolean hasUnread(String recipientEmail) {

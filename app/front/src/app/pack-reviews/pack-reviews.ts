@@ -60,4 +60,19 @@ export class PackReviews implements OnInit {
       queryParams: { to: recipientEmail }
     });
   }
+
+  deleteReview(reviewId: number, event: Event): void {
+    event.stopPropagation();
+    if (!confirm('Voulez-vous vraiment supprimer cet avis ?')) return;
+    
+    const slug = this.slug();
+    this.reviewService.delete(slug, reviewId).subscribe({
+      next: () => {
+        this.loadReviews();
+      },
+      error: () => {
+        alert('Erreur lors de la suppression de l\'avis');
+      }
+    });
+  }
 }

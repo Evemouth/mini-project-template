@@ -49,4 +49,9 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
      * Récupère un avis par son ID et l'email de l'utilisateur (pour vérification).
      */
     Optional<Review> findByIdAndUserEmail(Long id, String email);
+
+    /**
+     * Supprime un avis par son ID et l'email de l'utilisateur.
+     */
+    void deleteByIdAndUserEmail(Long id, String email);
 }

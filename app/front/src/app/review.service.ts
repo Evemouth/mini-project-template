@@ -43,4 +43,11 @@ export class ReviewService {
   update(slug: string, reviewId: number, rating: number, comment: string): Observable<ReviewView> {
     return this.http.put<ReviewView>(`${API}/packs/${slug}/reviews/${reviewId}`, { rating, comment });
   }
+
+  /**
+   * Supprime un avis existant.
+   */
+  delete(slug: string, reviewId: number): Observable<void> {
+    return this.http.delete<void>(`${API}/packs/${slug}/reviews/${reviewId}`);
+  }
 }

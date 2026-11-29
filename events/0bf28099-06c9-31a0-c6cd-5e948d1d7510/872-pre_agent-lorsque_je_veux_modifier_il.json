@@ -1,0 +1,23 @@
+{
+  "seq": 872,
+  "received_at": "2026-11-29T20:54:20.720677+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-bf13ac9f9b1dd60b15f8b451409a701e",
+    "prompt": [
+      "lorsque je veux modifier il me dit :review-form.ts:44 ",
+      " PUT http://localhost:8080/api/packs/reviews/3 404 (Not Found)",
+      "onSubmit\t@\treview-form.ts:44",
+      "ReviewForm_Template_form_ngSubmit_3_listener\t@\treview-form.html:4",
+      "Zone - HTMLFormElement.addEventListener:submit\t\t",
+      "ReviewForm_Template\t@\treview-form.html:4",
+      "PackDetailPage_Conditional_4_Conditional_26_Template\t@\tpack-detail.html:57"
+    ]
+  }
+}

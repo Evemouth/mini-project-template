@@ -1,0 +1,32 @@
+{
+  "seq": 186,
+  "received_at": "2026-11-29T17:54:03.169580+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Y30xoynxd",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng build 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng build 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "npm error could not determine executable to run",
+        "npm error A complete log of this run can be found in: /home/ben-ayed-yasmine/.npm/_logs/2026-11-29T17_54_02_623Z-debug-0.log",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

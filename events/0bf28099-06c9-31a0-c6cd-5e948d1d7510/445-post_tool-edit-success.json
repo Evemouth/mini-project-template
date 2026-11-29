@@ -1,0 +1,52 @@
+{
+  "seq": 445,
+  "received_at": "2026-11-29T19:47:19.254142+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "wYGJbqj0w",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/styles.css",
+      "new_string": [
+        "textarea {",
+        "  padding: 0.4rem 0.6rem;",
+        "  border: 1px solid #c5c9d9;",
+        "  border-radius: 6px;",
+        "  font: inherit;",
+        "}",
+        "",
+        "/* Alertes pour les avis */",
+        ".alert {",
+        "  padding: 10px;",
+        "  margin: 15px 0;",
+        "  border-radius: 4px;",
+        "  background-color: #fff3cd;",
+        "  color: #856404;",
+        "  border: 1px solid #ffeeba;",
+        "  text-align: center;",
+        "}"
+      ],
+      "old_string": [
+        "textarea {",
+        "  padding: 0.4rem 0.6rem;",
+        "  border: 1px solid #c5c9d9;",
+        "  border-radius: 6px;",
+        "  font: inherit;",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/styles.css",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

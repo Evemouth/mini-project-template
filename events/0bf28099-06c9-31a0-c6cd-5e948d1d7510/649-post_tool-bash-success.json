@@ -1,0 +1,42 @@
+{
+  "seq": 649,
+  "received_at": "2026-11-29T20:32:46.595142+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "B31hak8Qr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && echo \"=== 1. Créer un avis ===\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 4, \"comment\": \"Premier avis\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 2. Lister les avis ===\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && echo \"=== 1. Créer un avis ===\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 4, \"comment\": \"Premier avis\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 2. Lister les avis ===\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== 1. Créer un avis ===",
+        "{\"timestamp\":\"2026-11-29T20:32:46.511Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/packs/skill-revue-code/reviews\"}",
+        "HTTP: 401",
+        "",
+        "=== 2. Lister les avis ===",
+        "{",
+        "    \"timestamp\": \"2026-11-29T20:32:46.515Z\",",
+        "    \"status\": 401,",
+        "    \"error\": \"Unauthorized\",",
+        "    \"path\": \"/api/packs/skill-revue-code/reviews\"",
+        "}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 642
+  }
+}

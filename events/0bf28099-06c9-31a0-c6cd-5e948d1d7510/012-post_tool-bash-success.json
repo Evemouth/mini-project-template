@@ -1,0 +1,43 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-29T18:30:21.735126+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zGdIxiZvc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 60",
+        "drwxrwxr-x 6 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 19:25 .",
+        "drwxrwxr-x 4 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 18:53 ..",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine    38 Nov 29 18:11 .gitattributes",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine   394 Nov 29 18:11 .gitignore",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 18:11 .mvn",
+        "-rwxrwxr-x 1 ben-ayed-yasmine ben-ayed-yasmine 11790 Nov 29 18:11 mvnw",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  8481 Nov 29 18:11 mvnw.cmd",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 18:39 packs",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  3967 Nov 29 19:14 pom.xml",
+        "drwxrwxr-x 4 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 18:11 src",
+        "drwxrwxr-x 7 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 29 19:26 target",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 28
+  }
+}

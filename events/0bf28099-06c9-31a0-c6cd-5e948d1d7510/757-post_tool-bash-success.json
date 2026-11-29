@@ -1,0 +1,61 @@
+{
+  "seq": 757,
+  "received_at": "2026-11-29T20:38:51.498214+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kVL3oeVUQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 180 mvn package -DskipTests 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 180 mvn package -DskipTests 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Progress (1): 2.0 kB\r                    \rDownloaded from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-6/zstd-jni-1.5.7-6.pom (2.0 kB at 4.9 kB/s)",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.12.0/plexus-archiver-4.12.0.pom",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.12.0/plexus-archiver-4.12.0.pom (0 B at 0 B/s)",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.pom",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.pom (0 B at 0 B/s)",
+        "Downloading from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.pom",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.pom (0 B at 0 B/s)",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.6/maven-archiver-3.6.6.jar",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.12.0/plexus-archiver-4.12.0.jar",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.6.0/plexus-io-3.6.0.jar",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar",
+        "Downloading from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.jar",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar (0 B at 0 B/s)",
+        "Downloading from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.jar",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.12.0/plexus-archiver-4.12.0.jar (0 B at 0 B/s)",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-archiver/3.6.6/maven-archiver-3.6.6.jar (0 B at 0 B/s)",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-io/3.6.0/plexus-io-3.6.0.jar (0 B at 0 B/s)",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.jar (0 B at 0 B/s)",
+        "Downloaded from central: https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.jar (0 B at 0 B/s)",
+        "[\u001b[1;34mINFO\u001b[m] Building jar: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mspring-boot-maven-plugin:4.2.0:repackage\u001b[m \u001b[1m(repackage)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Replacing main artifact /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.",
+        "[\u001b[1;34mINFO\u001b[m] The original artifact has been renamed to /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar.original",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;32mBUILD SUCCESS\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  3.576 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T21:38:51+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 8139
+  }
+}

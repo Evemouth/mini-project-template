@@ -1,0 +1,63 @@
+{
+  "seq": 176,
+  "received_at": "2026-11-29T17:53:42.810763+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "5F0NoFMhF",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/pom.xml",
+      "limit": 30,
+      "offset": 0
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+        "\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">",
+        "\t<modelVersion>4.0.0</modelVersion>",
+        "\t<parent>",
+        "\t\t<groupId>org.springframework.boot</groupId>",
+        "\t\t<artifactId>spring-boot-starter-parent</artifactId>",
+        "\t\t<version>4.2.0</version>",
+        "\t\t<relativePath/> <!-- lookup parent from repository -->",
+        "\t</parent>",
+        "\t<groupId>com.promptpack</groupId>",
+        "\t<artifactId>back</artifactId>",
+        "\t<version>0.0.1-SNAPSHOT</version>",
+        "\t<name>PromptPack</name>",
+        "\t<description>Backend PromptPack</description>",
+        "\t<url/>",
+        "\t<licenses>",
+        "\t\t<license/>",
+        "\t</licenses>",
+        "\t<developers>",
+        "\t\t<developer/>",
+        "\t</developers>",
+        "\t<scm>",
+        "\t\t<connection/>",
+        "\t\t<developerConnection/>",
+        "\t\t<tag/>",
+        "\t\t<url/>",
+        "\t</scm>",
+        "\t<properties>",
+        "\t\t<java.version>23</java.version>",
+        ""
+      ],
+      "file_size_bytes": 3967,
+      "lines_read": 30,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/pom.xml",
+      "returned_bytes": 872,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

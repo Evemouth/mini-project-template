@@ -1,0 +1,36 @@
+{
+  "seq": 60,
+  "received_at": "2026-11-29T17:41:26.023051+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2I46ymUhP",
+    "tool_input": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 24",
+        "drwxrwxr-x 5 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 .",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 ..",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 auth",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 order",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 pack",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  210 Nov 29 18:39 PromptPackApplicationTests.java",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

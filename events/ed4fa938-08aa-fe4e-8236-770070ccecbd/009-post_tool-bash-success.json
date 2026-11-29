@@ -1,0 +1,55 @@
+{
+  "seq": 9,
+  "received_at": "2026-11-29T18:23:13.022794+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZQr7fq6Od",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ./mvnw clean compile"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ./mvnw clean compile",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[INFO] Scanning for projects...",
+        "[INFO] Loaded 24677 auto-discovered prefixes for remote repository central (prefixes-central.txt)",
+        "[INFO] ",
+        "[INFO] ------------------------< com.promptpack:back >-------------------------",
+        "[INFO] Building PromptPack 0.0.1-SNAPSHOT",
+        "[INFO]   from pom.xml",
+        "[INFO] --------------------------------[ jar ]---------------------------------",
+        "[INFO] ",
+        "[INFO] --- clean:3.5.0:clean (default-clean) @ back ---",
+        "[INFO] Deleting /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target",
+        "[INFO] ",
+        "[INFO] --- resources:3.5.0:resources (default-resources) @ back ---",
+        "[INFO] Copying 1 resource from src/main/resources to target/classes",
+        "[INFO] Copying 0 resource from src/main/resources to target/classes",
+        "[INFO] ",
+        "[INFO] --- compiler:3.16.0:compile (default-compile) @ back ---",
+        "[INFO] Recompiling the module because of changed source code.",
+        "[INFO] Compiling 38 source files with javac [debug parameters release 21] to target/classes",
+        "[INFO] ------------------------------------------------------------------------",
+        "[INFO] BUILD SUCCESS",
+        "[INFO] ------------------------------------------------------------------------",
+        "[INFO] Total time:  2.325 s",
+        "[INFO] Finished at: 2026-11-29T19:23:12+01:00",
+        "[INFO] ------------------------------------------------------------------------",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 14127
+  }
+}

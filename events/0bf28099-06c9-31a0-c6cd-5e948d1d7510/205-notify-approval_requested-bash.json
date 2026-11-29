@@ -1,0 +1,16 @@
+{
+  "seq": 205,
+  "received_at": "2026-11-29T18:43:45.499976+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "notification_type": "approval_requested",
+    "message": "Vibe needs your approval to run file_system.bash",
+    "agent_name": "default",
+    "tool_name": "file_system.bash"
+  }
+}

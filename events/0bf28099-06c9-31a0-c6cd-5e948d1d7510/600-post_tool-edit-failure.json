@@ -1,0 +1,55 @@
+{
+  "seq": 600,
+  "received_at": "2026-11-29T20:29:54.545431+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "H8Cqk5KHV",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "new_string": [
+        "    /**",
+        "     * Verifie si l'utilisateur a acheté un pack spécifique.",
+        "     */",
+        "    @GetMapping(\"/has-purchased\")",
+        "    public boolean hasPurchased(@AuthenticationPrincipal String email, ",
+        "                               @RequestParam String slug) {",
+        "        return orderService.hasPurchased(email, slug);",
+        "    }",
+        "",
+        "    /**",
+        "     * Met à jour un avis existant.",
+        "     */",
+        "    @PutMapping(\"/{id}\")",
+        "    public ReviewView updateReview(",
+        "            @PathVariable Long id,",
+        "            @AuthenticationPrincipal String email,",
+        "            @Valid @RequestBody ReviewRequest request) {",
+        "        return reviewService.updateReview(id, email, request);",
+        "    }",
+        "}"
+      ],
+      "old_string": [
+        "    /**",
+        "     * Verifie si l'utilisateur a acheté un pack spécifique.",
+        "     */",
+        "    @GetMapping(\"/has-purchased\")",
+        "    public boolean hasPurchased(@AuthenticationPrincipal String email, ",
+        "                               @RequestParam String slug) {",
+        "        return orderService.hasPurchased(email, slug);",
+        "    }",
+        "}"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java; read the file again and copy old_string exactly",
+    "tool_error": "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java; read the file again and copy old_string exactly",
+    "duration_ms": 25
+  }
+}

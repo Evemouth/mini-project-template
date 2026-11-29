@@ -1,0 +1,38 @@
+{
+  "seq": 64,
+  "received_at": "2026-11-29T17:41:29.884730+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9fwZZPwm0",
+    "tool_input": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack -type d | sort"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack -type d | sort",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/auth",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/auth/dto",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/dto",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/security",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/user",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

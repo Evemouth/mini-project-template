@@ -1,0 +1,34 @@
+{
+  "seq": 296,
+  "received_at": "2026-11-29T18:57:47.893996+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BLYILPlkX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "TOKEN=$(python3 -c \"import json; f=open('/tmp/login.json'); print(json.load(f)['token'])\") && echo \"Token: $TOKEN\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" \"http://localhost:8080/api/packs/tags\" -H \"Authorization: Bearer $TOKEN\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "TOKEN=$(python3 -c \"import json; f=open('/tmp/login.json'); print(json.load(f)['token'])\") && echo \"Token: $TOKEN\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" \"http://localhost:8080/api/packs/tags\" -H \"Authorization: Bearer $TOKEN\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0NEBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk1OTc4NjY2LCJleHAiOjE3OTYwNjUwNjZ9.oSFOiQxDx77VPy7_ngr7DNzmVuFSw3v5M_07-XrQ9FdOAniM87HotOEGGsbY-FI0HAYpcoDX4gEmKnhC64jF7A",
+        "[\"agent\",\"api\",\"bdd\",\"doc\",\"email\",\"java\",\"openapi\",\"postgres\",\"productivite\",\"qualite\",\"recherche\",\"redaction\",\"review\",\"sql\",\"test\",\"typescript\",\"veille\"]",
+        "HTTP: 200",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2462
+  }
+}

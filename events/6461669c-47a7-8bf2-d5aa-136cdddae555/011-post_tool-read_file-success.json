@@ -1,0 +1,41 @@
+{
+  "seq": 11,
+  "received_at": "2026-11-29T17:40:53.530713+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "0zFhZkAka",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/report.md"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# RAPPORT",
+        "",
+        "## Phase d'idéation",
+        "",
+        "- Demande à Vibe une idée originale et compatible avec les consignes (utilisable par un agent) de produit proposé en e-commerce",
+        "",
+        "## Phase d'organisation du projet",
+        "",
+        "- Demande à Vibe de découper le projet dans le temps et en sous-tâches",
+        "- Organisation du dépôt en branche et conventions adoptées (nommage des branches, rédaction des commits...)",
+        "- Demande à vibe comment exploiter au mieux ses propres ressources (agent, outils...) pour développer ce projet"
+      ],
+      "file_size_bytes": 499,
+      "lines_read": 11,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/report.md",
+      "returned_bytes": 499,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

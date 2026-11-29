@@ -1,0 +1,51 @@
+{
+  "seq": 717,
+  "received_at": "2026-11-29T20:35:09.130329+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Pka0FIy6Q",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 120 mvn clean compile 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 120 mvn clean compile 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;34mINFO\u001b[m] 1 error",
+        "[\u001b[1;34mINFO\u001b[m] -------------------------------------------------------------",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;31mBUILD FAILURE\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  1.822 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T21:35:09+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] Failed to execute goal \u001b[32morg.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile\u001b[m \u001b[1m(default-compile)\u001b[m on project \u001b[36mback\u001b[m: \u001b[1;31mCompilation failure\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java:[77,6] cannot find symbol\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m  symbol:   class PutMapping\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m  location: class com.promptpack.review.ReviewController\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] -> \u001b[1m[Help 1]\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] To see the full stack trace of the errors, re-run Maven with the \u001b[1m-e\u001b[m switch.",
+        "[\u001b[1;31mERROR\u001b[m] Re-run Maven using the \u001b[1m-X\u001b[m switch to enable full debug logging.",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] For more information about the errors and possible solutions, please read the following articles:",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1m[Help 1]\u001b[m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3578
+  }
+}

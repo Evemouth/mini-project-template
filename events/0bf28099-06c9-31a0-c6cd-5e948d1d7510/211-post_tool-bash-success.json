@@ -1,0 +1,37 @@
+{
+  "seq": 211,
+  "received_at": "2026-11-29T18:45:52.141621+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VgbscgPMt",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ./mvnw spring-boot:run > /tmp/mvn-spring.log 2>&1 & MVPID=$!; sleep 10; curl -s -w \"\\nHTTP_CODE: %{http_code}\\n\" http://localhost:8080/api/packs/tags; echo; ps aux | grep $MVPID | grep -v grep"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ./mvnw spring-boot:run > /tmp/mvn-spring.log 2>&1 & MVPID=$!; sleep 10; curl -s -w \"\\nHTTP_CODE: %{http_code}\\n\" http://localhost:8080/api/packs/tags; echo; ps aux | grep $MVPID | grep -v grep",
+      "returncode": 1,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "",
+        "HTTP_CODE: 000",
+        "",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 121136
+  }
+}

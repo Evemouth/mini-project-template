@@ -1,0 +1,33 @@
+{
+  "seq": 61,
+  "received_at": "2026-11-29T18:26:31.580946+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "10cjwifMu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -name \"application*.properties\" -o -name \"application*.yml\" -o -name \"application*.yaml\" 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -name \"application*.properties\" -o -name \"application*.yml\" -o -name \"application*.yaml\" 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/resources/application.properties",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/application.properties",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

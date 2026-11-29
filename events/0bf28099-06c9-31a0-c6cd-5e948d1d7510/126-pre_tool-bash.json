@@ -1,0 +1,18 @@
+{
+  "seq": 126,
+  "received_at": "2026-11-29T18:38:44.681873+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sA7sUhJUg",
+    "tool_input": {
+      "timeout": 45,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 30 ./mvnw spring-boot:run 2>&1 | grep -E \"(Started|ERROR|Exception)\" | head -20"
+    }
+  }
+}

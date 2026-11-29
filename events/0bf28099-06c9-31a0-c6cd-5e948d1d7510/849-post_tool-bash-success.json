@@ -1,0 +1,46 @@
+{
+  "seq": 849,
+  "received_at": "2026-11-29T20:50:49.302077+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oQD9SIt3u",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -20 /tmp/frontend_4201.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -20 /tmp/frontend_4201.log",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Prebundling has been configured but will not be used because caching has been disabled.",
+        "❯ Building...",
+        "✔ Building...",
+        "Initial chunk files | Names         | Raw size",
+        "main.js             | main          |  1.96 MB | ",
+        "polyfills.js        | polyfills     | 89.77 kB | ",
+        "styles.css          | styles        |  2.28 kB | ",
+        "",
+        "                    | Initial total |  2.05 MB",
+        "",
+        "Application bundle generation complete. [12.466 seconds] - 2026-11-29T20:48:51.450Z",
+        "",
+        "Watch mode enabled. Watching for file changes...",
+        "NOTE: Raw file sizes do not reflect development server per-request transformations.",
+        "  ➜  Local:   http://localhost:4201/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9245
+  }
+}

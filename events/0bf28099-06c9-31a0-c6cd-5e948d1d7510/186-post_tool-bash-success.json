@@ -1,0 +1,51 @@
+{
+  "seq": 186,
+  "received_at": "2026-11-29T18:42:38.431492+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HOHrBimVx",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -20 /tmp/spring-boot-direct.log 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -20 /tmp/spring-boot-direct.log 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\tJDBC fetch size: none",
+        "\tPool: DataSourceConnectionProvider",
+        "\tMinimum pool size: undefined/unknown",
+        "\tMaximum pool size: undefined/unknown",
+        "2026-11-29T19:40:33.115+01:00  INFO 280699 --- [PromptPack] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)",
+        "2026-11-29T19:40:33.183+01:00  INFO 280699 --- [PromptPack] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'",
+        "2026-11-29T19:40:33.223+01:00  INFO 280699 --- [PromptPack] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.",
+        "2026-11-29T19:40:34.125+01:00  WARN 280699 --- [PromptPack] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning",
+        "2026-11-29T19:40:34.204+01:00  WARN 280699 --- [PromptPack] [           main] .s.a.UserDetailsServiceAutoConfiguration : ",
+        "",
+        "Using generated security password: 6ba7b8f1-3f85-47e0-858f-92bccce5db31",
+        "",
+        "This generated password is for development use only. Your security configuration must be updated before running your application in production.",
+        "",
+        "2026-11-29T19:40:34.209+01:00  INFO 280699 --- [PromptPack] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager",
+        "2026-11-29T19:40:34.618+01:00  INFO 280699 --- [PromptPack] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'",
+        "2026-11-29T19:40:34.639+01:00  INFO 280699 --- [PromptPack] [           main] com.promptpack.PromptPackApplication     : Started PromptPackApplication in 4.59 seconds (process running for 4.934)",
+        "2026-11-29T19:40:38.927+01:00  INFO 280699 --- [PromptPack] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "2026-11-29T19:40:38.927+01:00  INFO 280699 --- [PromptPack] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'",
+        "2026-11-29T19:40:38.929+01:00  INFO 280699 --- [PromptPack] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1726
+  }
+}

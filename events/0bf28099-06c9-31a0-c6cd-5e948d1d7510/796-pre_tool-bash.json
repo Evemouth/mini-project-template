@@ -1,0 +1,18 @@
+{
+  "seq": 796,
+  "received_at": "2026-11-29T20:42:34.619358+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Xv8VX9npf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 1. Créer avis ===\" && curl -s -X POST http://localhost:8080/api/packs/pack-prompts-emails-pro/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 3, \"comment\": \"Premier avis test\"}' -w \"\\nHTTP: %{http_code}\\n\""
+    }
+  }
+}

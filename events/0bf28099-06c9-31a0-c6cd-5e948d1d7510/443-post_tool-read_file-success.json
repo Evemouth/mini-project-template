@@ -1,0 +1,60 @@
+{
+  "seq": 443,
+  "received_at": "2026-11-29T19:47:15.538329+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "SfTyizTAx",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/styles.css",
+      "offset": 130
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "  display: inline-block;",
+        "  background: #eef0ff;",
+        "  border-radius: 999px;",
+        "  padding: 0.1rem 0.6rem;",
+        "  font-size: 0.75rem;",
+        "  margin-right: 0.25rem;",
+        "}",
+        "",
+        "table {",
+        "  border-collapse: collapse;",
+        "  width: 100%;",
+        "}",
+        "",
+        "th,",
+        "td {",
+        "  text-align: left;",
+        "  padding: 0.4rem 0.6rem;",
+        "  border-bottom: 1px solid #e2e5f0;",
+        "}",
+        "",
+        "textarea {",
+        "  padding: 0.4rem 0.6rem;",
+        "  border: 1px solid #c5c9d9;",
+        "  border-radius: 6px;",
+        "  font: inherit;",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 2046,
+      "lines_read": 26,
+      "next_offset": null,
+      "offset": 130,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/styles.css",
+      "returned_bytes": 404,
+      "total_lines": 156,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

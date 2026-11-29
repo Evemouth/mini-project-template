@@ -1,0 +1,62 @@
+{
+  "seq": 959,
+  "received_at": "2026-11-29T21:10:05.753349+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "GodefYaKQ",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "old_string": [
+        "  private checkIfPurchased(slug: string): void {",
+        "    this.orders.hasPurchased(slug).subscribe({",
+        "      next: (purchased) => this.hasPurchased.set(purchased),",
+        "      error: () => this.hasPurchased.set(false)",
+        "    });",
+        "  }",
+        "",
+        "  refreshPurchaseStatus(): void {",
+        "    const slug = this.pack()?.slug;",
+        "    if (slug) {",
+        "      this.checkIfPurchased(slug);",
+        "    }",
+        "  }"
+      ],
+      "new_string": [
+        "  private checkIfPurchased(slug: string): void {",
+        "    this.orders.hasPurchased(slug).subscribe({",
+        "      next: (purchased) => this.hasPurchased.set(purchased),",
+        "      error: () => this.hasPurchased.set(false)",
+        "    });",
+        "  }",
+        "",
+        "  private checkIfHasReview(slug: string): void {",
+        "    const userEmail = this.auth.email();",
+        "    if (!userEmail) {",
+        "      this.hasReview.set(false);",
+        "      return;",
+        "    }",
+        "    this.reviewService.list(slug).subscribe({",
+        "      next: (reviews) => {",
+        "        this.hasReview.set(reviews.some(r => r.userEmail === userEmail));",
+        "      },",
+        "      error: () => this.hasReview.set(false)",
+        "    });",
+        "  }",
+        "",
+        "  refreshPurchaseStatus(): void {",
+        "    const slug = this.pack()?.slug;",
+        "    if (slug) {",
+        "      this.checkIfPurchased(slug);",
+        "      this.checkIfHasReview(slug);",
+        "    }",
+        "  }"
+      ]
+    }
+  }
+}

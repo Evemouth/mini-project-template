@@ -1,0 +1,30 @@
+{
+  "seq": 1130,
+  "received_at": "2026-11-29T21:40:31.141811+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "4qU3oPgeW",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/messaging/MessageView.java",
+      "content": [
+        "package com.promptpack.messaging;",
+        "",
+        "public record MessageView(",
+        "    Long id,",
+        "    String senderEmail,",
+        "    String recipientEmail,",
+        "    String content,",
+        "    boolean isRead,",
+        "    String createdAt",
+        ") {}",
+        ""
+      ]
+    }
+  }
+}

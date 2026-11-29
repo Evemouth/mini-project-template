@@ -1,0 +1,59 @@
+{
+  "seq": 684,
+  "received_at": "2026-11-29T20:33:31.696399+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hp6nNypWI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== Tester PUT avec ID 4 ===\" && curl -v -X PUT \"http://localhost:8080/api/packs/skill-tests-unitaires/reviews/4\" -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 5, \"comment\": \"Avis modifié\"}' 2>&1 | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== Tester PUT avec ID 4 ===\" && curl -v -X PUT \"http://localhost:8080/api/packs/skill-tests-unitaires/reviews/4\" -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 5, \"comment\": \"Avis modifié\"}' 2>&1 | head -30",
+      "returncode": 0,
+      "stderr": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 1, in <module>",
+        "  File \"/home/ben-ayed-yasmine/anaconda3/lib/python3.11/json/__init__.py\", line 293, in load",
+        "    return loads(fp.read(),",
+        "           ^^^^^^^^^^^^^^^^",
+        "  File \"/home/ben-ayed-yasmine/anaconda3/lib/python3.11/json/__init__.py\", line 346, in loads",
+        "    return _default_decoder.decode(s)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/ben-ayed-yasmine/anaconda3/lib/python3.11/json/decoder.py\", line 337, in decode",
+        "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+        "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/ben-ayed-yasmine/anaconda3/lib/python3.11/json/decoder.py\", line 355, in raw_decode",
+        "    raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+        "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        ""
+      ],
+      "stdout": [
+        "=== Tester PUT avec ID 4 ===",
+        "* processing: http://localhost:8080/api/packs/skill-tests-unitaires/reviews/4",
+        "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+        "                                 Dload  Upload   Total   Spent    Left  Speed",
+        "\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:8080...",
+        "* connect to ::1 port 8080 failed: Connection refused",
+        "*   Trying 127.0.0.1:8080...",
+        "* connect to 127.0.0.1 port 8080 failed: Connection refused",
+        "* Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+        "\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0",
+        "* Closing connection",
+        "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 913
+  }
+}

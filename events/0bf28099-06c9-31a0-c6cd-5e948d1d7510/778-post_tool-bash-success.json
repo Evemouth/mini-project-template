@@ -1,0 +1,29 @@
+{
+  "seq": 778,
+  "received_at": "2026-11-29T20:41:28.242829+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "m7Hu1knHv",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -9 -f \"java\" 2>/dev/null; sleep 3; nohup mvn spring-boot:run -DskipTests > /tmp/backend_mvn.log 2>&1 & echo \"Backend lancé via mvn, PID: $!\" && sleep 25 && curl -s --max-time 5 -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print('OK' if json.load(sys.stdin).get('token') else 'FAIL')\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -9 -f \"java\" 2>/dev/null; sleep 3; nohup mvn spring-boot:run -DskipTests > /tmp/backend_mvn.log 2>&1 & echo \"Backend lancé via mvn, PID: $!\" && sleep 25 && curl -s --max-time 5 -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print('OK' if json.load(sys.stdin).get('token') else 'FAIL')\"",
+      "returncode": -9,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1034
+  }
+}

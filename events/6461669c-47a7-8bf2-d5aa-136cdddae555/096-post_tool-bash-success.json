@@ -1,0 +1,41 @@
+{
+  "seq": 96,
+  "received_at": "2026-11-29T17:49:07.151229+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jOqnSl6Rg",
+    "tool_input": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git add app/back/src/main/java/com/promptpack/review/Review.java app/back/src/main/java/com/promptpack/review/ReviewRepository.java && git status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git add app/back/src/main/java/com/promptpack/review/Review.java app/back/src/main/java/com/promptpack/review/ReviewRepository.java && git status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Changes to be committed:",
+        "  (use \"git restore --staged <file>...\" to unstage)",
+        "\tnew file:   app/back/src/main/java/com/promptpack/review/Review.java",
+        "\tnew file:   app/back/src/main/java/com/promptpack/review/ReviewRepository.java",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tevents/6461669c-47a7-8bf2-d5aa-136cdddae555/",
+        "",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

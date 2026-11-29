@@ -1,0 +1,47 @@
+{
+  "seq": 30,
+  "received_at": "2026-11-29T17:41:03.170503+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RAXpSAgqx",
+    "tool_input": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 64",
+        "drwxrwxr-x 8 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 .",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 ..",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 admin",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  595 Nov 29 18:11 app.config.ts",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine    0 Nov 29 18:11 app.css",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  524 Nov 29 18:39 app.html",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 1243 Nov 29 18:39 app.routes.ts",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  663 Nov 29 18:11 app.spec.ts",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  652 Nov 29 18:39 app.ts",
+        "drwxrwxr-x 4 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 auth",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 cart",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine  744 Nov 29 18:39 cart.service.ts",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 catalog",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 orders",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 1102 Nov 29 18:39 order.service.ts",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 pack-detail",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 1884 Nov 29 18:39 pack.service.ts",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

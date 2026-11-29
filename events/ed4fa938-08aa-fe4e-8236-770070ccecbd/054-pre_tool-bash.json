@@ -1,0 +1,18 @@
+{
+  "seq": 54,
+  "received_at": "2026-11-29T18:25:39.610375+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kluo1PB9a",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && rm -rf target && ./mvnw clean compile 2>&1 | tail -30"
+    }
+  }
+}

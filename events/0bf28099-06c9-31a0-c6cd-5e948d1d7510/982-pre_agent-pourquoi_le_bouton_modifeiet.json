@@ -1,0 +1,15 @@
+{
+  "seq": 982,
+  "received_at": "2026-11-29T21:14:34.647448+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-7e481d227918a867f546e9b1df6b3437",
+    "prompt": "pourquoi le bouton modifeiet ne fonctioone pa avant il marche"
+  }
+}

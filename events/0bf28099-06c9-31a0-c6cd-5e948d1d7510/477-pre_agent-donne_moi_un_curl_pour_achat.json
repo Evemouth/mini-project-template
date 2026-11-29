@@ -1,0 +1,15 @@
+{
+  "seq": 477,
+  "received_at": "2026-11-29T19:56:01.338271+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-08587c6a68e4a2486f8bb6f608f3624b",
+    "prompt": "donne moi un curl pour achat puis payer puis donne avis pour que te montre"
+  }
+}

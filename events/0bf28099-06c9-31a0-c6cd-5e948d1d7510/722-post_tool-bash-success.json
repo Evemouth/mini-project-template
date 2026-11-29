@@ -1,0 +1,46 @@
+{
+  "seq": 722,
+  "received_at": "2026-11-29T20:35:18.488502+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "3Siy7l19Q",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 120 mvn clean compile 2>&1 | tail -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 120 mvn clean compile 2>&1 | tail -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;34mINFO\u001b[m] Deleting /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-resources-plugin:3.5.0:resources\u001b[m \u001b[1m(default-resources)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Copying 1 resource from src/main/resources to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] Copying 0 resource from src/main/resources to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-compiler-plugin:3.16.0:compile\u001b[m \u001b[1m(default-compile)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Recompiling the module because of \u001b[1mchanged source code\u001b[m.",
+        "[\u001b[1;34mINFO\u001b[m] Compiling 38 source files with javac [debug parameters release 21] to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;32mBUILD SUCCESS\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  2.220 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T21:35:18+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5508
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 59,
+  "received_at": "2026-11-29T18:26:27.499900+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-49496b4348278a03c563c8dd46ca5d91",
+    "prompt": [
+      "cestf failure regade :g.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]",
+      "\tat org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]",
+      "\tat org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]",
+      "\tat org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]",
+      "\tat org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]",
+      "\t... 102 common frames omitted",
+      "",
+      "[INFO] ------------------------------------------------------------------------",
+      "[ERROR] BUILD FAILURE",
+      "[INFO] ------------------------------------------------------------------------",
+      "[INFO] Total time:  4.932 s",
+      "[INFO] Finished at: 2026-11-29T19:26:12+01:00",
+      "[INFO] ------------------------------------------------------------------------",
+      "[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:run (default-cli) on project back: Process terminated with exit code: 1 -> [Help 1]",
+      "[ERROR] ",
+      "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+      "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+      "[ERROR] ",
+      "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+      "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+      "(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template/app/back$"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 414,
+  "received_at": "2026-11-29T19:35:32.354700+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-82799acd0aba8de0ed66fb076432c2ef",
+    "prompt": "donne moi les diff etape et ce que il est fait et ce qui est a ajouter et expliquemoi le projet"
+  }
+}

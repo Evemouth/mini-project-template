@@ -1,0 +1,58 @@
+{
+  "seq": 559,
+  "received_at": "2026-11-29T20:24:16.126674+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3BleJjjmt",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+      "new_string": [
+        "  /**",
+        "   * Crée un avis pour un pack.",
+        "   */",
+        "  create(slug: string, rating: number, comment: string): Observable<any> {",
+        "    return this.http.post<any>(`${API}/packs/${slug}/reviews`, { rating, comment });",
+        "  }"
+      ],
+      "old_string": [
+        "  /**",
+        "   * Crée un avis pour un pack.",
+        "   */",
+        "  create(slug: string, rating: number, comment: string): Observable<any> {",
+        "    return this.http.post<any>(`${API}/reviews`, { slug, rating, comment });",
+        "  }"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": [
+      "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts; the closest match (73% similar) starts at line 24:",
+      "  /**",
+      "   * Crée un nouvel avis pour un pack.",
+      "   * Requiert l'authentification JWT et que l'utilisateur ait acheté le pack.",
+      "   */",
+      "  create(slug: string, rating: number, comment: string): Observable<ReviewView> {",
+      "    const request: ReviewRequest = { rating, comment };",
+      "    return this.http.post<ReviewView>(`${API}/packs/${slug}/reviews`, request);",
+      "  }"
+    ],
+    "tool_error": [
+      "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts; the closest match (73% similar) starts at line 24:",
+      "  /**",
+      "   * Crée un nouvel avis pour un pack.",
+      "   * Requiert l'authentification JWT et que l'utilisateur ait acheté le pack.",
+      "   */",
+      "  create(slug: string, rating: number, comment: string): Observable<ReviewView> {",
+      "    const request: ReviewRequest = { rating, comment };",
+      "    return this.http.post<ReviewView>(`${API}/packs/${slug}/reviews`, request);",
+      "  }"
+    ],
+    "duration_ms": 20
+  }
+}

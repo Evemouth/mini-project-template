@@ -1,0 +1,33 @@
+{
+  "seq": 90,
+  "received_at": "2026-11-29T18:35:53.626898+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "UC4M42C46",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sudo lsof -i :5432"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sudo lsof -i :5432",
+      "returncode": 1,
+      "stderr": [
+        "sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper",
+        "sudo: a password is required",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1706
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 112,
+  "received_at": "2026-11-29T17:50:40.208087+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "cwIIIIApt",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.order;",
+        "",
+        "import com.promptpack.user.User;",
+        "import java.util.List;",
+        "import java.util.Optional;",
+        "import org.springframework.data.jpa.repository.JpaRepository;",
+        "import org.springframework.data.jpa.repository.Query;",
+        "import org.springframework.data.repository.query.Param;",
+        "",
+        "public interface OrderRepository extends JpaRepository<Order, Long> {",
+        "",
+        "    List<Order> findByUserOrderByCreatedAtDesc(User user);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT o FROM Order o",
+        "            JOIN FETCH o.user",
+        "            LEFT JOIN FETCH o.items i",
+        "            LEFT JOIN FETCH i.pack",
+        "            WHERE o.id = :id",
+        "            \"\"\")",
+        "    Optional<Order> findWithItemsById(@Param(\"id\") Long id);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT COUNT(o) > 0 FROM Order o",
+        "            JOIN o.items i",
+        "            WHERE o.user = :user AND o.status = com.promptpack.order.OrderStatus.PAID",
+        "              AND i.pack.slug = :slug",
+        "            \"\"\")",
+        "    boolean hasPaidPack(@Param(\"user\") User user, @Param(\"slug\") String slug);",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 987,
+      "lines_read": 30,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java",
+      "returned_bytes": 987,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

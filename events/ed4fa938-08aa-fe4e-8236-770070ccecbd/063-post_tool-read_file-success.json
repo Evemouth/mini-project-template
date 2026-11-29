@@ -1,0 +1,47 @@
+{
+  "seq": 63,
+  "received_at": "2026-11-29T18:26:33.868277+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "sGAp3jy57",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/resources/application.properties"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "spring.application.name=PromptPack",
+        "",
+        "# PostgreSQL (voir app/docker-compose.yml)",
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/promptpack",
+        "spring.datasource.username=promptpack",
+        "spring.datasource.password=promptpack",
+        "spring.jpa.hibernate.ddl-auto=update",
+        "",
+        "# JWT (secret de dev local uniquement, 64 octets en base64)",
+        "jwt.secret=LKdqeuDXpoD/3BID/f+XA9YAtD6RbGOl41Ag+OiB6MHPw2o9Bfp408f+s34bYe2rtrVKMQ2rMtzSiinDvlXJUg==",
+        "jwt.expiration-ms=86400000",
+        "",
+        "# Dossier de stockage des fichiers de packs (relatif au cwd du back)",
+        "packs.storage-dir=packs",
+        ""
+      ],
+      "file_size_bytes": 540,
+      "lines_read": 14,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/resources/application.properties",
+      "returned_bytes": 540,
+      "total_lines": 14,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 18
+  }
+}

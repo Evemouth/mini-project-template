@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './auth/auth.service';
 import { CartService } from './cart.service';
+import { MessageService } from './messaging/message.service';
 
 @Component({
   selector: 'app-root',
@@ -9,11 +10,26 @@ import { CartService } from './cart.service';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('front');
   protected readonly auth = inject(AuthService);
   protected readonly cart = inject(CartService);
+  private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
+  
+  unreadCount = signal(0);
+
+  ngOnInit(): void {
+    if (this.auth.isLoggedIn()) {
+      this.loadUnreadCount();
+    }
+  }
+
+  loadUnreadCount(): void {
+    this.messageService.getUnreadCount().subscribe({
+      next: (count) => this.unreadCount.set(count)
+    });
+  }
 
   logout(): void {
     this.auth.logout();

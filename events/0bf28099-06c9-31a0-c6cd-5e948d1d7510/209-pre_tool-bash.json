@@ -1,0 +1,18 @@
+{
+  "seq": 209,
+  "received_at": "2026-11-29T18:43:50.949304+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VgbscgPMt",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ./mvnw spring-boot:run > /tmp/mvn-spring.log 2>&1 & MVPID=$!; sleep 10; curl -s -w \"\\nHTTP_CODE: %{http_code}\\n\" http://localhost:8080/api/packs/tags; echo; ps aux | grep $MVPID | grep -v grep"
+    }
+  }
+}

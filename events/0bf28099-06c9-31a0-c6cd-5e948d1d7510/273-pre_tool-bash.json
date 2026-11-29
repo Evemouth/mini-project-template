@@ -1,0 +1,18 @@
+{
+  "seq": 273,
+  "received_at": "2026-11-29T18:57:22.693020+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "umMrO6dCM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "LOGIN_RESPONSE=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test4@example.com\",\"password\":\"password123\"}') && echo \"Login response: $LOGIN_RESPONSE\" && TOKEN=$(echo $LOGIN_RESPONSE | python3 -c \"import sys, json; print(json.load(sys.stdin)['token'])\" 2>/dev/null || echo $LOGIN_RESPONSE | grep -oP '(?<=\"token\":\")[^\"]+' | head -1) && echo \"Token: $TOKEN\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/packs -H \"Authorization: Bearer $TOKEN\" 2>&1"
+    }
+  }
+}

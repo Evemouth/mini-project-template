@@ -1,0 +1,34 @@
+{
+  "seq": 397,
+  "received_at": "2026-11-29T19:33:38.418685+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "sOA9BT7uC",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/postgresql/pg_hba.conf",
+      "content": [
+        "# TYPE  DATABASE        USER            ADDRESS                 METHOD",
+        "",
+        "# \"local\" is for Unix domain socket connections only",
+        "local   all             all                                     trust",
+        "# IPv4 local connections:",
+        "host    all             all             127.0.0.1/32            trust",
+        "# IPv6 local connections:",
+        "host    all             all             ::1/128                 trust",
+        "# Allow connections from Docker network",
+        "local   replication     all                                     trust",
+        "host    replication     all             127.0.0.1/32            trust",
+        "host    replication     all             ::1/128                 trust",
+        "# Allow all connections with password (for Docker network)",
+        "host    all             all             all                     md5",
+        ""
+      ]
+    }
+  }
+}

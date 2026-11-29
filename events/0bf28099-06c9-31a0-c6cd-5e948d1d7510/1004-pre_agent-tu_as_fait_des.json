@@ -1,0 +1,15 @@
+{
+  "seq": 1004,
+  "received_at": "2026-11-29T21:17:17.302261+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3185c946369723a3513c01e43c698074",
+    "prompt": "tu as fait des commit ??"
+  }
+}

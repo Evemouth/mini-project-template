@@ -1,0 +1,25 @@
+{
+  "seq": 260,
+  "received_at": "2026-11-29T18:56:59.013860+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:150:Q7rqL6eZd:0:tool:0",
+    "tool_input": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && java -jar target/back-0.0.1-SNAPSHOT.jar",
+      "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-a0fea1ad522d-2f29ca76ce28e9b32d6f3264",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 2309
+  }
+}

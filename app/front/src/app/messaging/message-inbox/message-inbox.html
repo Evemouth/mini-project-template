@@ -1,0 +1,34 @@
+<div class="message-inbox">
+  <h2>Boîte de réception ({{ messages().length }})</h2>
+  
+  @if (loading()) {
+    <p>Chargement...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (messages().length === 0) {
+    <p class="info">Aucun message reçu.</p>
+  } @else {
+    <div class="message-list">
+      @for (message of messages(); track message.id) {
+        <div 
+          class="message-item"
+          [class.unread]="!message.isRead"
+          (click)="markAsRead(message)"
+        >
+          <div class="message-header">
+            <span class="message-sender">{{ message.senderEmail }}</span>
+            <span class="message-date">{{ message.createdAt | date:'medium' }}</span>
+            @if (!message.isRead) {
+              <span class="unread-badge">Nouveau</span>
+            }
+          </div>
+          <div class="message-preview">{{ message.content.slice(0, 100) }}{{ message.content.length > 100 ? '...' : '' }}</div>
+          <div class="message-actions">
+            <button (click)="replyTo(message, $event)">Répondre</button>
+            <button (click)="deleteMessage(message.id, $event)" class="btn-delete">Supprimer</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

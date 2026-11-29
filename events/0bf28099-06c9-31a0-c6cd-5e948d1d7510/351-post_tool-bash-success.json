@@ -1,0 +1,61 @@
+{
+  "seq": 351,
+  "received_at": "2026-11-29T19:17:25.056583+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "974jNESgp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cat /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/package.json | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cat /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/package.json | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{",
+        "  \"name\": \"front\",",
+        "  \"version\": \"0.0.0\",",
+        "  \"scripts\": {",
+        "    \"ng\": \"ng\",",
+        "    \"start\": \"ng serve\",",
+        "    \"build\": \"ng build\",",
+        "    \"watch\": \"ng build --watch --configuration development\",",
+        "    \"test\": \"ng test\"",
+        "  },",
+        "  \"prettier\": {",
+        "    \"printWidth\": 100,",
+        "    \"singleQuote\": true,",
+        "    \"overrides\": [",
+        "      {",
+        "        \"files\": \"*.html\",",
+        "        \"options\": {",
+        "          \"parser\": \"angular\"",
+        "        }",
+        "      }",
+        "    ]",
+        "  },",
+        "  \"private\": true,",
+        "  \"dependencies\": {",
+        "    \"@angular/common\": \"^20.3.0\",",
+        "    \"@angular/compiler\": \"^20.3.0\",",
+        "    \"@angular/core\": \"^20.3.0\",",
+        "    \"@angular/forms\": \"^20.3.0\",",
+        "    \"@angular/platform-browser\": \"^20.3.0\",",
+        "    \"@angular/router\": \"^20.3.0\",",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 62
+  }
+}

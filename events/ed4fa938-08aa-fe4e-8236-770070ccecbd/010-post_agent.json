@@ -1,0 +1,31 @@
+{
+  "seq": 10,
+  "received_at": "2026-11-29T18:23:14.956425+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-294338270e5c1534366b6a5332a39c73",
+    "response_text": [
+      "✅ **Problème résolu !**",
+      "",
+      "L'erreur venait d'un import manquant dans `OrderController.java`. J'ai ajouté :",
+      "",
+      "```java",
+      "import org.springframework.web.bind.annotation.RequestParam;",
+      "```",
+      "",
+      "**Résultat :**",
+      "```",
+      "[INFO] BUILD SUCCESS",
+      "[INFO] Total time:  2.325 s",
+      "```",
+      "",
+      "Tu peux maintenant tester ton application avec `./mvnw spring-boot:run`."
+    ]
+  }
+}

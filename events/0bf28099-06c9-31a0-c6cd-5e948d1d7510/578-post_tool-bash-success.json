@@ -1,0 +1,56 @@
+{
+  "seq": 578,
+  "received_at": "2026-11-29T20:28:19.360985+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7b35HxAS6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   app/back/pom.xml",
+        "\tmodified:   app/back/src/main/java/com/promptpack/order/OrderController.java",
+        "\tmodified:   app/front/angular.json",
+        "\tmodified:   app/front/package-lock.json",
+        "\tmodified:   app/front/src/app/pack-detail/pack-detail.html",
+        "\tmodified:   app/front/src/app/pack-detail/pack-detail.ts",
+        "\tmodified:   app/front/src/app/pack-reviews/pack-reviews.ts",
+        "\tmodified:   app/front/src/app/review-form/review-form.html",
+        "\tmodified:   app/front/src/app/review-form/review-form.ts",
+        "\tmodified:   app/front/src/styles.css",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tapp/back/download",
+        "\tevents/0bf28099-06c9-31a0-c6cd-5e948d1d7510/",
+        "\tevents/6461669c-47a7-8bf2-d5aa-136cdddae555/",
+        "\tevents/ed4fa938-08aa-fe4e-8236-770070ccecbd/",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 56
+  }
+}

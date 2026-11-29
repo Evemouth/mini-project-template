@@ -1,0 +1,42 @@
+{
+  "seq": 48,
+  "received_at": "2026-11-29T17:41:21.058990+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9I9D0Knx1",
+    "tool_input": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -name \"PromptPackApplication.java\" -exec cat {} \\;"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -name \"PromptPackApplication.java\" -exec cat {} \\;",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "package com.promptpack;",
+        "",
+        "import org.springframework.boot.SpringApplication;",
+        "import org.springframework.boot.autoconfigure.SpringBootApplication;",
+        "",
+        "@SpringBootApplication",
+        "public class PromptPackApplication {",
+        "",
+        "\tpublic static void main(String[] args) {",
+        "\t\tSpringApplication.run(PromptPackApplication.class, args);",
+        "\t}",
+        "",
+        "}",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

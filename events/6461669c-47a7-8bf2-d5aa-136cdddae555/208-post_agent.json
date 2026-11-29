@@ -1,0 +1,12 @@
+{
+  "seq": 208,
+  "received_at": "2026-11-29T18:08:26.053071+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent"
+  }
+}

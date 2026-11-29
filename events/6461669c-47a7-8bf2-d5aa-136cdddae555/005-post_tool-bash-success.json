@@ -1,0 +1,41 @@
+{
+  "seq": 5,
+  "received_at": "2026-11-29T17:40:51.466398+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ecA6vei6n",
+    "tool_input": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template -type f -name \"*.md\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template -type f -name \"*.md\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/README.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/README.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/report.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/agent-veille-techno.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/skill-tests-unitaires.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/pack-prompts-emails-pro.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/skill-doc-api.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/prompts-expert-sql.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/packs/skill-revue-code.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/README.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/agent-feedback.md",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/AGENTS.md",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "seq": 1081,
+  "received_at": "2026-11-29T21:35:50.151283+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "tpMyt9kkG",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/messaging/message-sent/message-sent.html",
+      "content": [
+        "<div class=\"message-sent\">",
+        "  <h2>Messages envoyés ({{ messages().length }})</h2>",
+        "  ",
+        "  @if (loading()) {",
+        "    <p>Chargement...</p>",
+        "  } @else if (error()) {",
+        "    <p class=\"error\">{{ error() }}</p>",
+        "  } @else if (messages().length === 0) {",
+        "    <p class=\"info\">Aucun message envoyé.</p>",
+        "  } @else {",
+        "    <div class=\"message-list\">",
+        "      @for (message of messages(); track message.id) {",
+        "        <div class=\"message-item\">",
+        "          <div class=\"message-header\">",
+        "            <span class=\"message-recipient\">À : {{ message.recipientEmail }}</span>",
+        "            <span class=\"message-date\">{{ message.createdAt | date:'medium' }}</span>",
+        "          </div>",
+        "          <div class=\"message-preview\">{{ message.content.slice(0, 100) }}{{ message.content.length > 100 ? '...' : '' }}</div>",
+        "          <div class=\"message-actions\">",
+        "            <button (click)=\"deleteMessage(message.id, $event)\" class=\"btn-delete\">Supprimer</button>",
+        "          </div>",
+        "        </div>",
+        "      }",
+        "    </div>",
+        "  }",
+        "</div>",
+        ""
+      ]
+    }
+  }
+}

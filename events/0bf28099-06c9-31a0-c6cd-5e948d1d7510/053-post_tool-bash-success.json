@@ -1,0 +1,32 @@
+{
+  "seq": 53,
+  "received_at": "2026-11-29T18:35:00.998114+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0WXc4yeiL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "netstat -tuln | grep 5432"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "netstat -tuln | grep 5432",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "tcp        0      0 127.0.0.1:5432          0.0.0.0:*               LISTEN     ",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1393
+  }
+}

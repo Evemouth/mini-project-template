@@ -1,0 +1,47 @@
+{
+  "seq": 955,
+  "received_at": "2026-11-29T21:09:59.069980+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "l2qKcnTtW",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "old_string": [
+        "  private readonly route = inject(ActivatedRoute);",
+        "  private readonly packs = inject(PackService);",
+        "  protected readonly cart = inject(CartService);",
+        "  private readonly orders = inject(OrderService);",
+        "  private readonly auth = inject(AuthService);",
+        "",
+        "  readonly pack = signal<PackDetail | null>(null);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly showReviewForm = signal(false);",
+        "  readonly hasPurchased = signal(false);",
+        "  readonly reviewSubmittedCount = signal(0);",
+        "  readonly editingReview = signal<ReviewView | null>(null);"
+      ],
+      "new_string": [
+        "  private readonly route = inject(ActivatedRoute);",
+        "  private readonly packs = inject(PackService);",
+        "  protected readonly cart = inject(CartService);",
+        "  private readonly orders = inject(OrderService);",
+        "  private readonly auth = inject(AuthService);",
+        "  private readonly reviewService = inject(ReviewService);",
+        "",
+        "  readonly pack = signal<PackDetail | null>(null);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly showReviewForm = signal(false);",
+        "  readonly hasPurchased = signal(false);",
+        "  readonly hasReview = signal(false);",
+        "  readonly reviewSubmittedCount = signal(0);",
+        "  readonly editingReview = signal<ReviewView | null>(null);"
+      ]
+    }
+  }
+}

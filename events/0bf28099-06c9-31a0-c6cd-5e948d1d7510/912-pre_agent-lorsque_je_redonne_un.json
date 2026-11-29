@@ -1,0 +1,24 @@
+{
+  "seq": 912,
+  "received_at": "2026-11-29T21:02:16.273768+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-f212b02875bbbd7e35f152bb87c1286d",
+    "prompt": [
+      "lorsque je redonne un deuxieme avis il me dit review-form.ts:56 ",
+      " POST http://localhost:8080/api/packs/pack-prompts-emails-pro/reviews 409 (Conflict)",
+      "onSubmit\t@\treview-form.ts:56",
+      "ReviewForm_Template_form_ngSubmit_3_listener\t@\treview-form.html:4",
+      "Zone - HTMLFormElement.addEventListener:submit\t\t",
+      "ReviewForm_Template\t@\treview-form.html:4",
+      "PackDetailPage_Conditional_4_Conditional_26_Template\t@\tpack-detail.html:57",
+      " et Object[Object]"
+    ]
+  }
+}

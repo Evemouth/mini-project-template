@@ -1,0 +1,48 @@
+{
+  "seq": 929,
+  "received_at": "2026-11-29T21:03:12.248093+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jfKpSvyOB",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> front@0.0.0 build",
+        "> ng build",
+        "",
+        "❯ Building...",
+        "✔ Building...",
+        "Initial chunk files   | Names         |  Raw size | Estimated transfer size",
+        "main-GE3BJB5I.js      | main          | 321.89 kB |                83.75 kB",
+        "polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB",
+        "styles-CFXIHVBQ.css   | styles        |   1.71 kB |               556 bytes",
+        "",
+        "                      | Initial total | 358.19 kB |                95.64 kB",
+        "",
+        "Application bundle generation complete. [7.549 seconds] - 2026-11-29T21:03:11.993Z",
+        "",
+        "Output location: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/dist/front",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 12418
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 623,
+  "received_at": "2026-11-29T20:31:13.383449+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "MoUOLRe1X",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "old_string": [
+        "  readonly pack = signal<PackDetail | null>(null);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly showReviewForm = signal(false);",
+        "  readonly hasPurchased = signal(false);",
+        "",
+        "  // Calcul de la note moyenne pour affichage",
+        "  readonly averageRating = computed(() => {",
+        "    const p = this.pack();",
+        "    return p ? Math.round(p.averageRating * 10) / 10 : 0;",
+        "  });"
+      ],
+      "new_string": [
+        "  readonly pack = signal<PackDetail | null>(null);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly showReviewForm = signal(false);",
+        "  readonly hasPurchased = signal(false);",
+        "  readonly editingReview = signal<ReviewView | null>(null);",
+        "  readonly reviewSubmittedCount = signal(0);",
+        "",
+        "  // Calcul de la note moyenne pour affichage",
+        "  readonly averageRating = computed(() => {",
+        "    const p = this.pack();",
+        "    return p ? Math.round(p.averageRating * 10) / 10 : 0;",
+        "  });"
+      ]
+    }
+  }
+}

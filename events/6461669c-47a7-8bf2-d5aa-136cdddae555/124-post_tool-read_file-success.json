@@ -1,0 +1,58 @@
+{
+  "seq": 124,
+  "received_at": "2026-11-29T17:51:26.304168+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "dXeHxoBzx",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackDetail.java"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.pack.dto;",
+        "",
+        "import com.promptpack.pack.Pack;",
+        "import java.math.BigDecimal;",
+        "import java.time.Instant;",
+        "import java.util.List;",
+        "",
+        "public record PackDetail(",
+        "        Long id,",
+        "        String name,",
+        "        String slug,",
+        "        String description,",
+        "        String extrait,",
+        "        BigDecimal prix,",
+        "        List<String> tags,",
+        "        String version,",
+        "        double averageRating,",
+        "        int reviewCount,",
+        "        Instant createdAt) {",
+        "",
+        "    public static PackDetail from(Pack p) {",
+        "        return new PackDetail(",
+        "                p.getId(), p.getName(), p.getSlug(), p.getDescription(), p.getExtrait(), p.getPrix(),",
+        "                PackSummary.from(p).tags(), p.getVersion(), p.getAverageRating(), p.getReviewCount(),",
+        "                p.getCreatedAt());",
+        "    }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 766,
+      "lines_read": 27,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackDetail.java",
+      "returned_bytes": 766,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

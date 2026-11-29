@@ -1,0 +1,48 @@
+{
+  "seq": 69,
+  "received_at": "2026-11-29T18:26:39.923921+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "HHefO3qMx",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/docker-compose.yml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "services:",
+        "  postgres:",
+        "    image: postgres:16-alpine",
+        "    container_name: promptpack-db",
+        "    environment:",
+        "      POSTGRES_DB: promptpack",
+        "      POSTGRES_USER: promptpack",
+        "      POSTGRES_PASSWORD: promptpack",
+        "    ports:",
+        "      - \"5432:5432\"",
+        "    volumes:",
+        "      - promptpack-data:/var/lib/postgresql/data",
+        "",
+        "volumes:",
+        "  promptpack-data:",
+        ""
+      ],
+      "file_size_bytes": 323,
+      "lines_read": 15,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/docker-compose.yml",
+      "returned_bytes": 323,
+      "total_lines": 15,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 16
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seq": 803,
+  "received_at": "2026-11-29T20:42:42.401070+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "C8Nak6DbE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ls -la target/classes/com/promptpack/review/ | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && ls -la target/classes/com/promptpack/review/ | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 32",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 21:41 .",
+        "drwxrwxr-x 8 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 21:41 ..",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 21:41 dto",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 2732 Nov 29 21:41 Review.class",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 2558 Nov 29 21:41 ReviewController.class",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 1556 Nov 29 21:41 ReviewRepository.class",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 6528 Nov 29 21:41 ReviewService.class",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

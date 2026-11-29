@@ -1,0 +1,22 @@
+{
+  "seq": 1024,
+  "received_at": "2026-11-29T21:27:34.871529+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "FnuMRpJS1",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.component.ts"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "File not found at: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.component.ts",
+    "tool_error": "File not found at: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.component.ts",
+    "duration_ms": 35
+  }
+}

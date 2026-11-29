@@ -1,0 +1,33 @@
+{
+  "seq": 395,
+  "received_at": "2026-11-29T19:33:32.945811+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "guDqVol6W",
+    "tool_input": {
+      "timeout": 120,
+      "command": "whoami && id"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "whoami && id",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "ben-ayed-yasmine",
+        "uid=1000(ben-ayed-yasmine) gid=1000(ben-ayed-yasmine) groups=1000(ben-ayed-yasmine),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),129(docker)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6439
+  }
+}

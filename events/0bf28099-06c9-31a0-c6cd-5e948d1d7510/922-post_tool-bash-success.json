@@ -1,0 +1,46 @@
+{
+  "seq": 922,
+  "received_at": "2026-11-29T21:02:43.972382+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IqZwYKSrf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> front@0.0.0 build",
+        "> ng build",
+        "",
+        "❯ Building...",
+        "✔ Building...",
+        "Application bundle generation failed. [7.979 seconds] - 2026-11-29T21:02:43.622Z",
+        "",
+        "✘ [ERROR] TS1128: Declaration or statement expected. [plugin angular-compiler]",
+        "",
+        "    src/app/review-form/review-form.ts:89:0:",
+        "      89 │ }",
+        "         ╵ ^",
+        "",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10427
+  }
+}

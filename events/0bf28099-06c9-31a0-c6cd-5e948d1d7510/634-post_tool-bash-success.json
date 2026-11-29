@@ -1,0 +1,59 @@
+{
+  "seq": 634,
+  "received_at": "2026-11-29T20:31:48.626721+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "alQ4b1UTq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   back/pom.xml",
+        "\tmodified:   back/src/main/java/com/promptpack/order/OrderController.java",
+        "\tmodified:   back/src/main/java/com/promptpack/review/ReviewController.java",
+        "\tmodified:   back/src/main/java/com/promptpack/review/ReviewRepository.java",
+        "\tmodified:   back/src/main/java/com/promptpack/review/ReviewService.java",
+        "\tmodified:   front/angular.json",
+        "\tmodified:   front/package-lock.json",
+        "\tmodified:   front/src/app/pack-detail/pack-detail.html",
+        "\tmodified:   front/src/app/pack-detail/pack-detail.ts",
+        "\tmodified:   front/src/app/pack-reviews/pack-reviews.html",
+        "\tmodified:   front/src/app/pack-reviews/pack-reviews.ts",
+        "\tmodified:   front/src/app/review-form/review-form.ts",
+        "\tmodified:   front/src/app/review.service.ts",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tback/download",
+        "\t../events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/",
+        "\t../events/6461669c-47a7-8bf2-d5aa-136cdddae555/",
+        "\t../events/ed4fa938-08aa-fe4e-8236-770070ccecbd/",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 30
+  }
+}

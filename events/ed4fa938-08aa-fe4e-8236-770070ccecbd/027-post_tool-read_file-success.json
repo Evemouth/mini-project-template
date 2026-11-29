@@ -1,0 +1,58 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-29T18:24:14.649929+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "a6RJJ0JtC",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewView.java"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.review.dto;",
+        "",
+        "import java.time.Instant;",
+        "",
+        "/**",
+        " * DTO pour l'affichage d'un avis.",
+        " * Utilisé dans GET /api/packs/{slug}/reviews",
+        " */",
+        "public record ReviewView(",
+        "        Long id,",
+        "        String userEmail,",
+        "        int rating,",
+        "        String comment,",
+        "        Instant createdAt",
+        ") {",
+        "    public static ReviewView from(com.promptpack.review.Review review) {",
+        "        return new ReviewView(",
+        "                review.getId(),",
+        "                review.getUser().getEmail(),",
+        "                review.getRating(),",
+        "                review.getComment(),",
+        "                review.getCreatedAt()",
+        "        );",
+        "    }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 607,
+      "lines_read": 25,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewView.java",
+      "returned_bytes": 607,
+      "total_lines": 25,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

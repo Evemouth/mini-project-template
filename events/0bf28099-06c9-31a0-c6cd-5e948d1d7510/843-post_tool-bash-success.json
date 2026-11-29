@@ -1,0 +1,36 @@
+{
+  "seq": 843,
+  "received_at": "2026-11-29T20:48:35.095438+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "So0rCAB2u",
+    "tool_input": {
+      "timeout": 120,
+      "command": "pkill -9 -f \"ng serve\\|node.*angular\" 2>/dev/null; sleep 3; ps aux | grep \"node\\|ng\" | grep -v grep | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "pkill -9 -f \"ng serve\\|node.*angular\" 2>/dev/null; sleep 3; ps aux | grep \"node\\|ng\" | grep -v grep | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "root          93  0.0  0.0      0     0 ?        S    Nov27   0:00 [khungtaskd]",
+        "root         122  0.0  0.0      0     0 ?        S    Nov27   0:01 [hwrng]",
+        "avahi       1032  0.8  0.0  10732  5764 ?        Ss   Nov27  30:37 avahi-daemon: running [ben-ayed-yasmine-GF63-Thin-11SC.local]",
+        "rabbitmq    1436  0.1  0.2 3714204 16228 ?       Ssl  Nov27   5:50 /usr/lib/erlang/erts-13.2.2.5/bin/beam.smp -W w -MBas ageffcbf -MHas ageffcbf -MBlmbcs 512 -MHlmbcs 512 -MMmcs 30 -pc unicode -P 1048576 -t 5000000 -stbt db -zdbbl 128000 -sbwt none -sbwtdcpu none -sbwtdio none -- -root /usr/lib/erlang -bindir /usr/lib/erlang/erts-13.2.2.5/bin -progname erl -- -home /var/lib/rabbitmq -- -pa  -noshell -noinput -s rabbit boot -boot start_sasl -syslog logger [] -syslog syslog_error_logger false -kernel prevent_overlapping_partitions false -enable-feature maybe_expr",
+        "rabbitmq    1621  0.0  0.0   3664  1864 ?        Ss   Nov27   0:00 /usr/lib/erlang/erts-13.2.2.5/bin/inet_gethost 4",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4287
+  }
+}

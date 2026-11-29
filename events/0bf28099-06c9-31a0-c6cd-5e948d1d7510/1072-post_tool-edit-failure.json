@@ -1,0 +1,24 @@
+{
+  "seq": 1072,
+  "received_at": "2026-11-29T21:35:27.300783+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "DDE6XCHQk",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review-comment/review-comment.html",
+      "new_string": "      <div class=\"comment\" [class.own-comment]=\"auth.email() === comment.userEmail\">",
+      "old_string": "      <div class=\"comment\" [class.own-comment]=\"auth.email() === comment.userEmail\">"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "old_string and new_string must differ",
+    "tool_error": "old_string and new_string must differ",
+    "duration_ms": 26
+  }
+}

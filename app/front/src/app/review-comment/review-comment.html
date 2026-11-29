@@ -1,0 +1,50 @@
+<div class="review-comments">
+  <div class="comments-header">
+    <span class="comments-count">{{ commentsCount() }} réponse(s)</span>
+  </div>
+
+  @if (canReply()) {
+    <div class="add-comment">
+      <textarea
+        [(ngModel)]="newComment"
+        placeholder="Répondez à cet avis..."
+        [maxLength]="1000"
+        [disabled]="loading()"
+        class="comment-input"
+      ></textarea>
+      <div class="comment-actions">
+        <button
+          (click)="addComment()"
+          [disabled]="!newComment().trim() || loading()"
+          class="btn-primary"
+        >
+          @if (loading()) { Envoi... } @else { Répondre }
+        </button>
+      </div>
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+    </div>
+  }
+
+  <div class="comments-list">
+    @for (comment of comments(); track comment.id) {
+      <div class="comment" [class.own-comment]="auth.email() === comment.userEmail">
+        <div class="comment-header">
+          <span class="comment-author">{{ comment.userEmail }}</span>
+          <span class="comment-date">{{ comment.createdAt | date:'medium' }}</span>
+        </div>
+        <div class="comment-content">{{ comment.content }}</div>
+        @if (canDelete(comment)) {
+          <button
+            (click)="deleteComment(comment.id)"
+            class="btn-delete"
+            [disabled]="loading()"
+          >
+            Supprimer
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

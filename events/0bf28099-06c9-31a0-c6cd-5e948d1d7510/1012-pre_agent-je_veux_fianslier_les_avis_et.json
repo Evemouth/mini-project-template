@@ -1,0 +1,15 @@
+{
+  "seq": 1012,
+  "received_at": "2026-11-29T21:24:29.427761+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-740c88b6abbbdeb4f1b868ee60971dc1",
+    "prompt": "je veux fianslier les avis et je veux un susteme de message si je veux demander a un autre qui as ecrit son avs une quetion et lui il vas e repindre ca a part les fontionalister & que tu as motionne pour ameliorer 100% les avis"
+  }
+}

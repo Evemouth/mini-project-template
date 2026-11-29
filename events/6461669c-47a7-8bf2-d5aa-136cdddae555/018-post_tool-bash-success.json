@@ -1,0 +1,59 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-29T17:40:56.847104+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OgM1Jkmg6",
+    "tool_input": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front -type f -name \"*.ts\" -o -name \"*.html\" -o -name \"*.css\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front -type f -name \"*.ts\" -o -name \"*.html\" -o -name \"*.css\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/styles.css",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/index.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/admin/admin-pack-form.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/admin/admin-pack-list.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/admin/admin-pack-list.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/admin/admin-pack-form.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/orders/orders.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/orders/orders.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.spec.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack.service.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/cart/cart.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/cart/cart.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/order.service.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/login/login.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/login/login.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/register/register.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/register/register.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.service.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.guard.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.interceptor.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/admin.guard.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.config.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/cart.service.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.css",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/catalog/catalog.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/catalog/catalog.ts",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 453,
+  "received_at": "2026-11-29T19:48:26.262589+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "S7Jb4SkTU",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src -name \"*interceptor*\" -o -name \"*auth.interceptor*\" 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src -name \"*interceptor*\" -o -name \"*auth.interceptor*\" 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.interceptor.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 44
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 702,
+  "received_at": "2026-11-29T20:34:50.246234+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1MegM0I8M",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -30 /tmp/backend_current.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -30 /tmp/backend_current.log",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;34mINFO\u001b[m] Recompiling the module because of \u001b[1mchanged source code\u001b[m.",
+        "[\u001b[1;34mINFO\u001b[m] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes",
+        "[\u001b[1;34mINFO\u001b[m] -------------------------------------------------------------",
+        "[\u001b[1;31mERROR\u001b[m] COMPILATION ERROR : ",
+        "[\u001b[1;34mINFO\u001b[m] -------------------------------------------------------------",
+        "[\u001b[1;31mERROR\u001b[m] /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[49,5] cannot access com.promptpack.review.ReviewRepository",
+        "  bad class file: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review/ReviewRepository.class",
+        "    class file has wrong version 67.0, should be 65.0",
+        "    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+        "[\u001b[1;34mINFO\u001b[m] 1 error",
+        "[\u001b[1;34mINFO\u001b[m] -------------------------------------------------------------",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;31mBUILD FAILURE\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  1.488 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T21:33:58+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] Failed to execute goal \u001b[32morg.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile\u001b[m \u001b[1m(default-testCompile)\u001b[m on project \u001b[36mback\u001b[m: \u001b[1;31mCompilation failure\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[49,5] cannot access com.promptpack.review.ReviewRepository\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m  bad class file: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review/ReviewRepository.class\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m    class file has wrong version 67.0, should be 65.0\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m    Please remove or make sure it appears in the correct subdirectory of the classpath.\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1;31m\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] -> \u001b[1m[Help 1]\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] To see the full stack trace of the errors, re-run Maven with the \u001b[1m-e\u001b[m switch.",
+        "[\u001b[1;31mERROR\u001b[m] Re-run Maven using the \u001b[1m-X\u001b[m switch to enable full debug logging.",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] For more information about the errors and possible solutions, please read the following articles:",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1m[Help 1]\u001b[m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1370
+  }
+}

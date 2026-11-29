@@ -1,0 +1,41 @@
+{
+  "seq": 196,
+  "received_at": "2026-11-29T17:54:25.018637+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "jR8Qift74",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack.service.ts",
+      "old_string": [
+        "import { Injectable, inject } from '@angular/core';",
+        "import { HttpClient, HttpParams } from '@angular/common/http';",
+        "import { Observable } from 'rxjs';",
+        "",
+        "export interface PackSummary {"
+      ],
+      "new_string": [
+        "import { Injectable, inject } from '@angular/core';",
+        "import { HttpClient, HttpParams } from '@angular/common/http';",
+        "import { Observable } from 'rxjs';",
+        "import { ReviewView } from './review.service';",
+        "",
+        "export interface PackSummary {"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack.service.ts",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

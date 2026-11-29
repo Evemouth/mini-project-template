@@ -1,0 +1,35 @@
+{
+  "seq": 549,
+  "received_at": "2026-11-29T20:20:15.787933+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "r6olRBkqI",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.html",
+      "new_string": [
+        "    <div class=\"reviews-section\">",
+        "      <app-pack-reviews [slug]=\"p.slug\" [refreshTrigger]=\"reviewSubmittedCount()\" />",
+        "    </div>"
+      ],
+      "old_string": [
+        "    <div class=\"reviews-section\">",
+        "      <app-pack-reviews [slug]=\"p.slug\" />",
+        "    </div>"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.html",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 27
+  }
+}

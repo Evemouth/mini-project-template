@@ -1,0 +1,45 @@
+{
+  "seq": 846,
+  "received_at": "2026-11-29T20:50:38.070525+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jnBCYdDOn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng serve --port 4201 > /tmp/frontend_4201.log 2>&1 & echo \"Frontend lancé sur port 4201, PID: $!\" && sleep 15 && curl -s http://localhost:4201 | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng serve --port 4201 > /tmp/frontend_4201.log 2>&1 & echo \"Frontend lancé sur port 4201, PID: $!\" && sleep 15 && curl -s http://localhost:4201 | head -10",
+      "returncode": 0,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "Frontend lancé sur port 4201, PID: 339840",
+        "<!doctype html>",
+        "<html lang=\"en\">",
+        "<head>",
+        "  <script type=\"module\" src=\"/@vite/client\"></script>",
+        "",
+        "  <meta charset=\"utf-8\">",
+        "  <title>Front</title>",
+        "  <base href=\"/\">",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 120679
+  }
+}

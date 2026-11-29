@@ -1,0 +1,51 @@
+{
+  "seq": 1108,
+  "received_at": "2026-11-29T21:39:08.082537+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jkeq0USnE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> front@0.0.0 build",
+        "> ng build",
+        "",
+        "❯ Building...",
+        "✔ Building...",
+        "Initial chunk files   | Names         |  Raw size | Estimated transfer size",
+        "main-3W72275E.js      | main          | 340.80 kB |                86.99 kB",
+        "polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB",
+        "styles-CFXIHVBQ.css   | styles        |   1.71 kB |               556 bytes",
+        "",
+        "                      | Initial total | 377.10 kB |                98.88 kB",
+        "",
+        "Application bundle generation complete. [14.313 seconds] - 2026-11-29T21:39:07.670Z",
+        "",
+        "▲ [WARNING] src/app/app.css exceeded maximum budget. Budget 4.00 kB was not met by 1.10 kB with a total of 5.10 kB.",
+        "",
+        "",
+        "Output location: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/dist/front",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 69067
+  }
+}

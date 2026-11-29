@@ -1,0 +1,29 @@
+{
+  "seq": 708,
+  "received_at": "2026-11-29T20:34:57.156251+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZQbWUOzjN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -f \"mvn\" 2>/dev/null; sleep 2; mvn clean compile -DskipTests > /tmp/compile.log 2>&1 && echo \"Compilation OK\" && tail -5 /tmp/compile.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -f \"mvn\" 2>/dev/null; sleep 2; mvn clean compile -DskipTests > /tmp/compile.log 2>&1 && echo \"Compilation OK\" && tail -5 /tmp/compile.log",
+      "returncode": -15,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1107
+  }
+}

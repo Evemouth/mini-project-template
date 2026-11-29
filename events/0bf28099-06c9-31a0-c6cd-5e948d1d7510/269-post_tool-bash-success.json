@@ -1,0 +1,34 @@
+{
+  "seq": 269,
+  "received_at": "2026-11-29T18:57:17.761925+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "K7yu4dJcF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "echo \"=== 1. Register (new user) ===\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/auth/register -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"test5@example.com\",\"password\":\"password123\",\"firstName\":\"Test\",\"lastName\":\"User\"}' 2>&1 | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "echo \"=== 1. Register (new user) ===\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/auth/register -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"test5@example.com\",\"password\":\"password123\",\"firstName\":\"Test\",\"lastName\":\"User\"}' 2>&1 | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== 1. Register (new user) ===",
+        "{\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0NUBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk1OTc4NjM3LCJleHAiOjE3OTYwNjUwMzd9.zkYuyCU758zab9m-5qR90q0YaPyfJd_6Fik63Yffor2_7Y8mTt8nSsCbSzQyDxpc0vCCfldoKLVpWa71BG2mWw\",\"email\":\"test5@example.com\",\"role\":\"USER\"}",
+        "HTTP: 200",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1429
+  }
+}

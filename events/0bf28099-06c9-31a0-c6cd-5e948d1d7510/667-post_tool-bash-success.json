@@ -1,0 +1,45 @@
+{
+  "seq": 667,
+  "received_at": "2026-11-29T20:33:12.175375+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7CC4LRLmi",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 3. Modifier avis ID 4 ===\" && curl -s -X PUT http://localhost:8080/api/packs/skill-tests-unitaires/reviews/4 -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 5, \"comment\": \"Avis modifié - super pack!\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 4. Vérifier modification ===\" && curl -s http://localhost:8080/api/packs/skill-tests-unitaires/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 3. Modifier avis ID 4 ===\" && curl -s -X PUT http://localhost:8080/api/packs/skill-tests-unitaires/reviews/4 -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 5, \"comment\": \"Avis modifié - super pack!\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 4. Vérifier modification ===\" && curl -s http://localhost:8080/api/packs/skill-tests-unitaires/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== 3. Modifier avis ID 4 ===",
+        "{\"timestamp\":\"2026-11-29T20:33:12.096Z\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/api/packs/skill-tests-unitaires/reviews/4\"}",
+        "HTTP: 404",
+        "",
+        "=== 4. Vérifier modification ===",
+        "[",
+        "    {",
+        "        \"id\": 4,",
+        "        \"userEmail\": \"test-avis@example.com\",",
+        "        \"rating\": 4,",
+        "        \"comment\": \"Premier avis\",",
+        "        \"createdAt\": \"2026-11-29T20:33:08.489113Z\"",
+        "    }",
+        "]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 751
+  }
+}

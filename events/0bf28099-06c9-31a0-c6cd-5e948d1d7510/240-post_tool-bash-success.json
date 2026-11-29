@@ -1,0 +1,33 @@
+{
+  "seq": 240,
+  "received_at": "2026-11-29T18:52:33.949624+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KU0DZMS6h",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sleep 2 && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/auth/register -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\",\"firstName\":\"Test\",\"lastName\":\"User\"}' 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sleep 2 && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/auth/register -X POST -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\",\"firstName\":\"Test\",\"lastName\":\"User\"}' 2>&1",
+      "returncode": 7,
+      "stderr": "",
+      "stdout": [
+        "",
+        "HTTP: 000",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 7210
+  }
+}

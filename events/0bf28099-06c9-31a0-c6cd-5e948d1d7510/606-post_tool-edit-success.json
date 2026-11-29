@@ -1,0 +1,50 @@
+{
+  "seq": 606,
+  "received_at": "2026-11-29T20:30:12.668277+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "g4YPONkqt",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+      "new_string": [
+        "  /**",
+        "   * Récupère tous les avis pour un pack.",
+        "   */",
+        "  list(slug: string): Observable<ReviewView[]> {",
+        "    return this.http.get<ReviewView[]>(`${API}/packs/${slug}/reviews`);",
+        "  }",
+        "",
+        "  /**",
+        "   * Met à jour un avis existant.",
+        "   */",
+        "  update(reviewId: number, rating: number, comment: string): Observable<ReviewView> {",
+        "    return this.http.put<ReviewView>(`${API}/packs/reviews/${reviewId}`, { rating, comment });",
+        "  }",
+        "}"
+      ],
+      "old_string": [
+        "  /**",
+        "   * Récupère tous les avis pour un pack.",
+        "   */",
+        "  list(slug: string): Observable<ReviewView[]> {",
+        "    return this.http.get<ReviewView[]>(`${API}/packs/${slug}/reviews`);",
+        "  }",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 22
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 506,
+  "received_at": "2026-11-29T20:12:17.961240+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-5884ecca76fe9239c98ec967f1fe0e31",
+    "prompt": "cote front apres de payer si je veux donne avis je clique sur le bouton mais il me dit Vous devez acheter ce pack avant de pouvoir laisser un avis.malgre cet achetre sjuste i faut afficjer un bloc pour ecrire et donner un rate"
+  }
+}

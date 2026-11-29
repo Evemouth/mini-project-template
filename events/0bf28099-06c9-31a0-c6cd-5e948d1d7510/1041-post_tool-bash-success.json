@@ -1,0 +1,61 @@
+{
+  "seq": 1041,
+  "received_at": "2026-11-29T21:30:43.299100+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "S8IUB1UBQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "",
+        "✘ [ERROR] Could not resolve \"./messaging/message.service\"",
+        "",
+        "    src/app/app.ts:5:31:",
+        "      5 │ import { MessageService } from './messaging/message.service';",
+        "        ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS2307: Cannot find module './messaging/message.service' or its corresponding type declarations. [plugin angular-compiler]",
+        "",
+        "    src/app/app.ts:5:31:",
+        "      5 │ import { MessageService } from './messaging/message.service';",
+        "        ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS2571: Object is of type 'unknown'. [plugin angular-compiler]",
+        "",
+        "    src/app/app.ts:29:4:",
+        "      29 │     this.messageService.getUnreadCount().subscribe({",
+        "         ╵     ~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS7006: Parameter 'count' implicitly has an 'any' type. [plugin angular-compiler]",
+        "",
+        "    src/app/app.ts:30:13:",
+        "      30 │       next: (count) => this.unreadCount.set(count)",
+        "         ╵              ~~~~~",
+        "",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 116917
+  }
+}

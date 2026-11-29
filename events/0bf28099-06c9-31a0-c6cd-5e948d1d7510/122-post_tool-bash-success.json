@@ -1,0 +1,36 @@
+{
+  "seq": 122,
+  "received_at": "2026-11-29T18:36:40.414785+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "okHaRXNi6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "PGPASSWORD=promptpack psql -h 127.0.0.1 -p 5433 -U promptpack -d promptpack -c \"SELECT 1;\" 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "PGPASSWORD=promptpack psql -h 127.0.0.1 -p 5433 -U promptpack -d promptpack -c \"SELECT 1;\" 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " ?column? ",
+        "----------",
+        "        1",
+        "(1 row)",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1007
+  }
+}

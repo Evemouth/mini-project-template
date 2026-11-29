@@ -1,0 +1,29 @@
+{
+  "seq": 883,
+  "received_at": "2026-11-29T20:54:41.134817+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0crTJGN6p",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && pkill -9 -f \"ng serve\" 2>/dev/null; sleep 2; npx ng serve --port 4201 > /tmp/frontend_fixed.log 2>&1 & echo \"Frontend relancé, PID: $!\" && sleep 15 && tail -10 /tmp/frontend_fixed.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && pkill -9 -f \"ng serve\" 2>/dev/null; sleep 2; npx ng serve --port 4201 > /tmp/frontend_fixed.log 2>&1 & echo \"Frontend relancé, PID: $!\" && sleep 15 && tail -10 /tmp/frontend_fixed.log",
+      "returncode": -9,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1657
+  }
+}

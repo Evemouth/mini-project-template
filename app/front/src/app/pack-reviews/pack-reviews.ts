@@ -2,6 +2,7 @@ import { Component, OnInit, inject, input, signal, effect, output } from '@angul
 import { ReviewService, ReviewView } from '../review.service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-pack-reviews',
@@ -12,6 +13,7 @@ import { AuthService } from '../auth/auth.service';
 export class PackReviews implements OnInit {
   private readonly reviewService = inject(ReviewService);
   readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   slug = input.required<string>();
   refreshTrigger = input(0);
@@ -50,5 +52,11 @@ export class PackReviews implements OnInit {
 
   openEditForm(review: ReviewView): void {
     this.editReview.emit(review);
+  }
+
+  openMessageModal(recipientEmail: string): void {
+    this.router.navigate(['/messages/compose'], {
+      queryParams: { to: recipientEmail }
+    });
   }
 }

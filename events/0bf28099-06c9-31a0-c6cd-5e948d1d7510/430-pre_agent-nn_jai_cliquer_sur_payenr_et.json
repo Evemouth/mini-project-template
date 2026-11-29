@@ -1,0 +1,15 @@
+{
+  "seq": 430,
+  "received_at": "2026-11-29T19:42:11.551157+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-779776938c703ff5db52437c4ea6110c",
+    "prompt": "nn jai cliquer sur payenr et il est bien en commande mais je peux pas il,y a pas despace pour donner avis donne moi un senarios exacte sil te pliat (moi je veux tester graphiquement )"
+  }
+}

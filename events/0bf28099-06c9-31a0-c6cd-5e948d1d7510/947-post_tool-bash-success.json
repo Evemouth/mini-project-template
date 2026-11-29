@@ -1,0 +1,36 @@
+{
+  "seq": 947,
+  "received_at": "2026-11-29T21:06:12.261981+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "3ZQx71Xhh",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git log --oneline -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git log --oneline -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "66b2beb fix(front): améliore gestion erreurs avis - Extraction correcte du message d'erreur de l'objet err.error - Messages clairs pour 409 (déjà avis) et 403 (pas acheté) - Plus de 'Object[Object]' dans l'interface",
+        "6c66c65 fix(front): corrige URL update avis - ajoute slug param - ReviewService.update() accepte maintenant slug - URL corrigée: /api/packs/{slug}/reviews/{id}",
+        "75b4166 fix(front): corrige imports ReviewView et accès auth - Ajoute import ReviewView dans pack-detail et review-form - Rend auth public dans PackReviews pour accès template",
+        "b0272b7 fix(back): ajoute import @PutMapping manquant",
+        "bd64a57 feat: ajouter modification avis - backend + frontend - Backend: endpoint PUT /api/packs/{slug}/reviews/{id} - Frontend: bouton Modifier + formulaire edition",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

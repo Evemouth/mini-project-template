@@ -1,0 +1,61 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-29T18:30:23.715040+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cMxSd7kQ1",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src -type f -name \"*.java\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src -type f -name \"*.java\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/pack/PackControllerTest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/order/OrderControllerTest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/PromptPackApplicationTests.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackService.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackSummary.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackRequest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackAdminView.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/dto/PackDetail.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/DownloadService.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/Pack.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackRepository.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/PackController.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/pack/AdminPackController.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/security/JwtService.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/security/JwtAuthFilter.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/security/SecurityConfig.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderController.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderService.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/Order.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/CreateOrderRequest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/OrderItemView.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/OrderView.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderItem.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderStatus.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/PromptPackApplication.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/user/User.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/user/UserRepository.java",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 118
+  }
+}

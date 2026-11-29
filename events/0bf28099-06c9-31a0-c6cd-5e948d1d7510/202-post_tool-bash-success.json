@@ -1,0 +1,35 @@
+{
+  "seq": 202,
+  "received_at": "2026-11-29T18:43:43.466118+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DmVZmS5ye",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 45 ./mvnw -q spring-boot:run 2>&1 | grep -E \"(Started|ERROR|FATAL|Exception|Application)\" | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && timeout 45 ./mvnw -q spring-boot:run 2>&1 | grep -E \"(Started|ERROR|FATAL|Exception|Application)\" | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-29T19:43:00.661+01:00  INFO 281900 --- [PromptPack] [           main] com.promptpack.PromptPackApplication     : Starting PromptPackApplication using Java 21.0.13.1 with PID 281900 (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes started by ben-ayed-yasmine in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back)",
+        "2026-11-29T19:43:00.663+01:00  INFO 281900 --- [PromptPack] [           main] com.promptpack.PromptPackApplication     : No active profile set, falling back to 1 default profile: \"default\"",
+        "2026-11-29T19:43:01.505+01:00  INFO 281900 --- [PromptPack] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 808 ms",
+        "2026-11-29T19:43:03.934+01:00  INFO 281900 --- [PromptPack] [           main] com.promptpack.PromptPackApplication     : Started PromptPackApplication in 3.536 seconds (process running for 3.758)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 46065
+  }
+}

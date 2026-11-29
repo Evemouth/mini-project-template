@@ -1,0 +1,15 @@
+{
+  "seq": 539,
+  "received_at": "2026-11-29T20:19:50.694060+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e042fc0a95bd98e183a86880030a5040",
+    "prompt": "maintanr il me donne la main mais iol ne memorise rien lorsque j fait envoyer mon avis il raffrachit normalment mon avis il s'aafiche mais ca cest pas le cas modifie sil te plit"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 603,
+  "received_at": "2026-11-29T20:30:07.380379+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "YNy9bHeym",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "old_string": [
+        "    /**",
+        "     * Récupère tous les avis pour un pack.",
+        "     *",
+        "     * @param slug Slug du pack",
+        "     * @return Liste des avis (triés par date décroissante)",
+        "     */",
+        "    @GetMapping",
+        "    public List<ReviewView> listReviews(@PathVariable String slug) {",
+        "        return reviewService.listReviews(slug);",
+        "    }",
+        "}"
+      ],
+      "new_string": [
+        "    /**",
+        "     * Récupère tous les avis pour un pack.",
+        "     *",
+        "     * @param slug Slug du pack",
+        "     * @return Liste des avis (triés par date décroissante)",
+        "     */",
+        "    @GetMapping",
+        "    public List<ReviewView> listReviews(@PathVariable String slug) {",
+        "        return reviewService.listReviews(slug);",
+        "    }",
+        "",
+        "    /**",
+        "     * Met à jour un avis existant.",
+        "     *",
+        "     * @param slug  Slug du pack",
+        "     * @param id    ID de l'avis",
+        "     * @param email Email de l'utilisateur (injected from JWT)",
+        "     * @param request Requête avec note (1-5) et commentaire optionnel",
+        "     * @return ReviewView de l'avis modifié",
+        "     */",
+        "    @PutMapping(\"/{id}\")",
+        "    public ReviewView updateReview(",
+        "            @PathVariable String slug,",
+        "            @PathVariable Long id,",
+        "            @AuthenticationPrincipal String email,",
+        "            @Valid @RequestBody ReviewRequest request) {",
+        "        return reviewService.updateReview(id, email, request);",
+        "    }",
+        "}"
+      ]
+    }
+  }
+}

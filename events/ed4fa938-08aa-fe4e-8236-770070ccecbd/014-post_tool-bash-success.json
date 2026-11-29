@@ -1,0 +1,51 @@
+{
+  "seq": 14,
+  "received_at": "2026-11-29T18:24:05.747284+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tBQTdmuSs",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template -type f -name \"*Review*\" -o -name \"*review*\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template -type f -name \"*Review*\" -o -name \"*review*\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review-form",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review-form/review-form.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review-form/review-form.html",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewRequest.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewView.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/Review.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewRepository.java",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review/ReviewService.class",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review/dto/ReviewView.class",
+        "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/classes/com/promptpack/review/dto/ReviewRequest.class",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

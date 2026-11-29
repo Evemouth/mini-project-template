@@ -1,0 +1,39 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-29T17:40:51.471664+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "s0A0tnRoA",
+    "tool_input": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 36",
+        "drwxrwxr-x 6 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 .",
+        "drwxrwxr-x 6 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 ..",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 1152 Nov 29 18:11 AGENTS.md",
+        "drwxrwxr-x 4 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 app",
+        "drwxrwxr-x 5 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:40 events",
+        "drwxrwxr-x 8 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 .git",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine   17 Nov 29 18:11 .gitignore",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine 2915 Nov 29 18:11 README.md",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 .vibe",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

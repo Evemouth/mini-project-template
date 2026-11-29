@@ -1,0 +1,30 @@
+{
+  "seq": 23,
+  "received_at": "2026-11-29T17:40:59.573087+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Q0QGRxNcy",
+    "tool_input": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -type f -name \"*.java\" | wc -l"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back -type f -name \"*.java\" | wc -l",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "36",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-29T18:30:16.217952+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-0c4730d4f1a2a82614e941de581c057b",
+    "prompt": "je veux tester lapplication comment je la testd  donne moi les etapes une par une si te plait lance de base demarage de backend teser les ruc qui ont compiler nn push je veux les tetser en locala avant d'nchainer"
+  }
+}

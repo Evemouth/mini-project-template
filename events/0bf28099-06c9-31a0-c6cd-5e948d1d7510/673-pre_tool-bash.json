@@ -1,0 +1,18 @@
+{
+  "seq": 673,
+  "received_at": "2026-11-29T20:33:19.574723+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BahMNRvE2",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -f \"spring-boot:run\" 2>/dev/null; sleep 2; mvn spring-boot:run > /tmp/backend.log 2>&1 & echo \"Backend en cours de redémarrage...\" && sleep 10 && curl -s http://localhost:8080/api/packs/skill-tests-unitaires/reviews -H \"Authorization: Bearer $(curl -s -X POST http://localhost:8080/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c 'import json, sys; print(json.load(sys.stdin)[\"token\"])')\" | python3 -m json.tool"
+    }
+  }
+}

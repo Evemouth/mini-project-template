@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -44,7 +45,7 @@ public class OrderController {
     }
 
     /**
-     * Vérifie si l'utilisateur a acheté un pack spécifique.
+     * Verifie si l'utilisateur a achete un pack specifique.
      */
     @GetMapping("/has-purchased")
     public boolean hasPurchased(@AuthenticationPrincipal String email, 

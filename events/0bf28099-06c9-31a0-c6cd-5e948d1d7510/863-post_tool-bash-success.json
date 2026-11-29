@@ -1,0 +1,38 @@
+{
+  "seq": 863,
+  "received_at": "2026-11-29T20:51:33.023741+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IA8yAnR1x",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 1. Acheter pack ===\" && ORDER_ID=$(curl -s -X POST http://localhost:8080/api/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"packSlugs\": [\"agent-veille-techno\"]}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['id'])\") && echo \"Order ID: $ORDER_ID\" && echo \"=== 2. Payer ===\" && curl -s -X POST http://localhost:8080/api/orders/$ORDER_ID/pay -H \"Authorization: Bearer $TOKEN\" -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 3. Vérifier achat ===\" && curl -s \"http://localhost:8080/api/orders/has-purchased?slug=agent-veille-techno\" -H \"Authorization: Bearer $TOKEN\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 1. Acheter pack ===\" && ORDER_ID=$(curl -s -X POST http://localhost:8080/api/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"packSlugs\": [\"agent-veille-techno\"]}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['id'])\") && echo \"Order ID: $ORDER_ID\" && echo \"=== 2. Payer ===\" && curl -s -X POST http://localhost:8080/api/orders/$ORDER_ID/pay -H \"Authorization: Bearer $TOKEN\" -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== 3. Vérifier achat ===\" && curl -s \"http://localhost:8080/api/orders/has-purchased?slug=agent-veille-techno\" -H \"Authorization: Bearer $TOKEN\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== 1. Acheter pack ===",
+        "Order ID: 14",
+        "=== 2. Payer ===",
+        "{\"id\":14,\"status\":\"PAID\",\"total\":7.50,\"createdAt\":\"2026-11-29T20:51:32.879599Z\",\"items\":[{\"id\":14,\"packSlug\":\"agent-veille-techno\",\"packName\":\"Config agent veille techno\",\"prix\":7.50}]}",
+        "HTTP: 200",
+        "",
+        "=== 3. Vérifier achat ===",
+        "true"
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1969
+  }
+}

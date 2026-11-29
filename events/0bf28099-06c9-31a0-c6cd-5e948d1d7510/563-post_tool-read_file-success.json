@@ -1,0 +1,42 @@
+{
+  "seq": 563,
+  "received_at": "2026-11-29T20:24:26.377375+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "ne3bYNI4h",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.interceptor.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { HttpInterceptorFn } from '@angular/common/http';",
+        "",
+        "export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+        "  const token = localStorage.getItem('pp_token');",
+        "  if (token) {",
+        "    req = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });",
+        "  }",
+        "  return next(req);",
+        "};",
+        ""
+      ],
+      "file_size_bytes": 293,
+      "lines_read": 9,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/auth/auth.interceptor.ts",
+      "returned_bytes": 293,
+      "total_lines": 9,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 20
+  }
+}

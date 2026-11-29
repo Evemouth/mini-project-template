@@ -1,0 +1,61 @@
+{
+  "seq": 1066,
+  "received_at": "2026-11-29T21:35:16.642701+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1SNgRoFJ9",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS2307: Cannot find module './messaging/message-composer/message-composer' or its corresponding type declarations. [plugin angular-compiler]",
+        "",
+        "    src/app/app.routes.ts:14:32:",
+        "      14 │ ...geComposer } from './messaging/message-composer/message-composer';",
+        "         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS2341: Property 'auth' is private and only accessible within class 'ReviewComment'. [plugin angular-compiler]",
+        "",
+        "    src/app/review-comment/review-comment.html:32:48:",
+        "      32 │ ...comment\" [class.own-comment]=\"auth.email() === comment.userEmail\">",
+        "         ╵                                  ~~~~",
+        "",
+        "  Error occurs in the template of component ReviewComment.",
+        "",
+        "    src/app/review-comment/review-comment.ts:10:15:",
+        "      10 │   templateUrl: './review-comment.html',",
+        "         ╵                ~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] TS2339: Property 'isAuthenticated' does not exist on type 'AuthService'. [plugin angular-compiler]",
+        "",
+        "    src/app/review-comment/review-comment.ts:79:21:",
+        "      79 │     return this.auth.isAuthenticated();",
+        "         ╵                      ~~~~~~~~~~~~~~~",
+        "",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 18460
+  }
+}

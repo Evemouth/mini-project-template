@@ -1,0 +1,18 @@
+{
+  "seq": 318,
+  "received_at": "2026-11-29T18:58:16.461095+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vaRrW3Tjz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "NEW_TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test4@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/packs/skill-revue-code -H \"Authorization: Bearer $NEW_TOKEN\" 2>&1"
+    }
+  }
+}

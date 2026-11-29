@@ -1,0 +1,18 @@
+{
+  "seq": 171,
+  "received_at": "2026-11-29T18:40:27.669250+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yZ3nOWuIS",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sleep 8 && curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/api/packs 2>&1"
+    }
+  }
+}

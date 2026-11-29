@@ -1,0 +1,41 @@
+{
+  "seq": 155,
+  "received_at": "2026-11-29T17:53:01.576494+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "FylgyGqFf",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderController.java",
+      "old_string": [
+        "    @GetMapping(\"/{id}\")",
+        "    public OrderView get(@AuthenticationPrincipal String email, @PathVariable Long id) {",
+        "        return orderService.get(email, id);",
+        "    }",
+        "}"
+      ],
+      "new_string": [
+        "    @GetMapping(\"/{id}\")",
+        "    public OrderView get(@AuthenticationPrincipal String email, @PathVariable Long id) {",
+        "        return orderService.get(email, id);",
+        "    }",
+        "",
+        "    /**",
+        "     * Vérifie si l'utilisateur a acheté un pack spécifique.",
+        "     */",
+        "    @GetMapping(\"/has-purchased\")",
+        "    public boolean hasPurchased(@AuthenticationPrincipal String email, ",
+        "                               @RequestParam String slug) {",
+        "        return orderService.hasPurchased(email, slug);",
+        "    }",
+        "}"
+      ],
+      "replace_all": false
+    }
+  }
+}

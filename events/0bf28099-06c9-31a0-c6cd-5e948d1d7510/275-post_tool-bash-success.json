@@ -1,0 +1,35 @@
+{
+  "seq": 275,
+  "received_at": "2026-11-29T18:57:24.233017+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "umMrO6dCM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "LOGIN_RESPONSE=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test4@example.com\",\"password\":\"password123\"}') && echo \"Login response: $LOGIN_RESPONSE\" && TOKEN=$(echo $LOGIN_RESPONSE | python3 -c \"import sys, json; print(json.load(sys.stdin)['token'])\" 2>/dev/null || echo $LOGIN_RESPONSE | grep -oP '(?<=\"token\":\")[^\"]+' | head -1) && echo \"Token: $TOKEN\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/packs -H \"Authorization: Bearer $TOKEN\" 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "LOGIN_RESPONSE=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test4@example.com\",\"password\":\"password123\"}') && echo \"Login response: $LOGIN_RESPONSE\" && TOKEN=$(echo $LOGIN_RESPONSE | python3 -c \"import sys, json; print(json.load(sys.stdin)['token'])\" 2>/dev/null || echo $LOGIN_RESPONSE | grep -oP '(?<=\"token\":\")[^\"]+' | head -1) && echo \"Token: $TOKEN\" && curl -s -w \"\\nHTTP: %{http_code}\\n\" http://localhost:8080/api/packs -H \"Authorization: Bearer $TOKEN\" 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Login response: {\"token\":\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0NEBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk1OTc4NjQ0LCJleHAiOjE3OTYwNjUwNDR9.vQVnkXYeByJ6z4DMheihxQIAjxLRMDwwzANxfVdrxUCBOaI2VKaQjpIWxFmaSsP3acM_nMME4L4fto-eJyJUTQ\",\"email\":\"test4@example.com\",\"role\":\"USER\"}",
+        "Token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0NEBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk1OTc4NjQ0LCJleHAiOjE3OTYwNjUwNDR9.vQVnkXYeByJ6z4DMheihxQIAjxLRMDwwzANxfVdrxUCBOaI2VKaQjpIWxFmaSsP3acM_nMME4L4fto-eJyJUTQ",
+        "[{\"id\":6,\"name\":\"Skill documentation d'API\",\"slug\":\"skill-doc-api\",\"extrait\":\"Extrait : template OpenAPI 3.1 + exemple pour un contrôleur Spring...\",\"prix\":0.00,\"tags\":[\"doc\",\"api\",\"openapi\"],\"averageRating\":0.0,\"reviewCount\":0},{\"id\":5,\"name\":\"Prompts expert SQL\",\"slug\":\"prompts-expert-sql\",\"extrait\":\"Extrait : prompt « OptimiseCetteRequete » + checklist EXPLAIN...\",\"prix\":6.00,\"tags\":[\"sql\",\"bdd\",\"postgres\"],\"averageRating\":0.0,\"reviewCount\":0},{\"id\":4,\"name\":\"Config agent veille techno\",\"slug\":\"agent-veille-techno\",\"extrait\":\"Extrait : liste des 10 sources recommandées et du prompt de synthèse...\",\"prix\":7.50,\"tags\":[\"veille\",\"recherche\",\"agent\"],\"averageRating\":0.0,\"reviewCount\":0},{\"id\":3,\"name\":\"Skill génération de tests unitaires\",\"slug\":\"skill-tests-unitaires\",\"extrait\":\"Extrait : template de test JUnit 5 + Mockito pour un service Spring...\",\"prix\":12.00,\"tags\":[\"test\",\"java\",\"typescript\",\"qualite\"],\"averageRating\":0.0,\"reviewCount\":0},{\"id\":2,\"name\":\"Pack prompts rédaction d'emails pro\",\"slug\":\"pack-prompts-emails-pro\",\"extrait\":\"Extrait : prompt n°4 « RelanceCordiale » avec 3 variantes de ton...\",\"prix\":4.90,\"tags\":[\"redaction\",\"email\",\"productivite\"],\"averageRating\":0.0,\"reviewCount\":0},{\"id\":1,\"name\":\"Skill revue de code\",\"slug\":\"skill-revue-code\",\"extrait\":\"Extrait : étapes 1-3 de la checklist (naming, complexité cyclomatique, gestion d'erreurs)...\",\"prix\":9.90,\"tags\":[\"review\",\"qualite\",\"java\"],\"averageRating\":0.0,\"reviewCount\":0}]",
+        "HTTP: 200",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1487
+  }
+}

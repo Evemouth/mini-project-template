@@ -1,0 +1,52 @@
+{
+  "seq": 454,
+  "received_at": "2026-11-29T19:48:26.271909+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "wUAfvfhmc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 76",
+        "drwxrwxr-x 10 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:54 .",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 20:47 ..",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 admin",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  595 Nov 29 18:11 app.config.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine    0 Nov 29 18:11 app.css",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  524 Nov 29 18:39 app.html",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1243 Nov 29 18:39 app.routes.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  663 Nov 29 18:11 app.spec.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  652 Nov 29 18:39 app.ts",
+        "drwxrwxr-x  4 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 auth",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 cart",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  744 Nov 29 18:39 cart.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 catalog",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 orders",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1292 Nov 29 18:53 order.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 20:47 pack-detail",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:52 pack-reviews",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1956 Nov 29 18:54 pack.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:52 review-form",
+        "-rw-------  1 ben-ayed-yasmine ben-ayed-yasmine 1037 Nov 29 18:52 review.service.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 36
+  }
+}

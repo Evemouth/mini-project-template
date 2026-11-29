@@ -1,0 +1,51 @@
+{
+  "seq": 1030,
+  "received_at": "2026-11-29T21:28:10.946568+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "gaQQdtYfm",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<nav>",
+        "  <a routerLink=\"/\"><strong>PromptPack</strong></a>",
+        "  @if (auth.isLoggedIn()) {",
+        "    <a routerLink=\"/cart\">Panier ({{ cart.count() }})</a>",
+        "    <a routerLink=\"/orders\">Mes commandes</a>",
+        "    @if (auth.role() === 'ADMIN') {",
+        "      <a routerLink=\"/admin/packs\">Admin</a>",
+        "    }",
+        "    <span>{{ auth.email() }}</span>",
+        "    <button class=\"link\" (click)=\"logout()\">Déconnexion</button>",
+        "  } @else {",
+        "    <a routerLink=\"/login\">Connexion</a>",
+        "    <a routerLink=\"/register\">Inscription</a>",
+        "  }",
+        "</nav>",
+        "<main>",
+        "  <router-outlet />",
+        "</main>",
+        ""
+      ],
+      "file_size_bytes": 524,
+      "lines_read": 18,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.html",
+      "returned_bytes": 524,
+      "total_lines": 18,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 28
+  }
+}

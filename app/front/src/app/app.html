@@ -3,6 +3,12 @@
   @if (auth.isLoggedIn()) {
     <a routerLink="/cart">Panier ({{ cart.count() }})</a>
     <a routerLink="/orders">Mes commandes</a>
+    <a routerLink="/messages/inbox">
+      Messages
+      @if (unreadCount() > 0) {
+        <span class="notification-badge">{{ unreadCount() }}</span>
+      }
+    </a>
     @if (auth.role() === 'ADMIN') {
       <a routerLink="/admin/packs">Admin</a>
     }

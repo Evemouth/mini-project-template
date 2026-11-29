@@ -1,0 +1,43 @@
+{
+  "seq": 83,
+  "received_at": "2026-11-29T18:35:44.017823+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OK47nfZpZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && docker compose down && docker compose up -d"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && docker compose down && docker compose up -d",
+      "returncode": 1,
+      "stderr": [
+        " Container promptpack-db  Stopping",
+        " Container promptpack-db  Stopped",
+        " Container promptpack-db  Removing",
+        " Container promptpack-db  Removed",
+        " Network app_default  Removing",
+        " Network app_default  Removed",
+        " Network app_default  Creating",
+        " Network app_default  Created",
+        " Container promptpack-db  Creating",
+        " Container promptpack-db  Created",
+        " Container promptpack-db  Starting",
+        "Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint promptpack-db (ae7780ce64958fc630d2c6c9a0552c38e227b1c4860ae78bca3f2bd5f4172313): failed to bind host port 0.0.0.0:5432/tcp: address already in use",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1950
+  }
+}

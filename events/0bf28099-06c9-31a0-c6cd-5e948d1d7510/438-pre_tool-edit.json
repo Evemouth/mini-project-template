@@ -1,0 +1,47 @@
+{
+  "seq": 438,
+  "received_at": "2026-11-29T19:47:10.170025+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "LnRTWDkMJ",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.html",
+      "old_string": [
+        "    <div class=\"review-form-section\">",
+        "      @if (showReviewForm()) {",
+        "        <app-review-form ",
+        "          [slug]=\"p.slug\" ",
+        "          (submitted)=\"onReviewSubmitted()\" ",
+        "        />",
+        "      } @else {",
+        "        <button (click)=\"showReviewForm.set(true)\">Laisser un avis</button>",
+        "      }",
+        "    </div>"
+      ],
+      "new_string": [
+        "    <div class=\"review-form-section\">",
+        "      @if (hasPurchased()) {",
+        "        @if (showReviewForm()) {",
+        "          <app-review-form ",
+        "            [slug]=\"p.slug\" ",
+        "            (submitted)=\"onReviewSubmitted()\" ",
+        "          />",
+        "        } @else {",
+        "          <button (click)=\"showReviewForm.set(true)\">Laisser un avis</button>",
+        "        }",
+        "      } @else {",
+        "        <div class=\"alert\">",
+        "          ⚠️ <strong>Achetez ce pack pour laisser un avis !</strong>",
+        "        </div>",
+        "      }",
+        "    </div>"
+      ]
+    }
+  }
+}

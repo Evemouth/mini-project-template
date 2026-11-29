@@ -1,0 +1,63 @@
+{
+  "seq": 620,
+  "received_at": "2026-11-29T20:31:02.327142+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ul9o4kFST",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+      "new_string": [
+        "  loadReviews(): void {",
+        "    this.loading.set(true);",
+        "    this.error.set(null);",
+        "    this.reviewService.list(this.slug()).subscribe({",
+        "      next: (reviews) => {",
+        "        this.reviews.set(reviews);",
+        "        this.loading.set(false);",
+        "      },",
+        "      error: () => {",
+        "        this.error.set('Impossible de charger les avis');",
+        "        this.loading.set(false);",
+        "      }",
+        "    });",
+        "  }",
+        "",
+        "  openEditForm(review: ReviewView): void {",
+        "    this.editReview.emit(review);",
+        "  }",
+        "}"
+      ],
+      "old_string": [
+        "  loadReviews(): void {",
+        "    this.loading.set(true);",
+        "    this.error.set(null);",
+        "    this.reviewService.list(this.slug()).subscribe({",
+        "      next: (reviews) => {",
+        "        this.reviews.set(reviews);",
+        "        this.loading.set(false);",
+        "      },",
+        "      error: () => {",
+        "        this.error.set('Impossible de charger les avis');",
+        "        this.loading.set(false);",
+        "      }",
+        "    });",
+        "  }",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+      "lines_changed": 19,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 23
+  }
+}

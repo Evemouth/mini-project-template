@@ -1,0 +1,17 @@
+{
+  "seq": 19,
+  "received_at": "2026-11-29T17:40:59.451469+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zV6aG1J20",
+    "tool_input": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git log --oneline --all | head -20"
+    }
+  }
+}

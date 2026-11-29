@@ -1,0 +1,32 @@
+{
+  "seq": 760,
+  "received_at": "2026-11-29T20:39:19.978943+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SZTDP3V6S",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -9 -f \"java.*PromptPack\\|spring-boot\" 2>/dev/null; sleep 2; java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend_final.log 2>&1 & echo \"Backend lancé, PID: $!\" && sleep 20 && curl -s --max-time 5 http://localhost:8080/api/packs | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -9 -f \"java.*PromptPack\\|spring-boot\" 2>/dev/null; sleep 2; java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend_final.log 2>&1 & echo \"Backend lancé, PID: $!\" && sleep 20 && curl -s --max-time 5 http://localhost:8080/api/packs | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Backend lancé, PID: 332327",
+        "{\"timestamp\":\"2026-11-29T20:39:19.887Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/packs\"}"
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 25347
+  }
+}

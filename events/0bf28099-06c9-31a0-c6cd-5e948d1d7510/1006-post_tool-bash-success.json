@@ -1,0 +1,41 @@
+{
+  "seq": 1006,
+  "received_at": "2026-11-29T21:17:19.985655+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9PqUKJEW2",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git log --oneline -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app && git log --oneline -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "a27ac91 fix(front): corrige affichage formulaire en mode edition - Affiche le formulaire quand editingReview() est défini - Masque le bouton 'Laisser un avis' si hasReview() est vrai - Affiche message informatif si avis existant et pas en édition",
+        "f37339b feat(front): masquer bouton laisser avis si deja avis existant - Ajoute hasReview signal pour vérifier si utilisateur a déjà un avis - Masque bouton 'Laisser un avis' si avis existant - Affiche message informatif pour inviter à modifier - Rafraîchit hasReview après soumission",
+        "66b2beb fix(front): améliore gestion erreurs avis - Extraction correcte du message d'erreur de l'objet err.error - Messages clairs pour 409 (déjà avis) et 403 (pas acheté) - Plus de 'Object[Object]' dans l'interface",
+        "6c66c65 fix(front): corrige URL update avis - ajoute slug param - ReviewService.update() accepte maintenant slug - URL corrigée: /api/packs/{slug}/reviews/{id}",
+        "75b4166 fix(front): corrige imports ReviewView et accès auth - Ajoute import ReviewView dans pack-detail et review-form - Rend auth public dans PackReviews pour accès template",
+        "b0272b7 fix(back): ajoute import @PutMapping manquant",
+        "bd64a57 feat: ajouter modification avis - backend + frontend - Backend: endpoint PUT /api/packs/{slug}/reviews/{id} - Frontend: bouton Modifier + formulaire edition",
+        "42d779a fix(front): corrige formGroup manquant et rafraîchissement des avis - ajoute [formGroup] au formulaire de review - implémente rafraîchissement automatique des avis après soumission - corrige affichage du formulaire de review - ajoute style pour les alertes",
+        "ee6a22d fix(back+front): corrige connexion PostgreSQL et erreur Math dans template - change port PostgreSQL de 5432 à 5433 (conflit de port) - ajoute pg_hba.conf personnalisé pour autoriser les connexions - corrige utilisation de Math.round() dans template Angular - met à jour application.properties pour le nouveau port",
+        "f267268 feat(front): update PackDetail interface to include reviews",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 31
+  }
+}

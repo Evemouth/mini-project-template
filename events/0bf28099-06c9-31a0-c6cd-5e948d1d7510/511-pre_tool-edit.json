@@ -1,0 +1,34 @@
+{
+  "seq": 511,
+  "received_at": "2026-11-29T20:12:34.805583+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "N1EsZEKso",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review-form/review-form.ts",
+      "old_string": [
+        "  constructor() {",
+        "    this.form = this.fb.group({",
+        "      rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],",
+        "      comment: ['', [Validators.maxLength(500)]]",
+        "    });",
+        "  }"
+      ],
+      "new_string": [
+        "  constructor() {",
+        "    this.form = this.fb.group({",
+        "      rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],",
+        "      comment: ['', [Validators.maxLength(500)]]",
+        "    });",
+        "    this.checkPurchase();",
+        "  }"
+      ]
+    }
+  }
+}

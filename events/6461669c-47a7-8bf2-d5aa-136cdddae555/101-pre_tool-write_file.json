@@ -1,0 +1,45 @@
+{
+  "seq": 101,
+  "received_at": "2026-11-29T17:49:27.801321+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "eeRypVVMP",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewView.java",
+      "content": [
+        "package com.promptpack.review.dto;",
+        "",
+        "import java.time.Instant;",
+        "",
+        "/**",
+        " * DTO pour l'affichage d'un avis.",
+        " * Utilisé dans GET /api/packs/{slug}/reviews",
+        " */",
+        "public record ReviewView(",
+        "        Long id,",
+        "        String userEmail,",
+        "        int rating,",
+        "        String comment,",
+        "        Instant createdAt",
+        ") {",
+        "    public static ReviewView from(com.promptpack.review.Review review) {",
+        "        return new ReviewView(",
+        "                review.getId(),",
+        "                review.getUser().getEmail(),",
+        "                review.getRating(),",
+        "                review.getComment(),",
+        "                review.getCreatedAt()",
+        "        );",
+        "    }",
+        "}",
+        ""
+      ]
+    }
+  }
+}

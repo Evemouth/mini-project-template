@@ -1,0 +1,55 @@
+{
+  "seq": 1028,
+  "received_at": "2026-11-29T21:28:06.340534+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "ijUagUfIs",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { Component, inject, signal } from '@angular/core';",
+        "import { Router, RouterLink, RouterOutlet } from '@angular/router';",
+        "import { AuthService } from './auth/auth.service';",
+        "import { CartService } from './cart.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-root',",
+        "  imports: [RouterLink, RouterOutlet],",
+        "  templateUrl: './app.html',",
+        "  styleUrl: './app.css'",
+        "})",
+        "export class App {",
+        "  protected readonly title = signal('front');",
+        "  protected readonly auth = inject(AuthService);",
+        "  protected readonly cart = inject(CartService);",
+        "  private readonly router = inject(Router);",
+        "",
+        "  logout(): void {",
+        "    this.auth.logout();",
+        "    this.router.navigate(['/login']);",
+        "  }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 652,
+      "lines_read": 22,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.ts",
+      "returned_bytes": 652,
+      "total_lines": 22,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

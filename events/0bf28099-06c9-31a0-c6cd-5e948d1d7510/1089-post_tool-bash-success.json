@@ -1,0 +1,46 @@
+{
+  "seq": 1089,
+  "received_at": "2026-11-29T21:37:01.864332+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "EnCe5KDLd",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npm run build 2>&1 | tail -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> front@0.0.0 build",
+        "> ng build",
+        "",
+        "❯ Building...",
+        "✔ Building...",
+        "Application bundle generation failed. [18.714 seconds] - 2026-11-29T21:37:01.502Z",
+        "",
+        "✘ [ERROR] TS2339: Property 'state' does not exist on type 'ActivatedRouteSnapshot'. [plugin angular-compiler]",
+        "",
+        "    src/app/messaging/message-composer/message-composer.ts:27:38:",
+        "      27 │     const state = this.route.snapshot.state as any;",
+        "         ╵                                       ~~~~~",
+        "",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 59240
+  }
+}

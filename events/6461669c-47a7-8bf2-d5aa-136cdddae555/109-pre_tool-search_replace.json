@@ -1,0 +1,43 @@
+{
+  "seq": 109,
+  "received_at": "2026-11-29T17:50:38.013814+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/6461669c-47a7-8bf2-d5aa-136cdddae555",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "YQKO4OBp6",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderService.java",
+      "old_string": [
+        "    @Transactional(readOnly = true)",
+        "    public OrderView get(String email, Long orderId) {",
+        "        return OrderView.from(ownedOrder(email, orderId));",
+        "    }",
+        "",
+        "    private Order ownedOrder(String email, Long orderId) {"
+      ],
+      "new_string": [
+        "    @Transactional(readOnly = true)",
+        "    public OrderView get(String email, Long orderId) {",
+        "        return OrderView.from(ownedOrder(email, orderId));",
+        "    }",
+        "",
+        "    /**",
+        "     * Vérifie si un utilisateur a acheté un pack spécifique (commande PAID).",
+        "     */",
+        "    @Transactional(readOnly = true)",
+        "    public boolean hasPurchased(String email, String packSlug) {",
+        "        User user = userOrThrow(email);",
+        "        return orders.existsByUserAndStatusAndItems_PackSlug(user, OrderStatus.PAID, packSlug);",
+        "    }",
+        "",
+        "    private Order ownedOrder(String email, Long orderId) {"
+      ],
+      "replace_all": false
+    }
+  }
+}

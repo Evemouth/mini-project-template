@@ -1,0 +1,50 @@
+{
+  "seq": 837,
+  "received_at": "2026-11-29T20:48:11.984657+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KPquJPoXO",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng serve > /tmp/frontend_serve.log 2>&1 & echo \"Frontend lancé, PID: $!\" && sleep 10 && curl -s http://localhost:4200 | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng serve > /tmp/frontend_serve.log 2>&1 & echo \"Frontend lancé, PID: $!\" && sleep 10 && curl -s http://localhost:4200 | head -20",
+      "returncode": 0,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "Frontend lancé, PID: 338255",
+        "<!doctype html>",
+        "<html lang=\"en\">",
+        "<head>",
+        "  <script type=\"module\" src=\"/@vite/client\"></script>",
+        "",
+        "  <meta charset=\"utf-8\">",
+        "  <title>Front</title>",
+        "  <base href=\"/\">",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">",
+        "<link rel=\"stylesheet\" href=\"styles.css\"></head>",
+        "<body>",
+        "  <app-root></app-root>",
+        "<script src=\"polyfills.js\" type=\"module\"></script><script src=\"main.js\" type=\"module\"></script></body>",
+        "</html>",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 141167
+  }
+}

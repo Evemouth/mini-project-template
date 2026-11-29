@@ -1,0 +1,29 @@
+{
+  "seq": 852,
+  "received_at": "2026-11-29T20:50:53.450375+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "n8EyIRhO9",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s --max-time 5 http://localhost:4201 | grep -o \"<title>.*</title>\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s --max-time 5 http://localhost:4201 | grep -o \"<title>.*</title>\"",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1988
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 864,
+  "received_at": "2026-11-29T20:51:36.418870+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WdrNXLYqT",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== 1. Créer avis ===\" && REVIEW=$(curl -s -X POST http://localhost:8080/api/packs/agent-veille-techno/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 4, \"comment\": \"Premier avis - à modifier\"}' -w \"\\nHTTP: %{http_code}\\n\") && echo \"$REVIEW\" && echo && REVIEW_ID=$(echo \"$REVIEW\" | python3 -c \"import json, sys; data=json.loads(sys.stdin.read().split('HTTP:')[0].strip()); print(data['id'])\") && echo \"Review ID: $REVIEW_ID\" && echo && echo \"=== 2. Lister avis ===\" && curl -s http://localhost:8080/api/packs/agent-veille-techno/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    }
+  }
+}

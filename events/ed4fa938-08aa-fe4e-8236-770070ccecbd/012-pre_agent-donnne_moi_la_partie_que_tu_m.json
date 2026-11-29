@@ -1,0 +1,15 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-29T18:24:02.955256+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/ed4fa938-08aa-fe4e-8236-770070ccecbd",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-4fa73530a28f67d9032075a463b84db4",
+    "prompt": "donnne moi la partie que tu m'as donne pour le review portester ce que il as etre implementer dan slammplication aide moi a acomprendre"
+  }
+}

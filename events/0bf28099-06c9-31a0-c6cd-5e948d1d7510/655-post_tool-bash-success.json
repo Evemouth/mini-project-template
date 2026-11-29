@@ -1,0 +1,45 @@
+{
+  "seq": 655,
+  "received_at": "2026-11-29T20:32:55.282762+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CFOWcjbNY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== Créer avis ===\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 4, \"comment\": \"Premier avis test\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== Lister avis ===\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "export TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test-avis@example.com\",\"password\":\"password123\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\") && echo \"=== Créer avis ===\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"rating\": 4, \"comment\": \"Premier avis test\"}' -w \"\\nHTTP: %{http_code}\\n\" && echo && echo \"=== Lister avis ===\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Créer avis ===",
+        "{\"timestamp\":\"2026-11-29T20:32:55.200Z\",\"status\":409,\"error\":\"Conflict\",\"path\":\"/api/packs/skill-revue-code/reviews\"}",
+        "HTTP: 409",
+        "",
+        "=== Lister avis ===",
+        "[",
+        "    {",
+        "        \"id\": 1,",
+        "        \"userEmail\": \"test-avis@example.com\",",
+        "        \"rating\": 5,",
+        "        \"comment\": \"Super pack ! Tr\\u00e8s utile pour mes projets.\",",
+        "        \"createdAt\": \"2026-11-29T19:59:07.188330Z\"",
+        "    }",
+        "]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1448
+  }
+}

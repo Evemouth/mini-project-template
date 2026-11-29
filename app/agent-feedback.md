@@ -59,6 +59,20 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ### Phase 4 — Avis
 
+**Ce qui va**
+- Entité Review avec relations Pack/User, note 1-5, commentaire optionnel
+- ReviewRepository avec méthodes de recherche optimisées
+- ReviewService avec vérification achat (via OrderService.hasPurchased) et anti-duplicate
+- ReviewController avec POST/GET endpoints (JWT + validation)
+- PackDetail DTO mis à jour pour inclure les avis
+- 10 tests MockMvc couvrants tous les cas (401, 403, 404, 400, 409, 200)
+- Frontend : ReviewService, PackReviews component (liste avec étoiles), ReviewForm component (sélecteur d'étoiles + textarea)
+- Intégration complète dans PackDetailPage
+
+**Ce qui ne va pas**
+- Problème de compilation Java 23 en local (à vérifier en production)
+- Nécessité d'ajouter hasPurchased endpoint dans OrderController pour le frontend
+
 ### Phase 5 — MCP
 
 ### Phase 6 — Admin & polish

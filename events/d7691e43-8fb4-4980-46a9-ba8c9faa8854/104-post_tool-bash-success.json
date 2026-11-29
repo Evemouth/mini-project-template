@@ -1,0 +1,38 @@
+{
+  "seq": 104,
+  "received_at": "2026-11-29T09:51:56.820038+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "uMtBBs9Xf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && curl -sL \"https://start.spring.io/starter.zip?type=maven-project&language=java&baseDir=back&groupId=com.promptpack&artifactId=back&name=PromptPack&description=Backend%20PromptPack&packageName=com.promptpack&packaging=jar&javaVersion=23&dependencies=web,data-jpa,security,postgresql,validation,lombok\" -o /tmp/back.zip && ls -la /tmp/back.zip && unzip -q /tmp/back.zip && ls back/ && grep -m1 \"<version>\" back/pom.xml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && curl -sL \"https://start.spring.io/starter.zip?type=maven-project&language=java&baseDir=back&groupId=com.promptpack&artifactId=back&name=PromptPack&description=Backend%20PromptPack&packageName=com.promptpack&packaging=jar&javaVersion=23&dependencies=web,data-jpa,security,postgresql,validation,lombok\" -o /tmp/back.zip && ls -la /tmp/back.zip && unzip -q /tmp/back.zip && ls back/ && grep -m1 \"<version>\" back/pom.xml",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "-rw-r--r-- 1 evemouth evemouth 15255 29 nov.  10:51 /tmp/back.zip",
+        "HELP.md",
+        "mvnw",
+        "mvnw.cmd",
+        "pom.xml",
+        "src",
+        "\t\t<version>4.2.0</version>",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 16885
+  }
+}

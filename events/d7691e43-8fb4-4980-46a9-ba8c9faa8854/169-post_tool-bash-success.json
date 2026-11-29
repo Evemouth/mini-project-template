@@ -1,0 +1,43 @@
+{
+  "seq": 169,
+  "received_at": "2026-11-29T10:02:59.138092+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1flbrt1Gm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps aux | grep -E \"ng new|npm|node\" | grep -v grep | head -8; echo ---; ls /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/.package-lock.json 2>/dev/null && echo lock-ok; du -sh /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ps aux | grep -E \"ng new|npm|node\" | grep -v grep | head -8; echo ---; ls /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/.package-lock.json 2>/dev/null && echo lock-ok; du -sh /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "root        1755  0.3  0.5 2496292 96476 ?       Ssl  nov.28   3:58 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.19.0.4 --provider-id=kind://docker/kind/kind-worker --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        1762  0.6  0.6 2349596 105744 ?      Ssl  nov.28   8:26 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.19.0.2 --provider-id=kind://docker/kind/kind-control-plane --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        1769  0.3  0.6 2422560 99016 ?       Ssl  nov.28   4:00 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.19.0.3 --provider-id=kind://docker/kind/kind-worker2 --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        2263  0.5  0.8 1406000 142280 ?      Ssl  nov.28   7:49 kube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubernetes/controller-manager.conf --authorization-kubeconfig=/etc/kubernetes/controller-manager.conf --bind-address=127.0.0.1 --client-ca-file=/etc/kubernetes/pki/ca.crt --cluster-cidr=10.244.0.0/16 --cluster-name=kind --cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt --cluster-signing-key-file=/etc/kubernetes/pki/ca.key --controllers=*,bootstrapsigner,tokencleaner --kubeconfig=/etc/kubernetes/controller-manager.conf --leader-elect=true --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt --root-ca-file=/etc/kubernetes/pki/ca.crt --service-account-private-key-file=/etc/kubernetes/pki/sa.key --service-cluster-ip-range=10.96.0.0/16 --use-service-account-credentials=true --enable-hostpath-provisioner=true",
+        "root        4484  0.0  0.0   3028  2136 ?        Ss   nov.28   0:00 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc",
+        "evemouth   29379  0.3  0.0   8800  6084 pts/3    Ss+  10:53   0:01 /usr/bin/zsh -c { [ -r '/tmp/mistralai-vibe-login-shell-pj0c_2_4/login-shell-1326f757c01f556df29c6c0130edccc3.sh' ] && . '/tmp/mistralai-vibe-login-shell-pj0c_2_4/login-shell-1326f757c01f556df29c6c0130edccc3.sh'; } 2>&- eval 'ng new front --routing --style=css --skip-git --ssr=false --defaults --package-manager=npm'",
+        "evemouth   29390 91.1  1.0 1613824 167876 pts/3  Rl+  10:53   8:50 ng new front --routing --style=css --skip-git --ssr=false --defaults --package-manager=npm",
+        "evemouth   29456  7.1  0.0      0     0 pts/3    Z+   10:53   0:41 [npm install] <defunct>",
+        "---",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/.package-lock.json",
+        "lock-ok",
+        "278M\t/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6866
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "seq": 113,
+  "received_at": "2026-11-29T09:52:32.785435+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tTCAplNKx",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back && git commit -m \"build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)\" && git add app/back/src/main/resources/application.properties && git commit -m \"build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)\" && git log --oneline -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back && git commit -m \"build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)\" && git add app/back/src/main/resources/application.properties && git commit -m \"build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)\" && git log --oneline -3",
+      "returncode": 1,
+      "stderr": [
+        "avertissement : dans la copie de travail de 'app/back/mvnw.cmd', LF sera remplacé par CRLF la prochaine fois que Git le touche",
+        ""
+      ],
+      "stdout": [
+        "[feat/back-setup 3712e95] build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)",
+        " 9 files changed, 682 insertions(+)",
+        " create mode 100644 app/back/.gitattributes",
+        " create mode 100644 app/back/.gitignore",
+        " create mode 100644 app/back/.mvn/wrapper/maven-wrapper.properties",
+        " create mode 100755 app/back/mvnw",
+        " create mode 100644 app/back/mvnw.cmd",
+        " create mode 100644 app/back/pom.xml",
+        " create mode 100644 app/back/src/main/java/com/promptpack/PromptPackApplication.java",
+        " create mode 100644 app/back/src/main/resources/application.properties",
+        " create mode 100644 app/back/src/test/java/com/promptpack/PromptPackApplicationTests.java",
+        "Sur la branche feat/back-setup",
+        "Fichiers non suivis:",
+        "  (utilisez \"git add <fichier>...\" pour inclure dans ce qui sera validé)",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/095-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/096-pre_tool-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/097-notify-approval_requested-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/098-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/099-pre_tool-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/100-notify-approval_requested-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/101-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/102-pre_tool-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/103-notify-approval_requested-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/104-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/105-pre_tool-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/106-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/107-pre_tool-read_file.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/108-post_tool-read_file-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/109-pre_tool-edit.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/110-post_tool-edit-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/111-pre_tool-bash.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/112-notify-approval_requested-bash.json",
+        "",
+        "aucune modification ajoutée à la validation mais des fichiers non suivis sont présents (utilisez \"git add\" pour les suivre)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22859
+  }
+}

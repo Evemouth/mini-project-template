@@ -1,0 +1,18 @@
+{
+  "seq": 111,
+  "received_at": "2026-11-29T09:52:09.732168+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tTCAplNKx",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/back && git commit -m \"build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)\" && git add app/back/src/main/resources/application.properties && git commit -m \"build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)\" && git log --oneline -3"
+    }
+  }
+}

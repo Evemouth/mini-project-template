@@ -1,0 +1,57 @@
+{
+  "seq": 134,
+  "received_at": "2026-11-29T09:53:52.906629+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:105:Tu4DqV9c1:0:tool:0",
+    "tool_input": {
+      "cursor": 0,
+      "from": "start",
+      "maxBytes": 4000,
+      "processId": "process-2920e95ad84c-132b0a4a8e247c2cf63e6edb"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 29738387,
+      "exitCode": null,
+      "hasMore": true,
+      "nextCursor": 4000,
+      "output": [
+        "\u001b[32mCREATE\u001b[39m front/README.md (1468 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/.editorconfig (314 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/.gitignore (604 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/angular.json (2437 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/package.json (1128 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/tsconfig.json (992 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/tsconfig.app.json (429 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/tsconfig.spec.json (408 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/.vscode/extensions.json (130 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/.vscode/launch.json (470 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/.vscode/tasks.json (938 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/main.ts (222 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/index.html (291 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/styles.css (80 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.css (0 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.spec.ts (663 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.ts (287 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.html (20122 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.config.ts (400 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/src/app/app.routes.ts (77 bytes)\r",
+        "\u001b[32mCREATE\u001b[39m front/public/favicon.ico (15086 bytes)\r",
+        "\u001b[?25l\u001b[1G\u001b[1G\u001b[36m⠋\u001b[39m Installing packages (npm)...\u001b[1G\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b[0K\u001b[1A\u001b"
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-132b0a4a8e247c2cf63e6edb",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 165
+  }
+}

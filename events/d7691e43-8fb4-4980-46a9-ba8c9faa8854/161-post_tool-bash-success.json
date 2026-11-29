@@ -1,0 +1,43 @@
+{
+  "seq": 161,
+  "received_at": "2026-11-29T09:54:46.638540+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "b0KSJUT0I",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && ls front/ 2>/dev/null && du -sh front/node_modules 2>/dev/null; ls front/node_modules 2>/dev/null | wc -l"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && ls front/ 2>/dev/null && du -sh front/node_modules 2>/dev/null; ls front/node_modules 2>/dev/null | wc -l",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "angular.json",
+        "node_modules",
+        "package.json",
+        "package-lock.json",
+        "public",
+        "README.md",
+        "src",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json",
+        "278M\tfront/node_modules",
+        "351",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 587
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "seq": 116,
+  "received_at": "2026-11-29T09:52:48.281289+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "iNgEGNKJy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git reset --soft HEAD~1 && git reset -q app/back/src/main/resources/application.properties && git commit -m \"build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)\" && git add app/back/src/main/resources/application.properties && git commit -m \"build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)\" && git log --oneline -3 && git status --short | grep -v events/ | head"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git reset --soft HEAD~1 && git reset -q app/back/src/main/resources/application.properties && git commit -m \"build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)\" && git add app/back/src/main/resources/application.properties && git commit -m \"build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)\" && git log --oneline -3 && git status --short | grep -v events/ | head",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[feat/back-setup 30f7c7d] build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)",
+        " 8 files changed, 675 insertions(+)",
+        " create mode 100644 app/back/.gitattributes",
+        " create mode 100644 app/back/.gitignore",
+        " create mode 100644 app/back/.mvn/wrapper/maven-wrapper.properties",
+        " create mode 100755 app/back/mvnw",
+        " create mode 100644 app/back/mvnw.cmd",
+        " create mode 100644 app/back/pom.xml",
+        " create mode 100644 app/back/src/main/java/com/promptpack/PromptPackApplication.java",
+        " create mode 100644 app/back/src/test/java/com/promptpack/PromptPackApplicationTests.java",
+        "[feat/back-setup 7ce9974] build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)",
+        " 1 file changed, 7 insertions(+)",
+        " create mode 100644 app/back/src/main/resources/application.properties",
+        "7ce9974 build(back): configurer la datasource PostgreSQL et JPA (ddl-auto=update)",
+        "30f7c7d build(back): initialiser le projet Spring Boot 4.2 (web, jpa, security, postgresql, validation, lombok)",
+        "276075b chore: enregistrer les premiers evenements du hook",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 8701
+  }
+}

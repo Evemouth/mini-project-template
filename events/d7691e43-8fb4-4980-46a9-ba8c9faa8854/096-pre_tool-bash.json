@@ -1,0 +1,18 @@
+{
+  "seq": 96,
+  "received_at": "2026-11-29T09:51:00.104567+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AVH4GqPqK",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git checkout -b feat/back-setup && curl -sL \"https://start.spring.io/starter.zip?type=maven-project&language=java&bootVersion=3.5.7&baseDir=back&groupId=com.promptpack&artifactId=back&name=PromptPack&description=Backend%20PromptPack&packageName=com.promptpack&packaging=jar&javaVersion=23&dependencies=web,data-jpa,security,postgresql,validation,lombok\" -o /tmp/back.zip && ls -la /tmp/back.zip && cd app && unzip -q /tmp/back.zip && ls back/"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "seq": 109,
+  "received_at": "2026-11-29T09:52:04.667788+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "LRviSb7pl",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "old_string": [
+        "spring.application.name=PromptPack",
+        ""
+      ],
+      "new_string": [
+        "spring.application.name=PromptPack",
+        "",
+        "# PostgreSQL (voir app/docker-compose.yml)",
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/promptpack",
+        "spring.datasource.username=promptpack",
+        "spring.datasource.password=promptpack",
+        "spring.jpa.hibernate.ddl-auto=update",
+        ""
+      ]
+    }
+  }
+}

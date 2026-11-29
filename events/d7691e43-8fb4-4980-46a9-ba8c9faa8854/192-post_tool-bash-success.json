@@ -1,0 +1,51 @@
+{
+  "seq": 192,
+  "received_at": "2026-11-29T10:04:05.988579+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XTJIX6DKr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front && cat package.json | head -20 && ng config -g cli.analytics false 2>&1 | tail -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front && cat package.json | head -20 && ng config -g cli.analytics false 2>&1 | tail -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{",
+        "  \"name\": \"front\",",
+        "  \"version\": \"0.0.0\",",
+        "  \"scripts\": {",
+        "    \"ng\": \"ng\",",
+        "    \"start\": \"ng serve\",",
+        "    \"build\": \"ng build\",",
+        "    \"watch\": \"ng build --watch --configuration development\",",
+        "    \"test\": \"ng test\"",
+        "  },",
+        "  \"prettier\": {",
+        "    \"printWidth\": 100,",
+        "    \"singleQuote\": true,",
+        "    \"overrides\": [",
+        "      {",
+        "        \"files\": \"*.html\",",
+        "        \"options\": {",
+        "          \"parser\": \"angular\"",
+        "        }",
+        "      }",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9672
+  }
+}

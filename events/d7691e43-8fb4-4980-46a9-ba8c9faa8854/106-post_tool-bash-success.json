@@ -1,0 +1,35 @@
+{
+  "seq": 106,
+  "received_at": "2026-11-29T09:51:59.107066+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Y8acCLT9D",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && cat src/main/resources/application.properties && find src -type f | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && cat src/main/resources/application.properties && find src -type f | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "spring.application.name=PromptPack",
+        "src/main/resources/application.properties",
+        "src/main/java/com/promptpack/PromptPackApplication.java",
+        "src/test/java/com/promptpack/PromptPackApplicationTests.java",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 52
+  }
+}

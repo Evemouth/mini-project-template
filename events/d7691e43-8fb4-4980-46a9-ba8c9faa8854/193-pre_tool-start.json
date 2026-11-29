@@ -1,0 +1,18 @@
+{
+  "seq": 193,
+  "received_at": "2026-11-29T10:04:08.013708+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:136:4h1IU9Kus:0:tool:0",
+    "tool_input": {
+      "command": "ng build 2>&1",
+      "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front"
+    }
+  }
+}

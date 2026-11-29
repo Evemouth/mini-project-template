@@ -1,0 +1,32 @@
+{
+  "seq": 101,
+  "received_at": "2026-11-29T09:51:26.492656+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PcpjB0rfE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cat /tmp/back.zip; echo; curl -s --max-time 15 \"https://start.spring.io/metadata\" 2>/dev/null | head -c 300"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cat /tmp/back.zip; echo; curl -s --max-time 15 \"https://start.spring.io/metadata\" 2>/dev/null | head -c 300",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "{\"timestamp\":\"2026-11-29T09:51:10.662Z\",\"status\":400,\"error\":\"Bad Request\",\"message\":\"Invalid Spring Boot version '3.5.7', Spring Boot compatibility range is >=4.0.0\",\"path\":\"/starter.zip\"}",
+        "{\"timestamp\":\"2026-11-29T09:51:25.606Z\",\"status\":404,\"error\":\"Not Found\",\"message\":\"No static resource metadata.\",\"path\":\"/metadata\"}"
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5941
+  }
+}

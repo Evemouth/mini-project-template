@@ -1,0 +1,30 @@
+{
+  "seq": 519,
+  "received_at": "2026-11-29T17:03:37.584089+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "nWrwAQ163",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md",
+      "old_string": "### Phase 1 — Auth",
+      "new_string": [
+        "### Phase 1 — Auth",
+        "",
+        "**Ce qui va**",
+        "- Back auth en 7 commits : entité User, JwtService, register/login, filtre + SecurityConfig, 6 tests MockMvc tous verts, testé en live avec curl (200/409/401/404)",
+        "- Front auth en 2 commits : AuthService (signals + localStorage), pages login/register, interceptor JWT, guard ; `ng build` OK",
+        "",
+        "**Ce qui ne va pas**",
+        "- Piège Spring Security : `sendError` forward vers `/error` qui était protégé → tous les statuts d'erreur devenaient 401. Fix : `requestMatchers(\"/error\").permitAll()`",
+        "- Boot 4 change les packages de test (`AutoConfigureMockMvc` → `org.springframework.boot.webmvc.test.autoconfigure`) et n'expose plus de bean `ObjectMapper` par défaut",
+        "- `pkill -f \"spring-boot:run\"` tue aussi le shell qui contient la chaîne : préférer `kill <pid>`"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "seq": 309,
+  "received_at": "2026-11-29T16:52:52.960662+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "Qbx7Sedm0",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/auth/AuthController.java",
+      "content": [
+        "package com.promptpack.auth;",
+        "",
+        "import com.promptpack.auth.dto.AuthResponse;",
+        "import com.promptpack.auth.dto.LoginRequest;",
+        "import com.promptpack.auth.dto.RegisterRequest;",
+        "import jakarta.validation.Valid;",
+        "import org.springframework.web.bind.annotation.PostMapping;",
+        "import org.springframework.web.bind.annotation.RequestBody;",
+        "import org.springframework.web.bind.annotation.RequestMapping;",
+        "import org.springframework.web.bind.annotation.RestController;",
+        "",
+        "@RestController",
+        "@RequestMapping(\"/api/auth\")",
+        "public class AuthController {",
+        "",
+        "    private final AuthService authService;",
+        "",
+        "    public AuthController(AuthService authService) {",
+        "        this.authService = authService;",
+        "    }",
+        "",
+        "    @PostMapping(\"/register\")",
+        "    public AuthResponse register(@Valid @RequestBody RegisterRequest request) {",
+        "        return authService.register(request);",
+        "    }",
+        "",
+        "    @PostMapping(\"/login\")",
+        "    public AuthResponse login(@Valid @RequestBody LoginRequest request) {",
+        "        return authService.login(request);",
+        "    }",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 983,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/auth/AuthController.java"
+    },
+    "tool_error": null,
+    "duration_ms": 294
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "seq": 453,
+  "received_at": "2026-11-29T17:01:48.336793+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "pci3c2x7Q",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/login/login.ts",
+      "content": [
+        "import { Component, inject, signal } from '@angular/core';",
+        "import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';",
+        "import { Router, RouterLink } from '@angular/router';",
+        "import { AuthService } from '../auth.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-login',",
+        "  imports: [ReactiveFormsModule, RouterLink],",
+        "  templateUrl: './login.html'",
+        "})",
+        "export class Login {",
+        "  private readonly fb = inject(FormBuilder);",
+        "  private readonly auth = inject(AuthService);",
+        "  private readonly router = inject(Router);",
+        "",
+        "  readonly error = signal<string | null>(null);",
+        "",
+        "  readonly form = this.fb.nonNullable.group({",
+        "    email: ['', [Validators.required, Validators.email]],",
+        "    password: ['', [Validators.required]]",
+        "  });",
+        "",
+        "  submit(): void {",
+        "    if (this.form.invalid) {",
+        "      this.form.markAllAsTouched();",
+        "      return;",
+        "    }",
+        "    const { email, password } = this.form.getRawValue();",
+        "    this.auth.login(email, password).subscribe({",
+        "      next: () => this.router.navigate(['/']),",
+        "      error: () => this.error.set('Identifiants invalides')",
+        "    });",
+        "  }",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1048,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/login/login.ts"
+    },
+    "tool_error": null,
+    "duration_ms": 472
+  }
+}

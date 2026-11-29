@@ -27,6 +27,15 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ### Phase 1 — Auth
 
+**Ce qui va**
+- Back auth en 7 commits : entité User, JwtService, register/login, filtre + SecurityConfig, 6 tests MockMvc tous verts, testé en live avec curl (200/409/401/404)
+- Front auth en 2 commits : AuthService (signals + localStorage), pages login/register, interceptor JWT, guard ; `ng build` OK
+
+**Ce qui ne va pas**
+- Piège Spring Security : `sendError` forward vers `/error` qui était protégé → tous les statuts d'erreur devenaient 401. Fix : `requestMatchers("/error").permitAll()`
+- Boot 4 change les packages de test (`AutoConfigureMockMvc` → `org.springframework.boot.webmvc.test.autoconfigure`) et n'expose plus de bean `ObjectMapper` par défaut
+- `pkill -f "spring-boot:run"` tue aussi le shell qui contient la chaîne : préférer `kill <pid>`
+
 ### Phase 2 — Catalogue
 
 ### Phase 3 — Panier & commandes

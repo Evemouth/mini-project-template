@@ -1,0 +1,72 @@
+{
+  "seq": 434,
+  "received_at": "2026-11-29T17:00:23.995736+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mhulQ3HBI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git checkout main && git merge feat/back-auth --no-edit && git log --oneline -8 | head -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git checkout main && git merge feat/back-auth --no-edit && git log --oneline -8 | head -8",
+      "returncode": 0,
+      "stderr": [
+        "Basculement sur la branche 'main'",
+        ""
+      ],
+      "stdout": [
+        "Votre branche est à jour avec 'origin/main'.",
+        "Mise à jour 1ee9b41..cf78844",
+        "Fast-forward",
+        " app/back/pom.xml                                   |  17 ++++",
+        " .../java/com/promptpack/auth/AuthController.java   |  31 ++++++",
+        " .../main/java/com/promptpack/auth/AuthService.java |  53 ++++++++++",
+        " .../java/com/promptpack/auth/dto/AuthResponse.java |   4 +",
+        " .../java/com/promptpack/auth/dto/LoginRequest.java |   9 ++",
+        " .../com/promptpack/auth/dto/RegisterRequest.java   |  10 ++",
+        " .../com/promptpack/security/JwtAuthFilter.java     |  50 +++++++++",
+        " .../java/com/promptpack/security/JwtService.java   |  41 ++++++++",
+        " .../com/promptpack/security/SecurityConfig.java    |  53 ++++++++++",
+        " .../src/main/java/com/promptpack/user/Role.java    |   6 ++",
+        " .../src/main/java/com/promptpack/user/User.java    |  39 +++++++",
+        " .../java/com/promptpack/user/UserRepository.java   |  11 ++",
+        " app/back/src/main/resources/application.properties |   4 +",
+        " .../com/promptpack/auth/AuthControllerTest.java    | 112 +++++++++++++++++++++",
+        " 14 files changed, 440 insertions(+)",
+        " create mode 100644 app/back/src/main/java/com/promptpack/auth/AuthController.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/auth/AuthService.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/auth/dto/AuthResponse.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/auth/dto/LoginRequest.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/auth/dto/RegisterRequest.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/security/JwtAuthFilter.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/security/JwtService.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/security/SecurityConfig.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/user/Role.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/user/User.java",
+        " create mode 100644 app/back/src/main/java/com/promptpack/user/UserRepository.java",
+        " create mode 100644 app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java",
+        "cf78844 fix(back): autoriser /error pour que les sendError (401/404/409) ne soient pas re-bloqués par la chaîne de sécurité",
+        "088128d test(back): tests MockMvc auth (register 200/409/400, login 200/401, endpoint protégé 401 sans token)",
+        "40c432a feat(back): filtre JWT + SecurityConfig (stateless, /api/auth/** public, CORS 4200, 401 par défaut)",
+        "dfb1453 feat(back): endpoints POST /api/auth/register et /login (AuthService, DTOs validés)",
+        "a6bb556 feat(back): JwtService (génération/validation) + secret et expiration JWT en properties",
+        "f4cfa76 feat(back): entité User (email, passwordHash, role) + UserRepository",
+        "69a7bd3 build(back): ajouter jjwt 0.12.6 pour les tokens JWT",
+        "1ee9b41 docs: corriger le doublon dans la section lancer l'application",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 7826
+  }
+}

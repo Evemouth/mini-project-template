@@ -1,0 +1,34 @@
+{
+  "seq": 244,
+  "received_at": "2026-11-29T10:08:09.641560+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fdxIuIEHv",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"GET / -> %{http_code}\\n\" http://localhost:8080/ && curl -s http://localhost:8080/ | head -c 300; echo; docker ps --format \"{{.Names}} {{.Status}}\" | grep promptpack"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s -o /dev/null -w \"GET / -> %{http_code}\\n\" http://localhost:8080/ && curl -s http://localhost:8080/ | head -c 300; echo; docker ps --format \"{{.Names}} {{.Status}}\" | grep promptpack",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "GET / -> 401",
+        "",
+        "promptpack-db Up 39 minutes",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10563
+  }
+}

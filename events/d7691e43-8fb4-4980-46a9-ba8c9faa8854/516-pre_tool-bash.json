@@ -1,0 +1,18 @@
+{
+  "seq": 516,
+  "received_at": "2026-11-29T17:03:27.252773+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "j9QbPFMWT",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"front: %{http_code}\\n\" http://localhost:4200/ && curl -s http://localhost:4200/ | grep -o \"<title>[^<]*</title>\"; curl -s -o /dev/null -w \"back: %{http_code}\\n\" -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}'"
+    }
+  }
+}

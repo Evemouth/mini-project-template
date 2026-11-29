@@ -1,0 +1,33 @@
+{
+  "seq": 256,
+  "received_at": "2026-11-29T10:08:50.730019+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6f8dJXfPT",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"front http://localhost:4200 -> %{http_code}\\n\" http://localhost:4200/ && curl -s http://localhost:4200/ | grep -o \"<title>[^<]*</title>\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s -o /dev/null -w \"front http://localhost:4200 -> %{http_code}\\n\" http://localhost:4200/ && curl -s http://localhost:4200/ | grep -o \"<title>[^<]*</title>\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "front http://localhost:4200 -> 200",
+        "<title>Front</title>",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9795
+  }
+}

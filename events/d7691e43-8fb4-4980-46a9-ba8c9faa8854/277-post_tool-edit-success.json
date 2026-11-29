@@ -1,0 +1,56 @@
+{
+  "seq": 277,
+  "received_at": "2026-11-29T16:51:43.213005+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "aDFOa2i5f",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/pom.xml",
+      "new_string": [
+        "\t\t<dependency>",
+        "\t\t\t<groupId>org.postgresql</groupId>",
+        "\t\t\t<artifactId>postgresql</artifactId>",
+        "\t\t\t<scope>runtime</scope>",
+        "\t\t</dependency>",
+        "\t\t<dependency>",
+        "\t\t\t<groupId>io.jsonwebtoken</groupId>",
+        "\t\t\t<artifactId>jjwt-api</artifactId>",
+        "\t\t\t<version>0.12.6</version>",
+        "\t\t</dependency>",
+        "\t\t<dependency>",
+        "\t\t\t<groupId>io.jsonwebtoken</groupId>",
+        "\t\t\t<artifactId>jjwt-impl</artifactId>",
+        "\t\t\t<version>0.12.6</version>",
+        "\t\t\t<scope>runtime</scope>",
+        "\t\t</dependency>",
+        "\t\t<dependency>",
+        "\t\t\t<groupId>io.jsonwebtoken</groupId>",
+        "\t\t\t<artifactId>jjwt-jackson</artifactId>",
+        "\t\t\t<version>0.12.6</version>",
+        "\t\t\t<scope>runtime</scope>",
+        "\t\t</dependency>"
+      ],
+      "old_string": [
+        "\t\t<dependency>",
+        "\t\t\t<groupId>org.postgresql</groupId>",
+        "\t\t\t<artifactId>postgresql</artifactId>",
+        "\t\t\t<scope>runtime</scope>",
+        "\t\t</dependency>"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/pom.xml",
+      "lines_changed": 22,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 56
+  }
+}

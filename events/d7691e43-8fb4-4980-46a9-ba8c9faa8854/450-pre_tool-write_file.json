@@ -1,0 +1,39 @@
+{
+  "seq": 450,
+  "received_at": "2026-11-29T17:01:47.638622+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "Ap6gKtJgT",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/register/register.html",
+      "content": [
+        "<h2>Inscription</h2>",
+        "",
+        "@if (error(); as msg) {",
+        "  <p class=\"error\">{{ msg }}</p>",
+        "}",
+        "",
+        "<form [formGroup]=\"form\" (ngSubmit)=\"submit()\">",
+        "  <label>",
+        "    Email",
+        "    <input type=\"email\" formControlName=\"email\" autocomplete=\"username\" />",
+        "  </label>",
+        "  <label>",
+        "    Mot de passe (min. 8 caractères)",
+        "    <input type=\"password\" formControlName=\"password\" autocomplete=\"new-password\" />",
+        "  </label>",
+        "  <button type=\"submit\" [disabled]=\"form.invalid\">S'inscrire</button>",
+        "</form>",
+        "",
+        "<p>Déjà un compte ? <a routerLink=\"/login\">Connexion</a></p>",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "seq": 217,
+  "received_at": "2026-11-29T10:07:43.539080+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:151:hhPhJJeo9:2:tool:2",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 30000,
+      "processId": "process-2920e95ad84c-553fb5a1bf2fc41426493468",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 6679,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 6679,
+      "output": [
+        "[\u001b[34;1mINFO\u001b[0m] Scanning for projects...\r",
+        "[\u001b[34;1mINFO\u001b[0m] Loaded 24675 auto-discovered prefixes for remote repository central (prefixes-central.txt)\r",
+        "[\u001b[34;1mINFO\u001b[0m] \r",
+        "[\u001b[34;1mINFO\u001b[0m] \u001b[1m------------------------< \u001b[0m\u001b[36mcom.promptpack:back\u001b[0m\u001b[1m >-------------------------\u001b[0m\r",
+        "[\u001b[34;1mINFO\u001b[0m] \u001b[1mBuilding PromptPack 0.0.1-SNAPSHOT\u001b[0m\r",
+        "[\u001b[34;1mINFO\u001b[0m]   from pom.xml\r",
+        "[\u001b[34;1mINFO\u001b[0m] \u001b[1m--------------------------------[ jar ]---------------------------------\u001b[0m\r",
+        "[\u001b[34;1mINFO\u001b[0m] \r",
+        "[\u001b[34;1mINFO\u001b[0m] \u001b[1m>>> \u001b[0m\u001b[32mspring-boot:4.2.0:run\u001b[0m \u001b[1m(default-cli)\u001b[0m\u001b[1m > \u001b[0m\u001b[1mtest-compile\u001b[0m @ \u001b[36mback\u001b[0m\u001b[1m >>>\u001b[0m\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar\r",
+        "Progress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.1/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.2/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.3/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.4/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.5/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.6/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.7/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.8/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 0.9/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.0/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.1/1.2 MB\rProgress (1): 1.2/1.2 MB\rProgress (1): 1.2/1.2 MB\rProgress (1): 1.2/1.2 MB\rProgress (1): 1.2/1.2 MB\rProgress (1): 1.2 MB    \r                    \rDownloaded\u001b[90m from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar\u001b[90m (1.2 MB at 1.0 MB/s)\u001b[0m\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-data-jpa-test/4.2.0/spring-boot-starter-data-jpa-test-4.2.0.jar\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-security-test/4.2.0/spring-boot-starter-security-test-4.2.0.jar\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-validation-test/4.2.0/spring-boot-starter-validation-test-4.2.0.jar\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-webmvc-test/4.2.0/spring-boot-starter-webmvc-test-4.2.0.jar\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar\r",
+        "Progress (1): 4.8 kB\r                    \rDownloaded\u001b[90m from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-data-jpa-test/4.2.0/spring-boot-starter-data-jpa-test-4.2.0.jar\u001b[90m (4.8 kB at 104 kB/s)\u001b[0m\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-test/4.2.0/spring-boot-starter-test-4.2.0.jar\r",
+        "Progress (1): 4.8 kB\r                    \rDownloaded\u001b[90m from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-test/4.2.0/spring-boot-starter-test-4.2.0.jar\u001b[90m (4.8 kB at 60 kB/s)\u001b[0m\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-jdbc-test/4.2.0/spring-boot-starter-jdbc-test-4.2.0.jar\r",
+        "Progress (1): 4.8 kB\r                    \rDownloaded\u001b[90m from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-starter-jdbc-test/4.2.0/spring-boot-starter-jdbc-test-4.2.0.jar\u001b[90m (4.8 kB at 39 kB/s)\u001b[0m\r",
+        "\u001b[90mDownloading from \u001b[0mcentral\u001b[90m: https://repo.maven.apache.org/maven2/\u001b[0morg/springframework/boot/spring-boot-data-jpa-test/4.2.0/spring-boot-data-jpa-test-4.2.0.jar\r",
+        ""
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-553fb5a1bf2fc41426493468",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 98
+  }
+}

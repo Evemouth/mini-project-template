@@ -1,0 +1,40 @@
+{
+  "seq": 340,
+  "received_at": "2026-11-29T16:57:10.259416+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AjqCWaePZ",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -8; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -8; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-29T17:57:07.362+01:00  INFO 51968 --- [PromptPack] [           main] com.promptpack.auth.AuthControllerTest   : Started AuthControllerTest in 7.253 seconds (process running for 9.556)",
+        "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3",
+        "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "WARNING: A Java agent has been loaded dynamically (/home/evemouth/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)",
+        "WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning",
+        "WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information",
+        "WARNING: Dynamic loading of agents will be disallowed by default in a future release",
+        "2026-11-29T17:57:09.877+01:00  WARN 51968 --- [PromptPack] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public com.promptpack.auth.dto.AuthResponse com.promptpack.auth.AuthController.register(com.promptpack.auth.dto.RegisterRequest): [Field error in object 'registerRequest' on field 'email': rejected value [pas-un-email]; codes [Email.registerRequest.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registerRequest.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@4135b7f9,.*]; default message [must be a well-formed email address]] ]",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22906
+  }
+}

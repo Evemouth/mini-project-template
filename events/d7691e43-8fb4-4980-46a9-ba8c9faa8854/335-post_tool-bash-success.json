@@ -1,0 +1,57 @@
+{
+  "seq": 335,
+  "received_at": "2026-11-29T16:56:36.843212+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "E0WMs72hP",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -25; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -25; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.raiseNoMatchingBeanFound(DefaultListableBeanFactory.java:2303)",
+        "\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1731)",
+        "\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657)",
+        "\tat org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:764)",
+        "\t... 23 more",
+        "",
+        "[ERROR] Errors: ",
+        "[ERROR]   AuthControllerTest.loginReturnsToken » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR]   AuthControllerTest.loginWrongPasswordReturns401 » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR]   AuthControllerTest.protectedEndpointWithoutTokenReturns401 » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR]   AuthControllerTest.registerDuplicateEmailReturns409 » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR]   AuthControllerTest.registerInvalidEmailReturns400 » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR]   AuthControllerTest.registerReturnsToken » UnsatisfiedDependency Error creating bean with name 'com.promptpack.auth.AuthControllerTest': Unsatisfied dependency expressed through field 'om': No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}",
+        "[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project back: ",
+        "[ERROR] ",
+        "[ERROR] See /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/target/surefire-reports for the individual test results.",
+        "[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+        "[ERROR] -> [Help 1]",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21467
+  }
+}

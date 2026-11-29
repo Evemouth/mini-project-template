@@ -1,0 +1,25 @@
+{
+  "seq": 349,
+  "received_at": "2026-11-29T16:57:50.571308+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:228:KzyJPFPDg:0:tool:0",
+    "tool_input": {
+      "command": "./mvnw spring-boot:run",
+      "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-2920e95ad84c-7365e0632f9184a0969b6373",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 6612
+  }
+}

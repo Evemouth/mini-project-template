@@ -1,0 +1,47 @@
+{
+  "seq": 324,
+  "received_at": "2026-11-29T16:55:37.591126+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1atvOi36g",
+    "tool_input": {
+      "timeout": 300,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -25; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw -q test -Dtest=AuthControllerTest 2>&1 | tail -25; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[ERROR] COMPILATION ERROR : ",
+        "[ERROR] /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java:[14,63] package org.springframework.boot.test.autoconfigure.web.servlet does not exist",
+        "[ERROR] /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java:[21,2] cannot find symbol",
+        "  symbol: class AutoConfigureMockMvc",
+        "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project back: Compilation failure: Compilation failure: ",
+        "[ERROR] /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java:[14,63] package org.springframework.boot.test.autoconfigure.web.servlet does not exist",
+        "[ERROR] /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/test/java/com/promptpack/auth/AuthControllerTest.java:[21,2] cannot find symbol",
+        "[ERROR]   symbol: class AutoConfigureMockMvc",
+        "[ERROR] -> [Help 1]",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 23659
+  }
+}

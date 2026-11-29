@@ -1,0 +1,40 @@
+{
+  "seq": 205,
+  "received_at": "2026-11-29T10:05:19.628162+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cC9lZBUyd",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/agent-feedback.md && git commit -m \"docs: retour d'experience phase 0 (setup back/front)\" && git log --oneline | head -3 && git status --short | grep -v events/ | head -3; echo \"branches:\"; git branch"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/agent-feedback.md && git commit -m \"docs: retour d'experience phase 0 (setup back/front)\" && git log --oneline | head -3 && git status --short | grep -v events/ | head -3; echo \"branches:\"; git branch",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[main a23a2fe] docs: retour d'experience phase 0 (setup back/front)",
+        " 1 file changed, 9 insertions(+)",
+        "a23a2fe docs: retour d'experience phase 0 (setup back/front)",
+        "88db539 chore: enregistrer les evenements du hook",
+        "2f24956 build(front): initialiser l'app Angular (routing, css, composants standalone)",
+        "branches:",
+        "  feat/back-setup",
+        "  feat/front-setup",
+        "* main",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3314
+  }
+}

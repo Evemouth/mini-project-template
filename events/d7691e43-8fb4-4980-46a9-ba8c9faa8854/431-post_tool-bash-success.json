@@ -1,0 +1,43 @@
+{
+  "seq": 431,
+  "received_at": "2026-11-29T17:00:11.091863+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oeXRwyMFy",
+    "tool_input": {
+      "timeout": 60,
+      "command": "echo \"--- register ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/register -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}'; echo \"--- register doublon ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/register -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}'; echo \"--- login ---\"; TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}' | python3 -c \"import sys,json;print(json.load(sys.stdin)['token'])\"); echo \"token ok: ${#TOKEN} chars\"; echo \"--- login mauvais mdp ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"mauvais123\"}'; echo \"--- protégé sans token ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8080/api/packs; echo \"--- protégé avec token (404 attendu, endpoint pas encore créé) ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8080/api/packs -H \"Authorization: Bearer $TOKEN\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "echo \"--- register ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/register -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}'; echo \"--- register doublon ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/register -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}'; echo \"--- login ---\"; TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"motdepasse123\"}' | python3 -c \"import sys,json;print(json.load(sys.stdin)['token'])\"); echo \"token ok: ${#TOKEN} chars\"; echo \"--- login mauvais mdp ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"bob@example.com\",\"password\":\"mauvais123\"}'; echo \"--- protégé sans token ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8080/api/packs; echo \"--- protégé avec token (404 attendu, endpoint pas encore créé) ---\"; curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:8080/api/packs -H \"Authorization: Bearer $TOKEN\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "--- register ---",
+        "200",
+        "--- register doublon ---",
+        "409",
+        "--- login ---",
+        "token ok: 206 chars",
+        "--- login mauvais mdp ---",
+        "401",
+        "--- protégé sans token ---",
+        "401",
+        "--- protégé avec token (404 attendu, endpoint pas encore créé) ---",
+        "404",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 8016
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 435,
+  "received_at": "2026-11-29T17:00:47.895263+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WRKYa4jJl",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app && cat app.ts app.config.ts app.routes.ts && head -20 app.html && grep -m2 '\"@angular/core\"' ../package.json; grep -m1 '\"version\"' ../package.json; node -e \"console.log(require('../package.json').dependencies['@angular/core'])\""
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "seq": 487,
+  "received_at": "2026-11-29T17:02:42.758141+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:274:m20totDaE:8:tool:8",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 6000,
+      "processId": "process-2920e95ad84c-f2b9803c9a4debf53f0c00aa",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 936,
+      "exitCode": 1,
+      "hasMore": false,
+      "nextCursor": 936,
+      "output": [
+        "\u001b[?25l\u001b[0m\u001b[2K\u001b[G\u001b[?25hApplication bundle generation failed. [4.581 seconds] - 2026-11-29T17:02:42.083Z\r",
+        "\r",
+        "\u001b[1m\u001b[31m\u001b[31m✘ \u001b[41;31m[\u001b[41;97mERROR\u001b[41;31m]\u001b[0m \u001b[1mTS4111: Property 'sub' comes from an index signature, so it must be accessed with ['sub'].\u001b[0m \u001b[1m\u001b[35m[plugin angular-compiler]\u001b[0m\r",
+        "\r",
+        "    src/app/auth/auth.service.ts:20:50:\r",
+        "\u001b[37m      20 │   readonly email = computed(() => this.payload()?.\u001b[32msub\u001b[37m ?? null);\r",
+        "         ╵                                                   \u001b[32m~~~\u001b[0m\r",
+        "\r",
+        "\r",
+        "\u001b[31m✘ \u001b[41;31m[\u001b[41;97mERROR\u001b[41;31m]\u001b[0m \u001b[1mTS4111: Property 'role' comes from an index signature, so it must be accessed with ['role'].\u001b[0m \u001b[1m\u001b[35m[plugin angular-compiler]\u001b[0m\r",
+        "\r",
+        "    src/app/auth/auth.service.ts:21:49:\r",
+        "\u001b[37m      21 │   readonly role = computed(() => this.payload()?.\u001b[32mrole\u001b[37m ?? null);\r",
+        "         ╵                                                  \u001b[32m~~~~\u001b[0m\r",
+        "\r",
+        "\u001b[39m\u001b[22m\r",
+        "\u001b[?25h"
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-f2b9803c9a4debf53f0c00aa",
+      "status": "completed",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 72
+  }
+}

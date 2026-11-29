@@ -1,0 +1,39 @@
+{
+  "seq": 327,
+  "received_at": "2026-11-29T16:56:00.377439+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "O5BMe7dGb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find ~/.m2 -name \"*webmvc-test*.jar\" 2>/dev/null | head -3; find ~/.m2 -name \"spring-boot-test*.jar\" 2>/dev/null | grep -v sources | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find ~/.m2 -name \"*webmvc-test*.jar\" 2>/dev/null | head -3; find ~/.m2 -name \"spring-boot-test*.jar\" 2>/dev/null | grep -v sources | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.1.1/spring-boot-webmvc-test-4.1.1.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.2.0/spring-boot-webmvc-test-4.2.0.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-starter-webmvc-test/4.1.1/spring-boot-starter-webmvc-test-4.1.1.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test/4.1.1/spring-boot-test-4.1.1.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test/4.2.0/spring-boot-test-4.2.0.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test/3.3.0/spring-boot-test-3.3.0.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/4.1.1/spring-boot-test-autoconfigure-4.1.1.jar",
+        "/home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/4.2.0/spring-boot-test-autoconfigure-4.2.0.jar",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 12630
+  }
+}

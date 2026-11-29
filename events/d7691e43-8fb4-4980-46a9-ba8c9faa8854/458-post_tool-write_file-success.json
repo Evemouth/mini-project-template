@@ -1,0 +1,32 @@
+{
+  "seq": 458,
+  "received_at": "2026-11-29T17:01:48.980221+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "LIJdIjLC5",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/home/home.html",
+      "content": [
+        "<h2>PromptPack</h2>",
+        "<p>Connecté en tant que <strong>{{ auth.email() }}</strong> (rôle : {{ auth.role() }})</p>",
+        "<p>Le catalogue arrive bientôt…</p>",
+        "<button (click)=\"logout()\">Se déconnecter</button>",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 204,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/home/home.html"
+    },
+    "tool_error": null,
+    "duration_ms": 402
+  }
+}

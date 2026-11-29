@@ -1,0 +1,55 @@
+{
+  "seq": 261,
+  "received_at": "2026-11-29T16:48:10.724846+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "vsA9ihHos",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "new_string": [
+        "## Lancer l'application",
+        "",
+        "Trois terminaux, depuis la racine du repo :",
+        "",
+        "```bash",
+        "# 1. Base de données PostgreSQL (localhost:5432)",
+        "cd app && docker compose up -d",
+        "",
+        "# 2. Back Spring Boot — API sur http://localhost:8080",
+        "cd app/back && ./mvnw spring-boot:run",
+        "",
+        "# 3. Front Angular — UI sur http://localhost:4200",
+        "cd app/front && ng serve",
+        "```",
+        "",
+        "- Front : http://localhost:4200 (dev server Angular, rechargement à chaud)",
+        "- Back : http://localhost:8080 — renvoie 401 tant que la sécurité JWT n'est pas configurée (phase 1), c'est normal",
+        "- Arrêter proprement : `docker compose down` dans `app/`, `Ctrl+C` dans les deux autres terminaux",
+        "",
+        "Configuration Spring Boot (`application.properties`) :"
+      ],
+      "old_string": [
+        "## Lancer la base de données",
+        "",
+        "```bash",
+        "cd app",
+        "docker compose up -d        # PostgreSQL sur localhost:5432",
+        "```"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "lines_changed": 20,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 54
+  }
+}

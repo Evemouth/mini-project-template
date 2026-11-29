@@ -1,0 +1,61 @@
+{
+  "seq": 269,
+  "received_at": "2026-11-29T16:48:56.844672+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "H6PngoDuC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && sed -n '/## Lancer/,/ddl-auto/p' app/README.md && git add app/README.md && git commit -m \"docs: corriger le doublon dans la section lancer l'application\" && git log --oneline -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && sed -n '/## Lancer/,/ddl-auto/p' app/README.md && git add app/README.md && git commit -m \"docs: corriger le doublon dans la section lancer l'application\" && git log --oneline -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "## Lancer l'application",
+        "",
+        "Trois terminaux, depuis la racine du repo :",
+        "",
+        "```bash",
+        "# 1. Base de données PostgreSQL (localhost:5432)",
+        "cd app && docker compose up -d",
+        "",
+        "# 2. Back Spring Boot — API sur http://localhost:8080",
+        "cd app/back && ./mvnw spring-boot:run",
+        "",
+        "# 3. Front Angular — UI sur http://localhost:4200",
+        "cd app/front && ng serve",
+        "```",
+        "",
+        "- Front : http://localhost:4200 (dev server Angular, rechargement à chaud)",
+        "- Back : http://localhost:8080 — renvoie 401 tant que la sécurité JWT n'est pas configurée (phase 1), c'est normal",
+        "- Arrêter proprement : `docker compose down` dans `app/`, `Ctrl+C` dans les deux autres terminaux",
+        "",
+        "Configuration Spring Boot prévue (`application.properties`) :",
+        "",
+        "```properties",
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/promptpack",
+        "spring.datasource.username=promptpack",
+        "spring.datasource.password=promptpack",
+        "spring.jpa.hibernate.ddl-auto=update",
+        "[main 1ee9b41] docs: corriger le doublon dans la section lancer l'application",
+        " 1 file changed, 2 deletions(-)",
+        "1ee9b41 docs: corriger le doublon dans la section lancer l'application",
+        "2d770af docs: ajouter les instructions pour lancer l'application (db, back, front)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 12361
+  }
+}

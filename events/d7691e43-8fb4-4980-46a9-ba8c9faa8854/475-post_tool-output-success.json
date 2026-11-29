@@ -1,0 +1,34 @@
+{
+  "seq": 475,
+  "received_at": "2026-11-29T17:02:38.049184+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:274:m20totDaE:2:tool:2",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 6000,
+      "processId": "process-2920e95ad84c-f2b9803c9a4debf53f0c00aa",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 10,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 10,
+      "output": "\u001b[?25l\u001b[0m",
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-f2b9803c9a4debf53f0c00aa",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 71
+  }
+}

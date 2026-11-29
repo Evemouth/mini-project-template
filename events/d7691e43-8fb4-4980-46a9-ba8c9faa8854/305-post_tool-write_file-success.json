@@ -1,0 +1,38 @@
+{
+  "seq": 305,
+  "received_at": "2026-11-29T16:52:52.718136+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "tIgG9ikb6",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/auth/dto/RegisterRequest.java",
+      "content": [
+        "package com.promptpack.auth.dto;",
+        "",
+        "import jakarta.validation.constraints.Email;",
+        "import jakarta.validation.constraints.NotBlank;",
+        "import jakarta.validation.constraints.Size;",
+        "",
+        "public record RegisterRequest(",
+        "        @Email @NotBlank String email,",
+        "        @NotBlank @Size(min = 8, max = 72) String password) {",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 306,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/auth/dto/RegisterRequest.java"
+    },
+    "tool_error": null,
+    "duration_ms": 352
+  }
+}

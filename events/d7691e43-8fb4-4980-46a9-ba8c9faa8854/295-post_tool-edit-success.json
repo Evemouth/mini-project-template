@@ -1,0 +1,37 @@
+{
+  "seq": 295,
+  "received_at": "2026-11-29T16:52:28.927592+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HEsvDDsi7",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "new_string": [
+        "spring.jpa.hibernate.ddl-auto=update",
+        "",
+        "# JWT (secret de dev local uniquement, 64 octets en base64)",
+        "jwt.secret=LKdqeuDXpoD/3BID/f+XA9YAtD6RbGOl41Ag+OiB6MHPw2o9Bfp408f+s34bYe2rtrVKMQ2rMtzSiinDvlXJUg==",
+        "jwt.expiration-ms=86400000",
+        ""
+      ],
+      "old_string": [
+        "spring.jpa.hibernate.ddl-auto=update",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 126
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "seq": 330,
+  "received_at": "2026-11-29T16:56:08.680477+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "x1mDspl9t",
+    "tool_input": {
+      "timeout": 120,
+      "command": "unzip -l /home/evemouth/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.2.0/spring-boot-webmvc-test-4.2.0.jar | grep -iE \"AutoConfigureMockMvc|MockMvc\" | head -5; echo ---; unzip -l /home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test/4.2.0/spring-boot-test-4.2.0.jar | grep -E \"SpringBootTest.class\" | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "unzip -l /home/evemouth/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.2.0/spring-boot-webmvc-test-4.2.0.jar | grep -iE \"AutoConfigureMockMvc|MockMvc\" | head -5; echo ---; unzip -l /home/evemouth/.m2/repository/org/springframework/boot/spring-boot-test/4.2.0/spring-boot-test-4.2.0.jar | grep -E \"SpringBootTest.class\" | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "      968  1980-02-01 00:00   org/springframework/boot/webmvc/test/autoconfigure/AutoConfigureMockMvc$HtmlUnit.class",
+        "     1597  1980-02-01 00:00   org/springframework/boot/webmvc/test/autoconfigure/AutoConfigureMockMvc.class",
+        "     3148  1980-02-01 00:00   org/springframework/boot/webmvc/test/autoconfigure/MockMvcAutoConfiguration.class",
+        "      491  1980-02-01 00:00   org/springframework/boot/webmvc/test/autoconfigure/MockMvcBuilderCustomizer.class",
+        "     1453  1980-02-01 00:00   org/springframework/boot/webmvc/test/autoconfigure/MockMvcConfiguration$MockMvcDispatcherServletCustomizer.class",
+        "---",
+        "     1671  1980-02-01 00:00   org/springframework/boot/test/context/SpringBootTest.class",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4480
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 253,
+  "received_at": "2026-11-29T10:08:38.653180+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:159:TY2w0PYl2:2:tool:2",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 20000,
+      "processId": "process-2920e95ad84c-04b8c373ee6d1ac8875d12c1",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 916,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 916,
+      "output": [
+        "\u001b[?25l\u001b[0m\u001b[2K\u001b[G\u001b[?25h\u001b[1mInitial chunk files\u001b[22m\u001b[2m | \u001b[22m\u001b[1mNames\u001b[22m        \u001b[2m | \u001b[22m\u001b[1mRaw size\u001b[22m\r",
+        "\u001b[32mmain.js\u001b[39m            \u001b[2m | \u001b[22m\u001b[2mmain\u001b[22m         \u001b[2m | \u001b[22m\u001b[36m47.78 kB\u001b[39m\u001b[2m | \u001b[22m\r",
+        "\u001b[32mpolyfills.js\u001b[39m       \u001b[2m | \u001b[22m\u001b[2mpolyfills\u001b[22m    \u001b[2m | \u001b[22m\u001b[36m95 bytes\u001b[39m\u001b[2m | \u001b[22m\r",
+        "\u001b[32mstyles.css\u001b[39m         \u001b[2m | \u001b[22m\u001b[2mstyles\u001b[22m       \u001b[2m | \u001b[22m\u001b[36m95 bytes\u001b[39m\u001b[2m | \u001b[22m\r",
+        "\r",
+        "\u001b[1m \u001b[22m                  \u001b[2m | \u001b[22m\u001b[1mInitial total\u001b[22m\u001b[2m | \u001b[22m\u001b[1m47.97 kB\u001b[22m\r",
+        "\r",
+        "Application bundle generation complete. [3.089 seconds] - 2026-11-29T10:08:37.110Z\r",
+        "\r",
+        "Watch mode enabled. Watching for file changes...\r",
+        "NOTE: Raw file sizes do not reflect development server per-request transformations.\r",
+        "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m4200\u001b[22m/\u001b[39m\r",
+        "\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\r",
+        ""
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-2920e95ad84c-04b8c373ee6d1ac8875d12c1",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 117
+  }
+}

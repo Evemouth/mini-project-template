@@ -41,7 +41,7 @@ export class ReviewForm {
 
     if (currentReview) {
       // Mode édition
-      this.reviewService.update(currentReview.id, rating, comment || '').subscribe({
+      this.reviewService.update(this.slug(), currentReview.id, rating, comment || '').subscribe({
         next: (response) => {
           this.busy.set(false);
           this.submitted.emit();

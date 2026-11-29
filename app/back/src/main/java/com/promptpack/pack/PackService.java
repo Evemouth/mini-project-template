@@ -4,6 +4,8 @@ import com.promptpack.pack.dto.PackAdminView;
 import com.promptpack.pack.dto.PackDetail;
 import com.promptpack.pack.dto.PackRequest;
 import com.promptpack.pack.dto.PackSummary;
+import com.promptpack.review.ReviewService;
+import com.promptpack.review.dto.ReviewView;
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -14,9 +16,11 @@ import org.springframework.web.server.ResponseStatusException;
 public class PackService {
 
     private final PackRepository packs;
+    private final ReviewService reviewService;
 
-    public PackService(PackRepository packs) {
+    public PackService(PackRepository packs, ReviewService reviewService) {
         this.packs = packs;
+        this.reviewService = reviewService;
     }
 
     public List<PackSummary> search(String query, String tag, String sort) {
@@ -37,7 +41,8 @@ public class PackService {
     public PackDetail detail(String slug) {
         Pack pack = packs.findBySlug(slug)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
-        return PackDetail.from(pack);
+        List<ReviewView> reviews = reviewService.listReviews(slug);
+        return PackDetail.from(pack, reviews);
     }
 
     public List<String> allTags() {

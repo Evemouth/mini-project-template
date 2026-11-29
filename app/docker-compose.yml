@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: promptpack-db
+    environment:
+      POSTGRES_DB: promptpack
+      POSTGRES_USER: promptpack
+      POSTGRES_PASSWORD: promptpack
+    ports:
+      - "5432:5432"
+    volumes:
+      - promptpack-data:/var/lib/postgresql/data
+
+volumes:
+  promptpack-data:

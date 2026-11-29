@@ -1,6 +1,8 @@
 <nav>
   <a routerLink="/"><strong>PromptPack</strong></a>
   @if (auth.isLoggedIn()) {
+    <a routerLink="/cart">Panier ({{ cart.count() }})</a>
+    <a routerLink="/orders">Mes commandes</a>
     @if (auth.role() === 'ADMIN') {
       <a routerLink="/admin/packs">Admin</a>
     }

@@ -5,6 +5,8 @@ import { Login } from './auth/login/login';
 import { Register } from './auth/register/register';
 import { Catalog } from './catalog/catalog';
 import { PackDetailPage } from './pack-detail/pack-detail';
+import { Cart } from './cart/cart';
+import { Orders } from './orders/orders';
 import { AdminPackList } from './admin/admin-pack-list';
 import { AdminPackForm } from './admin/admin-pack-form';
 
@@ -13,6 +15,8 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: '', component: Catalog, canActivate: [authGuard] },
   { path: 'packs/:slug', component: PackDetailPage, canActivate: [authGuard] },
+  { path: 'cart', component: Cart, canActivate: [authGuard] },
+  { path: 'orders', component: Orders, canActivate: [authGuard] },
   { path: 'admin/packs', component: AdminPackList, canActivate: [authGuard, adminGuard] },
   { path: 'admin/packs/new', component: AdminPackForm, canActivate: [authGuard, adminGuard] },
   { path: 'admin/packs/:id/edit', component: AdminPackForm, canActivate: [authGuard, adminGuard] },

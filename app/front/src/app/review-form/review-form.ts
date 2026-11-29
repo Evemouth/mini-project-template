@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ReviewService } from '../review.service';
+import { ReviewService, ReviewView } from '../review.service';
 
 @Component({
   selector: 'app-review-form',

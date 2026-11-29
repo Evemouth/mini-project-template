@@ -11,7 +11,7 @@ import { AuthService } from '../auth/auth.service';
 })
 export class PackReviews implements OnInit {
   private readonly reviewService = inject(ReviewService);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
 
   slug = input.required<string>();
   refreshTrigger = input(0);

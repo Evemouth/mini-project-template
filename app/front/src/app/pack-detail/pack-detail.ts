@@ -6,6 +6,7 @@ import { PackReviews } from '../pack-reviews/pack-reviews';
 import { ReviewForm } from '../review-form/review-form';
 import { OrderService } from '../order.service';
 import { AuthService } from '../auth/auth.service';
+import { ReviewView } from '../review.service';
 
 @Component({
   selector: 'app-pack-detail',

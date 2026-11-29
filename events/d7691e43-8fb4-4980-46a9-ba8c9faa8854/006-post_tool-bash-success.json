@@ -1,0 +1,47 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-29T09:22:33.979709+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Ske9HSh35",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/ && ls -la /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/ 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/ && ls -la /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/ 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 40",
+        "drwxr-xr-x 7 evemouth evemouth 4096 29 nov.  10:20 .",
+        "drwxr-xr-x 7 evemouth evemouth 4096 18 nov.  13:59 ..",
+        "-rw-r--r-- 1 evemouth evemouth 1152 18 nov.  13:59 AGENTS.md",
+        "drwxr-xr-x 2 evemouth evemouth 4096 29 nov.  10:21 app",
+        "drwxr-xr-x 4 evemouth evemouth 4096 29 nov.  10:21 events",
+        "drwxr-xr-x 7 evemouth evemouth 4096 29 nov.  10:18 .git",
+        "-rw-r--r-- 1 evemouth evemouth   10 18 nov.  13:59 .gitignore",
+        "drwxr-xr-x 2 evemouth evemouth 4096 29 nov.  10:21 .idea",
+        "-rw-r--r-- 1 evemouth evemouth 2915 18 nov.  13:59 README.md",
+        "drwxr-xr-x 3 evemouth evemouth 4096 18 nov.  13:59 .vibe",
+        "total 12",
+        "drwxr-xr-x 2 evemouth evemouth 4096 29 nov.  10:21 .",
+        "drwxr-xr-x 7 evemouth evemouth 4096 29 nov.  10:20 ..",
+        "-rw-r--r-- 1 evemouth evemouth  181 20 nov.  19:28 README.md",
+        "-rw-r--r-- 1 evemouth evemouth    0 29 nov.  10:21 report.md",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 421
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "seq": 89,
+  "received_at": "2026-11-29T09:50:15.859797+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Cwm3FnSnc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/docker-compose.yml && git commit -m \"chore: ajouter docker-compose avec postgresql 16 pour le dev local\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git add app/docker-compose.yml && git commit -m \"chore: ajouter docker-compose avec postgresql 16 pour le dev local\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[main eedb07b] chore: ajouter docker-compose avec postgresql 16 pour le dev local",
+        " 1 file changed, 15 insertions(+)",
+        " create mode 100644 app/docker-compose.yml",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5091
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "seq": 48,
+  "received_at": "2026-11-29T09:43:09.623933+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "PsYIuQS2Y",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md",
+      "content": [
+        "# Retour d'expérience — travail avec l'agent (Vibe)",
+        "",
+        "Ce fichier est distinct de `report.md` (réflexion personnelle du groupe) :",
+        "il sert à noter, au fil du projet, ce qui va / ne va pas dans la",
+        "collaboration avec l'agent. Voir la méthodologie dans `README.md`.",
+        "",
+        "## Ce qui va",
+        "",
+        "- (à remplir au fil du projet)",
+        "",
+        "## Ce qui ne va pas",
+        "",
+        "- (à remplir au fil du projet)",
+        "",
+        "## Par phase",
+        "",
+        "### Phase 0 — Setup",
+        "",
+        "### Phase 1 — Auth",
+        "",
+        "### Phase 2 — Catalogue",
+        "",
+        "### Phase 3 — Panier & commandes",
+        "",
+        "### Phase 4 — Avis",
+        "",
+        "### Phase 5 — MCP",
+        "",
+        "### Phase 6 — Admin & polish",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 564,
+      "file_existed": false,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md"
+    },
+    "tool_error": null,
+    "duration_ms": 91
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 79,
+  "received_at": "2026-11-29T09:49:46.792119+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "accept-edits",
+    "turn_id": "turn-b6e7c3672a061d96157dbea193cec984",
+    "prompt": "commit en français"
+  }
+}

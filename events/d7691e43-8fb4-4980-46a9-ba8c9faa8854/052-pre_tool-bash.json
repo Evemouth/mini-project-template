@@ -1,0 +1,18 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-29T09:46:21.348365+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Rt56mDXGq",
+    "tool_input": {
+      "timeout": 60,
+      "command": "java -version 2>&1; echo ---; mvn -version 2>&1 | head -2; echo ---; node --version 2>&1; npm --version 2>&1; echo ---; ng version 2>&1 | head -5; echo ---; curl -sI --max-time 10 https://start.spring.io 2>&1 | head -3; echo ---; curl -sI --max-time 10 https://registry.npmjs.org 2>&1 | head -3"
+    }
+  }
+}

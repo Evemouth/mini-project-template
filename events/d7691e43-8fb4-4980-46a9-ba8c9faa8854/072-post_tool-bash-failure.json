@@ -1,0 +1,23 @@
+{
+  "seq": 72,
+  "received_at": "2026-11-29T09:48:20.813073+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WSR386Nzr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && printf '.DS_Store\\n.idea/\\n' > .gitignore && git add .gitignore && git commit -m \"chore: ignore .idea/ IDE files\" && git add app/docker-compose.yml && git commit -m \"chore: add docker-compose with postgresql 16 for local dev\" && git add app/agent-feedback.md && git commit -m \"docs: add agent workflow feedback template (separate from report.md)\" && git add events/ && git commit -m \"chore: log initial hook events\" && git log --oneline -4"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "Tool execution denied by approval callback",
+    "tool_error": "Tool execution denied by approval callback",
+    "duration_ms": 22285
+  }
+}

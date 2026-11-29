@@ -1,0 +1,50 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-29T09:29:17.740348+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "izYBqtLKW",
+    "tool_input": {
+      "timeout": 60,
+      "command": "docker exec promptpack-db pg_isready -U promptpack -d promptpack && docker exec promptpack-db psql -U promptpack -d promptpack -c \"SELECT version();\" | head -3 && docker logs promptpack-db | tail -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "docker exec promptpack-db pg_isready -U promptpack -d promptpack && docker exec promptpack-db psql -U promptpack -d promptpack -c \"SELECT version();\" | head -3 && docker logs promptpack-db | tail -3",
+      "returncode": 0,
+      "stderr": [
+        "sh: locale: not found",
+        "2026-11-29 09:29:00.528 UTC [35] WARNING:  no usable system locales were found",
+        "initdb: warning: enabling \"trust\" authentication for local connections",
+        "initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.",
+        "2026-11-29 09:29:03.049 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+        "2026-11-29 09:29:03.049 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432",
+        "2026-11-29 09:29:03.049 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432",
+        "2026-11-29 09:29:03.054 UTC [1] LOG:  listening on Unix socket \"/run/postgresql/.s.PGSQL.5432\"",
+        "2026-11-29 09:29:03.064 UTC [57] LOG:  database system was shut down at 2026-11-29 09:29:02 UTC",
+        "2026-11-29 09:29:03.083 UTC [1] LOG:  database system is ready to accept connections",
+        ""
+      ],
+      "stdout": [
+        "/run/postgresql:5432 - accepting connections",
+        "                                         version                                          ",
+        "------------------------------------------------------------------------------------------",
+        " PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+        "",
+        "PostgreSQL init process complete; ready for start up.",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 11380
+  }
+}

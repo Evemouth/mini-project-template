@@ -1,0 +1,39 @@
+{
+  "seq": 57,
+  "received_at": "2026-11-29T09:47:01.603627+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HBTiR4tq1",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && cat .gitignore && git status --short && git branch -a"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && cat .gitignore && git status --short && git branch -a",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        ".DS_Store",
+        "?? .idea/",
+        "?? app/agent-feedback.md",
+        "?? app/docker-compose.yml",
+        "?? events/",
+        "* main",
+        "  remotes/origin/HEAD -> origin/main",
+        "  remotes/origin/main",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6302
+  }
+}

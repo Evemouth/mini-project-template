@@ -1,0 +1,23 @@
+{
+  "seq": 75,
+  "received_at": "2026-11-29T09:49:35.121183+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "emJzjGCNi",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && printf '.DS_Store\\n.idea/\\n' > .gitignore && git add .gitignore && git status --short"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "Tool execution denied by approval callback",
+    "tool_error": "Tool execution denied by approval callback",
+    "duration_ms": 13462
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-29T09:42:58.656485+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "accept-edits",
+    "turn_id": "turn-e62aa43f61bc7a682c984c40130243cd",
+    "prompt": "ne touche pas au report, ce sont mes notes, et renseigne le readme avec ce que tu viens d'expliquer. tu pourras créer un autre .md pour expliquer ce qui va ou ne va pas"
+  }
+}

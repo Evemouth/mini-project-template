@@ -1,0 +1,34 @@
+{
+  "seq": 83,
+  "received_at": "2026-11-29T09:49:57.883502+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "uz959pPaG",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/.gitignore",
+      "new_string": [
+        ".DS_Store",
+        ".idea/",
+        ""
+      ],
+      "old_string": [
+        ".DS_Store",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/.gitignore",
+      "lines_changed": 2,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 85
+  }
+}

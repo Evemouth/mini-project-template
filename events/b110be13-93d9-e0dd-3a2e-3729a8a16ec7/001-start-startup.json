@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-18T13:01:10.914443+00:00",
+  "hook_event_name": "session_start",
+  "event": {
+    "hook_event_name": "session_start",
+    "session_id": "b110be13-93d9-e0dd-3a2e-3729a8a16ec7",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/b110be13-93d9-e0dd-3a2e-3729a8a16ec7",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "source": "startup",
+    "agent_name": "accept-edits",
+    "model": "mistral-large-4-0-3"
+  }
+}

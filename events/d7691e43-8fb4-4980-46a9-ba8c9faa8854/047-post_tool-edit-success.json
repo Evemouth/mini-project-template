@@ -1,0 +1,42 @@
+{
+  "seq": 47,
+  "received_at": "2026-11-29T09:43:09.620867+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "2mCF39fWG",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "new_string": [
+        "Total : ~51 commits.",
+        "",
+        "## Méthodologie de travail avec l'agent (Vibe)",
+        "",
+        "Le README sert de **contrat/spec vivante** : avant chaque phase, on y précise les endpoints et composants prévus, et l'agent s'y tient.",
+        "",
+        "1. **Une feature = une boucle plan → code → test → commit** : découpage en todos, implémentation par couche (entity → repository → service → controller → test → page front), un commit par couche. Après chaque couche, le back passe `./mvnw test` et le front `ng build` ; on corrige avant d'avancer.",
+        "2. **Parallélisation par sous-agents** sur des périmètres disjoints et des branches séparées (back / front / MCP+tests+doc), avec merge coordonné.",
+        "3. **Dogfooding du MCP** : dès que le serveur MCP tourne, on l'utilise pour valider le parcours agent (`search_packs` → `buy_pack` → `download_pack`) — test e2e réel et preuve du critère \"utilisable par un agent\".",
+        "4. **Tâches répétitives scriptées** (seed data, fixtures, vérifications) plutôt que faites à la main.",
+        "5. **Traçabilité** : sessions courtes et commitées (le hook `events/` enregistre tout).",
+        "6. **Ce que l'agent ne fait pas** : générer beaucoup de code d'un coup sans le faire compiler, ignorer les conventions de ce README, avancer sans tests.",
+        "",
+        "Le retour d'expérience sur cette méthodologie (ce qui va / ne va pas) est tenu à jour dans **`agent-feedback.md`** (séparé de `report.md`, qui reste la réflexion personnelle du groupe)."
+      ],
+      "old_string": "Total : ~51 commits."
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 98
+  }
+}

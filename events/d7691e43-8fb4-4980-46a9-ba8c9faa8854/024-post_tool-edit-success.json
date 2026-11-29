@@ -1,0 +1,45 @@
+{
+  "seq": 24,
+  "received_at": "2026-11-29T09:28:02.157826+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "TtA8Czoit",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "new_string": [
+        "- **Stockage des packs** : fichiers (Markdown/JSON) servis uniquement après achat",
+        "",
+        "## Lancer la base de données",
+        "",
+        "```bash",
+        "cd app",
+        "docker compose up -d        # PostgreSQL sur localhost:5432",
+        "```",
+        "",
+        "Configuration Spring Boot prévue (`application.properties`) :",
+        "",
+        "```properties",
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/promptpack",
+        "spring.datasource.username=promptpack",
+        "spring.datasource.password=promptpack",
+        "spring.jpa.hibernate.ddl-auto=update",
+        "```"
+      ],
+      "old_string": "- **Stockage des packs** : fichiers (Markdown/JSON) servis uniquement après achat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 61
+  }
+}

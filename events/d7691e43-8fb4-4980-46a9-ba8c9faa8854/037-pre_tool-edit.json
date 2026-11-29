@@ -1,0 +1,56 @@
+{
+  "seq": 37,
+  "received_at": "2026-11-29T09:34:42.399991+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "8chti0y8W",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "old_string": [
+        "**Semaine 2**",
+        "- Commandes, paiement fictif, espace client avec téléchargements",
+        "- Avis et notes",
+        "- Serveur MCP + outils agent",
+        "- Back-office admin complet, polish UI",
+        "- Rédaction de `report.md` (retour d'expérience)"
+      ],
+      "new_string": [
+        "**Semaine 2**",
+        "- Commandes, paiement fictif, espace client avec téléchargements",
+        "- Avis et notes",
+        "- Serveur MCP + outils agent",
+        "- Back-office admin complet, polish UI",
+        "- Rédaction de `report.md` (retour d'expérience)",
+        "",
+        "## Organisation des commits (~50 commits)",
+        "",
+        "**Règles**",
+        "- Convention **Conventional Commits** : `feat(back): ...`, `feat(front): ...`, `fix:`, `docs:`, `chore:`, `build:`, `test:`, `refactor:`",
+        "- Un commit = une unité logique petite, qui compile, réversible (pas de \"WIP\", pas de fichiers mélangés)",
+        "- Branches courtes par fonctionnalité (`feat/back-auth`, `feat/front-catalog`...), merge sur `main` ; `main` doit toujours build",
+        "- Ne jamais committer de secrets ni le volume Docker (`app_promptpack-data`)",
+        "",
+        "**Découpage prévu**",
+        "",
+        "| Phase | Contenu | ~commits |",
+        "|-------|---------|----------|",
+        "| 0. Setup | README, docker-compose, init Spring Boot + config datasource, init Angular, .gitignore | 6 |",
+        "| 1. Auth | User entity, register, login + JWT, filtre JWT + security config, tests, pages login/register front, guard + interceptor | 8 |",
+        "| 2. Catalogue | Pack entity, CRUD admin, liste publique (recherche/filtres/tri), seed data, page catalogue + cartes, barre de recherche, page détail, admin packs | 9 |",
+        "| 3. Panier & commandes | Order/OrderItem, création commande (prix figé), paiement fictif, historique + vérification propriétaire, téléchargement si achat, panier front, checkout, page commandes | 9 |",
+        "| 4. Avis | Review entity, endpoints (création si achat, liste), note moyenne, form + liste avis front | 5 |",
+        "| 5. MCP | dépendance Spring AI MCP, outils `search_packs`/`get_pack`, outils `buy_pack`/`download_pack`/`my_packs`, tests, doc d'usage | 6 |",
+        "| 6. Admin & polish | dashboard admin (commandes, modération avis), corrections, style | 5 |",
+        "| 7. Docs | doc API, `report.md`, nettoyage final | 3 |",
+        "",
+        "Total : ~51 commits."
+      ]
+    }
+  }
+}

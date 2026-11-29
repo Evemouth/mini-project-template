@@ -1,0 +1,42 @@
+{
+  "seq": 63,
+  "received_at": "2026-11-29T09:47:31.018336+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tRnKoPCoD",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && head -8 app/README.md && echo === && git diff HEAD --stat -- app/README.md && echo === && git log --oneline -2 -- app/README.md && git update-index --refresh >/dev/null 2>&1; git status --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && head -8 app/README.md && echo === && git diff HEAD --stat -- app/README.md && echo === && git log --oneline -2 -- app/README.md && git update-index --refresh >/dev/null 2>&1; git status --short",
+      "returncode": 1,
+      "stderr": [
+        "(eval):1: == not found",
+        ""
+      ],
+      "stdout": [
+        "# PromptPack — marketplace de skills & prompts pour agents IA",
+        "",
+        "Le projet consiste à développer une application web de e-commerce.",
+        "",
+        "On demandera à Vibe de construire l'application avec **Angular**, **Spring Boot** et **Java**.",
+        "",
+        "## Concept",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10381
+  }
+}

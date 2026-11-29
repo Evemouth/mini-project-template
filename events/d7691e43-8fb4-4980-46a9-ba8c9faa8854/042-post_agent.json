@@ -1,0 +1,41 @@
+{
+  "seq": 42,
+  "received_at": "2026-11-29T09:40:46.294474+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "accept-edits",
+    "turn_id": "turn-556b2f15cc4d07247c94b5304f00dcb7",
+    "response_text": [
+      "En exploitant le fait que je travaille par **boucles courtes vérifiées** plutôt qu'en générant tout d'un coup. Concrètement, pour PromptPack :",
+      "",
+      "**1. Le README comme contrat**",
+      "`app/README.md` sert de spec vivante : avant chaque phase, on y précise les endpoints/composants prévus, et je m'y tiens. Comme ça, pas de dérive entre ce qu'on avait décidé et ce que je code.",
+      "",
+      "**2. Une feature = une boucle plan → code → test → commit**",
+      "- Je découpe en todos, j'implémente par couche (entity → repo → service → controller → test → page front)",
+      "- Après chaque couche : `./mvnw test` côté back, `ng build` côté front — si ça casse, je corrige avant d'avancer",
+      "- Un commit par couche, convention `feat(back):` / `feat(front):` → les ~50 commits tombent naturellement",
+      "",
+      "**3. Paralléliser avec des sous-agents**",
+      "Sur des périmètres disjoints et des branches séparées : un agent sur le back (auth → packs → orders), un sur le front Angular, un sur le serveur MCP + tests + doc. Je coordonne, je merge, je résous les conflits d'interface.",
+      "",
+      "**4. Dogfooding du MCP**",
+      "Dès que le serveur MCP tourne, je m'en sers moi-même pour valider le parcours agent (`search_packs` → `buy_pack` → `download_pack`) — c'est à la fois un test e2e réel et la preuve du critère \"utilisable par un agent\".",
+      "",
+      "**5. Mes outils scripts pour le reste**",
+      "Génération des seed data (packs de démo), fixtures de tests, petits scripts de vérification (compter les commits, vérifier la conf) via `run_typescript` — tout ce qui est répétitif, je le scriptifie au lieu de le faire à la main.",
+      "",
+      "**6. Traçabilité**",
+      "Le hook `events/` enregistre chaque session : je travaille en sessions courtes et commitées, et je remplis `report.md` au fil de l'eau (ce qui a marché, ce qui a bloqué) — comme ça le rapport final s'écrit tout seul.",
+      "",
+      "**Ce que je ne fais pas** : générer 20 fichiers d'un coup sans les faire compiler, ignorer les conventions du README, ou avancer sans tests.",
+      "",
+      "Tu veux qu'on démarre comme ça — je crée les branches `feat/back-setup` et `feat/front-setup` et je lance le scaffolding Spring Boot + Angular en parallèle ?"
+    ]
+  }
+}

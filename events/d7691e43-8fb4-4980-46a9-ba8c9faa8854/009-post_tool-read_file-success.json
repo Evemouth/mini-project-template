@@ -1,0 +1,37 @@
+{
+  "seq": 9,
+  "received_at": "2026-11-29T09:22:36.826705+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/d7691e43-8fb4-4980-46a9-ba8c9faa8854",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "iZbh7J8ny",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# Application de e-commerce",
+        "",
+        "Le projet consiste à développer une application web de e-commerce.",
+        "",
+        "On demandera à Vibe de construire l'application avec Angular, Springboot et Java."
+      ],
+      "file_size_bytes": 181,
+      "lines_read": 5,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "returned_bytes": 181,
+      "total_lines": 5,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 57
+  }
+}

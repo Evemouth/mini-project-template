@@ -1,0 +1,63 @@
+{
+  "seq": 91,
+  "received_at": "2026-11-30T12:27:49.907269+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "h8SPnSBGw",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.order;",
+        "",
+        "import com.promptpack.user.User;",
+        "import java.util.List;",
+        "import java.util.Optional;",
+        "import org.springframework.data.jpa.repository.JpaRepository;",
+        "import org.springframework.data.jpa.repository.Query;",
+        "import org.springframework.data.repository.query.Param;",
+        "",
+        "public interface OrderRepository extends JpaRepository<Order, Long> {",
+        "",
+        "    List<Order> findByUserOrderByCreatedAtDesc(User user);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT o FROM Order o",
+        "            JOIN FETCH o.user",
+        "            LEFT JOIN FETCH o.items i",
+        "            LEFT JOIN FETCH i.pack",
+        "            WHERE o.id = :id",
+        "            \"\"\")",
+        "    Optional<Order> findWithItemsById(@Param(\"id\") Long id);",
+        "",
+        "    @Query(\"\"\"",
+        "            SELECT COUNT(o) > 0 FROM Order o",
+        "            JOIN o.items i",
+        "            WHERE o.user = :user AND o.status = com.promptpack.order.OrderStatus.PAID",
+        "              AND i.pack.slug = :slug",
+        "            \"\"\")",
+        "    boolean hasPaidPack(@Param(\"user\") User user, @Param(\"slug\") String slug);",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 987,
+      "lines_read": 30,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/OrderRepository.java",
+      "returned_bytes": 987,
+      "total_lines": 30,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 191
+  }
+}

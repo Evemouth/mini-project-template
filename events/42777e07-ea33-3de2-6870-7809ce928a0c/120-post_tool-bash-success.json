@@ -1,0 +1,29 @@
+{
+  "seq": 120,
+  "received_at": "2026-11-30T12:29:59.684534+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fFRPZnPwe",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw compile -q 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw compile -q 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10054
+  }
+}

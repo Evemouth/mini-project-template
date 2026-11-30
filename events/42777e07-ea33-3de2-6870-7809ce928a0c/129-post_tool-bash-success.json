@@ -1,0 +1,55 @@
+{
+  "seq": 129,
+  "received_at": "2026-11-30T12:31:22.714726+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FH9Bw3ttl",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && timeout 25 ./mvnw spring-boot:run 2>&1 | grep -E \"(MCP|mcp|Started|Tomcat|ERROR|Exception|BUILD)\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && timeout 25 ./mvnw spring-boot:run 2>&1 | grep -E \"(MCP|mcp|Started|Tomcat|ERROR|Exception|BUILD)\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-30T13:31:15.997+01:00  WARN 156318 --- [PromptPack] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.",
+        "2026-11-30T13:31:16.000+01:00  WARN 156318 --- [PromptPack] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'serverAnnotatedBeanRegistry' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration$ServerMcpAnnotatedBeans] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.",
+        "2026-11-30T13:31:16.011+01:00  WARN 156318 --- [PromptPack] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.ai.mcp.server.annotation-scanner-org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.",
+        "2026-11-30T13:31:16.358+01:00  INFO 156318 --- [PromptPack] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)",
+        "2026-11-30T13:31:16.405+01:00  INFO 156318 --- [PromptPack] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]",
+        "2026-11-30T13:31:16.406+01:00  INFO 156318 --- [PromptPack] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]",
+        "2026-11-30T13:31:22.411+01:00  WARN 156318 --- [PromptPack] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'",
+        "2026-11-30T13:31:22.463+01:00 ERROR 156318 --- [PromptPack] [           main] o.s.boot.SpringApplication               : Application run failed",
+        "org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'",
+        "Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat server",
+        "\tat org.springframework.boot.tomcat.TomcatWebServer.start(TomcatWebServer.java:239) ~[spring-boot-tomcat-4.2.0.jar:4.2.0]",
+        "Caused by: java.lang.IllegalArgumentException: Connector [Connector[\"http-nio-8080\"]] failed to start",
+        "\tat org.springframework.boot.tomcat.TomcatWebServer.addPreviouslyRemovedConnectors(TomcatWebServer.java:298) ~[spring-boot-tomcat-4.2.0.jar:4.2.0]",
+        "\tat org.springframework.boot.tomcat.TomcatWebServer.start(TomcatWebServer.java:224) ~[spring-boot-tomcat-4.2.0.jar:4.2.0]",
+        "Caused by: org.apache.catalina.LifecycleException: Protocol handler start failed",
+        "Caused by: java.net.BindException: Adresse déjà utilisée",
+        "[ERROR] BUILD FAILURE",
+        "[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:run (default-cli) on project back: Process terminated with exit code: 1 -> [Help 1]",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 18032
+  }
+}

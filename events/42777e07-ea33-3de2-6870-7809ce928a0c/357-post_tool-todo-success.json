@@ -1,0 +1,137 @@
+{
+  "seq": 357,
+  "received_at": "2026-11-30T12:51:06.792654+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "G4jDspO8m",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Phase 6: Analyser l'existant admin et planifier",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: AdminOrderController + DTO (GET /api/admin/orders)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: AdminReviewController + DTO (GET/DELETE /api/admin/reviews)",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: 7 tests admin - tous verts",
+          "id": "3b",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Front: AdminService + AdminOrderList + AdminReviewList",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Front: routes + nav admin (3 liens)",
+          "id": "5",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Front: polish CSS (tables admin, styles globaux)",
+          "id": "7",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Vérification build back + front + tests",
+          "id": "8",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Doc + agent-feedback Phase 6 + 7 commits découpés",
+          "id": "9",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 9 todos",
+      "todos": [
+        {
+          "content": "Phase 6: Analyser l'existant admin et planifier",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: AdminOrderController + DTO (GET /api/admin/orders)",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: AdminReviewController + DTO (GET/DELETE /api/admin/reviews)",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back: 7 tests admin - tous verts",
+          "id": "3b",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Front: AdminService + AdminOrderList + AdminReviewList",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Front: routes + nav admin (3 liens)",
+          "id": "5",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Front: polish CSS (tables admin, styles globaux)",
+          "id": "7",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Vérification build back + front + tests",
+          "id": "8",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Doc + agent-feedback Phase 6 + 7 commits découpés",
+          "id": "9",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ],
+      "total_count": 9,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 46
+  }
+}

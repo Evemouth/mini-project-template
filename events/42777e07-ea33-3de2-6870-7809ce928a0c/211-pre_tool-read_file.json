@@ -1,0 +1,19 @@
+{
+  "seq": 211,
+  "received_at": "2026-11-30T12:39:15.706637+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "jL4c9TLif",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/README.md",
+      "offset": 55,
+      "limit": 30
+    }
+  }
+}

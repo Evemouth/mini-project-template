@@ -1,0 +1,225 @@
+{
+  "seq": 78,
+  "received_at": "2026-11-30T12:27:27.749945+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:46:h7myVPO0C:0:tool:0",
+    "tool_input": {
+      "query": "\"@McpTool\" \"@McpArg\" java code example spring ai 2.0 String method return 2026 github"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "BgeRV2FM": {
+        "can_open": true,
+        "date": null,
+        "description": "# Task 1: Fix login bug - assignee: ana - due: 2026-10-23 - status: open · The difference from a tool is who is in charge. The model decides to call a tool. The application or the user chooses which resource to put in front of the model. The third primitive is a prompt. TaskPrompts has one method with @McpPrompt, and its single argument, @McpArg, is whose standup it is.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/UUpF8I85K--vkQzrhameM7iRPRU5VCTXyWbS4sk6G2g/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNTg5MTcxNDBh/N2U4ODc4MDg0NWQ4/MzU0YWJkNDY3ZWRm/MjUxY2U1YjY5MzJm/YWRlOTI4YjAyZDI1/ZjU0MmJjNi9kZXYu/dG8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgkdwyxjdr32g7z476w2n.png"
+        },
+        "rank": 4,
+        "snippets": [
+          "Claude Code can add a task to a team board and show Ana's open tasks as a table. It doesn't have a... Tagged with ai, java, spring, tutorial.",
+          "[UPLOAD IMAGE HERE: mcp-tool-descriptions.png] (alt text: TaskTools.java with the @McpToolParam descriptions highlighted) Calling create_task with a title, ana and the due date 2026-10-23 returns the new task as text, with id 1. Listing Ana's tasks returns it too. The interesting case is an error. Completing task 99, which doesn't exist, throws an exception in our service. Spring AI turns it into a normal tool result marked isError: true, with the text No task with id 99 (Spring AI 2.0.1 repeats the message in the text).",
+          "Creating and completing tasks need tasks.write. Listing tasks, and reading the task resource, need tasks.read. The @PreAuthorize annotations work on @McpTool methods, because the MCP security starter supports them."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server in Java with Spring AI (+ OAuth) - DEV Community",
+        "url": "https://dev.to/jean_claude_van_debug/build-an-mcp-server-in-java-with-spring-ai-oauth-4nb6"
+      },
+      "Fezodzb6": {
+        "can_open": true,
+        "date": null,
+        "description": "If your method returns Mono&lt;&gt; or Flux&lt;&gt;, it will be silently ignored. Match your server type to your method signatures. ... <strong>When your @McpTool method throws a runtime exception, Spring AI returns the exception message verbatim to the MCP client</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/N5jTnLn_eJQQFwmJ92I9r_FyI1-BobZ20ZgtKhTSZ3U/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOGVjNTJjOGVk/YTI2Mjk4NjA1Yzk5/NzM1YmRkZWRhN2U5/ZDk0NTVhODg0NGVi/NDQ0NGE0YmJjMDEw/MjI0NDk1Ny9qYXZh/dGVjaG9ubGluZS5j/b20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://javatechonline.com/wp-content/uploads/2026/07/MCP-Server-with-Spring-Boot-1.jpg"
+        },
+        "rank": 8,
+        "snippets": [
+          "Spring AI 2.0.0 went GA on June 12, 2026, a major release that introduces the @McpTool/@McpResource annotation API, deprecates SSE transport in favour of Streamable-HTTP, and requires Spring Boot 4.1 + Spring Framework 7.",
+          "The Model Context Protocol (MCP) is the protocol that lets AI models like Claude, GPT-4, or GitHub Copilot reach into those services and use them as callable tools. This tutorial shows you exactly how to build an MCP server using Spring Boot 4.1 and the brand-new Spring AI 2.0 GA (released June 2026).",
+          "In Spring AI 2.0, protocol: SSE still works but is deprecated. Set protocol: STREAMABLE instead. Streamable-HTTP replaces SSE as the current MCP specification standard. SSE will be removed in a future Spring AI release. ... When type: SYNC, Spring AI only registers methods that return non-reactive types. If your method returns Mono<> or Flux<>, it will be silently ignored. Match your server type to your method signatures. ... When your @McpTool method throws a runtime exception, Spring AI returns the exception message verbatim to the MCP client.",
+          "Spring AI 2.0 requires Spring Boot 4.1 (Spring Framework 7). If your project is still on Spring Boot 3.x, use Spring AI 1.1.x instead. The @McpTool annotation exists in 1.1+ as well, but with slightly different package paths and without all the 2.0 transport options."
+        ],
+        "source": "brave",
+        "title": "Build Your First MCP Server With Spring Boot 4.1 And Spring AI 2.0 - JavaTechOnline",
+        "url": "https://javatechonline.com/mcp-server-with-spring-boot-4-and-spring-ai-2/"
+      },
+      "GOZkCeyB": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>At startup, Spring AI scans for @McpTool methods, generates the JSON schema from the method signature, and registers the tool</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/tXRNCPBcUagkVGd_dptB53TMD9D9wTcAyNtco2UJXgE/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQ0MjhjZGQ2/ZDFmZGU5NDllMzE3/ZjYwNTFmNzE4YjJj/MzU5YTcwMDc4OGVh/ZTFmYTY5ZmM0Yjg0/NWI0NzI0NS9jaHVy/Y29uZi5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://churconf.com/images/blog/spring-boot-hero.png"
+        },
+        "rank": 9,
+        "snippets": [
+          "Keep each pair together. Mixing @McpTool with @ToolParam is a common mistake.",
+          "Why not just put @McpTool on the controller method?",
+          "@McpTool (with @McpToolParam) – a tool exposed by an MCP server, for any MCP client to discover and call."
+        ],
+        "source": "brave",
+        "title": "From REST API to MCP Server: A Spring Boot Guide — ChurConf Blog",
+        "url": "https://churconf.com/blog/from-rest-api-to-mcp-server-spring-boot"
+      },
+      "LSRJmBG8": {
+        "can_open": true,
+        "date": null,
+        "description": "Tools are defined via @Tool, @McpTool1, java.util.Function, or ToolCallback — the advisor extracts their name, description, and input schema and injects the resulting Tool Definitions into the initial context alongside the user&#x27;s question and system prompt.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/l1t0YkKiNyi1xwfJL_T18h4qrw1dGdxShq9a46U02S4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTA0NTAyM2I5/YTg4ZDQwMGYzOWJl/OGVhMDI3YWFiZmRm/ZDhkNjJhODJlOGQ5/MDdmOTkzZTA1NTVm/OWE4Nzg3Mi9zcHJp/bmcuaW8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://spring.io/img/og-spring.png"
+        },
+        "rank": 3,
+        "snippets": [
+          "Engineering | Christian Tzolov | June 15, 2026 | 13 min read | ...",
+          "DefaultMcpToolNamePrefixGenerator prefixes duplicates across MCP servers, but it doesn't know about local @Tool methods. If a local tool and a remote MCP tool share a name, you need to rename one of them yourself, or use an McpToolFilter to drop the remote one.",
+          "Restrict what's exposed. MCP tools come from external sources whose surface you don't fully control. An McpToolFilter bean lets you select which tools enter the namespace based on server identity, tool name, or description — useful for limiting the blast radius of a chatty or untrusted MCP server."
+        ],
+        "source": "brave",
+        "title": "Tool Calling in Spring AI 2.0: A Composable, Agentic Architecture",
+        "url": "https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/"
+      },
+      "PTUap5NS": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>The method explicitly returns a GetPromptResult containing a USER message</strong>. This makes the intended role clear: the generated text is a request for the model to answer, rather than an answer already produced by the assistant.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/TbgwDgLGGXG3ZtNpwMbbKZkjZtJuh8wjyh6uXWXLJ3g/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYjBmZjAzZjI2/NDRhODU5NTAwOWU1/NGZlZjIzZTVmYmMw/YjJmNDc5OTIyNjJm/YTc0MmUwMzU4YWJj/Mjc2YWE0ZC9ob3d0/b2RvaW5qYXZhLmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://howtodoinjava.com/wp-content/uploads/2026/10/spring-ai-mcp-architecture.png"
+        },
+        "rank": 7,
+        "snippets": [
+          "It is from the city Chennai and the total amount is 12999.0 INR. The delivery date is not specified yet. Rahul Verma has the following orders: 1. **Order ID: ORD-1032** - Status: DELIVERED - Total: ₹349.00 - Placed On: 2026-10-02 - Delivered On: 2026-10-04 2.",
+          "The new imports are McpPrompt, McpArg, GetPromptResult, PromptMessage, Role and TextContent. The method explicitly returns a GetPromptResult containing a USER message. This makes the intended role clear: the generated text is a request for the model to answer, rather than an answer already produced by the assistant. We called prompts/get with the order ORD-1042 and the complaint “Where is my order?”. Here is the server’s JSON-RPC response: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"description\":\"Reply to a customer about one order\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"You are an OrderDesk support agent.",
+          "Spring AI derives the tool’s input schema from its method parameters and @McpToolParam annotations. The model uses the tool name, description, and schema to decide when to call it and which arguments to provide.",
+          "In this example, the callback provider exposes the discovered tools to ChatClient, so adding servers can increase the number of tool definitions sent to the model. Register only the tools the assistant needs. The client starter documentation describes McpToolFilter for filtering individual tools."
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP: Server and Client Example",
+        "url": "https://howtodoinjava.com/spring-ai/spring-ai-mcp/"
+      },
+      "UFx4JTH3": {
+        "can_open": true,
+        "date": null,
+        "description": "@McpTool(name = &quot;my-tool&quot;, description = &quot;A tool with metadata&quot;, metaProvider = MyMetaProvider.class) <strong>public String myTool(@McpToolParam(description = &quot;Input&quot;, required = true) String input) { return &quot;Processed: &quot; + input; }</strong> ... @McpPrompt(name ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://opengraph.githubassets.com/c3f344f8af99d6da60cef87b4b1038c31df18d5741c46b7a977f94d103cf3c89/spring-ai-community/mcp-annotations"
+        },
+        "rank": 1,
+        "snippets": [
+          "@McpArg - Annotates method parameters as MCP arguments · @McpResource - Annotates methods that provide access to resources · @McpTool - Annotates methods that implement MCP tools with automatic JSON schema generation",
+          "AsyncStatelessMcpToolProvider - Processes @McpTool annotations for asynchronous stateless operations · public class PromptProvider { @McpPrompt(name = \"personalized-message\", description = \"Generates a personalized message based on user information\") public GetPromptResult personalizedMessage(McpSyncRequestContext context, @McpArg(name = \"name\", description = \"The user's name\", required = true) String name, @McpArg(name = \"age\", description = \"The user's age\", required = false) Integer age, @McpArg(name = \"interests\", description = \"The user's interests\", required = false) String interests) {",
+          "@McpTool(name = \"my-tool\", description = \"A tool with metadata\", metaProvider = MyMetaProvider.class) public String myTool(@McpToolParam(description = \"Input\", required = true) String input) { return \"Processed: \" + input; } ... @McpPrompt(name = \"my-prompt\", description = \"A prompt with metadata\", metaProvider = MyMetaProvider.class) public GetPromptResult myPrompt( @McpArg(name = \"topic\", required = true) String topic) { return new GetPromptResult(\"My Prompt\", List.of(new PromptMessage(Role.ASSISTANT, new TextContent(\"About: \" + topic)))); }",
+          "@McpToolListChanged - Annotates methods that handle tool list change notifications from MCP servers"
+        ],
+        "source": "brave",
+        "title": "GitHub - spring-ai-community/mcp-annotations: Incubating annotation support for MCP. Built on top of the MCP Java SDK: https://github.com/modelcontextprotocol/java-sdk · GitHub",
+        "url": "https://github.com/spring-ai-community/mcp-annotations"
+      },
+      "diyENnxU": {
+        "can_open": true,
+        "date": null,
+        "description": "The @McpTool annotation is the workhorse of MCP development. <strong>It marks a Java method as an executable “tool” that the AI model can call</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/OI0KuMa4tikKjgqJnwNw9LDzDUOjBnzBlMsQNg1Jsig/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMmRjN2RlZTBm/YjI1Yjg0NjFhMzkz/ZDU0MTk2NTdjNWIz/NzA4MmIxNDI4YjAx/ZDA1YTJjOTk5MDRm/NjJkNjFkYS93d3cu/YmFlbGR1bmcuY29t/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.baeldung.com/wp-content/uploads/2024/07/Java-Featured-11.jpg"
+        },
+        "rank": 5,
+        "snippets": [
+          "Here, the @McpArg annotation works similarly to @McpToolParam, defining the variables the client must provide to populate the template.",
+          "By leveraging familiar concepts like @Service and @McpTool, developers can expose existing business logic to AI models with minimal friction. We explored how @McpTool converts methods into AI-callable actions, how @McpResource creates virtual file systems for AI context, and how @McpPrompt standardizes interactions.",
+          "In this tutorial, we’ll explore the core MCP annotations in Spring AI: @McpTool, @McpResource, and @McpPrompt."
+        ],
+        "source": "brave",
+        "title": "Overview of MCP Annotations in Spring AI | Baeldung",
+        "url": "https://www.baeldung.com/spring-ai-mcp-annotations"
+      },
+      "gDzxu8Mb": {
+        "can_open": true,
+        "date": null,
+        "description": "The keyword is defined by the 2026-07-28 revision, but the schema generator is shared, so legacy and stateless servers publish it too. Clients of earlier revisions ignore unknown keywords, and the type restriction applies at startup on every server kind. @Component public class PromptProvider { @McpPrompt( name = &quot;greeting&quot;, description = &quot;Generate a greeting message&quot;) public GetPromptResult greeting( @McpArg(name = &quot;name&quot;, description = &quot;User&#x27;s name&quot;, required = true) String name) { String message = &quot;Hello, &quot; + name + &quot;!",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [
+          "@McpArg accepts name, description, required and, since 2.1.0, title, a display name for the argument. @McpToolParam accepts description, required and, since 2.1.0, header: when true, the parameter’s schema carries x-mcp-header: <name> so Streamable HTTP clients also send it as the Mcp-Param-<name> header, which the modern transports hand to the SDK: a call that omits the header or whose header disagrees with the argument is rejected with -32020, so the header is mandatory for that tool (parameters whose schema type is string, integer or boolean, which includes enums; other types are rejected at startup).",
+          "The @McpTool annotation marks a method as an MCP tool implementation with automatic JSON schema generation.",
+          "The @McpTool annotation supports the following attributes:"
+        ],
+        "source": "brave",
+        "title": "MCP Server Annotations :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html"
+      },
+      "r6IDwmCt": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI 2.0-M6, shipped May 8, 2026, is the milestone where building an MCP tool-calling agent in Java stops feeling like plumbing. The annotation-based API — @McpTool, @McpToolParam, McpSyncRequestContext — is now in Spring AI core, not in a community incubator.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/cxwvDcWeqlOKIztxlu8UNEjGm38AVKJVtd49yAcZBXQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZTUyZWVkMDJk/OTJhODI3NTkwYmM5/ZjI1ZDMyNmNhY2Yy/YWJjMjRlMGNlZDBk/ZjBmZDg1N2FhMDI0/NmE4OTY4MS93d3cu/amF2YWNvZGVnZWVr/cy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.javacodegeeks.com/wp-content/uploads/2012/10/spring-logo.jpg"
+        },
+        "rank": 0,
+        "snippets": [
+          "M6, released May 8, 2026, completed it: the annotations are stable, the transport auto-configuration is unified, and the older ToolCallback imperative API is still present but no longer the recommended path. According to the InfoQ Java roundup, M6 is the sixth milestone and the last significant API-shaping release before the GA candidate.",
+          "Spring AI reads the method signature, generates a JSON schema from the parameter types and @McpToolParam descriptions, and registers everything at application startup. The LLM uses the description fields — not the parameter names — to decide when and how to call each tool, so treat them as documentation for the model, not for humans. OrderTools.java — three annotated tools, auto-registered at startup",
+          "First, @McpToolParam on an optional parameter sets required = false — Spring AI omits a required constraint from the generated JSON schema for that parameter, which means the model can call the tool without supplying it. Second, Java records work directly as return types: Spring AI serialises them to JSON via Jackson 3 (Spring AI 2.0 migrated from com.fasterxml.jackson to tools.jackson in M3)."
+        ],
+        "source": "brave",
+        "title": "Spring AI 2.0 + MCP: Building a Tool-Calling Agent in 50 Lines - Java Code Geeks",
+        "url": "https://www.javacodegeeks.com/2026/06/spring-ai-2-0-mcp-building-a-tool-calling-agent-in-50-lines.html"
+      },
+      "wVQKKNFx": {
+        "can_open": true,
+        "date": null,
+        "description": "The parameter annotation is not the same one twice. A tool method’s arguments take @McpToolParam; a prompt method’s arguments take @McpArg — two different annotation types for the same job, one per callback kind.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/y9hHTgqbY8KvmVoKoCNQMhA3qRaYOMfgmxC3xITGg70/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvN2QxOTU2NWQ4/NWQ2ZTkwZGNmYWZk/NmVjZWIwMjcxM2Q2/YjgzODIyNTc2YWQ5/NjI5ODkxYTZmZjgx/NjA5ZWMzNS9hbmt1/cm0uY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "Versions. Spring Boot 4.1.1 and Spring AI 2.0.1 (GA 12 June 2026, this maintenance release 21 August 2026), on Java 25 (LTS) — the same baseline as the ChatClient article this one follows. The MCP annotations live in spring-ai-mcp-annotations, package org.springframework.ai.mcp.annotation.",
+          "Now something wants to call it that isn’t a browser: Claude Desktop, an IDE agent, MCP Inspector, some other MCP-speaking client. Writing a bespoke JSON API and a client for it is one option. The other is MCP, the Model Context Protocol, and Spring AI 2.0 turns three annotations — @McpTool, @McpResource, @McpPrompt — into a running MCP server around beans you likely already have.",
+          "A prompt is a canned, parameterized instruction the client can fetch and hand to its own model; your server never calls a model itself, it just supplies the text. Spring AI 2.0 maps all three onto ordinary Spring beans with @McpTool, @McpResource, and @McpPrompt, and none of the three methods in this article’s one @Service class import anything MCP-specific beyond the annotation itself."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server with Spring AI 2.0 | @McpTool, Streamable HTTP",
+        "url": "https://ankurm.com/spring-ai-2-0-mcp-server-streamable-http/"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 6465
+  }
+}

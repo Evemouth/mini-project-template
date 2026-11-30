@@ -1,0 +1,227 @@
+{
+  "seq": 80,
+  "received_at": "2026-11-30T12:27:31.799727+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:46:6ydAMwCd9:0:tool:0",
+    "tool_input": {
+      "query": "spring ai 2.0 mcp server streamable http security jwt authentication authorization bearer token filter 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "2Pq8yqrZ": {
+        "can_open": true,
+        "date": null,
+        "description": "spring.ai.mcp.server.name=my-cool-mcp-server # Supported protocols: STREAMABLE, STATELESS spring.ai.mcp.server.protocol=STREAMABLE · Then, configure security using Spring Security’s standard APIs with the provided MCP configurer: @Configuration @EnableWebSecurity class McpServerConfiguration { @Value(&quot;${spring.security.oauth2.resourceserver.jwt.issuer-uri}&quot;) private String issuerUrl; @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception { return http // Enforce authentication with token on EVERY request .authorizeHttpRequests(auth -&gt; auth.anyRequest().authenticated()) // Configure OAuth2 on the MCP server .with( McpServerOAuth2Configurer.mcpServerOAuth2(), (mcpAuthorization) -&gt; { // REQUIRED: the issuerURI mcpAuthorization.authorizationServer(issuerUrl); // OPTIONAL: enforce the `aud` claim in the JWT token.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "implementation 'org.springaicommunity:mcp-client-security' Three OAuth 2.0 flows are available for obtaining tokens:",
+          "The MCP Client Security module provides OAuth 2.0 support for Spring AI’s MCP clients, supporting both HttpClient-based clients (from spring-ai-starter-mcp-client) and WebClient-based clients (from spring-ai-starter-mcp-client-webflux).",
+          "The MCP Server Security module provides OAuth 2.0 resource server capabilities for Spring AI’s MCP servers."
+        ],
+        "source": "brave",
+        "title": "MCP Security :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-security.html"
+      },
+      "9nQzvLcz": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>Spring AI 2.0.0 went GA in June 2026</strong> and 2.0.2 is the current stable release as I write this (October 2026). Spring AI 2.0 targets Spring Boot 4.0 and 4.1, ships the MCP Java SDK 2.0, and moved the MCP annotations and the WebMVC/WebFlux transports ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/Snnh6zBlC6ZI5dOWPbzJG_Ia7Q7u-vkpjSLlAKNP2Rk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOWVlYjQwMzI5/NTVhOTk4MWM5MDA4/YTkwYTYxYTc3Y2Rh/ZTljYTMxZjQwNzAz/ZWFjNzM2ODJmYWQx/YTFlZWMxZC93d3cu/dGVjaHRyaWJlci5j/b20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://s3.techtriber.com/techtriber-images/images/21e357f8-bd72-46e7-80b3-37102891f06a-build-mcp-server-java-spring-ai.webp"
+        },
+        "rank": 4,
+        "snippets": [
+          "Spring AI 2.0.0 went GA in June 2026 and 2.0.2 is the current stable release as I write this (October 2026). Spring AI 2.0 targets Spring Boot 4.0 and 4.1, ships the MCP Java SDK 2.0, and moved the MCP annotations and the WebMVC/WebFlux transports into Spring AI itself.",
+          "The MCP specification has since published a newer revision, 2026-07-28, which removes the initialize handshake and the Mcp-Session-Id header and makes the protocol stateless. When I sent an initialize asking for 2026-07-28, the Spring AI 2.0.2 server answered with 2025-11-25, which is how version negotiation is supposed to work.",
+          "What Is MCP (Model Context Protocol)? A Practical Guide for Developers ... Use the latest Spring AI 2.0.x (2.0.2 in October 2026) with Spring Boot 4.0 or 4.1.",
+          "A step-by-step course in 53 short lessons: CLAUDE.md, context, plan mode and permissions, skills, subagents, hooks, MCP, git and Actions, a sample project and a cheat sheet. Checked Oct 2026."
+        ],
+        "source": "brave",
+        "title": "MCP Server in Java with Spring AI: Step-by-Step Guide",
+        "url": "https://www.techtriber.com/blog/build-mcp-server-java-spring-ai"
+      },
+      "QqCztl3P": {
+        "can_open": true,
+        "date": null,
+        "description": "spring.ai.mcp.server.name=my-cool-mcp-server # Supported protocols: STREAMABLE, STATELESS spring.ai.mcp.server.protocol=STREAMABLE · Then, configure security using Spring Security’s standard APIs with the provided MCP configurer: @Configuration @EnableWebSecurity class McpServerConfiguration { @Value(&quot;${spring.security.oauth2.resourceserver.jwt.issuer-uri}&quot;) private String issuerUrl; @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception { return http // Enforce authentication with token on EVERY request .authorizeHttpRequests(auth -&gt; auth.anyRequest().authenticated()) // Configure OAuth2 on the MCP server .with( McpServerOAuth2Configurer.mcpServerOAuth2(), (mcpAuthorization) -&gt; { // REQUIRED: the issuerURI mcpAuthorization.authorizationServer(issuerUrl); // OPTIONAL: enforce the `aud` claim in the JWT token.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "implementation 'org.springaicommunity:mcp-client-security' Three OAuth 2.0 flows are available for obtaining tokens:",
+          "The MCP Client Security module provides OAuth 2.0 support for Spring AI’s MCP clients, supporting both HttpClient-based clients (from spring-ai-starter-mcp-client) and WebClient-based clients (from spring-ai-starter-mcp-client-webflux).",
+          "The MCP Server Security module provides OAuth 2.0 resource server capabilities for Spring AI’s MCP servers."
+        ],
+        "source": "brave",
+        "title": "MCP Security :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/2.0-SNAPSHOT/api/mcp/mcp-security.html"
+      },
+      "XHmfw38H": {
+        "can_open": true,
+        "date": null,
+        "description": "Auth. Spring AI does not ship MCP-specific auth. You wire it through normal Spring Security. For Streamable HTTP, <strong>add a security filter chain matching /mcp and validate bearer tokens or API keys there</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/ncEAeauWN30QhdTiiXs-HafCdXHZ3o2FJe1K-X2_keM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTNmMmEzNGVi/NTg4NDdiYTlkYjdl/ZWVjNjY5ZjU2NDYz/ZjM5MjdmOTljYTdk/ODBmZWI5NjIwYzU5/YWU2YzAxYS93d3cu/cmFiaW5hcmF5YW5w/YXRyYS5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.rabinarayanpatra.com/images/blogs/spring-ai-2-mcp-annotations-tutorial.webp"
+        },
+        "rank": 3,
+        "snippets": [
+          "Spring AI 2.0 MCP annotations tutorial: build a production MCP server with @McpTool, async progress reporting, Streamable HTTP transport, and Claude Code wiring. ... Spring AI 2.0.0-M6 dropped on May 8, 2026. Buried in the release notes was the thing I had been waiting for since I first wired an MCP server in Java six months ago: native annotations.",
+          "Use stdio for local single-process tools wired into Claude Code on your machine. SSE is being phased out in favor of Streamable HTTP and is kept mostly for backward compatibility. ... Spring AI 2.0.0-M6 shipped on May 8, 2026, as the latest milestone.",
+          "SSE was the original HTTP transport for MCP. It's being phased out. Spring AI still ships it for backward compatibility, but new servers should not start there. Streamable HTTP is the current MCP HTTP transport. Stateful, supports bidirectional notifications, works behind reverse proxies, fits production environments."
+        ],
+        "source": "brave",
+        "title": "Spring AI 2.0 MCP Server Tutorial: @McpTool to Prod",
+        "url": "https://www.rabinarayanpatra.com/blogs/spring-ai-2-mcp-annotations-tutorial"
+      },
+      "b5zRTMtL": {
+        "can_open": true,
+        "date": null,
+        "description": "Use Streamable HTTP or stateless transport. (the link for stateless does not work out of the box, reload the page if required) WebFlux-based servers are only supported for origin validation. OAuth2 and API-key authentication require WebMVC. Opaque tokens are not supported. Use JWT.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://opengraph.githubassets.com/abd7b16fe28dcd79fb35102de1c0e31fd8d4aeb5f83aaf874d23161364894a51/spring-ai-community/mcp-security"
+        },
+        "rank": 2,
+        "snippets": [
+          "Then, secure your tool calls using the @PreAuthorize annotation, using method security. Inside the annotation, you can apply a security-based SpEL expression. At the most basic level, you can use isAuthenticated(), ensuring that the MCP client sent a request with a valid bearer token:",
+          "<dependencies> <dependency> <groupId>org.springaicommunity</groupId> <artifactId>mcp-server-security-spring-boot</artifactId> <version>0.1.14</version> </dependency> </dependencies> ... spring.ai.mcp.server.name=my-cool-mcp-server spring.ai.mcp.server.protocol=STREAMABLE # The issuer URI of the authorization server spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:9000",
+          "@Configuration @EnableWebSecurity class McpServerConfiguration { @Value(\"${spring.security.oauth2.resourceserver.jwt.issuer-uri}\") private String issuerUrl; @Bean SecurityFilterChain securityFilterChain(HttpSecurity http) { return http // Enforce authentication with token on EVERY request .authorizeHttpRequests(auth -> auth.anyRequest().authenticated()) // Configure OAuth2 on the MCP server .with( McpServerOAuth2Configurer.mcpServerOAuth2(), (mcpAuthorization) -> { // REQUIRED: the issuerURI mcpAuthorization.authorizationServer(issuerUrl); // OPTIONAL: enforce the `aud` claim in the JWT token."
+        ],
+        "source": "brave",
+        "title": "GitHub - spring-ai-community/mcp-security: Spring Security Configuration for MCP · GitHub",
+        "url": "https://github.com/spring-ai-community/mcp-security"
+      },
+      "gWB6Xnvp": {
+        "can_open": true,
+        "date": null,
+        "description": "The task server will only trust tokens signed by that authorization server. spring: security: oauth2: resourceserver: jwt: issuer-uri: http://localhost:9000 · Now the anonymous client tries again, and gets a 401: HTTP/1.1 401 WWW-Authenticate: Bearer resource_metadata=http://localhost:8080/.well-known/oauth-protected-resource/mcp",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/UUpF8I85K--vkQzrhameM7iRPRU5VCTXyWbS4sk6G2g/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNTg5MTcxNDBh/N2U4ODc4MDg0NWQ4/MzU0YWJkNDY3ZWRm/MjUxY2U1YjY5MzJm/YWRlOTI4YjAyZDI1/ZjU0MmJjNi9kZXYu/dG8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgkdwyxjdr32g7z476w2n.png"
+        },
+        "rank": 5,
+        "snippets": [
+          "Claude Code can add a task to a team board and show Ana's open tasks as a table. It doesn't have a... Tagged with ai, java, spring, tutorial.",
+          "Calling create_task with a title, ana and the due date 2026-10-23 returns the new task as text, with id 1. Listing Ana's tasks returns it too. The interesting case is an error. Completing task 99, which doesn't exist, throws an exception in our service. Spring AI turns it into a normal tool result marked isError: true, with the text No task with id 99 (Spring AI 2.0.1 repeats the message in the text).",
+          "Every message is JSON-RPC 2.0. For a remote server, the transport is Streamable HTTP: one endpoint, /mcp. The client POSTs a message, and the server answers with a JSON body or, when it has more to say, a stream."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server in Java with Spring AI (+ OAuth) - DEV Community",
+        "url": "https://dev.to/jean_claude_van_debug/build-an-mcp-server-in-java-with-spring-ai-oauth-4nb6"
+      },
+      "nCHjZZV9": {
+        "can_open": true,
+        "date": null,
+        "description": "To secure a Spring Boot MCP server under the 2026-07-28 spec, <strong>treat it as an OAuth 2.1 resource server</strong>: keep the endpoint stateless, validate the JWT signature, issuer and audience, authorize each tool by scope, and demand step-up authentication ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/UUpF8I85K--vkQzrhameM7iRPRU5VCTXyWbS4sk6G2g/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNTg5MTcxNDBh/N2U4ODc4MDg0NWQ4/MzU0YWJkNDY3ZWRm/MjUxY2U1YjY5MzJm/YWRlOTI4YjAyZDI1/ZjU0MmJjNi9kZXYu/dG8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv0qzvldb9sdnjvq81sil.png"
+        },
+        "rank": 8,
+        "snippets": [
+          "To secure a Spring Boot MCP server under the 2026-07-28 spec, treat it as an OAuth 2.1 resource... Tagged with ai, java, springboot, webdev.",
+          "Your MCP server is the resource server. An access token is usually a JWT: a signed blob of claims saying who the user is, which scopes (named permissions such as payments:read) were granted, and which service the token was issued for. That last claim is the audience, and it is the one people forget. A token issued for the billing service must bounce off the payments service. Two problems drove the 2026-07-28 changes.",
+          "To secure a Spring Boot MCP server under the 2026-07-28 spec, treat it as an OAuth 2.1 resource server: keep the endpoint stateless, validate the JWT signature, issuer and audience, authorize each tool by scope, and demand step-up authentication for payment tools.",
+          "With MCP the exposure is wider, because the premise is that many different agents hold tokens. Spring Security verifies signature and expiry by default. Audience binding takes a few lines of your own, expressed as a proper OAuth2TokenValidator so failures come back as standard invalid_token errors: @Bean JwtDecoder jwtDecoder(McpSecurityProperties props) { NimbusJwtDecoder decoder = NimbusJwtDecoder .withIssuerLocation(props.issuer()) .build(); OAuth2TokenValidator<Jwt> issuer = JwtValidators.createDefaultWithIssuer(props.issuer()); OAuth2TokenValidator<Jwt> audience = token -> token.getAudience().contains(props.resourceUri()) ?"
+        ],
+        "source": "brave",
+        "title": "Spring Boot MCP Server Security: 2026-07-28 Spec Guide - DEV Community",
+        "url": "https://dev.to/krishna_y/spring-boot-mcp-server-security-2026-07-28-spec-guide-1a25"
+      },
+      "nzyCSQok": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI 2.0.1 (released August 2026) <strong>defaults to Streamable HTTP</strong>. If you&#x27;re starting fresh, you won&#x27;t even see SSE configuration options unless you explicitly opt in with a compatibility flag.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/M7dMVNZa1ws-5jWKNoGrSfdPmbD_xNLINFcjilxM9Yk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMDA0MDllN2Vi/MzA2ZTBkNGM5Y2Fj/ODBiNzM0MDQ3NmQ4/NzNjZjFlMzk5MTc3/Mjk4MTdkNjhmZWY5/NGE5YmRkMi9rcmlz/aG5ha2t5LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://krishnakky.com/og-image.png"
+        },
+        "rank": 9,
+        "snippets": [
+          "It took two days, including tests. This post covers everything we learned building production MCP servers with Spring Boot 4.1 and Spring AI 2.0, including the mid-2026 deprecation of SSE transport in favor of Streamable HTTP that caught half the early adopters off guard.",
+          "Spring AI 2.0.1 (released August 2026) defaults to Streamable HTTP. If you're starting fresh, you won't even see SSE configuration options unless you explicitly opt in with a compatibility flag. If you're migrating from an earlier Spring AI MCP setup, the change is a dependency swap and a property update — I'll cover that below.",
+          "If you built an MCP server with Spring AI before August 2026, you're on SSE transport. The migration is minimal but important — SSE support will be removed entirely in Spring AI 2.1, scheduled for Q1 2027. Step 1: Update your dependency from spring-ai-starter-mcp-server-webmvc-sse to spring-ai-starter-mcp-server-webmvc. The non-suffixed starter defaults to Streamable HTTP.",
+          "That approach is officially deprecated as of the MCP spec revision published in June 2026. The replacement is Streamable HTTP, and the reasons are practical, not theoretical."
+        ],
+        "source": "brave",
+        "title": "Building MCP Servers with Spring Boot 4.1 and Spring AI 2.0: Expose Your Java Backend to AI Agents | Krishna Kumar Yadav - Senior Software Engineer",
+        "url": "https://krishnakky.com/blog/mcp-server-spring-boot-spring-ai-expose-java-backend-ai-agents"
+      },
+      "pm951FUY": {
+        "can_open": true,
+        "date": null,
+        "description": "That detail interacts directly with the Spring tooling, as you’ll see. The 2026–07–28 revision continues in the same direction — it <strong>removes the protocol-level session entirely and tightens token and issuer validation</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/4R4hFITz_F_be0roUiWbTZKhsywr3fnLTMTkFL5HFow/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOTZhYmQ1N2Q4/NDg4ZDcyODIyMDZi/MzFmOWNhNjE3Y2E4/Y2YzMThjNjljNDIx/ZjllZmNhYTcwODhl/YTcwNDEzYy9tZWRp/dW0uY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://miro.medium.com/1*d9QTaaaxboQP_gKSLedW_w.png"
+        },
+        "rank": 1,
+        "snippets": [
+          "I don’t validate JWTs on the services inside my Spring Boot MSA — my gateway does it once. Here’s how that same pattern secures Spring AI…",
+          "Accept tokens only from the Authorization header — never from a query string. Transport moved too: new deployments should ship Streamable HTTP, not the older SSE-only transport. That detail interacts directly with the Spring tooling, as you’ll see. The 2026–07–28 revision continues in the same direction — it removes the protocol-level session entirely and tightens token and issuer validation.",
+          "For a single standalone MCP server on the public internet, this is correct — use it. But the module’s own stated limits decide everything: Streamable HTTP / stateless transport only, JWT-only (opaque tokens out), and — the line that settles it for me — WebFlux-based servers are not supported.",
+          "If your mental model of MCP auth is “stick a bearer token in a header,” it’s a year out of date. The June 2025 revision moved deliberately: it classifies a protected MCP server as an OAuth 2.1 resource server — and only a resource server. It validates access tokens; it does not issue them."
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP Gateway JWT Auth | CodeToDeploy",
+        "url": "https://medium.com/codetodeploy/secure-spring-ai-mcp-servers-gateway-jwt-auth-d7f0141be9d6"
+      },
+      "x2DGJNDD": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>Any call to an MCP Server must have a header Authorization: Bearer &lt;access_token&gt;, where the access token is obtained from an authorization server</strong> (think: Okta, Github, ...) on behalf of the user.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/l1t0YkKiNyi1xwfJL_T18h4qrw1dGdxShq9a46U02S4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTA0NTAyM2I5/YTg4ZDQwMGYzOWJl/OGVhMDI3YWFiZmRm/ZDhkNjJhODJlOGQ5/MDdmOTkzZTA1NTVm/OWE4Nzg3Mi9zcHJp/bmcuaW8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://spring.io/img/og-spring.png"
+        },
+        "rank": 7,
+        "snippets": [
+          "In this example, the tool will look up the name of the user from the SecurityContext, and create a personalised greeting. The name of the user will be the sub claim from the JWT access token used to authenticate the request: And, last but not least, we add a configuration class for security, for example McpServerSecurityConfiguration:",
+          "According to the Authorization section of the MCP specification, MCP Servers exposed over HTTP must be secured with OAuth 2 access tokens. Any call to an MCP Server must have a header Authorization: Bearer <access_token>, where the access token is obtained from an authorization server (think: Okta, Github, ...) on behalf of the user.",
+          "Learn more about Day 0 access to security patches via Enterprise support. ... Engineering | Daniel Garnier-Moiroux | September 30, 2025 | 8 min read | ... Model Context Protocol, or MCP for short, has taken over the AI world. If you've been following our blog, you've probably read the introduction to the topic, Connect Your AI to Everything: Spring AI's MCP Boot Starters.",
+          "Once you log in, you will be redirected back to the MCP inspector, which will display a success message and the first few characters of an access token. From there, you should be able to connect and ultimately call our \"greeter\" tool: ... And with this, you have your very first spec-compliant, OAuth2-secured MCP Server."
+        ],
+        "source": "brave",
+        "title": "Securing MCP Servers with Spring AI",
+        "url": "https://spring.io/blog/2025/09/30/spring-ai-mcp-server-security/"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 10385
+  }
+}

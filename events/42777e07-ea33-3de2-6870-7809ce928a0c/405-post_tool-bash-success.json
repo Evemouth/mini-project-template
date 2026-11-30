@@ -1,0 +1,52 @@
+{
+  "seq": 405,
+  "received_at": "2026-11-30T12:55:49.314075+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0Yvlf3PA4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git log --oneline -20 && echo \"---\" && git status --short | grep -v events/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git log --oneline -20 && echo \"---\" && git status --short | grep -v events/",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": [
+        "13bff48 docs: retour d'expérience Phases 6 et 7 (agent-feedback.md)",
+        "4d1e10b chore: complète .gitignore (target/, dist/, .angular/, *.log)",
+        "4ff0639 docs(readme): pointe vers docs/API.md + résumé endpoints MCP et admin",
+        "efedcb1 docs: ajoute documentation API complète (docs/API.md)",
+        "932117a docs: retour d'expérience Phase 6 (admin & polish)",
+        "5362ec5 style(front): polish CSS (tables admin, boutons secondaires, conteneurs)",
+        "24e9020 feat(front): routes /admin/orders et /admin/reviews + nav admin (3 liens)",
+        "6c48138 feat(front): ajoute AdminService + composants AdminOrderList et AdminReviewList",
+        "7c0665d test(back): 7 tests admin (orders, reviews, 403/401/404)",
+        "f578878 feat(back): ajoute endpoints admin avis (GET /api/admin/reviews, DELETE /api/admin/reviews/{id})",
+        "b062d9c feat(back): ajoute endpoint admin GET /api/admin/orders",
+        "fd820cf docs: doc usage MCP (README) + retour d'expérience Phase 5 (agent-feedback)",
+        "f8b6fed test(back): 7 tests d'intégration pour le serveur MCP",
+        "b4cc009 feat(back): ajoute les 5 outils MCP (search_packs, get_pack, buy_pack, download_pack, my_packs)",
+        "13d8750 feat(back): sécurise l'endpoint /mcp/** (authentification JWT requise)",
+        "f648834 feat(back): configure serveur MCP Streamable-HTTP sur /mcp",
+        "250edbf build(back): ajoute dépendance spring-ai-starter-mcp-server-webmvc 2.0.0",
+        "016f841 feat(doc): ajout de commentaires dans le rapport",
+        "03b9257 feat(back+front): Implémente la fonctionnalité Like des avis",
+        "1c7df9e feat(back+front): Implémente la pagination des avis",
+        "---",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 69
+  }
+}

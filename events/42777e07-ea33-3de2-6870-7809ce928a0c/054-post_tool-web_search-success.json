@@ -1,0 +1,231 @@
+{
+  "seq": 54,
+  "received_at": "2026-11-30T12:26:34.605630+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:34:YAFNjpZ3K:0:tool:0",
+    "tool_input": {
+      "query": "\"spring-ai\" mcp server webmvc sse starter dependency groupId artifactId spring boot 4.x 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "6F2jHGBF": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI provides separate starter dependencies for both roles. Use <strong>spring-ai-starter-mcp-server-webmvc or spring-ai-starter-mcp-server-webflux for servers, and spring-ai-starter-mcp-client for clients</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/7SFuFYyPo5HtlhGAmtgOldtbM2aE0TY33Je98mwCL4I/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTM0MGI1MTM1/M2FlNWRjYWVmYjQx/MWM4MDE2OTY5N2Y1/NzAzNGU3NzFkZjgw/ZTQwODdjNTYzMzFl/MmExNjVlYi9hcGln/ZW5lLmFpLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://apigene.ai/blog/spring-ai-mcp.png"
+        },
+        "rank": 7,
+        "snippets": [
+          "Your Spring AI MCP server uses SSE, but your CLI client expects stdio. Symptoms: connection hangs, 404 errors during initialization, or the client reports \"Waiting for server to respond to initialize request.\" Fix: Match your starter dependency to your target client. Use spring-ai-starter-mcp-server-webmvc for SSE clients, spring-ai-starter-mcp-server for stdio.",
+          "Add the spring-ai-starter-mcp-server-webmvc dependency to your Spring Boot project and annotate service methods with @Tool. Spring AI auto-generates the MCP protocol layer, including tool discovery, JSON schema generation, and transport handling. A basic server requires only a Spring Boot application class and one annotated service bean. Most developers report having a working server within 30 minutes of starting. SSE (Server-Sent Events) runs your MCP server as a web endpoint that clients connect to via URL.",
+          "Use SSE for IDE plugins and web clients that connect over HTTP. Use stdio for CLI tools like Claude Code that launch the server as a local process. The choice directly affects which clients can connect to your server. Yes. Spring AI provides separate starter dependencies for both roles. Use spring-ai-starter-mcp-server-webmvc or spring-ai-starter-mcp-server-webflux for servers, and spring-ai-starter-mcp-client for clients.",
+          "For web/IDE clients (VS Code, Cursor, Continue.dev): SSE works. Use spring-ai-starter-mcp-server-webmvc."
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP: Build & Deploy Java MCP Servers (2026) | Apigene Blog",
+        "url": "https://apigene.ai/blog/spring-ai-mcp"
+      },
+      "78Mh1m4t": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;parent&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt; &lt;version&gt;4.1.0&lt;/version&gt; &lt;relativePath/&gt; &lt;/parent&gt; &lt;dependencyManagement&gt; &lt;dependencies&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt; &lt;version&gt;2.0.0&lt;/version&gt; &lt;type&gt;pom&lt;/type&gt; &lt;scope&gt;import&lt;/scope&gt; &lt;/dependency&gt; &lt;/dependencies&gt; &lt;/dependencyManagement&gt; &lt;dependencies&gt; &lt;!-- Spring Web — already added from Initializr --&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt; &lt;/dependency&gt; &lt;!-- Spring AI MCP Server with WebMVC transport support --&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt; &lt;/dependency&gt; &lt;/dependencies&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/N5jTnLn_eJQQFwmJ92I9r_FyI1-BobZ20ZgtKhTSZ3U/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOGVjNTJjOGVk/YTI2Mjk4NjA1Yzk5/NzM1YmRkZWRhN2U5/ZDk0NTVhODg0NGVi/NDQ0NGE0YmJjMDEw/MjI0NDk1Ny9qYXZh/dGVjaG9ubGluZS5j/b20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://javatechonline.com/wp-content/uploads/2026/07/MCP-Server-with-Spring-Boot-1.jpg"
+        },
+        "rank": 4,
+        "snippets": [
+          "Spring AI 2.0.0 went GA on June 12, 2026, a major release that introduces the @McpTool/@McpResource annotation API, deprecates SSE transport in favour of Streamable-HTTP, and requires Spring Boot 4.1 + Spring Framework 7. Official documentation fetched directly from Spring AI reference doc and the Spring AI 2.0 GA release announcement to ensure all code, dependency names, and configuration properties are current and accurate.",
+          "Note: For STDIO-based CLI clients like Claude Code CLI, switch to spring.ai.mcp.server.stdio=true in your yml and use the spring-ai-starter-mcp-server dependency (without the webmvc suffix). STDIO runs your server as a subprocess rather than an HTTP service. ... Web-based clients (Claude Desktop, VS Code Copilot, browser IDEs) expect HTTP transport. CLI tools like Claude Code CLI expect STDIO. Mixing these causes silent handshake failures with no helpful error in the logs. Always check which transport your target client uses before picking your starter dependency and yml property. ... In Spring AI 2.0, protocol: SSE still works but is deprecated.",
+          "The Model Context Protocol (MCP) is the protocol that lets AI models like Claude, GPT-4, or GitHub Copilot reach into those services and use them as callable tools. This tutorial shows you exactly how to build an MCP server using Spring Boot 4.1 and the brand-new Spring AI 2.0 GA (released June 2026).",
+          "<parent> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-parent</artifactId> <version>4.1.0</version> <relativePath/> </parent> <dependencyManagement> <dependencies> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-bom</artifactId> <version>2.0.0</version> <type>pom</type> <scope>import</scope> </dependency> </dependencies> </dependencyManagement> <dependencies> <!-- Spring Web — already added from Initializr --> <dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> </dependency> <!-- Spring AI MCP Server with WebMVC transport support --> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> </dependency> </dependencies>"
+        ],
+        "source": "brave",
+        "title": "Build Your First MCP Server With Spring Boot 4.1 And Spring AI 2.0 - JavaTechOnline",
+        "url": "https://javatechonline.com/mcp-server-with-spring-boot-4-and-spring-ai-2/"
+      },
+      "CpACXqg4": {
+        "can_open": true,
+        "date": null,
+        "description": "Support for different MCP protocol versions, including STDIO, SSE, Streamable-HTTP, and stateless servers · Support for both synchronous and asynchronous operation modes ... MCP Servers support multiple protocol and transport mechanisms. Use the dedicated starter and the correct spring.ai.mcp.server.protocol property to configure your server: Depending on the server and transport types, MCP Servers can support various capabilities, such as:",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [
+          "Streamable-HTTP - The Streamable HTTP transport allows MCP servers to operate as independent processes that can handle multiple client connections using HTTP POST and GET requests, with optional Server-Sent Events (SSE) streaming for multiple server messages.",
+          "The MCP server transports are intentionally authentication-agnostic: the auto-configuration wires up the endpoint but does not enforce authentication or authorization. As with any other Spring web endpoint, securing an HTTP-based MCP server (SSE, Streamable-HTTP, or Stateless) is the responsibility of a dedicated security layer that you add in front of it — it is not provided by the transport.",
+          "Unlike replacing the transport bean, a customizer keeps the values that the auto-configuration derives from the spring.ai.mcp.server properties, such as the endpoint and the keep-alive interval. See Adding data to McpTransportContext for an example. Weather Server (SSE WebFlux) - Spring AI MCP Server Boot Starter with WebFlux transport"
+        ],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "J52zz1Ov": {
+        "can_open": true,
+        "date": null,
+        "description": "The only Spring AI dependency you need for an MCP server with HTTP transport is <strong>spring-ai-starter-mcp-server-webmvc</strong>. Everything else — annotation scanning, JSON schema generation, transport wiring, server lifecycle — is handled by ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/cxwvDcWeqlOKIztxlu8UNEjGm38AVKJVtd49yAcZBXQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZTUyZWVkMDJk/OTJhODI3NTkwYmM5/ZjI1ZDMyNmNhY2Yy/YWJjMjRlMGNlZDBk/ZjBmZDg1N2FhMDI0/NmE4OTY4MS93d3cu/amF2YWNvZGVnZWVr/cy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.javacodegeeks.com/wp-content/uploads/2012/10/spring-logo.jpg"
+        },
+        "rank": 8,
+        "snippets": [
+          "Spring AI 2.0-M6, shipped May 8, 2026, is the milestone where building an MCP tool-calling agent in Java stops feeling like plumbing. The annotation-based API — @McpTool, @McpToolParam, McpSyncRequestContext — is now in Spring AI core, not in a community incubator.",
+          "Streamable HTTP (WebMVC) for standard production services, Streamable HTTP (WebFlux) for reactive stacks. SSE is deprecated and should not be chosen for new servers.",
+          "2026-03-31\", required = true) String to ) { context.info(\"Starting CSV export for range: \" + from + \" ?",
+          "The only Spring AI dependency you need for an MCP server with HTTP transport is spring-ai-starter-mcp-server-webmvc. Everything else — annotation scanning, JSON schema generation, transport wiring, server lifecycle — is handled by auto-configuration once this starter is on the classpath. ... <dependencyManagement> <dependencies> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-bom</artifactId> <version>2.0.0-M6</version> <!-- always pin to the BOM, never individual starters --> <type>pom</type> <scope>import</scope> </dependency> </dependencies> </dependencyManagement> <dependencies> <!-- Streamable HTTP transport (WebMVC / blocking)."
+        ],
+        "source": "brave",
+        "title": "Spring AI 2.0 + MCP: Building a Tool-Calling Agent in 50 Lines - Java Code Geeks",
+        "url": "https://www.javacodegeeks.com/2026/06/spring-ai-2-0-mcp-building-a-tool-calling-agent-in-50-lines.html"
+      },
+      "LGDE6zlF": {
+        "can_open": true,
+        "date": null,
+        "description": "It <strong>replaces the SSE transport</strong>. These servers, introduced with spec version 2025-03-26, are ideal for applications that need to notify clients about dynamic changes to tools, resources, or prompts. Use the spring-ai-starter-mcp-server-webmvc dependency: &lt;dependency&gt; &lt;groupId&gt;org.springframe...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 9,
+        "snippets": [
+          "It replaces the SSE transport. These servers, introduced with spec version 2025-03-26, are ideal for applications that need to notify clients about dynamic changes to tools, resources, or prompts. Use the spring-ai-starter-mcp-server-webmvc dependency: <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> </dependency>",
+          "# Using spring-ai-starter-mcp-server-streamable-webmvc spring: ai: mcp: server: protocol: STREAMABLE name: streamable-mcp-server version: 1.0.0 type: SYNC instructions: \"This streamable server provides real-time notifications\" resource-change-notification: true tool-change-notification: true prompt-change-notification: true streamable-http: mcp-endpoint: /api/mcp keep-alive-interval: 30s",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webflux</artifactId> </dependency> and set the spring.ai.mcp.server.protocol property to STREAMABLE. Reactive MCP server with WebFlux Streamable transport",
+          "The MCP Server Boot Starter allows servers to expose tools, resources, and prompts to clients."
+        ],
+        "source": "brave",
+        "title": "Untitled :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-streamable-http-server-boot-starter-docs.html"
+      },
+      "NcJ9TTRm": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt; &lt;/dependency&gt; Find more about the available server dependency options. In application.properties to enable the Streamable HTTP server transport: ... You can start the server with either STREAMABLE, STATELESS or SSE transport.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/l1t0YkKiNyi1xwfJL_T18h4qrw1dGdxShq9a46U02S4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTA0NTAyM2I5/YTg4ZDQwMGYzOWJl/OGVhMDI3YWFiZmRm/ZDhkNjJhODJlOGQ5/MDdmOTkzZTA1NTVm/OWE4Nzg3Mi9zcHJp/bmcuaW8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://spring.io/img/og-spring.png"
+        },
+        "rank": 6,
+        "snippets": [
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> </dependency> Find more about the available server dependency options. In application.properties to enable the Streamable HTTP server transport: ... You can start the server with either STREAMABLE, STATELESS or SSE transport.",
+          "Create a new Spring Boot project (mcp-weather-client) with the following dependencies: <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-client</artifactId> </dependency> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-model-anthropic</artifactId> </dependency>",
+          "The Model Context Protocol (MCP) standardizes how AI applications interact with external tools and resources. Spring joined the MCP ecosystem early as a key contributor, helping to develop and maintain the official MCP Java SDK that serves as the foundation for Java-based MCP implementations.",
+          "Building on this contribution, Spring AI has embraced MCP with comprehensive support through dedicated Boot Starters and MCP Java Annotations, making it easier than ever to build sophisticated AI-powered applications that can seamlessly connect to external systems."
+        ],
+        "source": "brave",
+        "title": "Connect Your AI to Everything: Spring AI's MCP Boot Starters",
+        "url": "https://spring.io/blog/2025/09/16/spring-ai-mcp-intro-blog/"
+      },
+      "ZG2zg6Vt": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI 2.0.1 (released August 2026) defaults to Streamable HTTP. If you&#x27;re starting fresh, you won&#x27;t even see SSE configuration options unless you explicitly opt in with a compatibility flag. If you&#x27;re migrating from an earlier Spring AI MCP setup, the change is a dependency swap and a property update — I&#x27;ll cover that below. Start with a standard Spring Boot 4.1 project. The MCP server support lives in a single starter: &lt;parent&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt; &lt;version&gt;4.1.3&lt;/version&gt; &lt;/parent&gt; &lt;dependencies&gt; &lt;dependency&gt; &lt;g",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/M7dMVNZa1ws-5jWKNoGrSfdPmbD_xNLINFcjilxM9Yk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMDA0MDllN2Vi/MzA2ZTBkNGM5Y2Fj/ODBiNzM0MDQ3NmQ4/NzNjZjFlMzk5MTc3/Mjk4MTdkNjhmZWY5/NGE5YmRkMi9rcmlz/aG5ha2t5LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://krishnakky.com/og-image.png"
+        },
+        "rank": 3,
+        "snippets": [
+          "Spring AI 2.0.1 (released August 2026) defaults to Streamable HTTP. If you're starting fresh, you won't even see SSE configuration options unless you explicitly opt in with a compatibility flag. If you're migrating from an earlier Spring AI MCP setup, the change is a dependency swap and a property update — I'll cover that below. Start with a standard Spring Boot 4.1 project. The MCP server support lives in a single starter: <parent> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-parent</artifactId> <version>4.1.3</version> </parent> <dependencies> <dependency> <g",
+          "If you built an MCP server with Spring AI before August 2026, you're on SSE transport. The migration is minimal but important — SSE support will be removed entirely in Spring AI 2.1, scheduled for Q1 2027. Step 1: Update your dependency from spring-ai-starter-mcp-server-webmvc-sse to spring-ai-starter-mcp-server-webmvc.",
+          "It took two days, including tests. This post covers everything we learned building production MCP servers with Spring Boot 4.1 and Spring AI 2.0, including the mid-2026 deprecation of SSE transport in favor of Streamable HTTP that caught half the early adopters off guard.",
+          "Two endpoints — one for the SSE stream, one for client-to-server messages — with the client maintaining a persistent connection for server-pushed responses. That approach is officially deprecated as of the MCP spec revision published in June 2026."
+        ],
+        "source": "brave",
+        "title": "Building MCP Servers with Spring Boot 4.1 and Spring AI 2.0: Expose Your Java Backend to AI Agents | Krishna Kumar Yadav - Senior Software Engineer",
+        "url": "https://krishnakky.com/blog/mcp-server-spring-boot-spring-ai-expose-java-backend-ai-agents"
+      },
+      "dwhcZiAT": {
+        "can_open": true,
+        "date": null,
+        "description": "Full MCP Server features support with SSE (Server-Sent Events) server transport based on Spring MVC and an optional STDIO transport. &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "HTTP-based transport using Spring MVC (WebMvcSseServerTransportProvider) ... Full MCP Server features support with SSE (Server-Sent Events) server transport based on Spring WebFlux and an optional STDIO transport. <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webflux</artifactId> </dependency>",
+          "Full MCP Server features support with SSE (Server-Sent Events) server transport based on Spring MVC and an optional STDIO transport. <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> </dependency>",
+          "Spring MVC (Server-Sent Events) - spring-ai-starter-mcp-server-webmvc · Spring WebFlux (Reactive SSE) - spring-ai-starter-mcp-server-webflux",
+          "# Using spring-ai-starter-mcp-server-webmvc spring: ai: mcp: server: name: webmvc-mcp-server version: 1.0.0 type: SYNC instructions: \"This server provides weather information tools and resources\" sse-message-endpoint: /mcp/messages capabilities: tool: true resource: true prompt: true completion: true"
+        ],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "lSRekMiK": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;mcp-spring-webflux&lt;/artifactId&gt; &lt;/dependency&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;mcp-spring-webmvc&lt;/artifactId&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "spring-ai-starter-mcp-client-webflux - WebFlux-based Streamable-HTTP, Stateless Streamable-HTTP and SSE transport implementation · A Streamable-HTTP connection of either starter can also speak the MCP 2026-07-28 (\"modern\") protocol revision, see Modern Connections.",
+          "spring-ai-starter-mcp-client - Core starter providing STDIO, Servlet-based Streamable-HTTP, Stateless Streamable-HTTP and SSE support",
+          "The mcp-spring-webflux and mcp-spring-webmvc artifacts have moved from the io.modelcontextprotocol.sdk group to org.springframework.ai. Before (MCP Java SDK < 1.0.x and Spring AI < 2.0.x) <dependency> <groupId>io.modelcontextprotocol.sdk</groupId> <artifactId>mcp-spring-webflux</artifactId> </dependency> <dependency> <groupId>io.modelcontextprotocol.sdk</groupId> <artifactId>mcp-spring-webmvc</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>mcp-spring-webflux</artifactId> </dependency> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>mcp-spring-webmvc</artifactId> </dependency>"
+        ],
+        "source": "brave",
+        "title": "Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+      },
+      "sYyIW9TX": {
+        "can_open": true,
+        "date": null,
+        "description": "Full MCP Server feature support with SSE (Server-Sent Events) server transport based on Spring MVC and an optional STDIO transport. &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "HTTP-based transport using Spring MVC (WebMvcSseServerTransportProvider) ... Full MCP Server feature support with SSE (Server-Sent Events) server transport based on Spring WebFlux and an optional STDIO transport. <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webflux</artifactId> </dependency>",
+          "# Using spring-ai-starter-mcp-server-webmvc spring: ai: mcp: server: name: webmvc-mcp-server version: 1.0.0 type: SYNC instructions: \"This server provides weather information tools and resources\" capabilities: tool: true resource: true prompt: true completion: true # sse properties sse-message-endpoint: /mcp/messages keep-alive-interval: 30s",
+          "The STDIO and SSE MCP Servers support multiple transport mechanisms, each with its dedicated starter. Full MCP Server feature support with STDIO server transport. <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server</artifactId> </dependency>",
+          "Full MCP Server feature support with SSE (Server-Sent Events) server transport based on Spring MVC and an optional STDIO transport. <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> </dependency>"
+        ],
+        "source": "brave",
+        "title": "Untitled :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-stdio-sse-server-boot-starter-docs.html"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 19641
+  }
+}

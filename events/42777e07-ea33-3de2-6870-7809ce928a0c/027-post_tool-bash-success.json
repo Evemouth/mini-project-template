@@ -1,0 +1,60 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-30T12:25:51.901169+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RdvzOFnoD",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src -type f -name \"*.ts\" ! -path \"*/node_modules/*\" | sort"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src -type f -name \"*.ts\" ! -path \"*/node_modules/*\" | sort",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/admin/admin-pack-form.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/admin/admin-pack-list.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.config.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.routes.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.spec.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/admin.guard.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/auth.guard.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/auth.interceptor.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/auth.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/login/login.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/auth/register/register.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/cart/cart.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/cart.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/catalog/catalog.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/messaging/message-composer/message-composer.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/messaging/message-inbox/message-inbox.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/messaging/message-sent/message-sent.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/messaging/message.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/order.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/orders/orders.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/pack.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/review-comment/review-comment.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/review-comment.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/review-form/review-form.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/review.service.ts",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/main.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 132
+  }
+}

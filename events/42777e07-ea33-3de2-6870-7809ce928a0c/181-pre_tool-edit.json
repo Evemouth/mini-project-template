@@ -1,0 +1,34 @@
+{
+  "seq": 181,
+  "received_at": "2026-11-30T12:35:47.799468+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "sB5xV0OHz",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "new_string": [
+        "# MCP Server (Streamable-HTTP via WebMVC) — endpoint par défaut: /mcp",
+        "spring.ai.mcp.server.protocol=STREAMABLE",
+        "spring.ai.mcp.server.name=promptpack",
+        "spring.ai.mcp.server.version=1.0.0",
+        "spring.ai.mcp.server.type=SYNC",
+        "spring.ai.mcp.server.streamable-http.keep-alive-interval=30s"
+      ],
+      "old_string": [
+        "# MCP Server (Streamable-HTTP via WebMVC)",
+        "spring.ai.mcp.server.protocol=STREAMABLE",
+        "spring.ai.mcp.server.name=promptpack",
+        "spring.ai.mcp.server.version=1.0.0",
+        "spring.ai.mcp.server.streamable-http.endpoint=/api/mcp",
+        "spring.ai.mcp.server.streamable-http.keep-alive-interval=30s",
+        "spring.ai.mcp.server.type=SYNC"
+      ]
+    }
+  }
+}

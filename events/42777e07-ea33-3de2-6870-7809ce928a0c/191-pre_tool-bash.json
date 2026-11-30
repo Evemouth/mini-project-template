@@ -1,0 +1,48 @@
+{
+  "seq": 191,
+  "received_at": "2026-11-30T12:36:34.649829+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CjGoR6RG1",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZ2VudEBtY3AuY29tIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTYwNDIwNzksImV4cCI6MTc5NjEyODQ3OX0.F-g6S_mbQMvs5m3eDHP2Ur270-ytX1eHlHzWxPG6FhfqRyoqTLs9_K5lo_Z7ysGMApYrb82PVQ7D3KbBqpylow\"",
+        "",
+        "echo \"=== 1. Initialize (récupérer session ID) ===\"",
+        "RESP=$(curl -s -D /tmp/headers.txt -X POST http://localhost:8080/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test-agent\",\"version\":\"1.0\"}}}')",
+        "echo \"$RESP\" | head -3",
+        "SESSION_ID=$(grep -i \"mcp-session-id\" /tmp/headers.txt | tr -d '\\r' | awk '{print $2}')",
+        "echo \"Session ID: $SESSION_ID\"",
+        "",
+        "echo \"\"",
+        "echo \"=== 2. notifications/initialized ===\"",
+        "curl -s -X POST http://localhost:8080/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -H \"Mcp-Session-Id: $SESSION_ID\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}' ",
+        "",
+        "echo \"\"",
+        "echo \"=== 3. tools/list ===\"",
+        "curl -s -X POST http://localhost:8080/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -H \"Mcp-Session-Id: $SESSION_ID\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}' | head -5"
+      ]
+    }
+  }
+}

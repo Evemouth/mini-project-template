@@ -1,0 +1,51 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-30T12:24:23.255691+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7miURj2BM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template -type f -name \"*.md\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template -type f -name \"*.md\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/README.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/AGENTS.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/extend/CHANGELOG.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/extend/README.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/strip-ansi/readme.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/node-gyp-build-optional-packages/README.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/typescript/connectExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/typescript/associateExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/typescript/bindExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/javascript/connectExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/javascript/associateExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/javascript/bindExample.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/examples/index.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/index.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/docs/migratingFromV1.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/socks/README.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/jose/README.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/jose/LICENSE.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/parseurl/HISTORY.md",
+        "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/node_modules/parseurl/README.md",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 260
+  }
+}

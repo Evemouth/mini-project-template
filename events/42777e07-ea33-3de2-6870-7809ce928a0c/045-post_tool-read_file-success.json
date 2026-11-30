@@ -1,0 +1,47 @@
+{
+  "seq": 45,
+  "received_at": "2026-11-30T12:26:07.148447+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "KphgeaMwe",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "spring.application.name=PromptPack",
+        "",
+        "# PostgreSQL (voir app/docker-compose.yml)",
+        "spring.datasource.url=jdbc:postgresql://localhost:5433/promptpack",
+        "spring.datasource.username=promptpack",
+        "spring.datasource.password=promptpack",
+        "spring.jpa.hibernate.ddl-auto=update",
+        "",
+        "# JWT (secret de dev local uniquement, 64 octets en base64)",
+        "jwt.secret=LKdqeuDXpoD/3BID/f+XA9YAtD6RbGOl41Ag+OiB6MHPw2o9Bfp408f+s34bYe2rtrVKMQ2rMtzSiinDvlXJUg==",
+        "jwt.expiration-ms=86400000",
+        "",
+        "# Dossier de stockage des fichiers de packs (relatif au cwd du back)",
+        "packs.storage-dir=packs",
+        ""
+      ],
+      "file_size_bytes": 540,
+      "lines_read": 14,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/resources/application.properties",
+      "returned_bytes": 540,
+      "total_lines": 14,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 182
+  }
+}

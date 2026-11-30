@@ -1,0 +1,38 @@
+{
+  "seq": 394,
+  "received_at": "2026-11-30T12:54:54.856832+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Sw7DHkcYW",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md",
+      "new_string": [
+        "### Phase 7 — Docs",
+        "",
+        "**Ce qui va**",
+        "- `docs/API.md` créé : documentation complète de tous les endpoints REST (auth, packs, avis, likes, commentaires, commandes, messages, admin) + serveur MCP avec exemples curl",
+        "- README mis à jour pour pointer vers docs/API.md avec un résumé des endpoints principaux",
+        "- `.gitignore` complété : target/, dist/, .angular/, *.log (vérifié : aucun artefact de build tracké)",
+        "- Vérification finale : `./mvnw compile` OK, `ng build` OK, 14 tests (MCP + Admin) tous verts",
+        "",
+        "**Ce qui ne va pas**",
+        "- `report.md` non touché (consigne explicite) — à rédiger par le groupe",
+        "- Budget CSS app.css dépassé (warning non bloquant) — à consolider si besoin",
+        "",
+        "### Phase 7 — Docs"
+      ],
+      "old_string": "### Phase 7 — Docs"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "old_string not found in /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md; read the file again and copy old_string exactly",
+    "tool_error": "old_string not found in /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/agent-feedback.md; read the file again and copy old_string exactly",
+    "duration_ms": 56
+  }
+}

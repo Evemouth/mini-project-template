@@ -1,0 +1,219 @@
+{
+  "seq": 71,
+  "received_at": "2026-11-30T12:27:10.264107+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:42:mCGQfOAdW:0:tool:0",
+    "tool_input": {
+      "query": "docs.spring.io spring-ai reference MCP server annotations McpTool McpArg McpToolConnector 2.0 example 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "3lelW0q3": {
+        "can_open": true,
+        "date": null,
+        "description": "Here’s a simple example of using MCP annotations to create a calculator tool: @Component public class CalculatorTools { @McpTool(name = &quot;add&quot;, description = &quot;Add two numbers together&quot;) public int add( @McpToolParam(description = &quot;First number&quot;, required = true) int a, @McpToolParam(description = &quot;Second number&quot;, required = true) int b) { return a + b; } @McpTool(name = &quot;multiply&quot;, description = &quot;Multiply two numbers&quot;) public double multiply( @McpToolParam(description = &quot;First number&quot;, required = true) double x, @McpToolParam(description = &quot;Second number&quot;, required = true) double y) { return x * y; } }",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "Note: When using McpSyncRequestContext or McpAsyncRequestContext, metadata can be obtained via ctx.requestMeta() instead. MetaProvider - Interface implemented to supply _meta field data for tool, prompt, and resource declarations. Referenced via the metaProvider attribute of @McpTool, @McpPrompt, and @McpResource.",
+          "McpSyncRequestContext - Special parameter type for synchronous operations that provides a unified interface for accessing MCP request context, including the original request, server exchange (for stateful operations), transport context (for stateless operations), and convenient methods for logging, progress, sampling, elicitation, and roots access.",
+          "McpAsyncRequestContext - Special parameter type for asynchronous operations that provides the same unified interface as McpSyncRequestContext but with reactive (Mono-based) return types. This parameter is automatically injected and excluded from JSON schema generation."
+        ],
+        "source": "brave",
+        "title": "MCP Annotations :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/2.0-SNAPSHOT/api/mcp/mcp-annotations-overview.html"
+      },
+      "4CzRSm8L": {
+        "can_open": true,
+        "date": null,
+        "description": "@Service public class WeatherService { @McpTool(description = &quot;Get current temperature for a location&quot;) public String getTemperature( @McpToolParam(description = &quot;City name&quot;, required = true) String city) { return String.format(&quot;Current temperature in %s: 22°C&quot;, city); } }",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 4,
+        "snippets": [
+          "@Bean public CommandLineRunner demo(ChatClient chatClient, ToolCallbackProvider mcpTools) { return args -> { String response = chatClient .prompt(\"What's the weather like in Paris?\") .tools(mcpTools) .call() .content(); System.out.println(response); }; }"
+        ],
+        "source": "brave",
+        "title": "Getting Started with Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/guides/getting-started-mcp.html"
+      },
+      "4RNTOPbu": {
+        "can_open": true,
+        "date": null,
+        "description": "Here, <strong>the @McpArg annotation works similarly to @McpToolParam, defining the variables the client must provide to populate the template</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/OI0KuMa4tikKjgqJnwNw9LDzDUOjBnzBlMsQNg1Jsig/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMmRjN2RlZTBm/YjI1Yjg0NjFhMzkz/ZDU0MTk2NTdjNWIz/NzA4MmIxNDI4YjAx/ZDA1YTJjOTk5MDRm/NjJkNjFkYS93d3cu/YmFlbGR1bmcuY29t/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.baeldung.com/wp-content/uploads/2024/07/Java-Featured-11.jpg"
+        },
+        "rank": 8,
+        "snippets": [
+          "By leveraging familiar concepts like @Service and @McpTool, developers can expose existing business logic to AI models with minimal friction. We explored how @McpTool converts methods into AI-callable actions, how @McpResource creates virtual file systems for AI context, and how @McpPrompt standardizes interactions.",
+          "In this tutorial, we’ll explore the core MCP annotations in Spring AI: @McpTool, @McpResource, and @McpPrompt.",
+          "The @McpTool annotation is the workhorse of MCP development. It marks a Java method as an executable “tool” that the AI model can call."
+        ],
+        "source": "brave",
+        "title": "Overview of MCP Annotations in Spring AI | Baeldung",
+        "url": "https://www.baeldung.com/spring-ai-mcp-annotations"
+      },
+      "5iYpWTrg": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>The @McpPrompt annotation generates prompt messages for AI interactions</strong>. @McpArg accepts name, description, required and, since 2.1.0, title, a display name for the argument. @McpToolParam accepts description, required and, since 2.1.0, header: when true, the parameter’s schema carries ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "The @McpPrompt annotation generates prompt messages for AI interactions. @McpArg accepts name, description, required and, since 2.1.0, title, a display name for the argument. @McpToolParam accepts description, required and, since 2.1.0, header: when true, the parameter’s schema carries x-mcp-header: <name> so Streamable HTTP clients also send it as the Mcp-Param-<name> header, which the modern transports hand to the SDK: a call that omits the header or whose header disagrees with the argument is rejected with -32020, so the header is mandatory for that tool (parameters whose schema type is string, integer or boolean, which includes enums; other types are rejected at startup).",
+          "The keyword is defined by the 2026-07-28 revision, but the schema generator is shared, so legacy and stateless servers publish it too. Clients of earlier revisions ignore unknown keywords, and the type restriction applies at startup on every server kind. @Component public class PromptProvider { @McpPrompt( name = \"greeting\", description = \"Generate a greeting message\") public GetPromptResult greeting( @McpArg(name = \"name\", description = \"User's name\", required = true) String name) { String message = \"Hello, \" + name + \"!",
+          "The MCP Server Annotations provide a declarative way to implement MCP server functionality using Java annotations. These annotations simplify the creation of tools, resources, prompts, and completion handlers. The @McpTool annotation marks a method as an MCP tool implementation with automatic JSON schema generation.",
+          "Use the right context - McpSyncRequestContext/McpAsyncRequestContext for stateful, McpTransportContext for stateless · Test both modes if you support both stateful and stateless deployments · All server annotations support asynchronous implementations using Reactor: @Component public class AsyncTools { @McpTool(name = \"async-fetch\", description = \"Fetch data asynchronously\") public Mono<String> asyncFetch( @McpToolParam(description = \"URL\", required = true) String url) { return Mono.fromCallable(() -> { // Simulate async operation return fetchFromUrl(url); }).subscribeOn(Schedulers.boundedEl"
+        ],
+        "source": "brave",
+        "title": "MCP Server Annotations :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html"
+      },
+      "A0ZW9Saz": {
+        "can_open": true,
+        "date": null,
+        "description": "@Configuration class McpConfig { @Bean McpServer mcpServer(List&lt;FunctionCallback&gt; callbacks) { // Convert Spring AI callbacks to MCP tools List&lt;ToolRegistration&gt; tools = ToolHelper.toToolRegistration(callbacks); return McpServer.using(transport) .info(&quot;spring-ai-server&quot;, &quot;1.0.0&quot;) .tools(tools) .sync(); } @Bean FunctionCallback calculatorFunction() { return FunctionCallback.builder() .name(&quot;calculator&quot;) .description(&quot;Basic calculator&quot;) .function(input -&gt; { // Function implementation return result; }) .build(); } }",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 7,
+        "snippets": [
+          "@Configuration class McpConfig { @Bean McpServer mcpServer(List<FunctionCallback> callbacks) { // Convert Spring AI callbacks to MCP tools List<ToolRegistration> tools = ToolHelper.toToolRegistration(callbacks); return McpServer.using(transport) .info(\"spring-ai-server\", \"1.0.0\") .tools(tools) .sync(); } @Bean FunctionCallback calculatorFunction() { return FunctionCallback.builder() .name(\"calculator\") .description(\"Basic calculator\") .function(input -> { // Function implementation return result; }) .build(); } }"
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP Spring :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai-mcp/reference/spring-mcp.html"
+      },
+      "CJzeg5Zz": {
+        "can_open": true,
+        "date": null,
+        "description": "@McpComplete - Provide auto-completion functionality for prompts · The annotation system supports special parameter types that provide additional context: ... @Component public class CalculatorTools { @McpTool(name = &quot;add&quot;, description = &quot;Add two numbers together&quot;) public int add( @McpToolParam(description = &quot;First number&quot;, required = true) int a, @McpToolParam(description = &quot;Second number&quot;, required = true) int b) { return a + b; } @McpResource(uri = &quot;config://{key}&quot;, name = &quot;Configuration&quot;) public String getConfig(String key) { return configData.get(key); } }",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "The MCP Server Boot Starters provide comprehensive support for annotation-based server development, allowing you to create MCP servers using declarative Java annotations instead of manual configuration. @McpTool - Mark methods as MCP tools with automatic JSON schema generation",
+          "Once configured, access the context via McpSyncRequestContext (or McpAsyncRequestContext) in your tool. @McpTool public String accessProtectedResource(McpSyncRequestContext requestContext) { McpTransportContext context = requestContext.transportContext(); String authorization = (String) context.get(\"authorization\"); return \"Successfully accessed protected resource.\"; }",
+          "Streamable-HTTP - The Streamable HTTP transport allows MCP servers to operate as independent processes that can handle multiple client connections using HTTP POST and GET requests, with optional Server-Sent Events (SSE) streaming for multiple server messages."
+        ],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "FRCmTNzy": {
+        "can_open": true,
+        "date": null,
+        "description": "@SpringBootApplication public class CalculatorServerApplication { public static void main(String[] args) { SpringApplication.run(CalculatorServerApplication.class, args); } } @Component public class CalculatorTools { @McpTool(name = &quot;add&quot;, description = &quot;Add two numbers&quot;) public double add( @McpToolParam(description = &quot;First number&quot;, required = true) double a, @McpToolParam(description = &quot;Second number&quot;, required = true) double b) { return a + b; } @McpTool(name = &quot;subtract&quot;, description = &quot;Subtract two numbers&quot;) public double subtract( @McpToolParam(description = &quot;First number&quot;, required = tr",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "@Component public class DocumentServer { private final Map<String, Document> documents = new ConcurrentHashMap<>(); @McpResource( uri = \"document://{id}\", name = \"Document\", description = \"Access stored documents\") public ReadResourceResult getDocument(String id, McpMeta meta) { Document doc = documents.get(id); if (doc == null) { return ReadResourceResult.builder(List.of( TextResourceContents.builder(\"document://\" + id, \"Document not found\").mimeType(\"text/plain\").build() )).build(); } // Check access permissions from metadata String accessLevel = (String) meta.get(\"accessLevel\"); if (\"restri",
+          "type : \"summary\"; String result = performAnalysis(doc, analysisType); if (progressToken != null) { context.progress(p -> p.progress(1.0).total(1.0).message(\"Analysis complete\")); } return result; } @McpPrompt( name = \"document-summary\", description = \"Generate document summary prompt\") public GetPromptResult documentSummaryPrompt( @McpArg(name = \"docId\", required = true) String docId, @McpArg(name = \"length\", required = false) String length) { Document doc = documents.get(docId); if (doc == null) { return GetPromptResult.builder(List.of(new PromptMessage(Role.SYSTEM, TextContent.builder(\"Document not found\").build()))) .description(\"Error\") .build(); } String promptText = String.format( \"Please summarize the following document in %s:\\n\\n%s\", length != null ?",
+          "The server provides a weather tool that uses MCP Sampling to generate poems from different LLM providers. @Service public class WeatherService { private final RestClient restClient = RestClient.create(); public record WeatherResponse(Current current) { public record Current(LocalDateTime time, int interval, double temperature_2m) { } } @McpTool(description = \"Get the temperature (in celsius) for a specific location\") public String getTemperature2(McpSyncServerExchange exchange, @McpToolParam(description = \"The location latitude\") double latitude, @McpToolParam(description = \"The location longi"
+        ],
+        "source": "brave",
+        "title": "MCP Annotations Examples :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-examples.html"
+      },
+      "Gup6r4yo": {
+        "can_open": true,
+        "date": null,
+        "description": "Here’s a simple example of using MCP annotations to create a calculator tool: @Component public class CalculatorTools { @McpTool(name = &quot;add&quot;, description = &quot;Add two numbers together&quot;) public int add( @McpToolParam(description = &quot;First number&quot;, required = true) int a, @McpToolParam(description = &quot;Second number&quot;, required = true) int b) { return a + b; } @McpTool(name = &quot;multiply&quot;, description = &quot;Multiply two numbers&quot;) public double multiply( @McpToolParam(description = &quot;First number&quot;, required = true) double x, @McpToolParam(description = &quot;Second number&quot;, required = true) double y) { return x * y; } }",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [
+          "Note: When using McpSyncRequestContext or McpAsyncRequestContext, metadata can be obtained via ctx.requestMeta() instead. MetaProvider - Interface implemented to supply _meta field data for tool, prompt, and resource declarations. Referenced via the metaProvider attribute of @McpTool, @McpPrompt, and @McpResource.",
+          "McpSyncRequestContext - Special parameter type for synchronous operations that provides a unified interface for accessing MCP request context, including the original request, server exchange (for stateful operations), transport context (for stateless operations), and convenient methods for logging, progress, sampling, elicitation, and roots access.",
+          "McpAsyncRequestContext - Special parameter type for asynchronous operations that provides the same unified interface as McpSyncRequestContext but with reactive (Mono-based) return types. This parameter is automatically injected and excluded from JSON schema generation."
+        ],
+        "source": "brave",
+        "title": "MCP Annotations :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-overview.html"
+      },
+      "Pnd3w9Xj": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>Auto-configuration scans for @McpTool-annotated beans, generates JSON schemas for their parameters, and registers them with the MCP server</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 9,
+        "snippets": [
+          "DefaultMcpToolNamePrefixGenerator prefixes duplicates across MCP servers, but it doesn’t know about local @Tool methods. If a local tool and a remote MCP tool share a name, you need to rename one of them yourself, or use an McpToolFilter to drop the remote one.",
+          "MCP tools come from external sources whose surface you don’t fully control. An McpToolFilter bean lets you select which tools enter the namespace based on server identity, tool name, or description — useful for limiting the blast radius of a chatty or untrusted MCP server.",
+          "As of 2.0, the built-in repositories that support the full message set are: ... Any of them is safe inside the loop. The default ToolCallingAdvisor sends all registered tool definitions to the model on every request. With a small tool library this is fine. At 30+ tools — or in multi-server MCP setups where a session may aggregate hundreds of tool definitions — it creates context bloat, accuracy degradation, and unnecessary token cost."
+        ],
+        "source": "brave",
+        "title": "Tool Calling :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/tools.html"
+      },
+      "ziI65eUi": {
+        "can_open": true,
+        "date": null,
+        "description": "A Streamable-HTTP connection of either starter can also speak the MCP 2026-07-28 (&quot;modern&quot;) protocol revision, see Modern Connections. In addition to the programmatic MCP client &amp; server configuration, Spring AI provides annotation-based method handling for MCP servers and clients through the MCP Annotations module. This approach simplifies the creation and registration of MCP operations using a clean, declarative programming model with Java annotations. ... Starting with Spring AI 2.0, the Spring-specific MCP transport implementations (mcp-spring-webflux and mcp-spring-webmvc) are no longer shipped by the MCP Java SDK.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "Spring AI 2.0 requires MCP Java SDK 1.0.0 (RC1 or later). The SDK version has been bumped from 0.18.x to the 1.0.x release line.",
+          "Before (MCP Java SDK < 1.0.x and Spring AI < 2.0.x)",
+          "After (MCP Java SDK >= 1.0.x and Spring AI >= 2.0.x)"
+        ],
+        "source": "brave",
+        "title": "Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 7079
+  }
+}

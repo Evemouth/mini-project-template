@@ -1,0 +1,213 @@
+{
+  "seq": 51,
+  "received_at": "2026-11-30T12:26:26.401524+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:34:Savg9wbQb:0:tool:0",
+    "tool_input": {
+      "query": "Spring AI MCP server Spring Boot 4 dependency pom.xml io.modelcontextprotocol @Tool annotation 2025 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "9a4cbuOX": {
+        "can_open": true,
+        "date": null,
+        "description": "ai/ ├── pom.xml ← parent POM ├── mcp-server/ ← Spring Boot app, port 8080 └── mcp-client/ ← Spring Boot app, interactive REPL",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/nDZMGGeAOB9TzrNOq7H2p-lYdphIDI2J8WUoTEqqnow/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMmJjMDgwNDhm/NjMzZDg3YTU1Nzll/ZDAyYTY4ZDAyYjIy/MDViMzE5MDRkMjc2/OTJjNzdlOWYxMjgw/MjMxMDA5ZS93d3cu/Y29kZWNlbnRyaWMu/ZGUv",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.codecentric.de/og-1.png"
+        },
+        "rank": 4,
+        "snippets": [],
+        "source": "brave",
+        "title": "Building MCP Servers with Spring AI",
+        "url": "https://www.codecentric.de/en/knowledge-hub/blog/building-mcp-servers-spring-ai"
+      },
+      "J29zBgO8": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>Spring AI 2.0-M6, shipped May 8, 2026</strong>, is the milestone where building an MCP tool-calling agent in Java stops feeling like plumbing. The annotation-based API — @McpTool, @McpToolParam, McpSyncRequestContext — is now in Spring AI core, not ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/cxwvDcWeqlOKIztxlu8UNEjGm38AVKJVtd49yAcZBXQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZTUyZWVkMDJk/OTJhODI3NTkwYmM5/ZjI1ZDMyNmNhY2Yy/YWJjMjRlMGNlZDBk/ZjBmZDg1N2FhMDI0/NmE4OTY4MS93d3cu/amF2YWNvZGVnZWVr/cy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.javacodegeeks.com/wp-content/uploads/2012/10/spring-logo.jpg"
+        },
+        "rank": 2,
+        "snippets": [
+          "Spring AI 2.0-M6, shipped May 8, 2026, is the milestone where building an MCP tool-calling agent in Java stops feeling like plumbing. The annotation-based API — @McpTool, @McpToolParam, McpSyncRequestContext — is now in Spring AI core, not in a community incubator.",
+          "2026-03-31\", required = true) String to ) { context.info(\"Starting CSV export for range: \" + from + \" ?",
+          "Spring AI 2.0-M3 started the consolidation by moving MCP annotations into org.springframework.ai.mcp.annotation. M6, released May 8, 2026, completed it: the annotations are stable, the transport auto-configuration is unified, and the older ToolCallback imperative API is still present but no longer the recommended path.",
+          ") public OrderStatus getOrderStatus( @McpToolParam(description = \"The order ID to look up, e.g. ORD-00123\", required = true) String orderId ) { // real implementation queries your order service / database return new OrderStatus(orderId, \"SHIPPED\", \"2026-06-04\"); } @McpTool( name = \"list_recent_orders\", description = \"Returns the most recent orders for a customer."
+        ],
+        "source": "brave",
+        "title": "Spring AI 2.0 + MCP: Building a Tool-Calling Agent in 50 Lines - Java Code Geeks",
+        "url": "https://www.javacodegeeks.com/2026/06/spring-ai-2-0-mcp-building-a-tool-calling-agent-in-50-lines.html"
+      },
+      "KGBVrDMN": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>Use a current 2.x release</strong>. Maven Central listed 2.0.2 as the newest stable Spring AI release on 2 November 2026, and the official MCP examples target Spring Boot 4 and Spring AI 2.x.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/a3B7Stmhwrfg62bEPzBM8rYFoQSCbP4Rxrg-cWRCFRo/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZmU5YjkxMWRm/YWJjMjU0OWM0ZTVh/MGIxNzBiOWViZTQ5/NDNkNjliZTMxMWNm/YzlhODZmZjNlZWU4/NGQyNWMyZC9lc2Vv/c3BhY2UuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://eseospace.com/assets/wp-content/uploads/2026/11/mcp-spring-ai-mcp-tutorial.jpg"
+        },
+        "rank": 9,
+        "snippets": [
+          "This tutorial builds both sides: a client that calls a local server, and a server with one annotated tool. Code was checked against the Spring AI MCP reference pages and the official spring-ai-examples repository on 2 November 2026. Maven Central's newest stable Spring AI release that day was 2.0.2, with 2.1.0-RC1 also published.",
+          "spring: ai: mcp: client: type: SYNC request-timeout: 30s streamable-http: connections: notes: url: http://localhost:8080 endpoint: /mcp stdio: connections: filesystem: command: npx args: - -y - \"@modelcontextprotocol/server-filesystem\" - /path/to/files",
+          "npx @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http --method tools/list"
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP Tutorial: MCP Client and Server Boot Starters in Java",
+        "url": "https://eseospace.com/blog/spring-ai-mcp-tutorial/"
+      },
+      "PUAf83mk": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;io.modelcontextprotocol.sdk&lt;/groupId&gt; &lt;artifactId&gt;mcp-spring-webflux&lt;/artifactId&gt; &lt;/dependency&gt; &lt;dependency&gt; &lt;groupId&gt;io.modelcontextprotocol.sdk&lt;/groupId&gt; &lt;artifactId&gt;mcp-spring-webmvc&lt;/artifactId&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "A Streamable-HTTP connection of either starter can also speak the MCP 2026-07-28 (\"modern\") protocol revision, see Modern Connections.",
+          "If you rely exclusively on Spring Boot auto-configuration via the Spring AI starters, you do not need to change any Java code. The auto-configurations have already been updated internally to reference the new packages. Only update your pom.xml/build.gradle dependency coordinates as described above.",
+          "The mcp-spring-webflux and mcp-spring-webmvc artifacts have moved from the io.modelcontextprotocol.sdk group to org.springframework.ai.",
+          "<dependency> <groupId>io.modelcontextprotocol.sdk</groupId> <artifactId>mcp-spring-webflux</artifactId> </dependency> <dependency> <groupId>io.modelcontextprotocol.sdk</groupId> <artifactId>mcp-spring-webmvc</artifactId> </dependency>"
+        ],
+        "source": "brave",
+        "title": "Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+      },
+      "UBVbEcTa": {
+        "can_open": true,
+        "date": null,
+        "description": "Learn about how to use the Model Context Protocol when integrating with LLMs using Spring AI.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/OI0KuMa4tikKjgqJnwNw9LDzDUOjBnzBlMsQNg1Jsig/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMmRjN2RlZTBm/YjI1Yjg0NjFhMzkz/ZDU0MTk2NTdjNWIz/NzA4MmIxNDI4YjAx/ZDA1YTJjOTk5MDRm/NjJkNjFkYS93d3cu/YmFlbGR1bmcuY29t/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.baeldung.com/wp-content/uploads/2024/11/Spring-Featured-Image-11.jpg"
+        },
+        "rank": 5,
+        "snippets": [
+          "Yes, we're now running our Black Friday Sale. All Courses are 33% off until 4th December, 2026 at 17:00 Romania time:",
+          "Course – Black Friday 2026 – NPI EA – main – before_post_content",
+          "Course – Black Friday 2026 – NPI EA – main – after_post_content",
+          "http POST :8080/chat question=\"How much was Elon Musk's initial offer to buy OpenAI in 2025?\""
+        ],
+        "source": "brave",
+        "title": "Exploring Model Context Protocol (MCP) With Spring AI | Baeldung",
+        "url": "https://www.baeldung.com/spring-ai-model-context-protocol-mcp"
+      },
+      "dBjBNuFb": {
+        "can_open": true,
+        "date": null,
+        "description": "The Model Context Protocol (MCP) <strong>standardizes how AI applications interact with external tools and resources</strong> · Spring joined the MCP ecosystem early as a key contributor, helping to develop and maintain the official MCP Java SDK that serves as the foundation for Java-based MCP implementations.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [],
+        "source": "brave",
+        "title": "Getting Started with Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/guides/getting-started-mcp.html"
+      },
+      "emOyNRw5": {
+        "can_open": true,
+        "date": null,
+        "description": "Model Context Protocol (MCP) Servers are <strong>programs that expose specific capabilities to AI applications through standardized protocol interfaces</strong>. Each server provides focused functionality for a particular domain · The Spring AI MCP Server Boot Starters provide auto-configuration for setting ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 7,
+        "snippets": [],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "kqa6GeFF": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring Boot 4.1.1 and Spring AI 2.0.1 (GA 12 June 2026, this maintenance release 21 August 2026), on Java 25 (LTS) — the same baseline as the ChatClient article this one follows. The MCP annotations live in spring-ai-mcp-annotations, package org.springframework.ai.mcp.annotation. The client used to drive this module’s tests is the official MCP Java SDK, io.modelcontextprotocol.sdk:mcp 2.0.0 — the same library MCP Inspector and Claude Desktop are themselves built on.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/y9hHTgqbY8KvmVoKoCNQMhA3qRaYOMfgmxC3xITGg70/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvN2QxOTU2NWQ4/NWQ2ZTkwZGNmYWZk/NmVjZWIwMjcxM2Q2/YjgzODIyNTc2YWQ5/NjI5ODkxYTZmZjgx/NjA5ZWMzNS9hbmt1/cm0uY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "The official MCP Java SDK client doesn’t send that version by default, though — left unconfigured, it negotiates 2025-11-25, a newer protocol revision, and this server accepts that too and echoes it back instead.",
+          "Worth knowing if you copy a protocolVersion literal out of an older tutorial: the value isn’t magic, it’s whatever the two sides agree on, and the SDK client’s own default has already moved past what most hand-written curl examples (including the ones above, kept at 2025-06-18 for readability) still use.",
+          "The protocolVersion in the examples above is 2025-06-18, echoed straight back by the server because that’s what curl asked for."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server with Spring AI 2.0 | @McpTool, Streamable HTTP",
+        "url": "https://ankurm.com/spring-ai-2-0-mcp-server-streamable-http/"
+      },
+      "qhblCjON": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;parent&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt; &lt;version&gt;4.0.3&lt;/version&gt; &lt;/parent&gt; &lt;properties&gt; &lt;java.version&gt;21&lt;/java.version&gt; &lt;spring-ai.version&gt;1.1.3&lt;/spring-ai.version&gt; &lt;/properties&gt; &lt;dependencyManagement&gt; &lt;dependencies&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt; &lt;version&gt;${spring-ai.version}&lt;/version&gt; &lt;type&gt;pom&lt;/type&gt; &lt;scope&gt;import&lt;/scope&gt; &lt;/dependency&gt; &lt;/dependencies&gt; &lt;/dependencyManagement&gt; &lt;dependencies&gt; &lt;!-- MCP Server over HTTP/SSE using Spring MVC --&gt; &lt;dependency&gt; &lt;groupId&gt;org",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/VP0hB_uQgKmyDlYG8AayC2jKCX_2CNYtT1A4ITfI-qw/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYzM1YTMwOTg2/ZmM1MDYyYmE0ODNh/MTE0ZWExZWUwNGY3/Zjk1NGZkM2Y0MDhl/OTVjYjk0NTFlN2Mx/MDFjOWM3OS90YW5t/b3ltYW5kYWwuZGV2/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://tanmoymandal.dev/api/og/post?og=eyJhdXRob3IiOiJUYW5tb3klMjBNYW5kYWwiLCJyZWFkVGltZSI6OSwiY29tbWVudHMiOjAsInJlYWN0aW9ucyI6MCwiZG9tYWluIjoidGFubW95bWFuZGFsLmRldiIsInRpdGxlIjoiQnVpbGQlMjBhJTIwUHJvZHVjdGlvbi1SZWFkeSUyME1DUCUyMFNlcnZlciUyMHdpdGglMjBTcHJpbmclMjBCb290JTIwNCUyMCUyNiUyMFNwcmluZyUyMEFJJTIwMS4xIiwicGhvdG8iOiJodHRwczovL2F2YXRhcnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3UvNDIyODMzMTk/dj00IiwibG9nbyI6Imh0dHBzOi8vY2RuLmhhc2hub2RlLmNvbS91cGxvYWRzL2xvZ29zLzY5YTlmOWM5YjhkNDFlNmRlZGUzZTZjNy8zODk2MDI0Ni1kYWEzLTQzZDktOTg1My02YmM2ZTNlNmI1ZDkucG5nIiwiZmF2aWNvbiI6Imh0dHBzOi8vY2RuLmhhc2hub2RlLmNvbS91cGxvYWRzL2Zhdmljb25zLzY5YTlmOWM5YjhkNDFlNmRlZGUzZTZjNy82ODc5OTMyMy1mMWVhLTRkMmMtODEzNC0yOGFhNGI5OWYzN2UucG5nIiwicHVibGlzaGVkQXQiOiIyMDI2LTAzLTI0VDAwOjQyOjE0LjY2MVoiLCJ1cGRhdGVkQXQiOiIyMDI2LTAzLTI0VDAwOjQyOjE0LjY2MVoiLCJibG9nTmFtZSI6IkJ5dGVMYWIifQ=="
+        },
+        "rank": 8,
+        "snippets": [
+          "Tags: #Java #SpringBoot #SpringAI #MCP #ModelContextProtocol #AI #LLM #Claude ... No comments yet. Be the first to comment. ... Exploring the frontiers of Artificial Intelligence. From deep learning breakthroughs to practical implementation guides, this series breaks down the complex world of AI into actionable insights for developers and enthusiasts alike.Up nextThe Ultimate AI Glossary: 60+ Terms Every Developer Should Know in 2026From Transformers to RAG, Agents to Embeddings — decoded.",
+          "todo-mcp-server/ ├── pom.xml └── src/main/java/com/tanmoymandal/mcp/todo/ ├── TodoMcpServerApplication.java ← main class ├── model/ │ └── Todo.java ← JPA entity + enums ├── repository/ │ └── TodoRepository.java ← Spring Data JPA ├── service/ │ └── TodoService.java ← business logic (no MCP dependency) ├── tools/ │ └── TodoMcpTools.java ← @Tool annotations live here └── config/ ├── McpServerConfig.java ← registers tools with MCP └── DataInitializer.java ← seeds demo data on startup",
+          "<parent> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-parent</artifactId> <version>4.0.3</version> </parent> <properties> <java.version>21</java.version> <spring-ai.version>1.1.3</spring-ai.version> </properties> <dependencyManagement> <dependencies> <dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-bom</artifactId> <version>${spring-ai.version}</version> <type>pom</type> <scope>import</scope> </dependency> </dependencies> </dependencyManagement> <dependencies> <!-- MCP Server over HTTP/SSE using Spring MVC --> <dependency> <groupId>org"
+        ],
+        "source": "brave",
+        "title": "Build a Production-Ready MCP Server with Spring Boot 4 & Spring AI 1.1",
+        "url": "https://tanmoymandal.dev/build-a-production-ready-mcp-server-with-spring-boot-4-spring-ai-1-1"
+      },
+      "xUwijDzx": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI 2.0.0 went GA on June 12, 2026, a major release that introduces the <strong>@McpTool/@McpResource annotation API, deprecates SSE transport in favour of Streamable-HTTP, and requires Spring Boot 4.1 + Spring Framework 7.</strong>",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/N5jTnLn_eJQQFwmJ92I9r_FyI1-BobZ20ZgtKhTSZ3U/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOGVjNTJjOGVk/YTI2Mjk4NjA1Yzk5/NzM1YmRkZWRhN2U5/ZDk0NTVhODg0NGVi/NDQ0NGE0YmJjMDEw/MjI0NDk1Ny9qYXZh/dGVjaG9ubGluZS5j/b20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://javatechonline.com/wp-content/uploads/2026/07/MCP-Server-with-Spring-Boot-1.jpg"
+        },
+        "rank": 1,
+        "snippets": [
+          "The Model Context Protocol (MCP) is the protocol that lets AI models like Claude, GPT-4, or GitHub Copilot reach into those services and use them as callable tools. This tutorial shows you exactly how to build an MCP server using Spring Boot 4.1 and the brand-new Spring AI 2.0 GA (released June 2026).",
+          "After downloading and extracting the project, open pom.xml and add the Spring AI BOM and MCP server starter:",
+          ") public String getCatalogSummary() { return \"\"\" Product Catalog — Version 1.0 Categories: - Electronics : 2 products ($79.99 – $129.99) - Furniture : 2 products ($349.00 – $499.00) - Stationery : 1 product ($12.99) Total: 5 products Last updated: 2026-06-01 \"\"\"; } }"
+        ],
+        "source": "brave",
+        "title": "Build Your First MCP Server With Spring Boot 4.1 And Spring AI 2.0 - JavaTechOnline",
+        "url": "https://javatechonline.com/mcp-server-with-spring-boot-4-and-spring-ai-2/"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 11525
+  }
+}

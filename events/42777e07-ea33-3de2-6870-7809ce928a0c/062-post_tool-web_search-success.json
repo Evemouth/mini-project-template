@@ -1,0 +1,200 @@
+{
+  "seq": 62,
+  "received_at": "2026-11-30T12:26:49.640140+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:38:aqqaxi8WX:0:tool:0",
+    "tool_input": {
+      "query": "mvnrepository org.springframework.ai spring-ai-starter-mcp-server-webmvc latest version 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "0HYhVCZc": {
+        "can_open": true,
+        "date": null,
+        "description": "Indexed Artifacts (60.6M) · Popular Categories · Testing Frameworks &amp; Tools · Android Packages · JVM Languages · Logging Frameworks · Java Specifications · JSON Libraries · Core Utilities · Mocking",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 4,
+        "snippets": [],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-starter-mcp-server-webmvc » 1.0.0",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server-webmvc/1.0.0"
+      },
+      "4Sk0HGy2": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · <strong>Spring AI is an application framework for AI engineering</strong>. Its goal is to apply to the AI domain Spring ecosystem design · Links · Related Categories · Model Context Protocol (MCP) · Computer Vision",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 7,
+        "snippets": [
+          "Spring Framework integration for Model Context Protocol (MCP), providing Spring AI function calling capabilities and Spring-friendly abstractions for MCP clients and MCP servers ... aar android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging maven mobile module npm osgi persistence plugin resources rlang sdk server service spring sql starter testing tools ui web webapp"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp - Versions",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp/versions"
+      },
+      "DiEHNjnK": {
+        "can_open": true,
+        "date": null,
+        "description": "Indexed Artifacts (62.9M) · Popular Categories · Testing Frameworks &amp; Tools · Android Packages · JVM Languages · Logging Frameworks · Java Specifications · JSON Libraries · Core Utilities · Mocking",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-starter-mcp-server-webmvc » 1.0.0-M7",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server-webmvc/1.0.0-M7"
+      },
+      "V2WnPdop": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · <strong>Spring AI is an application framework for AI engineering</strong>. Its goal is to apply to the AI domain Spring ecosystem design · Links · Related Categories · Model Context Protocol (MCP) · Computer Vision",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "Spring Framework integration for Model Context Protocol (MCP), providing Spring AI function calling capabilities and Spring-friendly abstractions for MCP clients and MCP servers ... aar android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging macos maven mobile model module npm osgi plugin resources rlang sdk server service spring sql starter testing tools ui web"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp"
+      },
+      "ZZHtjNtJ": {
+        "can_open": true,
+        "date": null,
+        "description": "Last Release on <strong>Nov 20, 2026</strong> · org.springframework.ai » spring-ai-starter-mcp-server-webmvc Apache · Spring AI MCP Server WebMvc Spring Boot Starter · Last Release on <strong>Nov 20, 2026</strong> · org.springframework.ai » spring-ai-retry Apache · Spring AI utility project helping with remote call retry ·",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "Spring Framework integration for Model Context Protocol (MCP), providing Spring AI function calling capabilities and Spring-friendly abstractions for MCP clients and MCP servers",
+          "aar amazon android apache api arm assets aws build build-system bundle client clojure cloud config data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library linux macos maven mobile module npm osgi plugin resources rlang sdk server service spring sql starter testing tools ui web",
+          "Spring AI is an application framework for AI engineering."
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai"
+      },
+      "foJ1thyb": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · Spring AI is <strong>an application framework for AI engineering</strong>. Its goal is to apply to the AI domain Spring ecosystem design · Links · Categories (289) · Maven Plugins · Testing",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 8,
+        "snippets": [
+          "aar android apache api arm assets build build-system bundle client clojure cloud config data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging macos maven mobile model module npm osgi persistence plugin resources rlang sdk server service spring sql starter testing tools ui web"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai"
+      },
+      "iBMGSaRT": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · Spring AI is <strong>an application framework for AI engineering</strong>. Its goal is to apply to the AI domain Spring ecosystem design · Links · Categories (289) · Maven Plugins · Testing",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [
+          "aar android apache api arm assets build build-system bundle client clojure cloud config data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging macos maven mobile model module npm osgi persistence plugin resources rlang sdk server service spring sql starter testing tools ui web"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp-server-webmvc-spring-boot-starter",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp-server-webmvc-spring-boot-starter"
+      },
+      "jwoT9Iw4": {
+        "can_open": true,
+        "date": null,
+        "description": "Indexed Artifacts (64.2M) · Categories (273) · Testing Frameworks &amp; Tools · Android Packages · JVM Languages · Logging Frameworks · Java Specifications · JSON Libraries · Core Utilities · Mocking",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "aar amazon android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging maven mobile module npm osgi plugin resources rlang sdk server service spring sql starter testing tools ui web webapp"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp-server-webmvc-spring-boot-starter » 1.0.0-M6",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp-server-webmvc-spring-boot-starter/1.0.0-M6"
+      },
+      "nkLxSU39": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · <strong>Spring AI is an application framework for AI engineering</strong>. Its goal is to apply to the AI domain Spring ecosystem design · Links · Related Categories · Model Context Protocol (MCP) · Computer Vision",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-starter-mcp-server-webmvc",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server-webmvc"
+      },
+      "z30RNuLd": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt; &lt;version&gt;2.0.0&lt;/version&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 9,
+        "snippets": [
+          "pkg:maven/org.springframework.ai/spring-ai-starter-mcp-server-webmvc@Loading...",
+          "--> <project xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> <version>2.0.0</version> <name>Spring AI Starter - MCP Server WebMvc</name> <description>Spring AI MCP Server WebMvc Spring Boot Starter</description> <url>https://github.com/spring-projects/spring-ai</url> <organization> <name>Broadcom Inc.</name> <ur",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId> <version>2.0.0</version> </dependency>"
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.ai:spring-ai-starter-mcp-server-webmvc",
+        "url": "https://central.sonatype.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server-webmvc"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 8111
+  }
+}

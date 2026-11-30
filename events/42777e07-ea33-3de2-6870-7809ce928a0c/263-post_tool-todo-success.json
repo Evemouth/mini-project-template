@@ -1,0 +1,137 @@
+{
+  "seq": 263,
+  "received_at": "2026-11-30T12:44:32.342526+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "WE2dWmBS7",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Phase 6: Analyser l'existant admin (back + front) et planifier",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Back: endpoint admin pour lister toutes les commandes",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Back: endpoint admin pour modérer les avis (suppression)",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: dashboard admin avec onglets (packs, commandes, avis)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: page admin commandes (liste + détail + statut)",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: page admin modération avis (liste + suppression)",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: polish CSS global (style cohérent)",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tests + vérification build front et back",
+          "id": "8",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Doc + agent-feedback Phase 6 + commits découpés",
+          "id": "9",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 9 todos",
+      "todos": [
+        {
+          "content": "Phase 6: Analyser l'existant admin (back + front) et planifier",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Back: endpoint admin pour lister toutes les commandes",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Back: endpoint admin pour modérer les avis (suppression)",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: dashboard admin avec onglets (packs, commandes, avis)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: page admin commandes (liste + détail + statut)",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: page admin modération avis (liste + suppression)",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Front: polish CSS global (style cohérent)",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tests + vérification build front et back",
+          "id": "8",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Doc + agent-feedback Phase 6 + commits découpés",
+          "id": "9",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 9,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 194
+  }
+}

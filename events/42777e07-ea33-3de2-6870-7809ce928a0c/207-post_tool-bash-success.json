@@ -1,0 +1,61 @@
+{
+  "seq": 207,
+  "received_at": "2026-11-30T12:38:44.629523+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Mu4wj3tIs",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw test -pl . -Dtest=McpServerTest -q 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && ./mvnw test -pl . -Dtest=McpServerTest -q 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-30T13:38:40.067+01:00  WARN 160884 --- [PromptPack] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning",
+        "2026-11-30T13:38:40.363+01:00  WARN 160884 --- [PromptPack] [           main] .s.a.UserDetailsServiceAutoConfiguration : ",
+        "",
+        "Using generated security password: fbd08765-f87a-4742-b5c2-47bf425053f2",
+        "",
+        "This generated password is for development use only. Your security configuration must be updated before running your application in production.",
+        "",
+        "2026-11-30T13:38:40.379+01:00  INFO 160884 --- [PromptPack] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager",
+        "2026-11-30T13:38:41.279+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable tools capabilities, notification: true",
+        "2026-11-30T13:38:41.504+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Registered tools: 5",
+        "2026-11-30T13:38:41.505+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable resources capabilities, notification: true",
+        "2026-11-30T13:38:41.512+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable resources templates capabilities, notification: true",
+        "2026-11-30T13:38:41.516+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable prompts capabilities, notification: true",
+        "2026-11-30T13:38:41.521+01:00  INFO 160884 --- [PromptPack] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable completions capabilities",
+        "2026-11-30T13:38:41.907+01:00  INFO 160884 --- [PromptPack] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''",
+        "2026-11-30T13:38:41.908+01:00  INFO 160884 --- [PromptPack] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''",
+        "2026-11-30T13:38:41.914+01:00  INFO 160884 --- [PromptPack] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms",
+        "2026-11-30T13:38:42.050+01:00  INFO 160884 --- [PromptPack] [           main] com.promptpack.mcp.McpServerTest         : Started McpServerTest in 10.977 seconds (process running for 13.321)",
+        "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3",
+        "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended",
+        "WARNING: A Java agent has been loaded dynamically (/home/evemouth/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)",
+        "WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning",
+        "WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information",
+        "WARNING: Dynamic loading of agents will be disallowed by default in a future release",
+        "2026-11-30T13:38:43.386+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=test, title=null, version=1.0, description=null, icons=null, websiteUrl=null]",
+        "2026-11-30T13:38:43.755+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=test, title=null, version=1.0, description=null, icons=null, websiteUrl=null]",
+        "2026-11-30T13:38:43.837+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=test, title=null, version=1.0, description=null, icons=null, websiteUrl=null]",
+        "2026-11-30T13:38:43.989+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=test, title=null, version=1.0, description=null, icons=null, websiteUrl=null]",
+        "2026-11-30T13:38:44.038+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=test, title=null, version=1.0, description=null, icons=null, websiteUrl=null]",
+        "2026-11-30T13:38:44.103+01:00  INFO 160884 --- [PromptPack] [           main] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=t, title=null, version=1, description=null, icons=null, websiteUrl=null]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 30227
+  }
+}

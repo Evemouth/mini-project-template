@@ -1,0 +1,66 @@
+{
+  "seq": 177,
+  "received_at": "2026-11-30T12:35:32.183816+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "N9yPt9vNi",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZ2VudEBtY3AuY29tIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTYwNDIwNzksImV4cCI6MTc5NjEyODQ3OX0.F-g6S_mbQMvs5m3eDHP2Ur270-ytX1eHlHzWxPG6FhfqRyoqTLs9_K5lo_Z7ysGMApYrb82PVQ7D3KbBqpylow\"",
+        "",
+        "echo \"=== Test /mcp ===\"",
+        "curl -s -X POST http://localhost:8080/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test-agent\",\"version\":\"1.0\"}}}' 2>&1 | head -10",
+        "",
+        "echo \"\"",
+        "echo \"=== Test /api/mcp (sans auth) ===\"",
+        "curl -s -X POST http://localhost:8080/api/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1.0\"}}}' 2>&1 | head -5"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZ2VudEBtY3AuY29tIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTYwNDIwNzksImV4cCI6MTc5NjEyODQ3OX0.F-g6S_mbQMvs5m3eDHP2Ur270-ytX1eHlHzWxPG6FhfqRyoqTLs9_K5lo_Z7ysGMApYrb82PVQ7D3KbBqpylow\"",
+        "",
+        "echo \"=== Test /mcp ===\"",
+        "curl -s -X POST http://localhost:8080/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test-agent\",\"version\":\"1.0\"}}}' 2>&1 | head -10",
+        "",
+        "echo \"\"",
+        "echo \"=== Test /api/mcp (sans auth) ===\"",
+        "curl -s -X POST http://localhost:8080/api/mcp \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -H \"Accept: application/json, text/event-stream\" \\",
+        "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1.0\"}}}' 2>&1 | head -5"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Test /mcp ===",
+        "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"completions\":{},\"logging\":{},\"prompts\":{\"listChanged\":true},\"resources\":{\"subscribe\":false,\"listChanged\":true},\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"promptpack\",\"version\":\"1.0.0\"}}}",
+        "=== Test /api/mcp (sans auth) ===",
+        "{\"timestamp\":\"2026-11-30T12:35:32.002Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/mcp\"}"
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 11710
+  }
+}

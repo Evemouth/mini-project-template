@@ -1,0 +1,25 @@
+{
+  "seq": 200,
+  "received_at": "2026-11-30T12:37:30.423632+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.stop",
+    "tool_call_id": "typescript:133:5oLfCcsGd:0:tool:0",
+    "tool_input": {
+      "processId": "process-f65ea5bd06b8-fcef510905fc7aa96ea34b51"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "exitCode": null,
+      "processId": "process-f65ea5bd06b8-fcef510905fc7aa96ea34b51",
+      "status": "stopped"
+    },
+    "tool_error": null,
+    "duration_ms": 523
+  }
+}

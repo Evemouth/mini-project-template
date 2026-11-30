@@ -1,0 +1,39 @@
+{
+  "seq": 358,
+  "received_at": "2026-11-30T12:51:23.907412+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-0a19c1e2701ecdf78735fe9f03cca7e1",
+    "response_text": [
+      "**Phase 6 — Admin & polish terminée**, découpée en **7 commits** :",
+      "",
+      "```",
+      "932117a docs: retour d'expérience Phase 6 (admin & polish)",
+      "5362ec5 style(front): polish CSS (tables admin, boutons secondaires, conteneurs)",
+      "24e9020 feat(front): routes /admin/orders et /admin/reviews + nav admin (3 liens)",
+      "6c48138 feat(front): AdminService + AdminOrderList + AdminReviewList",
+      "7c0665d test(back): 7 tests admin (orders, reviews, 403/401/404) — tous verts",
+      "f578878 feat(back): GET/DELETE /api/admin/reviews (modération avis)",
+      "b062d9c feat(back): GET /api/admin/orders (liste commandes avec client)",
+      "```",
+      "",
+      "## Livré",
+      "",
+      "| Partie | Détail |",
+      "|--------|--------|",
+      "| **Back** | `GET /api/admin/orders` (toutes les commandes avec email client), `GET /api/admin/reviews` + `DELETE /api/admin/reviews/{id}` (modération, nettoie likes/commentaires et recalcule la note du pack) |",
+      "| **Front** | `AdminService`, `AdminOrderList` (table), `AdminReviewList` (modération avec suppression), routes `/admin/orders` + `/admin/reviews`, nav admin avec 3 liens |",
+      "| **Tests** | 7 tests MockMvc admin — 200/403/401/404/204 — `BUILD SUCCESS` |",
+      "| **Build** | `ng build` OK, `./mvnw compile` OK |",
+      "| **CSS** | Tables admin, boutons secondaires, conteneurs — polish global |",
+      "",
+      "Reste la **Phase 7 — Docs** (finaliser `report.md`, doc API, nettoyage) quand tu veux."
+    ]
+  }
+}

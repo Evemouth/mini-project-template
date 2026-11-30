@@ -1,0 +1,28 @@
+{
+  "seq": 255,
+  "received_at": "2026-11-30T12:42:41.111518+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e00e4971e00d0dd25cd72e482b5a954d",
+    "response_text": [
+      "Phase 5 découpée en **6 commits** propres :",
+      "",
+      "```",
+      "fd820cf docs: doc usage MCP (README) + retour d'expérience Phase 5 (agent-feedback)",
+      "f8b6fed test(back): 7 tests d'intégration pour le serveur MCP",
+      "b4cc009 feat(back): ajoute les 5 outils MCP (search_packs, get_pack, buy_pack, download_pack, my_packs)",
+      "13d8750 feat(back): sécurise l'endpoint /mcp/** (authentification JWT requise)",
+      "f648834 feat(back): configure serveur MCP Streamable-HTTP sur /mcp",
+      "250edbf build(back): ajoute dépendance spring-ai-starter-mcp-server-webmvc 2.0.0",
+      "```",
+      "",
+      "Chaque commit = une unité logique, qui compile, réversible — conforme aux conventions Conventional Commits du projet. Prêt pour la **Phase 6 — Admin & polish** quand tu veux."
+    ]
+  }
+}

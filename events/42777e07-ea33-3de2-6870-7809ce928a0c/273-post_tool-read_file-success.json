@@ -1,0 +1,63 @@
+{
+  "seq": 273,
+  "received_at": "2026-11-30T12:44:41.788862+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "y5rAk4IMw",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.routes.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { Routes } from '@angular/router';",
+        "import { authGuard } from './auth/auth.guard';",
+        "import { adminGuard } from './auth/admin.guard';",
+        "import { Login } from './auth/login/login';",
+        "import { Register } from './auth/register/register';",
+        "import { Catalog } from './catalog/catalog';",
+        "import { PackDetailPage } from './pack-detail/pack-detail';",
+        "import { Cart } from './cart/cart';",
+        "import { Orders } from './orders/orders';",
+        "import { AdminPackList } from './admin/admin-pack-list';",
+        "import { AdminPackForm } from './admin/admin-pack-form';",
+        "import { MessageInbox } from './messaging/message-inbox/message-inbox';",
+        "import { MessageSent } from './messaging/message-sent/message-sent';",
+        "import { MessageComposer } from './messaging/message-composer/message-composer';",
+        "",
+        "export const routes: Routes = [",
+        "  { path: 'login', component: Login },",
+        "  { path: 'register', component: Register },",
+        "  { path: '', component: Catalog, canActivate: [authGuard] },",
+        "  { path: 'packs/:slug', component: PackDetailPage, canActivate: [authGuard] },",
+        "  { path: 'cart', component: Cart, canActivate: [authGuard] },",
+        "  { path: 'orders', component: Orders, canActivate: [authGuard] },",
+        "  { path: 'admin/packs', component: AdminPackList, canActivate: [authGuard, adminGuard] },",
+        "  { path: 'admin/packs/new', component: AdminPackForm, canActivate: [authGuard, adminGuard] },",
+        "  { path: 'admin/packs/:id/edit', component: AdminPackForm, canActivate: [authGuard, adminGuard] },",
+        "  { path: 'messages/inbox', component: MessageInbox, canActivate: [authGuard] },",
+        "  { path: 'messages/sent', component: MessageSent, canActivate: [authGuard] },",
+        "  { path: 'messages/compose', component: MessageComposer, canActivate: [authGuard] },",
+        "  { path: '**', redirectTo: '' }",
+        "];",
+        ""
+      ],
+      "file_size_bytes": 1711,
+      "lines_read": 30,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/front/src/app/app.routes.ts",
+      "returned_bytes": 1711,
+      "total_lines": 30,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 149
+  }
+}

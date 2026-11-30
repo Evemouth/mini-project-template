@@ -1,0 +1,60 @@
+{
+  "seq": 218,
+  "received_at": "2026-11-30T12:39:50.709578+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5LJL95D2c",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git status && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git status && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Sur la branche main",
+        "Votre branche est à jour avec 'origin/main'.",
+        "",
+        "Modifications qui ne seront pas validées :",
+        "  (utilisez \"git add <fichier>...\" pour mettre à jour ce qui sera validé)",
+        "  (utilisez \"git restore <fichier>...\" pour annuler les modifications dans le répertoire de travail)",
+        "\tmodifié :         app/README.md",
+        "\tmodifié :         app/agent-feedback.md",
+        "\tmodifié :         app/back/pom.xml",
+        "\tmodifié :         app/back/src/main/java/com/promptpack/security/SecurityConfig.java",
+        "\tmodifié :         app/back/src/main/resources/application.properties",
+        "",
+        "Fichiers non suivis:",
+        "  (utilisez \"git add <fichier>...\" pour inclure dans ce qui sera validé)",
+        "\tapp/back/src/main/java/com/promptpack/mcp/",
+        "\tapp/back/src/test/java/com/promptpack/mcp/",
+        "\tevents/42777e07-ea33-3de2-6870-7809ce928a0c/",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/907-post_tool-bash-success.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/908-post_agent.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/909-notify-turn_completed.json",
+        "\tevents/d7691e43-8fb4-4980-46a9-ba8c9faa8854/910-end-exit.json",
+        "",
+        "aucune modification n'a été ajoutée à la validation (utilisez \"git add\" ou \"git commit -a\")",
+        " app/README.md                                      | 43 +++++++++++++++++++---",
+        " app/agent-feedback.md                              | 14 +++++++",
+        " app/back/pom.xml                                   |  7 ++++",
+        " .../com/promptpack/security/SecurityConfig.java    |  1 +",
+        " app/back/src/main/resources/application.properties |  7 ++++",
+        " 5 files changed, 67 insertions(+), 5 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 104
+  }
+}

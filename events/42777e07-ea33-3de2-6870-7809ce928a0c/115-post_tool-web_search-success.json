@@ -1,0 +1,211 @@
+{
+  "seq": 115,
+  "received_at": "2026-11-30T12:29:17.780325+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:71:W0aB4jCIw:0:tool:0",
+    "tool_input": {
+      "query": "spring boot 4 starter jackson dependency artifactId 2026 spring-boot-starter-jackson or jackson-databind"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "0j0s3hVb": {
+        "can_open": true,
+        "date": null,
+        "description": "-- Main Starters -- -spring-boot-starter-web (renamed → spring-boot-starter-webmvc) +- spring-boot-starter -| +- spring-boot (moved → spring-boot-http-converter) | +- spring-boot-autoconfigure | \\- spring-boot-starter-logging -+- spring-boot-starter-json (renamed → spring-boot-starter-jackson) -| +- jackson-databind 2.x (replaced by tools.jackson.core:jackson-databind 3.x) -| +- jackson-datatype-jdk8 (removed; built into Jackson 3) -| +- jackson-datatype-jsr310 (removed; built into Jackson 3) -| \\- jackson-module-parameter-names (removed; built into Jackson 3) +- spring-boot-starter-tomc",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/Bh6WovQtIjI7lMcwGloMdaZ3SCr3_U3KWINbMvxCvpQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNzJkYmJiNTgz/MWZmYzkwZWExZGJm/ZWRjZDhlNGY0N2Fl/ZTU2M2UzMzYyM2E0/YTlhNzIxNmJlYTE0/MTYxNTA0MC9qY3Mu/ZXAuamh1LmVkdS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 4,
+        "snippets": [
+          "Note that flyway-core 12.4.0 itself pulls tools.jackson.core:jackson-databind (Jackson 3) — the same Jackson 3 artifact that spring-boot-starter-webmvc brings in via spring-boot-jackson.",
+          "The rest of the Jackson 2 groupId (jackson-databind, jackson-core) is absent; only the annotations jar survives as a bridge.",
+          "+spring-boot-starter-flyway (NEW — replaces bare flyway-core dependency) +- spring-boot-starter | +- spring-boot-starter-logging | +- spring-boot-autoconfigure | +- jakarta.annotation-api 3.0.0 | \\- snakeyaml +- spring-boot-starter-jdbc | \\- HikariCP 7.0.2 ++- spring-boot-flyway (NEW) +| +- spring-boot +| | +- spring-core +| | | +- commons-logging +| | | \\- jspecify +| | \\- spring-context +| \\- flyway-core 12.4.0 +| \\- tools.jackson.core:jackson-databind 3.x \\- spring-boot-jdbc +- spring-boot-sql +- spring-boot-transaction | +- spring-boot-persistence | \\- spring-tx \\- spring-jdbc"
+        ],
+        "source": "brave",
+        "title": "Porting to Spring Boot 4 / Spring 7",
+        "url": "https://jcs.ep.jhu.edu/content/html_single/springboot4-port-notes.html"
+      },
+      "BJRHLnUQ": {
+        "can_open": true,
+        "date": null,
+        "description": "CVE-2026-59283 9.1CVE-2026-47886 7.5CVE-2026-41850 7.5CVE-2026-59431CVE-2026-59430CVE-2026-41851 5.3CVE-2026-41852 3.7View 4 more ... spring-boot-jackson 4.0.0→jackson-databind 3.0.2→tools.jackson.core » jackson-core 3.0.2",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "CVE-2026-110879 9.8CVE-2026-91777 7.5CVE-2026-91776 7.5CVE-2026-68497 7.5CVE-2026-54513 8.1CVE-2026-54512 8.1CVE-2026-83557 5.6CVE-2026-77310 5.3CVE-2026-59889 6.5CVE-2026-59888 6.5CVE-2026-54518 6.5CVE-2026-54517 5.3CVE-2026-54516 5.3CVE-2026-54514 5.3CVE-2026-19032 5.3View 12 more ... spring-boot-jackson 4.0.0→spring-boot 4.0.0→spring-context 7.0.1→org.springframework » spring-expression 7.0.1",
+          "CVE-2026-59283 9.1CVE-2026-40976 9.1CVE-2026-110879 9.8GHSA-2m67-wjpj-xhg9 7.5CVE-2026-91777 7.5CVE-2026-91776 7.5CVE-2026-89425 7.5CVE-2026-89407 7.5CVE-2026-68498 7.5CVE-2026-68497 7.5CVE-2026-68494 8.7CVE-2026-59374 7.5CVE-2026-59282 7.5CVE-2026-54513 8.1CVE-2026-54512 8.1CVE-2026-47886 7.5CVE-2026-41850 7.5CVE-2026-40973 7.0CVE-2026-29062 8.7CVE-2026-83557 5.6CVE-2026-77310 5.3CVE-2026-59889 6.5CVE-2026-59888 6.5CVE-2026-59431CVE-2026-59430CVE-2026-59418CVE-2026-54518 6.5CVE-2026-54517 5.3CVE-2026-54516 5.3CVE-2026-54514 5.3CVE-2026-49844 6.3CVE-2026-41851 5.3CVE-2026-41001 5.3CVE-2026-19032 5.3CVE-2026-18401 6.9CVE-2026-9828 2.9CVE-2026-41852 3.7CVE-2026-41848 3.7CVE-2026-1225 1.8CVE-2026-10532 2.9View 37 more ...",
+          "spring-boot-jackson 4.0.0→spring-boot 4.0.0→spring-context 7.0.1→org.springframework » spring-beans 7.0.1 ... spring-boot-starter 4.0.0→spring-boot-starter-logging 4.0.0→log4j-to-slf4j 2.25.2→org.apache.logging.log4j » log4j-api 2.25.2 ... spring-boot-starter 4.0.0→spring-boot-starter-logging 4.0.0→logback-classic 1.5.21→ch.qos.logback » logback-core 1.5.21 · CVE-2026-9828 2.9CVE-2026-1225 1.8CVE-2026-10532 2.9"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.boot » spring-boot-starter-jackson » 4.0.0",
+        "url": "https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jackson/4.0.0"
+      },
+      "C791R04k": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-jackson&lt;/artifactId&gt; &lt;/dependency&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-jackson-test&lt;/artifactId&gt; &lt;scope&gt;test&lt;/scope&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/KpQW37_oMMe6__rAO63hQE-EH-zrOVykgawteEKFNSg/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYTI5MzBiMTJl/MDEzMmIxMjdkN2U3/YTgzNzUwZDBlMjQy/MTQxZmU1ZWYxNWUz/YmEwODY1NDc0OTQy/M2NlMTYwNC9pdG5l/eHQuaW8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 8,
+        "snippets": [
+          "Jackson is the defacto standard for JSON processing in Spring applications. With Spring 7 and Spring Boot 4, Jackson 3 is now the default —…",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-jackson</artifactId> </dependency> <dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-jackson-test</artifactId> <scope>test</scope> </dependency>",
+          "The spring-boot-starter-jackson-test sets up a minimal JSON test context for use with @JsonTest."
+        ],
+        "source": "brave",
+        "title": "An Introduction to Jackson 3 in Spring 7 and Spring Boot 4 | by Hantsy | ITNEXT",
+        "url": "https://itnext.io/an-introduction-to-jackson-3-in-spring-7-and-spring-boot-4-cba114aa36b1?gi=4c416eb4dae6"
+      },
+      "Dl3cAM8T": {
+        "can_open": true,
+        "date": null,
+        "description": "This affects every file that imports a Jackson class. A project-wide find-and-replace from com.fasterxml.jackson.databind to tools.jackson.databind will handle most of it, but review the results carefully — the annotations package does not change.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/vbDdLxa7Tk3TDilHGxVEZzvveALYn369t4Yk6vrSDd8/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZGQ1MmRiYWQ2/MjgyNjJhMDJjYTdh/OWY1NGUyZjkyYjc1/ZjQzNjEwNTAxNDhk/YTFhMzE0ZGM2MWYw/OWNmOGZkZS9zdGV2/ZW5wZy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://stevenpg.com/assets/default-og-image.png"
+        },
+        "rank": 7,
+        "snippets": [
+          "Update (July 2026): Spring Boot 4.1 is out. Once you’ve finished the 3.x → 4.0 migration below, the follow-up is much smaller — I cover it in Spring Boot 4.0 → 4.1: What’s New and What Breaks. I’m not going to sugarcoat it — this is one of the larger Spring Boot migrations in recent memory. The Jackson 3 changes alone will touch most of your codebase.",
+          "My goal is to make posts like this the SIMPLEST place on the internet to learn how to do things that caused me trouble. Spring Boot 4.0 GA was released in November 2025, and it is a significant release. It’s built on Spring Framework 7, ships with Jackson 3, requires Java 21, and renames a bunch of starters you’ve been using for years.",
+          "Pay close attention to JacksonException. In Jackson 2, JsonProcessingException extended IOException. In Jackson 3, JacksonException extends RuntimeException. This means your catch (IOException e) blocks that were catching Jackson errors will no longer catch them."
+        ],
+        "source": "brave",
+        "title": "The Ultimate Guide to Spring Boot 4 Migration | Coding Steve",
+        "url": "https://stevenpg.com/posts/ultimate-guide-spring-boot-4-migration/"
+      },
+      "dJN31Hzy": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;dependency&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-json&lt;/artifactId&gt; &lt;exclusions&gt; &lt;exclusion&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-jackson&lt;/artifactId&gt; &lt;/exclusion&gt; &lt;/exclusions&gt; &lt;/dependency&gt; &lt;dependency&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-jackson2&lt;/artifactId&gt; &lt;/dependency&gt;",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/TlHhtzmh4YQBRaUuELHpz4Udgpi1qXDfktizUOwOF9E/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDVkMzkxOTcz/Y2E0N2ZkNjc2YzI4/MTIxNWM0ZGJmN2I1/ZTVhZTY0Y2I3MTk3/ZWQ5OTRlMzg5YTM4/OWY2OTc3ZC93d3cu/Y2lwaGVyY3J1LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.ciphercru.com/logo/logo_full_dark.png"
+        },
+        "rank": 9,
+        "snippets": [
+          "Yes, temporarily. Exclude spring-boot-jackson from the starter that brings it in, depend on spring-boot-jackson2 instead, and use spring.jackson2 properties.",
+          "./gradlew -q dependencyInsight --dependency jackson-databind --configuration runtimeClasspath",
+          "Gradle: which dependency is dragging in jackson-databind, and why",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-json</artifactId> <exclusions> <exclusion> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-jackson</artifactId> </exclusion> </exclusions> </dependency> <dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-jackson2</artifactId> </dependency>"
+        ],
+        "source": "brave",
+        "title": "What Spring Boot 4 Breaks: The Jackson 3 Blast Radius",
+        "url": "https://www.ciphercru.com/insights/spring-boot-4-jackson-3-migration"
+      },
+      "jmH91g5i": {
+        "can_open": true,
+        "date": null,
+        "description": "--&gt; &lt;!-- do_not_remove: published-with-gradle-metadata --&gt; &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt; &lt;artifactId&gt;spring-boot-starter-jackson&lt;/artifactId&gt; &lt;version&gt;4.0.0-RC2&lt;/version&gt; &lt;name&gt;spring-boot-starter-jackson&lt;/name&gt; &lt;description&gt;Starter for using Jackson&lt;/description&gt; &lt;url&gt;https://spring.io/projects/spring-boot&lt;/url&gt; &lt;organization&gt; &lt;name&gt;VMware, Inc.&lt;/name&gt; &lt;url&gt;https://spring.io&lt;/url&gt; &lt;/organization&gt; &lt;licenses&gt; &lt;license&gt; &lt;name&gt;Apache License, Version 2.0&lt;/name&gt; &lt;url&gt;https://www.apache.org/licenses/LICENSE-2.0&lt;/url&gt; &lt;/license&gt; &lt;/licenses&gt; &lt;developer",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "pkg:maven/org.springframework.boot/spring-boot-starter-jackson@4.0.0-RC2 ... <dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-jackson</artifactId> <version>4.0.0-RC2</version> </dependency>",
+          "--> <!-- do_not_remove: published-with-gradle-metadata --> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-jackson</artifactId> <version>4.0.0-RC2</version> <name>spring-boot-starter-jackson</name> <description>Starter for using Jackson</description> <url>https://spring.io/projects/spring-boot</url> <organization> <name>VMware, Inc.</name> <url>https://spring.io</url> </organization> <licenses> <license> <name>Apache License, Version 2.0</name> <url>https://www.apache.org/licenses/LICENSE-2.0</url> </license> </licenses> <developer"
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.boot:spring-boot-starter-jackson:4.0.0-RC2",
+        "url": "https://central.sonatype.com/artifact/org.springframework.boot/spring-boot-starter-jackson/4.0.0-RC2"
+      },
+      "nYIrIpXL": {
+        "can_open": true,
+        "date": null,
+        "description": "If your services are still on Spring ... (EOL) risk, CVE exposure, and Jackson 2 to Jackson 3 changes. ... Spring Boot support is minor-line based. From the official support table, Spring Boot 3.5.x has OSS support through June 2026, while Spring Boot 4.0.x has OSS support through ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/0XnYo_BeHKCyDD9lQp5F4haoAelJVB42HVJdZkxKR7Y/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNWUzMzc4Mjc4/MWNhNTFkOTJiZmFh/OWFkZDk4ODRkYmIz/MGZmNDE4ZWJlNjQ1/YWRiMGYyNGYzNmY0/YzI0ZDY3ZS9sb2lh/bmUuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://loiane.com/assets/images/2026/spring-boot-3-eol-to-4-upgrade-playbook.jpeg"
+        },
+        "rank": 5,
+        "snippets": [
+          "If your services are still on Spring Boot 3.x, I wrote this as a practical, production-oriented playbook to move to Spring Boot 4 safely, with explicit attention to end-of-life (EOL) risk, CVE exposure, and Jackson 2 to Jackson 3 changes. ... Spring Boot support is minor-line based. From the official support table, Spring Boot 3.5.x has OSS support through June 2026, while Spring Boot 4.0.x has OSS support through December 2026 (with longer enterprise support windows).",
+          "Spring AI 1.x aligns to Spring Boot 3.5, while Spring AI 2.0 tracks Spring Boot 4. The 2026 CVEs (CVE-2026-22729, CVE-2026-22730) showed that active patching cadence matters — both affected Spring AI 1.0.x/1.1.x.",
+          "A concrete example in 2026 came from Spring AI advisories:",
+          "Spring Boot 4 is not a routine version bump."
+        ],
+        "source": "brave",
+        "title": "Spring Boot 3 EOL to Spring Boot 4: A Production Upgrade Playbook (Including Jackson 2 to 3) | Loiane Groner",
+        "url": "https://loiane.com/2026/04/spring-boot-3-eol-to-4-upgrade-playbook-jackson-3/"
+      },
+      "okBJb9ha": {
+        "can_open": true,
+        "date": null,
+        "description": "Main exception to this is Spring AI which intends to introduce Jackson 3 support in its 2.0 release in the first half of 2026.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/l1t0YkKiNyi1xwfJL_T18h4qrw1dGdxShq9a46U02S4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMTA0NTAyM2I5/YTg4ZDQwMGYzOWJl/OGVhMDI3YWFiZmRm/ZDhkNjJhODJlOGQ5/MDdmOTkzZTA1NTVm/OWE4Nzg3Mi9zcHJp/bmcuaW8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://spring.io/img/og-spring.png"
+        },
+        "rank": 6,
+        "snippets": [],
+        "source": "brave",
+        "title": "Introducing Jackson 3 support in Spring",
+        "url": "https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring/"
+      },
+      "x7VmF2g0": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring Boot · org.springframework.boot · Description · Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications that you can just run · Links · Related Categories · Spring Boot Starters · CSS, LESS, SASS",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.boot » spring-boot-starter-jackson",
+        "url": "https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jackson"
+      },
+      "y5swnJsp": {
+        "can_open": true,
+        "date": null,
+        "description": "The following table provides details of all of the dependency versions that are provided by Spring Boot in its CLI (Command Line Interface), Maven dependency management, and Gradle plugin. When you declare a dependency on one of these artifacts without declaring a version, the version listed ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [],
+        "source": "brave",
+        "title": "Managed Dependency Coordinates :: Spring Boot",
+        "url": "https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 6505
+  }
+}

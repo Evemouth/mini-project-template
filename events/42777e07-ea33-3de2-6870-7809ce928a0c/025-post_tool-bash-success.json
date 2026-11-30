@@ -1,0 +1,61 @@
+{
+  "seq": 25,
+  "received_at": "2026-11-30T12:25:51.845650+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9k2iHLqT1",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git log --oneline -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template && git log --oneline -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "016f841 feat(doc): ajout de commentaires dans le rapport",
+        "03b9257 feat(back+front): Implémente la fonctionnalité Like des avis",
+        "1c7df9e feat(back+front): Implémente la pagination des avis",
+        "4490dda feat(back+front): Implémente la suppression d'avis avec gestion des commentaires associés",
+        "1c8a53c fix(front): integre composant review-comment dans pack-reviews - Ajoute ReviewComment dans les imports - Intègre <app-review-comment> sous chaque avis - Bouton Message privé visible pour les autres utilisateurs",
+        "4960c70 feat: ajoute systeme de reponses aux avis et messages prives",
+        "a27ac91 fix(front): corrige affichage formulaire en mode edition - Affiche le formulaire quand editingReview() est défini - Masque le bouton 'Laisser un avis' si hasReview() est vrai - Affiche message informatif si avis existant et pas en édition",
+        "f37339b feat(front): masquer bouton laisser avis si deja avis existant - Ajoute hasReview signal pour vérifier si utilisateur a déjà un avis - Masque bouton 'Laisser un avis' si avis existant - Affiche message informatif pour inviter à modifier - Rafraîchit hasReview après soumission",
+        "66b2beb fix(front): améliore gestion erreurs avis - Extraction correcte du message d'erreur de l'objet err.error - Messages clairs pour 409 (déjà avis) et 403 (pas acheté) - Plus de 'Object[Object]' dans l'interface",
+        "6c66c65 fix(front): corrige URL update avis - ajoute slug param - ReviewService.update() accepte maintenant slug - URL corrigée: /api/packs/{slug}/reviews/{id}",
+        "75b4166 fix(front): corrige imports ReviewView et accès auth - Ajoute import ReviewView dans pack-detail et review-form - Rend auth public dans PackReviews pour accès template",
+        "b0272b7 fix(back): ajoute import @PutMapping manquant",
+        "bd64a57 feat: ajouter modification avis - backend + frontend - Backend: endpoint PUT /api/packs/{slug}/reviews/{id} - Frontend: bouton Modifier + formulaire edition",
+        "42d779a fix(front): corrige formGroup manquant et rafraîchissement des avis - ajoute [formGroup] au formulaire de review - implémente rafraîchissement automatique des avis après soumission - corrige affichage du formulaire de review - ajoute style pour les alertes",
+        "ee6a22d fix(back+front): corrige connexion PostgreSQL et erreur Math dans template - change port PostgreSQL de 5432 à 5433 (conflit de port) - ajoute pg_hba.conf personnalisé pour autoriser les connexions - corrige utilisation de Math.round() dans template Angular - met à jour application.properties pour le nouveau port",
+        "f267268 feat(front): update PackDetail interface to include reviews",
+        "786cc3f docs: update agent-feedback with Phase 4 details",
+        "5f1a3f4 feat(front): integrate review components into PackDetail",
+        "364cfa9 feat(front): add ReviewService and components",
+        "041b256 feat(back+front): add hasPurchased endpoint and service",
+        "34770b8 test(back): add ReviewController tests",
+        "6267c32 feat(back): update PackDetail to include reviews",
+        "b9ade0b feat(back): add ReviewController with POST/GET endpoints",
+        "e752472 feat(back): add ReviewService with purchase check",
+        "c311189 feat(back): add Review DTOs (Request and View)",
+        "c61ca9b feat(back): add Review entity and repository",
+        "8db26df docs: retour d'experience phase 3 (panier & commandes) + evenements du hook",
+        "a2669c5 feat(front): routes /cart et /orders, lien panier dans la nav",
+        "2366e02 feat(front): page mes commandes (historique + téléchargement blob des packs achetés) et bouton ajouter-au-panier sur la fiche pack",
+        "4c5b13b feat(front): CartService (signals) + OrderService + page panier avec checkout (create commande + paiement fictif)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 128
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "seq": 174,
+  "received_at": "2026-11-30T12:35:11.454535+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:115:0n7Rjdeyk:0:tool:0",
+    "tool_input": {
+      "query": "spring ai 2.0 \"spring.ai.mcp.server\" streamable http mcp-endpoint message-endpoint properties configuration 2026"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "4cO2ZEhZ": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>To enable the STREAMABLE protocol, set spring.ai.mcp.server.protocol=STREAMABLE</strong>. Stateless - Stateless MCP servers are designed for simplified deployments where session state is not maintained between requests. They are ideal for microservices architectures and cloud-native deployments.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "As with any other Spring web endpoint, securing an HTTP-based MCP server (SSE, Streamable-HTTP, or Stateless) is the responsibility of a dedicated security layer that you add in front of it — it is not provided by the transport.",
+          "The type argument must match exactly, for example SyncSpecification<?> rather than StreamableSyncSpecification, otherwise the customizer is not applied: Unlike replacing the transport bean, a customizer keeps the values that the auto-configuration derives from the spring.ai.mcp.server properties, such as the endpoint and the keep-alive interval.",
+          "Support for different MCP protocol versions, including STDIO, SSE, Streamable-HTTP, and stateless servers",
+          "To enable the STREAMABLE protocol, set spring.ai.mcp.server.protocol=STREAMABLE. Stateless - Stateless MCP servers are designed for simplified deployments where session state is not maintained between requests. They are ideal for microservices architectures and cloud-native deployments. To enable the STATELESS protocol, set spring.ai.mcp.server.protocol=STATELESS. The MCP server transports are intentionally authentication-agnostic: the auto-configuration wires up the endpoint but does not enforce authentication or authorization."
+        ],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "AnYXVgwz": {
+        "can_open": true,
+        "date": null,
+        "description": "spring: ai: mcp: server: name: order-lookup-server version: 1.0.0 protocol: streamable Full file: application.yml. Delete that last line and the module still compiles, still starts, still logs Registered tools: 1 — and every request to /mcp returns a plain 404, because the endpoint was never registered: $ curl -X POST http://localhost:18099/mcp -H &quot;Content-Type: application/json&quot; \\ -H &quot;Accept: application/json, text/event-stream&quot; \\ -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;, ...}&#x27; {&quot;timestamp&quot;:&quot;2026-09-23T11:44:01.196Z&quot;,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;path&quot;:&quot;/mcp&quot;} Output, and the fix confirmed by the same run: 06-protocol-property-unset-404.txt.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/y9hHTgqbY8KvmVoKoCNQMhA3qRaYOMfgmxC3xITGg70/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvN2QxOTU2NWQ4/NWQ2ZTkwZGNmYWZk/NmVjZWIwMjcxM2Q2/YjgzODIyNTc2YWQ5/NjI5ODkxYTZmZjgx/NjA5ZWMzNS9hbmt1/cm0uY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 4,
+        "snippets": [
+          "This article builds the smallest version of that: one existing-looking Spring service, three annotations, and Streamable HTTP — Spring AI 2.0’s default MCP server transport — carrying real JSON-RPC traffic between a real client and this application. Every code block links to a file in a companion repository that compiles and runs; every request and response you see below is quoted from a captured run, not typed in by hand. Versions. Spring Boot 4.1.1 and Spring AI 2.0.1 (GA 12 June 2026, this maintenance release 21 August 2026), on Java 25 (LTS) — the same baseline as the ChatClient article this one follows.",
+          "McpServerStreamableHttpWebMvcAutoConfiguration: Did not match: - AllNestedConditions 1 matched 1 did not; NestedCondition on McpServerAutoConfiguration.EnabledStreamableServerCondition.StreamableEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.protocol=STREAMABLE) did not find property 'protocol'; ... The fingerprint of this bug: a Spring AI MCP server that starts cleanly, logs Registered tools: N with a sensible-looking count, and then 404s on every single request to /mcp. There is no startup error to grep for — the condition simply never matched, so nothing ever mapped the path. If your bean registration logs look right and the endpoint still 404s, check for this property before anything else.",
+          "Notice the shape changed: initialize came back as one plain JSON object, but tools/list arrives SSE-framed — an id:/event:/data: block, text/event-stream, chunked. That is what “Streamable HTTP” means in practice: the same POST /mcp endpoint answers some requests as plain JSON and others as a one-shot SSE stream, depending on what the server needs to send back, and a client has to handle both on the same connection."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server with Spring AI 2.0 | @McpTool, Streamable HTTP",
+        "url": "https://ankurm.com/spring-ai-2-0-mcp-server-streamable-http/"
+      },
+      "CjiEnBEv": {
+        "can_open": true,
+        "date": null,
+        "description": "Every message is JSON-RPC 2.0. <strong>For a remote server, the transport is Streamable HTTP: one endpoint, /mcp</strong>. The client POSTs a message, and the server answers with a JSON body or, when it has more to say, a stream.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/UUpF8I85K--vkQzrhameM7iRPRU5VCTXyWbS4sk6G2g/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNTg5MTcxNDBh/N2U4ODc4MDg0NWQ4/MzU0YWJkNDY3ZWRm/MjUxY2U1YjY5MzJm/YWRlOTI4YjAyZDI1/ZjU0MmJjNi9kZXYu/dG8v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgkdwyxjdr32g7z476w2n.png"
+        },
+        "rank": 6,
+        "snippets": [
+          "Claude Code can add a task to a team board and show Ana's open tasks as a table. It doesn't have a... Tagged with ai, java, spring, tutorial.",
+          "[UPLOAD IMAGE HERE: mcp-tool-descriptions.png] (alt text: TaskTools.java with the @McpToolParam descriptions highlighted) Calling create_task with a title, ana and the due date 2026-10-23 returns the new task as text, with id 1. Listing Ana's tasks returns it too. The interesting case is an error. Completing task 99, which doesn't exist, throws an exception in our service. Spring AI turns it into a normal tool result marked isError: true, with the text No task with id 99 (Spring AI 2.0.1 repeats the message in the text).",
+          "The version comes from the Spring AI 2.0.1 BOM. The configuration gives the server a name, a version and an instruction that clients show the model: spring: ai: mcp: server: name: task-board protocol: STREAMABLE version: 1.0.0 instructions: > A small team task board."
+        ],
+        "source": "brave",
+        "title": "Build an MCP Server in Java with Spring AI (+ OAuth) - DEV Community",
+        "url": "https://dev.to/jean_claude_van_debug/build-an-mcp-server-in-java-with-spring-ai-oauth-4nb6"
+      },
+      "GiprLRCv": {
+        "can_open": true,
+        "date": null,
+        "description": "Use Streamable HTTP or stateless transport. (the link for stateless does not work out of the box, reload the page if required) WebFlux-based servers are only supported for origin validation. OAuth2 and API-key authentication require WebMVC. Opaque tokens are not supported. Use JWT. Provides OAuth 2 support for Spring AI&#x27;s MCP clients.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://opengraph.githubassets.com/abd7b16fe28dcd79fb35102de1c0e31fd8d4aeb5f83aaf874d23161364894a51/spring-ai-community/mcp-security"
+        },
+        "rank": 8,
+        "snippets": [
+          "For Spring AI 1.1.x, use version 0.0.6. ... This repository provides Authorization support for Spring AI integrations with the Model Context Protocol (MCP).",
+          "It covers both MCP Clients, MCP Servers, and Spring Authorization Server. ... Provides OAuth 2.0 resource server capabilities for Spring AI's MCP servers. It also provides basic support for API-key based servers. OAuth2 and API-key authentication are compatible with Spring WebMVC-based servers only.",
+          "Unlike the mcp-server-security module, the client implementation supports the SSE transport, both with HttpClient and WebClient. Enhances Spring Security's OAuth 2.0 Authorization Server support with the RFCs and features relevant to the MCP authorization spec, such as Dynamic Client Registration and Resource Indicators."
+        ],
+        "source": "brave",
+        "title": "GitHub - spring-ai-community/mcp-security: Spring Security Configuration for MCP · GitHub",
+        "url": "https://github.com/spring-ai-community/mcp-security"
+      },
+      "J0QRcj2G": {
+        "can_open": true,
+        "date": null,
+        "description": "spring: application: name: mcp-server-demo ai: mcp: server: name: random-number-service version: 1.0.0 description: MCP server providing random number generation tools via Streamable HTTP protocol: STREAMABLE type: SYNC streamable-http: mcp-endpoint: /mcp keep-alive-interval: 30s annotation-scanner: enabled: true # Auto-discover @McpTool annotated methods server: port: 8081 # Logging configuration logging: level: dev.alexmachekhin.mcpserver: DEBUG org.springframework.ai: DEBUG io.modelcontextprotocol: DEBUG",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/yIAME7aeaFf4HHB7C1oKO3IbflLaHpuu08Sbi0WbhL4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYTc5YjFkMzgz/NzZiYWIwNDQ0YmE4/NzFmYTA2MWM4NTBm/YzFiNTQ3MzM1N2Ez/YzFjYTk1Y2YzMDg0/ODc4ZjEyZS9hbGV4/bWFjaGVraGluLm1l/ZGl1bS5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://miro.medium.com/"
+        },
+        "rank": 9,
+        "snippets": [
+          "All source code is located here Building a Model Context Protocol (MCP) Streamable HTTP Server and Client with Java Spring Boot 4.0.2 and Spring AI 2.0.0-M2 A Complete Guide to Creating, Testing, and …",
+          "spring: ai: mcp: server: annotation-scanner: enabled: true # Default: true ... Your MCP Server is now running on http://localhost:8081. With Streamable HTTP transport, the MCP endpoint is available at /mcp (configured in application.yml).",
+          "SSE was the original transport protocol for MCP over HTTP, but it has been deprecated as of March 2025 in favor of Streamable HTTP. Uses two separate endpoints: GET /sse for server-to-client streaming, POST /messages for client-to-server requests"
+        ],
+        "source": "brave",
+        "title": "Building a Model Context Protocol (MCP) Streamable HTTP Server and Client with Java Spring Boot 4.0.2 and Spring AI 2.0.0-M2 | by Alexander Machekhin | Medium",
+        "url": "https://alexmachekhin.medium.com/building-a-model-context-protocol-mcp-streamable-http-server-and-client-with-java-spring-boot-4-0-f2c3dd6463f3"
+      },
+      "QFd6ekUw": {
+        "can_open": true,
+        "date": null,
+        "description": "That is genuinely all the configuration a production Streamable HTTP server needs. Notice there is no bean declaration, no @EnableMcp annotation, and no transport factory to instantiate — Spring Boot’s auto-configuration picks up every @McpTool-annotated method in the context at startup and registers them without further instruction. The tool class is a standard Spring @Component. Every method annotated with @McpTool becomes a callable tool.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/cxwvDcWeqlOKIztxlu8UNEjGm38AVKJVtd49yAcZBXQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZTUyZWVkMDJk/OTJhODI3NTkwYmM5/ZjI1ZDMyNmNhY2Yy/YWJjMjRlMGNlZDBk/ZjBmZDg1N2FhMDI0/NmE4OTY4MS93d3cu/amF2YWNvZGVnZWVr/cy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://www.javacodegeeks.com/wp-content/uploads/2012/10/spring-logo.jpg"
+        },
+        "rank": 1,
+        "snippets": [
+          "Spring AI 2.0-M6, shipped May 8, 2026, is the milestone where building an MCP tool-calling agent in Java stops feeling like plumbing. The annotation-based API — @McpTool, @McpToolParam, McpSyncRequestContext — is now in Spring AI core, not in a community incubator.",
+          "The three choices map cleanly to deployment scenarios, and the M6 documentation is explicit: SSE is a legacy path for backward compatibility; new servers should start with Streamable HTTP or stdio depending on their scope. The server side is done. On the client side — a Spring Boot application that wants to call your tools via a language model — the setup is equally concise. Declare the server connection in application.yml, and Spring AI auto-provisions a ToolCallbackProvider bean that you pass to ChatClient. application.yml — MCP client: register the remote server connection",
+          "McpSyncRequestContext — the gateway to progress reporting and structured logging — is silently ignored in STATELESS protocol mode, a known issue in M6. Transport selection is a one-time decision: stdio for local tooling, Streamable HTTP (WebMVC) for standard production services, Streamable HTTP (WebFlux) for reactive stacks."
+        ],
+        "source": "brave",
+        "title": "Spring AI 2.0 + MCP: Building a Tool-Calling Agent in 50 Lines - Java Code Geeks",
+        "url": "https://www.javacodegeeks.com/2026/06/spring-ai-2-0-mcp-building-a-tool-calling-agent-in-50-lines.html"
+      },
+      "UDhSlU04": {
+        "can_open": true,
+        "date": null,
+        "description": "Spring AI 2.0.1 (released August 2026) <strong>defaults to Streamable HTTP</strong>. If you&#x27;re starting fresh, you won&#x27;t even see SSE configuration options unless you explicitly opt in with a compatibility flag.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/M7dMVNZa1ws-5jWKNoGrSfdPmbD_xNLINFcjilxM9Yk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMDA0MDllN2Vi/MzA2ZTBkNGM5Y2Fj/ODBiNzM0MDQ3NmQ4/NzNjZjFlMzk5MTc3/Mjk4MTdkNjhmZWY5/NGE5YmRkMi9rcmlz/aG5ha2t5LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://krishnakky.com/og-image.png"
+        },
+        "rank": 2,
+        "snippets": [
+          "Two endpoints — one for the SSE stream, one for client-to-server messages — with the client maintaining a persistent connection for server-pushed responses. That approach is officially deprecated as of the MCP spec revision published in June 2026. The replacement is Streamable HTTP, and the reasons are practical, not theoretical.",
+          "If AI agents were connecting to your SSE endpoint, they need to point at the new Streamable HTTP URL. Claude Code and the Anthropic SDK have supported Streamable HTTP since mid-2026. GPT-based agents using the OpenAI function calling bridge need a client update — check your MCP client library version.",
+          "It took two days, including tests. This post covers everything we learned building production MCP servers with Spring Boot 4.1 and Spring AI 2.0, including the mid-2026 deprecation of SSE transport in favor of Streamable HTTP that caught half the early adopters off guard.",
+          "Spring AI 2.0.1 (released August 2026) defaults to Streamable HTTP. If you're starting fresh, you won't even see SSE configuration options unless you explicitly opt in with a compatibility flag. If you're migrating from an earlier Spring AI MCP setup, the change is a dependency swap and a property update — I'll cover that below."
+        ],
+        "source": "brave",
+        "title": "Building MCP Servers with Spring Boot 4.1 and Spring AI 2.0: Expose Your Java Backend to AI Agents | Krishna Kumar Yadav - Senior Software Engineer",
+        "url": "https://krishnakky.com/blog/mcp-server-spring-boot-spring-ai-expose-java-backend-ai-agents"
+      },
+      "YFgo65pD": {
+        "can_open": true,
+        "date": null,
+        "description": "spring: ai: mcp: client: type: SYNC request-timeout: 30s streamable-http: connections: notes: url: http://localhost:8080 endpoint: /mcp stdio: connections: filesystem: command: npx args: - -y - &quot;@modelcontextprotocol/server-filesystem&quot; - /path/to/files",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/a3B7Stmhwrfg62bEPzBM8rYFoQSCbP4Rxrg-cWRCFRo/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZmU5YjkxMWRm/YWJjMjU0OWM0ZTVh/MGIxNzBiOWViZTQ5/NDNkNjliZTMxMWNm/YzlhODZmZjNlZWU4/NGQyNWMyZC9lc2Vv/c3BhY2UuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://eseospace.com/assets/wp-content/uploads/2026/11/mcp-spring-ai-mcp-tutorial.jpg"
+        },
+        "rank": 7,
+        "snippets": [
+          "This tutorial builds both sides: a client that calls a local server, and a server with one annotated tool. Code was checked against the Spring AI MCP reference pages and the official spring-ai-examples repository on 2 November 2026. Maven Central's newest stable Spring AI release that day was 2.0.2, with 2.1.0-RC1 also published.",
+          "Free tools: server.json Validator · MCP Error Code Lookup ... Use a current 2.x release. Maven Central listed 2.0.2 as the newest stable Spring AI release on 2 November 2026, and the official MCP examples target Spring Boot 4 and Spring AI 2.x.",
+          "Our stdio vs Streamable HTTP guide helps you choose. Keep each tool small and specific. A tool that does one job, with a clear name and description, is easier for the model to pick correctly than a general tool with a mode parameter. Spring AI builds the input schema from the method parameters and their @McpToolParam descriptions, so write those descriptions for the model. The MCP annotations docs show @McpTool on a Spring bean."
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP Tutorial: MCP Client and Server Boot Starters in Java",
+        "url": "https://eseospace.com/blog/spring-ai-mcp-tutorial/"
+      },
+      "bVoxpSP2": {
+        "can_open": true,
+        "date": null,
+        "description": "# Using spring-ai-starter-mcp-server-streamable-webmvc spring: ai: mcp: server: protocol: STREAMABLE name: streamable-mcp-server version: 1.0.0 type: SYNC instructions: &quot;This streamable server provides real-time notifications&quot; resource-change-notification: true tool-change-notification: true prompt-change-notification: true streamable-http: mcp-endpoint: /api/mcp keep-alive-interval: 30s",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "Full MCP server capabilities with Spring MVC Streamable transport",
+          "Reactive MCP server with WebFlux Streamable transport",
+          "spring: ai: mcp: server: streamable-http: keep-alive-interval: 30s"
+        ],
+        "source": "brave",
+        "title": "Streamable-HTTP MCP Servers",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-streamable-http-server-boot-starter-docs.html"
+      },
+      "pHlxc48Y": {
+        "can_open": true,
+        "date": null,
+        "description": "A Streamable-HTTP connection of either starter can also speak the MCP 2026-07-28 (&quot;modern&quot;) protocol revision, see Modern Connections.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "Starting with Spring AI 2.0, the Spring-specific MCP transport implementations (mcp-spring-webflux and mcp-spring-webmvc) are no longer shipped by the MCP Java SDK. They have been moved into the Spring AI project itself.",
+          "spring-ai-starter-mcp-client - Core starter providing STDIO, Servlet-based Streamable-HTTP, Stateless Streamable-HTTP and SSE support",
+          "spring-ai-starter-mcp-client-webflux - WebFlux-based Streamable-HTTP, Stateless Streamable-HTTP and SSE transport implementation",
+          "Before (MCP Java SDK < 1.0.x and Spring AI < 2.0.x)"
+        ],
+        "source": "brave",
+        "title": "Model Context Protocol (MCP) :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 8299
+  }
+}

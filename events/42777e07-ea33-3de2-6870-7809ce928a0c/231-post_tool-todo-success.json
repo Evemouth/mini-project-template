@@ -1,0 +1,149 @@
+{
+  "seq": 231,
+  "received_at": "2026-11-30T12:41:08.176943+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "Gf0EDdsMQ",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Phase 5 - MCP: Analyser l'existant et planifier l'implémentation",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter dépendance Spring AI MCP dans pom.xml",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Configurer application.properties pour MCP Streamable-HTTP",
+          "id": "2b",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Sécuriser /mcp/** dans SecurityConfig",
+          "id": "2c",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer PromptPackMcpTools avec 5 outils MCP",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Test e2e MCP réussi (search/get/buy/my_packs/download)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Écrire 7 tests unitaires MCP - tous verts",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Documenter l'usage du MCP dans le README",
+          "id": "6",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Mettre à jour agent-feedback.md avec la Phase 5",
+          "id": "7",
+          "priority": "low",
+          "status": "completed"
+        },
+        {
+          "content": "Commit Phase 5 (bloqué par approval - à faire manuellement)",
+          "id": "8",
+          "priority": "high",
+          "status": "cancelled"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 10 todos",
+      "todos": [
+        {
+          "content": "Phase 5 - MCP: Analyser l'existant et planifier l'implémentation",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter dépendance Spring AI MCP dans pom.xml",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Configurer application.properties pour MCP Streamable-HTTP",
+          "id": "2b",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Sécuriser /mcp/** dans SecurityConfig",
+          "id": "2c",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer PromptPackMcpTools avec 5 outils MCP",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Test e2e MCP réussi (search/get/buy/my_packs/download)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Écrire 7 tests unitaires MCP - tous verts",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Documenter l'usage du MCP dans le README",
+          "id": "6",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Mettre à jour agent-feedback.md avec la Phase 5",
+          "id": "7",
+          "priority": "low",
+          "status": "completed"
+        },
+        {
+          "content": "Commit Phase 5 (bloqué par approval - à faire manuellement)",
+          "id": "8",
+          "priority": "high",
+          "status": "cancelled"
+        }
+      ],
+      "total_count": 10,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 46
+  }
+}

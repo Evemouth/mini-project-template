@@ -1,0 +1,33 @@
+{
+  "seq": 126,
+  "received_at": "2026-11-30T12:31:01.099595+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KRACHNlMP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && docker compose ps 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app && docker compose ps 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "NAME            IMAGE                COMMAND                  SERVICE    CREATED          STATUS          PORTS",
+        "promptpack-db   postgres:16-alpine   \"docker-entrypoint.s…\"   postgres   35 minutes ago   Up 35 minutes   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 17138
+  }
+}

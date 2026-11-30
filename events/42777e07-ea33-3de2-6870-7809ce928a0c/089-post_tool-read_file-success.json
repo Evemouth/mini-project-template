@@ -1,0 +1,56 @@
+{
+  "seq": 89,
+  "received_at": "2026-11-30T12:27:49.815741+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "MJyInHVdW",
+    "tool_input": {
+      "file_path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/OrderView.java"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.order.dto;",
+        "",
+        "import com.promptpack.order.Order;",
+        "import java.math.BigDecimal;",
+        "import java.time.Instant;",
+        "import java.util.List;",
+        "",
+        "public record OrderView(",
+        "        Long id,",
+        "        String status,",
+        "        BigDecimal total,",
+        "        Instant createdAt,",
+        "        List<OrderItemView> items) {",
+        "",
+        "    public static OrderView from(Order order) {",
+        "        return new OrderView(",
+        "                order.getId(),",
+        "                order.getStatus().name(),",
+        "                order.getTotal(),",
+        "                order.getCreatedAt(),",
+        "                order.getItems().stream().map(OrderItemView::from).toList());",
+        "    }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 614,
+      "lines_read": 23,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back/src/main/java/com/promptpack/order/dto/OrderView.java",
+      "returned_bytes": 614,
+      "total_lines": 23,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 211
+  }
+}

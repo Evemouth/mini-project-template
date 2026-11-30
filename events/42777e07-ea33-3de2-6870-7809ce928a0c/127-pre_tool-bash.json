@@ -1,0 +1,18 @@
+{
+  "seq": 127,
+  "received_at": "2026-11-30T12:31:04.488323+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FH9Bw3ttl",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template/app/back && timeout 25 ./mvnw spring-boot:run 2>&1 | grep -E \"(MCP|mcp|Started|Tomcat|ERROR|Exception|BUILD)\" | head -30"
+    }
+  }
+}

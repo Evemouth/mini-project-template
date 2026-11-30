@@ -1,0 +1,213 @@
+{
+  "seq": 53,
+  "received_at": "2026-11-30T12:26:30.352507+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "42777e07-ea33-3de2-6870-7809ce928a0c",
+    "transcript_path": "/home/evemouth/.vibe/logs/session/unified/42777e07-ea33-3de2-6870-7809ce928a0c",
+    "cwd": "/home/evemouth/Documents/cours/3A/AGENTIQUE/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:34:aNUr91RLz:0:tool:0",
+    "tool_input": {
+      "query": "spring-ai-starter-mcp-server maven central io.spring.ai 1.0.0 M6 spring boot 4 compatible"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "Bn250GyS": {
+        "can_open": true,
+        "date": null,
+        "description": "Use a current 2.x release. Maven Central listed 2.0.2 as the newest stable Spring AI release on 2 November 2026, and <strong>the official MCP examples target Spring Boot 4 and Spring AI 2.x</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/a3B7Stmhwrfg62bEPzBM8rYFoQSCbP4Rxrg-cWRCFRo/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZmU5YjkxMWRm/YWJjMjU0OWM0ZTVh/MGIxNzBiOWViZTQ5/NDNkNjliZTMxMWNm/YzlhODZmZjNlZWU4/NGQyNWMyZC9lc2Vv/c3BhY2UuY29tLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://eseospace.com/assets/wp-content/uploads/2026/11/mcp-spring-ai-mcp-tutorial.jpg"
+        },
+        "rank": 8,
+        "snippets": [
+          "Code was checked against the Spring AI MCP reference pages and the official spring-ai-examples repository on 2 November 2026. Maven Central's newest stable Spring AI release that day was 2.0.2, with 2.1.0-RC1 also published. The official examples target Spring Boot 4 and Spring AI 2.x.",
+          "Pick the server transport with spring.ai.mcp.server.protocol: STREAMABLE or STATELESS; SSE is deprecated since 2.0.0. stdio servers must keep stdout clean: no web server, no banner, no console logging. Java 17 or later and Maven or Gradle. A Spring Boot 4 project with the Spring AI BOM.",
+          "This tutorial is part of Build an MCP Server, within The MCP Guide. Want it built for you?"
+        ],
+        "source": "brave",
+        "title": "Spring AI MCP Tutorial: MCP Client and Server Boot Starters in Java",
+        "url": "https://eseospace.com/blog/spring-ai-mcp-tutorial/"
+      },
+      "IOXpNhVS": {
+        "can_open": true,
+        "date": null,
+        "description": "--&gt; &lt;project xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot; xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt; &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-mcp-server-spring-boot-starter&lt;/artifactId&gt; &lt;version&gt;1.0.0-M6&lt;/version&gt; &lt;name&gt;Spring AI Starter - MCP Server&lt;/name&gt; &lt;description&gt;Spring AI MCP Server Auto Configuration&lt;/description&gt; &lt;url&gt;https://github.com/spring-projects/spring-ai&lt;/url&gt; &lt;organization&gt; &lt;name&gt;VMware Inc.&lt;/name&gt; &lt;url&gt;https:/",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 0,
+        "snippets": [
+          "--> <project xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-spring-boot-starter</artifactId> <version>1.0.0-M6</version> <name>Spring AI Starter - MCP Server</name> <description>Spring AI MCP Server Auto Configuration</description> <url>https://github.com/spring-projects/spring-ai</url> <organization> <name>VMware Inc.</name> <url>https:/",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-spring-boot-starter</artifactId> <version>1.0.0-M6</version> </dependency>",
+          "pkg:maven/org.springframework.ai/spring-ai-mcp-server-spring-boot-starter@Loading..."
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.ai:spring-ai-mcp-server-spring-boot-starter",
+        "url": "https://central.sonatype.com/artifact/org.springframework.ai/spring-ai-mcp-server-spring-boot-starter"
+      },
+      "cmBvmLSt": {
+        "can_open": true,
+        "date": null,
+        "description": "--&gt; &lt;project xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot; xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt; &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-mcp-server-webflux-spring-boot-starter&lt;/artifactId&gt; &lt;version&gt;1.0.0-M6&lt;/version&gt; &lt;name&gt;Spring AI Starter - MCP Server Webflux&lt;/name&gt; &lt;description&gt;Spring AI MCP Server WebFlux Auto Configuration&lt;/description&gt; &lt;url&gt;https://github.com/spring-projects/spring-ai&lt;/url&gt; &lt;organization&gt; &lt;name&gt;VMware",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "--> <project xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-webflux-spring-boot-starter</artifactId> <version>1.0.0-M6</version> <name>Spring AI Starter - MCP Server Webflux</name> <description>Spring AI MCP Server WebFlux Auto Configuration</description> <url>https://github.com/spring-projects/spring-ai</url> <organization> <name>VMware",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-webflux-spring-boot-starter</artifactId> <version>1.0.0-M6</version> </dependency>",
+          "pkg:maven/org.springframework.ai/spring-ai-mcp-server-webflux-spring-boot-starter@Loading..."
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.ai:spring-ai-mcp-server-webflux-spring-boot-starter",
+        "url": "https://central.sonatype.com/artifact/org.springframework.ai/spring-ai-mcp-server-webflux-spring-boot-starter"
+      },
+      "lbijodye": {
+        "can_open": true,
+        "date": null,
+        "description": "The Spring AI MCP Server Boot Starters provide auto-configuration for setting up MCP Servers in Spring Boot applications.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/59CBnobOtomy00Evcgh1TaMZhVq_p_OU6oRu9TRBPpU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNGU3NGRhY2Iy/NjFkZjE3YTdlMThl/MDNjZjcxZmEzZWJh/MmEzMWU3MjRhODVh/NjQxYjBmMTQ4Njlk/NjllODczMC9kb2Nz/LnNwcmluZy5pby8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 9,
+        "snippets": [
+          "Streamable-HTTP - The Streamable HTTP transport allows MCP servers to operate as independent processes that can handle multiple client connections using HTTP POST and GET requests, with optional Server-Sent Events (SSE) streaming for multiple server messages.",
+          "As with any other Spring web endpoint, securing an HTTP-based MCP server (SSE, Streamable-HTTP, or Stateless) is the responsibility of a dedicated security layer that you add in front of it — it is not provided by the transport.",
+          "The transports do not validate the Origin header of incoming requests by default either. The MCP specification requires servers to validate it to prevent DNS rebinding attacks, in which a malicious web page uses the browser to send requests to an MCP server on localhost or on a private network."
+        ],
+        "source": "brave",
+        "title": "MCP Server Boot Starter :: Spring AI Reference",
+        "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html"
+      },
+      "lxZhGxm9": {
+        "can_open": true,
+        "date": null,
+        "description": "Indexed Artifacts (63.6M) · Popular Categories · Testing Frameworks &amp; Tools · Android Packages · JVM Languages · Logging Frameworks · Java Specifications · JSON Libraries · Core Utilities · Mocking",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "aar amazon android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging maven mobile module npm osgi plugin resources rlang sdk server service spring sql starter testing tools ui web webapp"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp-server-spring-boot-starter » 1.0.0-M6",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp-server-spring-boot-starter/1.0.0-M6"
+      },
+      "nl6fyrjm": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosystem design · Links · Related Categories · Model Context Protocol (MCP) · Computer Vision",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "aar android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging maven mobile module npm osgi persistence plugin resources rlang sdk server service spring sql starter testing tools ui web webapp"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-starter-mcp-server",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server"
+      },
+      "o2YvhHZv": {
+        "can_open": true,
+        "date": null,
+        "description": "--&gt; &lt;project xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot; xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt; &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-mcp-server-webmvc-spring-boot-starter&lt;/artifactId&gt; &lt;version&gt;1.0.0-M6&lt;/version&gt; &lt;name&gt;Spring AI Starter - MCP Server WebMvc&lt;/name&gt; &lt;description&gt;Spring AI MCP Server WebMvc Auto Configuration&lt;/description&gt; &lt;url&gt;https://github.com/spring-projects/spring-ai&lt;/url&gt; &lt;organization&gt; &lt;name&gt;VMware Inc",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 4,
+        "snippets": [
+          "--> <project xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-webmvc-spring-boot-starter</artifactId> <version>1.0.0-M6</version> <name>Spring AI Starter - MCP Server WebMvc</name> <description>Spring AI MCP Server WebMvc Auto Configuration</description> <url>https://github.com/spring-projects/spring-ai</url> <organization> <name>VMware Inc",
+          "<dependency> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-mcp-server-webmvc-spring-boot-starter</artifactId> <version>1.0.0-M6</version> </dependency>",
+          "pkg:maven/org.springframework.ai/spring-ai-mcp-server-webmvc-spring-boot-starter@Loading..."
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.ai:spring-ai-mcp-server-webmvc-spring-boot-starter",
+        "url": "https://central.sonatype.com/artifact/org.springframework.ai/spring-ai-mcp-server-webmvc-spring-boot-starter"
+      },
+      "qTaKszyj": {
+        "can_open": true,
+        "date": null,
+        "description": "org/springframework/ai/spring-ai-mcp-server-spring-boot-starter/1.0.0-M6 · / spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 2507 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 833 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 32 ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6ra046QHRIiIsb3XBBgY1n84JrdGij0K_x1u7OnVJuk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvY2EyOTQ0Njk2/NDc5YzFlOWM1Mjhj/OTU2NTk1NTc5NDc1/ZWY3OGM0OTkxOTZi/MTk3YjE4YjY5NTkx/OWQ0ODhjNS9yZXBv/MS5tYXZlbi5vcmcv",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 2,
+        "snippets": [
+          "../ spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 2507 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 833 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 32 spring-ai-mcp-server-spring-boot-starter-1.0....",
+          "2025-02-14 15:05 40 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 3059 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 833 spring-ai-mcp-server-spring-boot-starter-1.0.... 2025-02-14 15:05 32 spring-ai-mcp-server-spring-boot-starter-1.0...."
+        ],
+        "source": "brave",
+        "title": "Central Repository: org/springframework/ai/spring-ai-mcp-server-spring-boot-starter/1.0.0-M6",
+        "url": "https://repo1.maven.org/maven2/org/springframework/ai/spring-ai-mcp-server-spring-boot-starter/1.0.0-M6/"
+      },
+      "qal80H0q": {
+        "can_open": true,
+        "date": null,
+        "description": "&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &lt;project xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot; xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt; &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt; &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt; &lt;artifactId&gt;spring-ai-starter-mcp-server&lt;/artifactId&gt; &lt;version&gt;2.0.1&lt;/version&gt; &lt;name&gt;Spring AI Starter - MCP Server&lt;/name&gt; &lt;description&gt;Spring AI MCP Server Spring Boot Starter&lt;/description&gt; &lt;url&gt;https://github.com/spring-projects/spring-ai&lt;/url&gt; &lt;organization&gt; &lt;name&gt;Broadcom I",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/uY5l24_rMpoQe26htJBJ_7hmnQIyLHS1kxQbOQQeolQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZDdhNGVjNThi/YWNjMjc4MjY0ZDRl/YzFjM2JiZDBkYzVi/ODA0MDA3YTViMWZh/YzM5ZWMzZWRhYTll/NTYwZTUwYi9jZW50/cmFsLnNvbmF0eXBl/LmNvbS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 7,
+        "snippets": [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <project xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <modelVersion>4.0.0</modelVersion> <groupId>org.springframework.ai</groupId> <artifactId>spring-ai-starter-mcp-server</artifactId> <version>2.0.1</version> <name>Spring AI Starter - MCP Server</name> <description>Spring AI MCP Server Spring Boot Starter</description> <url>https://github.com/spring-projects/spring-ai</url> <organization> <name>Broadcom I"
+        ],
+        "source": "brave",
+        "title": "Maven Central: org.springframework.ai:spring-ai-starter-mcp-server",
+        "url": "https://central.sonatype.com/artifact/org.springframework.ai/spring-ai-starter-mcp-server"
+      },
+      "txatt9JO": {
+        "can_open": true,
+        "date": null,
+        "description": "Current Group · Group · Spring AI · org.springframework.ai · Description · Spring AI is an application framework for AI engineering. Its goal is to apply to the AI domain Spring ecosystem design · Links · Categories (277) · Maven Plugins · Testing",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/6P1_EcwvA0AQBKAYkldWIk5bPzqQiy1vtWKRAegXMdM/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYmVhMDYyNjBj/ZDllNjBiODk0OGM2/ZWE2MzgwYzg0YjMw/M2U4ODQ5NmU0OTBl/NGE4NDYyMWJlNDM1/YzBiODkyYi9tdm5y/ZXBvc2l0b3J5LmNv/bS8",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "aar android apache api arm assets build build-system bundle client clojure cloud config cran data database eclipse example extension framework github gradle groovy io ios javascript jvm kotlin library logging maven mobile module npm osgi persistence plugin resources rlang sdk server service spring sql starter testing tools ui web webapp"
+        ],
+        "source": "brave",
+        "title": "Maven Repository: org.springframework.ai » spring-ai-mcp-server-spring-boot-starter",
+        "url": "https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-mcp-server-spring-boot-starter"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 15363
+  }
+}

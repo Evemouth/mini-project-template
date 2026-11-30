@@ -75,4 +75,18 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ### Phase 5 — MCP
 
+**Ce qui va**
+- Spring AI 2.0 (`spring-ai-starter-mcp-server-webmvc:2.0.0`) s'intègre parfaitement avec Spring Boot 4.2
+- 5 outils MCP exposés via `@McpTool`/`@McpArg` : `search_packs`, `get_pack`, `buy_pack`, `download_pack`, `my_packs`
+- Transport Streamable-HTTP sur `/mcp` (endpoint par défaut), session-based avec header `Mcp-Session-Id`
+- Authentification JWT réutilisée : le filtre existant peuple le `SecurityContextHolder`, les outils lisent l'email via `SecurityContextHolder.getContext().getAuthentication().getName()`
+- 7 tests MockMvc d'intégration MCP tous verts (initialize, auth required, tools/list, search, get, buy→my_packs→download, download sans achat)
+- Test e2e manuel réussi avec curl : flow complet search → get → buy → my_packs → download
+
+**Ce qui ne va pas**
+- Spring Boot 4 embarque Jackson 3 (`tools.jackson.*`) et non plus Jackson 2 (`com.fasterxml.*`) : ne pas importer `com.fasterxml.jackson.databind.ObjectMapper`, laisser Spring AI sérialiser les retours d'outils directement
+- Le endpoint MCP Streamable-HTTP est stateful : il faut d'abord `initialize` pour obtenir un `Mcp-Session-Id`, puis le passer dans toutes les requêtes suivantes (sinon erreur "Session ID missing")
+- La propriété `spring.ai.mcp.server.streamable-http.endpoint` n'existe pas en 2.0 — le endpoint par défaut est `/mcp`
+- Warnings "not eligible for auto-proxying" sur les beans MCP au démarrage : bénin, pas d'impact fonctionnel
+
 ### Phase 6 — Admin & polish

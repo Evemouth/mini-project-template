@@ -63,12 +63,45 @@ spring.jpa.hibernate.ddl-auto=update
 - Back-office admin : CRUD des packs, gestion des commandes, modération des avis
 
 ### Côté agent (serveur MCP)
+Le serveur MCP (Streamable-HTTP) est exposé sur **`POST /mcp`** et nécessite un JWT (header `Authorization: Bearer <token>`).
+
 Outils exposés :
-- `search_packs(query, tags)` — rechercher dans le catalogue
-- `get_pack(slug)` — fiche détaillée d'un pack
-- `buy_pack(slug)` — acheter un pack (crée une commande fictive)
-- `download_pack(slug)` — télécharger le contenu du pack (achat requis)
-- `my_packs()` — lister les packs déjà achetés
+- `search_packs(query, tag, sort)` — rechercher dans le catalogue (retourne liste JSON de packs)
+- `get_pack(slug)` — fiche détaillée d'un pack (description, prix, note, avis)
+- `buy_pack(slug)` — acheter un pack (crée une commande et la marque PAID — paiement fictif)
+- `download_pack(slug)` — télécharger le contenu markdown du pack (achat PAID requis)
+- `my_packs()` — lister les packs déjà achetés par l'utilisateur authentifié
+
+Configuration (`application.properties`) :
+```properties
+spring.ai.mcp.server.protocol=STREAMABLE
+spring.ai.mcp.server.name=promptpack
+spring.ai.mcp.server.version=1.0.0
+spring.ai.mcp.server.type=SYNC
+```
+
+Exemple d'appel avec curl :
+```bash
+# 1. Obtenir un token
+TOKEN=$(curl -s -X POST localhost:8080/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"agent@mcp.com","password":"password123"}' | jq -r .token)
+
+# 2. Initialize (récupère le Mcp-Session-Id dans les headers)
+curl -D - -X POST localhost:8080/mcp \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent","version":"1.0"}}}'
+
+# 3. Lister les outils (avec le session ID)
+curl -X POST localhost:8080/mcp \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Mcp-Session-Id: <session-id>" \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+```
 
 ## Modèle de données
 

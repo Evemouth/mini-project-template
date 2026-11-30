@@ -1,0 +1,62 @@
+{
+  "seq": 888,
+  "received_at": "2026-11-30T14:51:00.173102+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cgtPA1Vkf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status && echo \"---\" && git log --oneline -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status && echo \"---\" && git log --oneline -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "On branch main",
+        "Your branch is ahead of 'origin/main' by 12 commits.",
+        "  (use \"git push\" to publish your local commits)",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   app/postgresql/pg_hba.conf",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/886-post_tool-bash-success.json",
+        "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/887-pre_tool-bash.json",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+        "---",
+        "9b4e5cd chore: final cleanup - remaining events and test file",
+        "5e8b7e6 chore(events): final commit for all remaining events",
+        "92cea6b chore(events): ajout des events restants",
+        "c9cda13 chore(events): ajout des derniers events",
+        "0cb3e31 chore(events): ajout des events finaux de la session",
+        "88de85c chore(events): ajout des events de la session courante",
+        "61db11d docs: add i18n guide and extraction script",
+        "f83d52f chore(events): ajout des events de la session i18n",
+        "da437bb feat(i18n): translate all frontend components to use @ngx-translate",
+        "08f168d feat(i18n): add translation files (en, fr, ar)",
+        "ecfa0a4 feat(frontend): add @ngx-translate and language selector",
+        "733d8fd feat(backend): add i18n support with message properties",
+        "8b092d2 chore(events): ajout des events générés par le projet",
+        "13bff48 docs: retour d'expérience Phases 6 et 7 (agent-feedback.md)",
+        "4d1e10b chore: complète .gitignore (target/, dist/, .angular/, *.log)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 40
+  }
+}

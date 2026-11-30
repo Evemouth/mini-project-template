@@ -1,0 +1,288 @@
+{
+  "app": {
+    "title": "PromptPack",
+    "welcome": "Bienvenue sur PromptPack"
+  },
+  "nav": {
+    "home": "Accueil",
+    "catalog": "Catalogue",
+    "packs": "Packs",
+    "orders": "Commandes",
+    "messages": "Messages",
+    "cart": "Panier",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "admin": "Admin"
+  },
+  "auth": {
+    "login": "Connexion",
+    "register": "Inscription",
+    "email": "Email",
+    "password": "Mot de passe",
+    "username": "Nom d'utilisateur",
+    "forgot_password": "Mot de passe oublié ?",
+    "no_account": "Pas de compte ?",
+    "create_account": "Créer un compte",
+    "already_account": "Déjà un compte ?",
+    "min_8_chars": "min. 8 caractères",
+    "error": {
+      "invalid_credentials": "Identifiants invalides",
+      "email_exists": "Email déjà utilisé",
+      "username_exists": "Nom d'utilisateur déjà pris",
+      "password_too_short": "Le mot de passe doit contenir au moins {{min}} caractères",
+      "passwords_dont_match": "Les mots de passe ne correspondent pas",
+      "registration_error": "Erreur d'inscription"
+    }
+  },
+  "catalog": {
+    "title": "Catalogue de Prompts",
+    "search_placeholder": "Rechercher des prompts...",
+    "filter_all": "Tous les tags",
+    "filter_category": "Catégorie",
+    "filter_price": "Prix",
+    "sort_by": "Trier par",
+    "sort": {
+      "popular": "Populaire",
+      "newest": "Plus récent",
+      "price_low": "Prix : croissant",
+      "price_high": "Prix : décroissant"
+    },
+    "no_results": "Aucun résultat trouvé",
+    "free": "Gratuit",
+    "load_error": "Impossible de charger le catalogue"
+  },
+  "pack_detail": {
+    "back_to_catalog": "← Retour au catalogue",
+    "free": "Gratuit",
+    "reviews": "avis",
+    "rating": "Note",
+    "version": "Version",
+    "already_in_cart": "Déjà dans le panier",
+    "view_cart": "voir le panier",
+    "add_to_cart": "Ajouter au panier",
+    "leave_review": "Laisser un avis",
+    "review_exists": "Vous avez déjà laissé un avis pour ce pack. Utilisez le bouton Modifier ci-dessus pour le mettre à jour.",
+    "buy_to_review": "Achetez ce pack pour laisser un avis !",
+    "check_purchase": "Vérifier l'achat",
+    "not_found": "Pack introuvable"
+  },
+  "cart": {
+    "title": "Mon Panier",
+    "empty": "Votre panier est vide",
+    "view_catalog": "Voir le catalogue",
+    "item": "Article",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "total": "Total",
+    "subtotal": "Sous-total",
+    "tax": "Taxes",
+    "checkout": "Payer",
+    "checkout_fake": "Commander (paiement fictif)",
+    "order_in_progress": "Commande en cours...",
+    "remove": "Retirer",
+    "error": {
+      "order_failed": "Erreur lors de la commande"
+    }
+  },
+  "orders": {
+    "title": "Mes Commandes",
+    "no_orders": "Vous n'avez pas de commandes",
+    "order": "Commande",
+    "order_id": "Commande n°",
+    "date": "Date",
+    "status": "Statut",
+    "amount": "Montant",
+    "total": "Total",
+    "download": "Télécharger",
+    "status_paid": "Payée",
+    "status_pending": "En attente",
+    "status_processing": "En traitement",
+    "status_shipped": "Expédiée",
+    "status_delivered": "Livrée",
+    "status_cancelled": "Annulée",
+    "error": {
+      "load_failed": "Échec du chargement de vos commandes",
+      "download_failed": "Échec du téléchargement pour {{name}}"
+    }
+  },
+  "messaging": {
+    "title": "Messagerie",
+    "new_message": "Nouveau message",
+    "send": "Envoyer",
+    "reply": "Répondre",
+    "no_messages": "Aucun message",
+    "to": "À",
+    "message": "Message",
+    "content_placeholder": "Écrivez votre message ici...",
+    "recipient_placeholder": "Email du destinataire",
+    "sending": "Envoi en cours",
+    "success": {
+      "sent": "Message envoyé avec succès !",
+      "redirecting": "Redirection..."
+    },
+    "delete": "Supprimer",
+    "new": "Nouveau",
+    "compose": {
+      "title": "Nouveau message",
+      "fill_all_fields": "Veuillez remplir tous les champs",
+      "send_error": "Erreur lors de l'envoi du message",
+      "sent_success": "Message envoyé avec succès"
+    },
+    "inbox": {
+      "title": "Boîte de réception",
+      "empty": "Aucun message dans votre boîte de réception",
+      "load_error": "Échec du chargement des messages",
+      "confirm_delete": "Voulez-vous vraiment supprimer ce message ?"
+    },
+    "sent": {
+      "title": "Messages envoyés",
+      "empty": "Aucun message envoyé",
+      "load_error": "Échec du chargement des messages envoyés",
+      "to": "À",
+      "confirm_delete": "Voulez-vous vraiment supprimer ce message ?"
+    },
+    "compose": {
+      "title": "Nouveau message",
+      "send_to": "Envoyer à",
+      "message": "Message",
+      "fill_all_fields": "Veuillez remplir tous les champs",
+      "send_error": "Erreur lors de l'envoi du message",
+      "sent_success": "Message envoyé avec succès"
+    },
+    "delete": "Supprimer"
+  },
+  "review": {
+    "title": "Avis",
+    "add_review": "Ajouter un avis",
+    "rating": "Note",
+    "comment": "Commentaire",
+    "submit": "Soumettre",
+    "no_reviews": "Aucun avis pour l'instant"
+  },
+  "review_form": {
+    "title": "Laisser un avis",
+    "rating": "Note",
+    "stars": "étoiles",
+    "comment": "Commentaire",
+    "optional": "optionnel",
+    "placeholder": "Partagez votre expérience avec ce pack...",
+    "rating_required": "La note est obligatoire (1-5)",
+    "comment_too_long": "Le commentaire est trop long (max 500 caractères)",
+    "sending": "Envoi en cours",
+    "submit": "Envoyer mon avis",
+    "already_reviewed": "Vous avez déjà laissé un avis pour ce pack. Vous pouvez le modifier.",
+    "buy_required": "Vous devez acheter ce pack avant de pouvoir laisser un avis.",
+    "generic_error": "Une erreur est survenue."
+  },
+  "review_comment": {
+    "responses": "réponse(s)",
+    "reply_placeholder": "Répondez à cet avis...",
+    "reply": "Répondre",
+    "add_error": "Erreur lors de l'ajout du commentaire",
+    "confirm_delete": "Voulez-vous vraiment supprimer ce commentaire ?",
+    "deleted": "Commentaire supprimé"
+  },
+  "pack_reviews": {
+    "title": "Avis clients",
+    "empty": "Aucun avis pour ce pack.",
+    "load_error": "Impossible de charger les avis",
+    "like": "J'aime cet avis",
+    "message_title": "Envoyer un message privé",
+    "message": "Message",
+    "login_required": "Vous devez être connecté pour aimer un avis",
+    "like_error": "Erreur lors du like/dislike",
+    "confirm_delete": "Voulez-vous vraiment supprimer cet avis ?",
+    "delete_error": "Erreur lors de la suppression de l'avis"
+  },
+  "admin": {
+    "dashboard": "Tableau de bord",
+    "users": "Utilisateurs",
+    "packs": {
+      "title": "Gestion des Packs",
+      "new": "Nouveau Pack",
+      "name": "Nom",
+      "slug": "Slug",
+      "slug_hint": "minuscules, tirets",
+      "description": "Description",
+      "extrait": "Extrait public",
+      "price": "Prix",
+      "tags": "Tags (séparés par des virgules)",
+      "content_path": "Fichier de contenu (dans app/back/packs)",
+      "version": "Version",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "edit": "Éditer",
+      "delete": "Supprimer",
+      "confirm_delete": "Voulez-vous vraiment supprimer ce pack ?",
+      "slug_used": "Slug déjà utilisé",
+      "save_error": "Erreur lors de l'enregistrement du pack"
+    },
+    "orders": {
+      "title": "Gestion des commandes",
+      "id": "ID",
+      "client": "Client",
+      "status": "Statut",
+      "items": "Articles",
+      "total": "Total",
+      "date": "Date",
+      "empty": "Aucune commande"
+    },
+    "reviews": {
+      "title": "Modération des avis",
+      "empty": "Aucun avis à modérer",
+      "on": "sur",
+      "confirm_delete": "Voulez-vous vraiment supprimer cet avis ?",
+      "deleted": "Avis supprimé"
+    }
+  },
+  "pagination": {
+    "page": "Page",
+    "per_page": "par page",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "first": "Première",
+    "last": "Dernière"
+  },
+  "language": {
+    "select": "Sélectionner la langue",
+    "fr": "Français",
+    "en": "Anglais",
+    "ar": "العربية"
+  },
+  "form": {
+    "name": "Nom",
+    "firstname": "Prénom",
+    "lastname": "Nom",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "city": "Ville",
+    "country": "Pays",
+    "zip": "Code postal"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "email": "Email invalide",
+    "min_length": "Doit contenir au moins {{min}} caractères",
+    "max_length": "Ne doit pas dépasser {{max}} caractères",
+    "password_match": "Les mots de passe ne correspondent pas"
+  },
+  "footer": {
+    "copyright": "© 2024 PromptPack. Tous droits réservés.",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "contact": "Contact"
+  },
+  "loading": "Chargement...",
+  "sending": "Envoi",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "edit": "Éditer",
+  "delete": "Supprimer",
+  "free": "Gratuit",
+  "general": {
+    "yes": "Oui",
+    "no": "Non",
+    "or": "ou"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seq": 906,
+  "received_at": "2026-11-30T14:53:01.730175+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-eadeb567bf802381388cfb1919e8ed00",
+    "prompt": [
+      "et ca il  faut pas le commier ??/(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template$ git status",
+      "On branch main",
+      "Your branch is ahead of 'origin/main' by 15 commits.",
+      "  (use \"git push\" to publish your local commits)",
+      "",
+      "Changes not staged for commit:",
+      "  (use \"git add <file>...\" to update what will be committed)",
+      "  (use \"git restore <file>...\" to discard changes in working directory)",
+      "\tmodified:   app/postgresql/pg_hba.conf",
+      "",
+      "Untracked files:",
+      "  (use \"git add <file>...\" to include in what will be committed)",
+      "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/901-post_tool-bash-success.json",
+      "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/902-pre_tool-bash.json",
+      "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/903-post_tool-bash-success.json",
+      "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/904-post_agent.json",
+      "\tevents/f3d07f6d-0b10-efda-65b5-299d655bb4ad/905-notify-turn_completed.json",
+      "",
+      "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template$"
+    ]
+  }
+}

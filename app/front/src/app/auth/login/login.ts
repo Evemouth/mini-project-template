@@ -29,7 +29,15 @@ export class Login {
     }
     const { email, password } = this.form.getRawValue();
     this.auth.login(email, password).subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => {
+        // Rediriger vers admin/dashboard si admin, sinon vers la page d'accueil
+        const role = this.auth.role();
+        if (role === 'ADMIN') {
+          this.router.navigate(['/admin/dashboard']);
+        } else {
+          this.router.navigate(['/']);
+        }
+      },
       error: () => this.error.set(this.translate.instant('auth.error.invalid_credentials'))
     });
   }

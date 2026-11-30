@@ -1,5 +1,6 @@
 package com.promptpack.order;
 
+import com.promptpack.order.dto.AdminOrderView;
 import com.promptpack.order.dto.CreateOrderRequest;
 import com.promptpack.order.dto.OrderView;
 import com.promptpack.pack.Pack;
@@ -8,6 +9,10 @@ import com.promptpack.user.User;
 import com.promptpack.user.UserRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.stream.Collectors;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -97,5 +102,99 @@ public class OrderService {
     private User userOrThrow(String email) {
         return users.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+    }
+
+    // ==================== METHODS POUR ADMIN ====================
+
+    /**
+     * Récupère toutes les commandes (pour l'admin)
+     */
+    @Transactional(readOnly = true)
+    public List<AdminOrderView> listAllAdmin() {
+        return orders.findAll().stream()
+                .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Récupère les commandes avec pagination (pour l'admin)
+     */
+    @Transactional(readOnly = true)
+    public Page<AdminOrderView> listAllAdmin(Pageable pageable) {
+        Page<Order> ordersPage = orders.findAll(pageable);
+        List<AdminOrderView> adminOrders = ordersPage.getContent().stream()
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
+        return new PageImpl<>(adminOrders, pageable, ordersPage.getTotalElements());
+    }
+
+    /**
+     * Récupère les commandes d'un utilisateur spécifique (pour l'admin)
+     */
+    @Transactional(readOnly = true)
+    public List<AdminOrderView> listByUser(Long userId) {
+        User user = users.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Utilisateur introuvable"));
+        return orders.findByUserOrderByCreatedAtDesc(user).stream()
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Récupère les commandes par statut (pour l'admin)
+     */
+    @Transactional(readOnly = true)
+    public List<AdminOrderView> listByStatus(OrderStatus status) {
+        return orders.findByStatusOrderByCreatedAtDesc(status).stream()
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Compte le nombre total de commandes
+     */
+    @Transactional(readOnly = true)
+    public long countAll() {
+        return orders.count();
+    }
+
+    /**
+     * Compte le nombre de commandes par statut
+     */
+    @Transactional(readOnly = true)
+    public long countByStatus(OrderStatus status) {
+        return orders.countByStatus(status);
+    }
+
+    /**
+     * Calcul le chiffre d'affaires total
+     */
+    @Transactional(readOnly = true)
+    public BigDecimal getTotalRevenue() {
+        return orders.findAll().stream()
+                .filter(o -> o.getStatus() == OrderStatus.PAID)
+                .map(Order::getTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    /**
+     * Calcul le chiffre d'affaires par période
+     */
+    @Transactional(readOnly = true)
+    public BigDecimal getRevenueByStatus(OrderStatus status) {
+        return orders.findByStatus(status).stream()
+                .map(Order::getTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    /**
+     * Récupère les commandes récentes (pour le dashboard)
+     */
+    @Transactional(readOnly = true)
+    public List<AdminOrderView> getRecentOrders(int limit) {
+        return orders.findAllByOrderByCreatedAtDesc(Pageable.ofSize(limit)).stream()
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
     }
 }

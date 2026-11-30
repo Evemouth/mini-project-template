@@ -49,20 +49,11 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Gère les exceptions 401 (Unauthorized).
+     * Gère les exceptions 403 (Forbidden) - accès refusé.
+     * Utilisé pour les accès non autorisés (rôle insuffisant).
      */
     @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccessDeniedException(Exception ex) {
-        String message = translationService.translate("api.error.401");
-        ApiResponse<Void> response = ApiResponse.error(message, "UNAUTHORIZED");
-        return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
-    }
-
-    /**
-     * Gère les exceptions 403 (Forbidden).
-     */
-    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
-    public ResponseEntity<ApiResponse<Void>> handleForbiddenException(Exception ex) {
         String message = translationService.translate("api.error.403");
         ApiResponse<Void> response = ApiResponse.error(message, "FORBIDDEN");
         return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);

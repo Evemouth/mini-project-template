@@ -9,3 +9,5 @@ app/front/.angular/
 # Docker volume (ne jamais committer les données Postgres)
 # géré automatiquement par Docker, mais on exclut explicitement au cas où
 *.log
+events/
+*.log

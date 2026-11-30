@@ -5,14 +5,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
 import java.util.Locale;
 
 /**
  * Configuration pour la gestion de la locale (i18n) dans Spring Boot.
- * Utilise un cookie pour stocker la langue préférée de l'utilisateur.
+ * Utilise une implémentation personnalisée de LocaleResolver pour Spring 6.x+
  */
 @Configuration
 public class LocaleResolverConfig implements WebMvcConfigurer {
@@ -23,11 +22,7 @@ public class LocaleResolverConfig implements WebMvcConfigurer {
      */
     @Bean
     public LocaleResolver localeResolver() {
-        CookieLocaleResolver cookieLocaleResolver = new CookieLocaleResolver();
-        cookieLocaleResolver.setCookieName("app_language");
-        cookieLocaleResolver.setCookieMaxAge(365 * 24 * 60 * 60); // 1 an
-        cookieLocaleResolver.setDefaultLocale(Locale.FRENCH); // Langue par défaut: Français
-        return cookieLocaleResolver;
+        return new CustomCookieLocaleResolver();
     }
 
     /**

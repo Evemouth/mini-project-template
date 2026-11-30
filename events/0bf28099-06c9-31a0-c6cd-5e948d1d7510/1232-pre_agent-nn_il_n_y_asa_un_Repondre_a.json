@@ -1,0 +1,36 @@
+{
+  "seq": 1232,
+  "received_at": "2026-11-29T22:06:25.130540+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-d83d1329131bd44cf6060ab856b2bd92",
+    "prompt": [
+      "nn il n'y asa un Repondre a cet avis ni bouton Répondre  regarde ca que jai :ack prompts rédaction d'emails pro",
+      "4.9 €",
+      "",
+      "★ ★ ★ ★ ☆ (2 avis) — Note: 3.5/5",
+      "Version: 2.0.1",
+      "",
+      "30 prompts pour rédiger des emails professionnels percutants : relances, annonces, négociations, remerciements.",
+      "",
+      "Extrait : prompt n°4 « RelanceCordiale » avec 3 variantes de ton...",
+      "redactionemailproductivite",
+      "Ajouter au panier",
+      "Avis clients",
+      "yasminebenayed208@gmail.comNov 29, 2026",
+      "★ ★ ★ ★ ★",
+      "trés trésbien",
+      "✏️ Modifier",
+      "test-avis@example.comNov 29, 2026",
+      "★ ★ ☆ ☆ ☆",
+      "good",
+      "Vous avez déjà laissé un avis pour ce pack. Utilisez le bouton \"Modifier\" ci-dessus pour le met"
+    ]
+  }
+}

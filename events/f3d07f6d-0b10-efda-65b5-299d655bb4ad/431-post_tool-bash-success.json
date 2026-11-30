@@ -1,0 +1,46 @@
+{
+  "seq": 431,
+  "received_at": "2026-11-30T14:13:07.876153+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "UTIJwgiQO",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && timeout 20 npx ng serve --port 4201 2>&1 | head -60"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && timeout 20 npx ng serve --port 4201 2>&1 | head -60",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Prebundling has been configured but will not be used because caching has been disabled.",
+        "❯ Building...",
+        "✔ Building...",
+        "Initial chunk files | Names         | Raw size",
+        "main.js             | main          |  2.12 MB | ",
+        "polyfills.js        | polyfills     | 89.77 kB | ",
+        "styles.css          | styles        |  2.94 kB | ",
+        "",
+        "                    | Initial total |  2.21 MB",
+        "",
+        "Application bundle generation complete. [2.339 seconds] - 2026-11-30T14:12:50.648Z",
+        "",
+        "Watch mode enabled. Watching for file changes...",
+        "NOTE: Raw file sizes do not reflect development server per-request transformations.",
+        "  ➜  Local:   http://localhost:4201/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22248
+  }
+}

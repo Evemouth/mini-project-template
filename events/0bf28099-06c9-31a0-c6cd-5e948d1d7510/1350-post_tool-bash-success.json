@@ -1,0 +1,33 @@
+{
+  "seq": 1350,
+  "received_at": "2026-11-29T22:26:12.040389+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "MJSFODVSa",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps aux | grep java | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ps aux | grep java | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "ben-aye+  395857  0.0  0.0  10312  3716 ?        Ss   23:26   0:00 /usr/bin/bash -c ps aux | grep java | head -5",
+        "ben-aye+  395859  0.0  0.0   9516  2392 ?        S    23:26   0:00 grep java",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 53
+  }
+}

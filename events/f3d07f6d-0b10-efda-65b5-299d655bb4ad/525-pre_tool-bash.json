@@ -1,0 +1,18 @@
+{
+  "seq": 525,
+  "received_at": "2026-11-30T14:19:48.759163+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LaX9hBeKk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find app/front/src/app/admin -name \"*.html\" -o -name \"*.ts\" | grep -E \"\\.(html|ts)$\" | head -20"
+    }
+  }
+}

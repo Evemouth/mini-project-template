@@ -1,0 +1,42 @@
+{
+  "seq": 1633,
+  "received_at": "2026-11-29T22:53:42.189157+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "zaJ9OO7hd",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewLikeView.java",
+      "content": [
+        "package com.promptpack.review.dto;",
+        "",
+        "/**",
+        " * DTO pour l'affichage des likes sur un avis.",
+        " */",
+        "public record ReviewLikeView(",
+        "    Long reviewId,",
+        "    long likeCount,",
+        "    boolean likedByCurrentUser",
+        ") {",
+        "    public static ReviewLikeView from(Long reviewId, long likeCount, boolean likedByCurrentUser) {",
+        "        return new ReviewLikeView(reviewId, likeCount, likedByCurrentUser);",
+        "    }",
+        "}",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 378,
+      "file_existed": false,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/dto/ReviewLikeView.java"
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

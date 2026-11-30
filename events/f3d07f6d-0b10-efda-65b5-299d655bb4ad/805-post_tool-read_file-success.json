@@ -1,0 +1,55 @@
+{
+  "seq": 805,
+  "received_at": "2026-11-30T14:43:49.370559+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "aSmQS6WIq",
+    "tool_input": {
+      "file_path": "app/front/angular.json",
+      "limit": 20,
+      "offset": 15
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "",
+        "      \"architect\": {",
+        "        \"build\": {",
+        "          \"builder\": \"@angular/build:application\",",
+        "          \"options\": {",
+        "            \"browser\": \"src/main.ts\",",
+        "            \"polyfills\": [",
+        "              \"zone.js\"",
+        "            ],",
+        "            \"tsConfig\": \"tsconfig.app.json\",",
+        "            \"assets\": [",
+        "              {",
+        "                \"glob\": \"**/*\",",
+        "                \"input\": \"public\"",
+        "              },",
+        "              {",
+        "                \"glob\": \"**/*\",",
+        "                \"input\": \"src/assets/i18n\",",
+        "                \"output\": \"/assets/i18n\"",
+        "              }",
+        ""
+      ],
+      "file_size_bytes": 2558,
+      "lines_read": 20,
+      "next_offset": 35,
+      "offset": 15,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/angular.json",
+      "returned_bytes": 536,
+      "total_lines": 99,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 27
+  }
+}

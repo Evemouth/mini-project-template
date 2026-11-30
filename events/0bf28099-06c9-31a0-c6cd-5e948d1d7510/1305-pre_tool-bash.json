@@ -1,0 +1,34 @@
+{
+  "seq": 1305,
+  "received_at": "2026-11-29T22:18:48.383141+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vf3fNHEWy",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && \\",
+        "# 1. S'inscrire\\nTOKEN=$(curl -s -X POST http://localhost:8080/api/auth/register \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -d '{\"email\":\"test-delete@example.com\",\"password\":\"password123\",\"firstName\":\"Test\",\"lastName\":\"Delete\"}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['token'])\")\\n\\necho \"Token: ${TOKEN:0:30}...\"\\n\\n# 2. Acheter un pack\\nORDER_ID=$(curl -s -X POST http://localhost:8080/api/orders \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -d '{\"packSlugs\": [\"skill-revue-code\"]}' | python3 -c \"import json, sys; print(json.load(sys.stdin)['id'])\")\\necho \"Order ID: $ORDER_ID\"\\n\\n# 3. Payer la commande\\ncurl -s -X POST http://localhost:8080/api/orders/$ORDER_ID/pay \\",
+        "  -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool\\n\\n# 4. Créer un avis\\nREVIEW=$(curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "  -H \"Content-Type: application/json\" \\",
+        "  -d '{\"rating\": 4, \"comment\": \"Test avis à supprimer\"}')\\necho \"Avis créé:\"\\necho $REVIEW | python3 -m json.tool\\n\\n# Extraire l'ID de l'avis\\nREVIEW_ID=$(echo $REVIEW | python3 -c \"import json, sys; print(json.load(sys.stdin)['id'])\")\\necho \"Review ID: $REVIEW_ID\"\\n\\n# 5. Lister les avis avant suppression\\necho \"Avant suppression:\"\\ncurl -s http://localhost:8080/api/packs/skill-revue-code/reviews \\",
+        "  -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool\\n\\n# 6. Supprimer l'avis\\necho \"Suppression...\"\\ncurl -s -X DELETE http://localhost:8080/api/packs/skill-revue-code/reviews/$REVIEW_ID \\",
+        "  -H \"Authorization: Bearer $TOKEN\" \\",
+        "echo \"\"\\necho \"Status: $?\"\\n\\n# 7. Lister les avis après suppression\\necho \"Après suppression:\"\\ncurl -s http://localhost:8080/api/packs/skill-revue-code/reviews \\",
+        "  -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+      ]
+    }
+  }
+}

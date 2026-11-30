@@ -1,0 +1,58 @@
+{
+  "seq": 757,
+  "received_at": "2026-11-30T14:42:02.621689+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "vtlnDZW8J",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/en.json",
+      "new_string": [
+        "  \"messaging\": {",
+        "    \"title\": \"Messages\",",
+        "    \"new_message\": \"New Message\",",
+        "    \"send\": \"Send\",",
+        "    \"reply\": \"Reply\",",
+        "    \"no_messages\": \"No messages\",",
+        "    \"to\": \"To\",",
+        "    \"message\": \"Message\",",
+        "    \"content_placeholder\": \"Write your message here...\",",
+        "    \"recipient_placeholder\": \"Recipient email\",",
+        "    \"sending\": \"Sending\",",
+        "    \"success\": {",
+        "      \"sent\": \"Message sent successfully!\",",
+        "      \"redirecting\": \"Redirecting...\"",
+        "    },",
+        "    \"delete\": \"Delete\",",
+        "    \"new\": \"New\",",
+        "    \"compose\": {",
+        "      \"title\": \"Compose Message\",",
+        "      \"fill_all_fields\": \"Please fill in all fields\",",
+        "      \"send_error\": \"Error sending message\",",
+        "      \"sent_success\": \"Message sent successfully\"",
+        "    },"
+      ],
+      "old_string": [
+        "  \"messaging\": {",
+        "    \"title\": \"Messages\",",
+        "    \"new_message\": \"New Message\",",
+        "    \"send\": \"Send\",",
+        "    \"reply\": \"Reply\",",
+        "    \"no_messages\": \"No messages\","
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/en.json",
+      "lines_changed": 23,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 31
+  }
+}

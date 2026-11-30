@@ -1,0 +1,58 @@
+{
+  "seq": 759,
+  "received_at": "2026-11-30T14:42:06.297623+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "vgQOaBuk8",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/fr.json",
+      "new_string": [
+        "  \"messaging\": {",
+        "    \"title\": \"Messagerie\",",
+        "    \"new_message\": \"Nouveau message\",",
+        "    \"send\": \"Envoyer\",",
+        "    \"reply\": \"Répondre\",",
+        "    \"no_messages\": \"Aucun message\",",
+        "    \"to\": \"À\",",
+        "    \"message\": \"Message\",",
+        "    \"content_placeholder\": \"Écrivez votre message ici...\",",
+        "    \"recipient_placeholder\": \"Email du destinataire\",",
+        "    \"sending\": \"Envoi en cours\",",
+        "    \"success\": {",
+        "      \"sent\": \"Message envoyé avec succès !\",",
+        "      \"redirecting\": \"Redirection...\"",
+        "    },",
+        "    \"delete\": \"Supprimer\",",
+        "    \"new\": \"Nouveau\",",
+        "    \"compose\": {",
+        "      \"title\": \"Nouveau message\",",
+        "      \"fill_all_fields\": \"Veuillez remplir tous les champs\",",
+        "      \"send_error\": \"Erreur lors de l'envoi du message\",",
+        "      \"sent_success\": \"Message envoyé avec succès\"",
+        "    },"
+      ],
+      "old_string": [
+        "  \"messaging\": {",
+        "    \"title\": \"Messagerie\",",
+        "    \"new_message\": \"Nouveau message\",",
+        "    \"send\": \"Envoyer\",",
+        "    \"reply\": \"Répondre\",",
+        "    \"no_messages\": \"Aucun message\","
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/fr.json",
+      "lines_changed": 23,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 27
+  }
+}

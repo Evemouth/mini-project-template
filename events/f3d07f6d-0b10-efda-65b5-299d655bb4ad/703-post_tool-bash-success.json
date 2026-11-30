@@ -1,0 +1,52 @@
+{
+  "seq": 703,
+  "received_at": "2026-11-30T14:39:51.452608+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZrBCkLdJj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cat app/front/src/assets/i18n/en.json | grep -A 20 '\"messaging\"'"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cat app/front/src/assets/i18n/en.json | grep -A 20 '\"messaging\"'",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  \"messaging\": {",
+        "    \"title\": \"Messages\",",
+        "    \"new_message\": \"New Message\",",
+        "    \"send\": \"Send\",",
+        "    \"reply\": \"Reply\",",
+        "    \"no_messages\": \"No messages\",",
+        "    \"inbox\": {",
+        "      \"title\": \"Inbox\",",
+        "      \"empty\": \"No messages in your inbox\",",
+        "      \"load_error\": \"Failed to load messages\",",
+        "      \"confirm_delete\": \"Are you sure you want to delete this message?\"",
+        "    },",
+        "    \"sent\": {",
+        "      \"title\": \"Sent Messages\",",
+        "      \"empty\": \"No sent messages\",",
+        "      \"load_error\": \"Failed to load sent messages\",",
+        "      \"to\": \"To\",",
+        "      \"confirm_delete\": \"Are you sure you want to delete this message?\"",
+        "    },",
+        "    \"compose\": {",
+        "      \"title\": \"Compose Message\",",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

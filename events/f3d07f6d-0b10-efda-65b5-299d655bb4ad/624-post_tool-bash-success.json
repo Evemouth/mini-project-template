@@ -1,0 +1,44 @@
+{
+  "seq": 624,
+  "received_at": "2026-11-30T14:28:58.265652+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "c7q1dX2Gy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find app/front/src/app -name \"*.ts\" -type f ! -path \"*/node_modules/*\" | xargs grep -l \"confirm\\|alert\\|'[A-Z]\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find app/front/src/app -name \"*.ts\" -type f ! -path \"*/node_modules/*\" | xargs grep -l \"confirm\\|alert\\|'[A-Z]\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "app/front/src/app/admin/admin-order-list.ts",
+        "app/front/src/app/admin/admin.service.ts",
+        "app/front/src/app/admin/admin-review-list.ts",
+        "app/front/src/app/admin/admin-pack-list.ts",
+        "app/front/src/app/messaging/message-inbox/message-inbox.ts",
+        "app/front/src/app/messaging/message-sent/message-sent.ts",
+        "app/front/src/app/translation.service.ts",
+        "app/front/src/app/pack-reviews/pack-reviews.ts",
+        "app/front/src/app/app.spec.ts",
+        "app/front/src/app/review-comment/review-comment.ts",
+        "app/front/src/app/order.service.ts",
+        "app/front/src/app/auth/admin.guard.ts",
+        "app/front/src/app/catalog/catalog.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 64733
+  }
+}

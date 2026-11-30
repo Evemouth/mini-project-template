@@ -1,0 +1,41 @@
+{
+  "seq": 1336,
+  "received_at": "2026-11-29T22:23:34.543885+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "96H43cd0X",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -50 /tmp/backend-full.log | grep -i \"delete\\|mapping\\|error\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -50 /tmp/backend-full.log | grep -i \"delete\\|mapping\\|error\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.",
+        "2026-11-29T23:18:42.932+01:00 ERROR 394604 --- [PromptPack] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : ",
+        "[ERROR] BUILD FAILURE",
+        "[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:run (default-cli) on project back: Process terminated with exit code: 1 -> [Help 1]",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10362
+  }
+}

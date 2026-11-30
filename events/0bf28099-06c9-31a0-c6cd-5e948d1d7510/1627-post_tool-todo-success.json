@@ -1,0 +1,113 @@
+{
+  "seq": 1627,
+  "received_at": "2026-11-29T22:53:30.854990+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "87R5AsZ3f",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Fonctionnalité Supprimer un avis - Backend et Frontend - DONE ✅",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Backend et Frontend - DONE ✅",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester suppression et pagination - DONE ✅",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Backend",
+          "id": "4",
+          "priority": "medium",
+          "status": "in_progress"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Frontend",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Backend",
+          "id": "6",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 7 todos",
+      "todos": [
+        {
+          "content": "Fonctionnalité Supprimer un avis - Backend et Frontend - DONE ✅",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Backend et Frontend - DONE ✅",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester suppression et pagination - DONE ✅",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Backend",
+          "id": "4",
+          "priority": "medium",
+          "status": "in_progress"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Frontend",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Backend",
+          "id": "6",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 7,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 41
+  }
+}

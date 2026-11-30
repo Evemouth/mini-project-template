@@ -1,0 +1,57 @@
+{
+  "seq": 1322,
+  "received_at": "2026-11-29T22:19:36.376137+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "X3XC2JWRN",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "new_string": [
+        "    /**",
+        "     * Supprime un avis existant.",
+        "     *",
+        "     * @param slug  Slug du pack",
+        "     * @param id    ID de l'avis",
+        "     * @param email Email de l'utilisateur (injected from JWT)",
+        "     */",
+        "    @DeleteMapping(\"/{id}\")",
+        "    public void deleteReview(",
+        "            @PathVariable String slug,",
+        "            @PathVariable Long id,",
+        "            @AuthenticationPrincipal String email) {",
+        "        reviewService.deleteReview(id, email);",
+        "    }"
+      ],
+      "old_string": [
+        "    /**",
+        "     * Supprime un avis existant.",
+        "     *",
+        "     * @param slug  Slug du pack",
+        "     * @param id    ID de l'avis",
+        "     * @param email Email de l'utilisateur (injected from JWT)",
+        "     */",
+        "    @DeleteMapping(\"/{id}\")",
+        "    public void deleteReview(",
+        "            @PathVariable String slug,",
+        "            @PathVariable long id,",
+        "            @AuthenticationPrincipal String email) {",
+        "        reviewService.deleteReview(id, email);",
+        "    }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 47
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "seq": 1712,
+  "received_at": "2026-11-29T23:04:22.953044+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LuSvHhQWO",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git reset HEAD~1 && git status | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git reset HEAD~1 && git status | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Unstaged changes after reset:",
+        "M\tapp/back/src/main/java/com/promptpack/review/ReviewService.java",
+        "M\tapp/front/src/app/pack-reviews/pack-reviews.html",
+        "M\tapp/front/src/app/pack-reviews/pack-reviews.ts",
+        "M\tapp/front/src/app/review.service.ts",
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   app/back/src/main/java/com/promptpack/review/ReviewService.java",
+        "\tmodified:   app/front/src/app/pack-reviews/pack-reviews.html",
+        "\tmodified:   app/front/src/app/pack-reviews/pack-reviews.ts",
+        "\tmodified:   app/front/src/app/review.service.ts",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tapp/back/src/main/java/com/promptpack/review/ReviewLike.java",
+        "\tapp/back/src/main/java/com/promptpack/review/ReviewLikeController.java",
+        "\tapp/back/src/main/java/com/promptpack/review/ReviewLikeRepository.java",
+        "\tapp/back/src/main/java/com/promptpack/review/ReviewLikeService.java",
+        "\tapp/back/src/main/java/com/promptpack/review/dto/ReviewLikeView.java",
+        "\tevents/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1142-post_tool-bash-success.json",
+        "\tevents/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1143-pre_tool-bash.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4735
+  }
+}

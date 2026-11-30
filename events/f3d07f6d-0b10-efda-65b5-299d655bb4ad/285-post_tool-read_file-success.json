@@ -1,0 +1,48 @@
+{
+  "seq": 285,
+  "received_at": "2026-11-30T13:43:19.142641+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "iMGTqTjtg",
+    "tool_input": {
+      "file_path": "app/front/src/app/app.config.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';",
+        "import { provideHttpClient, withInterceptors } from '@angular/common/http';",
+        "import { provideRouter } from '@angular/router';",
+        "",
+        "import { routes } from './app.routes';",
+        "import { authInterceptor } from './auth/auth.interceptor';",
+        "",
+        "export const appConfig: ApplicationConfig = {",
+        "  providers: [",
+        "    provideBrowserGlobalErrorListeners(),",
+        "    provideZoneChangeDetection({ eventCoalescing: true }),",
+        "    provideRouter(routes),",
+        "    provideHttpClient(withInterceptors([authInterceptor]))",
+        "  ]",
+        "};",
+        ""
+      ],
+      "file_size_bytes": 595,
+      "lines_read": 15,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/app.config.ts",
+      "returned_bytes": 595,
+      "total_lines": 15,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 20
+  }
+}

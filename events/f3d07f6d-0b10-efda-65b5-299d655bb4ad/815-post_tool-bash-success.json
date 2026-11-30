@@ -1,0 +1,34 @@
+{
+  "seq": 815,
+  "received_at": "2026-11-30T14:44:11.343714+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "TPoc66Hd0",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find app/front/dist/front/browser -name \"*.json\" 2>/dev/null | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find app/front/dist/front/browser -name \"*.json\" 2>/dev/null | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "app/front/dist/front/browser/assets/i18n/ar.json",
+        "app/front/dist/front/browser/assets/i18n/en.json",
+        "app/front/dist/front/browser/assets/i18n/fr.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 33
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 683,
+  "received_at": "2026-11-30T14:38:55.817951+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "epRMhBxNB",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la app/front/src/assets/i18n/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la app/front/src/assets/i18n/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 40",
+        "drwxrwxr-x 2 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 30 15:29 .",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine  4096 Nov 30 14:51 ..",
+        "-rw------- 1 ben-ayed-yasmine ben-ayed-yasmine 10163 Nov 30 15:29 ar.json",
+        "-rw------- 1 ben-ayed-yasmine ben-ayed-yasmine  7813 Nov 30 15:29 en.json",
+        "-rw------- 1 ben-ayed-yasmine ben-ayed-yasmine  8543 Nov 30 15:29 fr.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 25
+  }
+}

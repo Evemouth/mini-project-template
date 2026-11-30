@@ -1,0 +1,42 @@
+{
+  "seq": 557,
+  "received_at": "2026-11-30T14:20:28.012526+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mdCodQm2U",
+    "tool_input": {
+      "file_path": "app/front/src/app/admin/admin-pack-form.ts",
+      "old_string": [
+        "import { Component, OnInit, inject, signal } from '@angular/core';",
+        "import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';",
+        "import { ActivatedRoute, Router, RouterLink } from '@angular/router';",
+        "import { PackService, PackAdminView, PackRequest } from '../pack.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-admin-pack-form',",
+        "  imports: [ReactiveFormsModule, RouterLink],",
+        "  templateUrl: './admin-pack-form.html'",
+        "})"
+      ],
+      "new_string": [
+        "import { Component, OnInit, inject, signal } from '@angular/core';",
+        "import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';",
+        "import { ActivatedRoute, Router, RouterLink } from '@angular/router';",
+        "import { TranslateModule } from '@ngx-translate/core';",
+        "import { PackService, PackAdminView, PackRequest } from '../pack.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-admin-pack-form',",
+        "  imports: [ReactiveFormsModule, RouterLink, TranslateModule],",
+        "  templateUrl: './admin-pack-form.html'",
+        "})"
+      ]
+    }
+  }
+}

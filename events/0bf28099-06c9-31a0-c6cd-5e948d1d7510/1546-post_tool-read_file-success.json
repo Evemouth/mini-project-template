@@ -1,0 +1,50 @@
+{
+  "seq": 1546,
+  "received_at": "2026-11-29T22:47:50.893663+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "oeTbd8Zvw",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+      "limit": 15,
+      "offset": 0
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "package com.promptpack.review;",
+        "",
+        "import com.promptpack.order.OrderService;",
+        "import com.promptpack.pack.Pack;",
+        "import com.promptpack.pack.PackRepository;",
+        "import com.promptpack.review.dto.ReviewRequest;",
+        "import com.promptpack.review.dto.ReviewView;",
+        "import com.promptpack.user.User;",
+        "import com.promptpack.user.UserRepository;",
+        "import java.util.List;",
+        "import org.springframework.http.HttpStatus;",
+        "import org.springframework.stereotype.Service;",
+        "import org.springframework.transaction.annotation.Transactional;",
+        "import org.springframework.web.server.ResponseStatusException;",
+        "",
+        ""
+      ],
+      "file_size_bytes": 6502,
+      "lines_read": 15,
+      "next_offset": 15,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+      "returned_bytes": 562,
+      "total_lines": 174,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 41
+  }
+}

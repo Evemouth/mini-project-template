@@ -1,0 +1,47 @@
+{
+  "seq": 369,
+  "received_at": "2026-11-30T13:54:56.097394+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "xf3FAC0qD",
+    "tool_input": {
+      "file_path": "app/front/package.json",
+      "old_string": [
+        "  \"dependencies\": {",
+        "    \"@angular/common\": \"^20.3.0\",",
+        "    \"@angular/compiler\": \"^20.3.0\",",
+        "    \"@angular/core\": \"^20.3.0\",",
+        "    \"@angular/forms\": \"^20.3.0\",",
+        "    \"@angular/localize\": \"^20.3.35\",",
+        "    \"@angular/platform-browser\": \"^20.3.0\",",
+        "    \"@angular/router\": \"^20.3.0\",",
+        "    \"rxjs\": \"~7.8.0\",",
+        "    \"tslib\": \"^2.3.0\",",
+        "    \"zone.js\": \"~0.15.0\"",
+        "  },"
+      ],
+      "new_string": [
+        "  \"dependencies\": {",
+        "    \"@angular/common\": \"^20.3.0\",",
+        "    \"@angular/compiler\": \"^20.3.0\",",
+        "    \"@angular/core\": \"^20.3.0\",",
+        "    \"@angular/forms\": \"^20.3.0\",",
+        "    \"@angular/localize\": \"^20.3.35\",",
+        "    \"@angular/platform-browser\": \"^20.3.0\",",
+        "    \"@angular/router\": \"^20.3.0\",",
+        "    \"@ngx-translate/core\": \"^16.0.0\",",
+        "    \"@ngx-translate/http-loader\": \"^16.0.0\",",
+        "    \"rxjs\": \"~7.8.0\",",
+        "    \"tslib\": \"^2.3.0\",",
+        "    \"zone.js\": \"~0.15.0\"",
+        "  },"
+      ]
+    }
+  }
+}

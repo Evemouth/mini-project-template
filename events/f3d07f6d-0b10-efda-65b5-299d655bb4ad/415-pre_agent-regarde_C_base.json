@@ -1,0 +1,41 @@
+{
+  "seq": 415,
+  "received_at": "2026-11-30T14:07:20.304662+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-5f061c83c86b2883fae0ebc24e1ccdd0",
+    "prompt": [
+      "regarde :^C",
+      "(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template/app/front$ npm install @ngx-translate/core@16.0.0 @ngx-translate/http-loader@16.0.0",
+      "",
+      "added 2 packages, and audited 551 packages in 8s",
+      "",
+      "119 packages are looking for funding",
+      "  run `npm fund` for details",
+      "",
+      "16 moderate severity vulnerabilities",
+      "",
+      "To address all issues (including breaking changes), run:",
+      "  npm audit fix --force",
+      "",
+      "Run `npm audit` for details.",
+      "(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template/app/front$ npx ng serve",
+      "Application bundle generation failed. [1.604 seconds] - 2026-11-30T14:07:03.245Z",
+      "",
+      "✘ [ERROR] TS2339: Property 'use' does not exist on type '(key: string, params?: Record<string, unknown> | undefined) => string'. [plugin angular-compiler]",
+      "",
+      "    src/app/translation.service.ts:59:19:",
+      "      59 │     this.translate.use(lang);",
+      "         ╵                    ~~~",
+      "",
+      "",
+      "Watch mode enabled. Watching for file changes..."
+    ]
+  }
+}

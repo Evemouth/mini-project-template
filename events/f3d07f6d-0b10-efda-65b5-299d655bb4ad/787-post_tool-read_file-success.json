@@ -1,0 +1,55 @@
+{
+  "seq": 787,
+  "received_at": "2026-11-30T14:43:16.355835+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "299FDMmgJ",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/ar.json",
+      "limit": 20,
+      "offset": 120
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "      \"sent\": \"تم إرسال الرسالة بنجاح!\",",
+        "      \"redirecting\": \"جاري إعادة التوجيه...\"",
+        "    },",
+        "    \"delete\": \"حذف\",",
+        "    \"new\": \"جديد\",",
+        "    \"compose\": {",
+        "      \"title\": \"رسالة جديدة\",",
+        "      \"fill_all_fields\": \"الرجاء تعبئة جميع الحقول\",",
+        "      \"send_error\": \"خطأ في إرسال الرسالة\",",
+        "      \"sent_success\": \"تم إرسال الرسالة بنجاح\"",
+        "    },",
+        "    \"new\": \"جديد\",",
+        "    \"inbox\": {",
+        "      \"title\": \"صندوق الوارد\",",
+        "      \"empty\": \"لا يوجد رسائل في صندوق الوارد\",",
+        "      \"load_error\": \"فشل تحميل الرسائل\",",
+        "      \"confirm_delete\": \"هل أنت متأكد من حذف هذه الرسالة؟\"",
+        "    },",
+        "    \"sent\": {",
+        "      \"title\": \"الرسائل المرسلة\",",
+        ""
+      ],
+      "file_size_bytes": 10856,
+      "lines_read": 20,
+      "next_offset": 140,
+      "offset": 120,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/ar.json",
+      "returned_bytes": 802,
+      "total_lines": 289,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 28
+  }
+}

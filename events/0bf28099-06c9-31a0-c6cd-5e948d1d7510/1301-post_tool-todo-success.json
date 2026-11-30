@@ -1,0 +1,137 @@
+{
+  "seq": 1301,
+  "received_at": "2026-11-29T22:18:16.877726+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "aATvKlzAx",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Fonctionnalité Supprimer un avis - Backend: ReviewRepository.deleteByIdAndUserEmail, ReviewService.deleteReview, ReviewController.DELETE - DONE",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Supprimer un avis - Frontend: ReviewService.delete, pack-reviews.html (bouton), pack-reviews.ts (onDelete) - DONE",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la suppression d'avis avec curl",
+          "id": "3",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Backend",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Frontend",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Backend",
+          "id": "6",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Frontend",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Backend",
+          "id": "8",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend",
+          "id": "9",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 9 todos",
+      "todos": [
+        {
+          "content": "Fonctionnalité Supprimer un avis - Backend: ReviewRepository.deleteByIdAndUserEmail, ReviewService.deleteReview, ReviewController.DELETE - DONE",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Fonctionnalité Supprimer un avis - Frontend: ReviewService.delete, pack-reviews.html (bouton), pack-reviews.ts (onDelete) - DONE",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la suppression d'avis avec curl",
+          "id": "3",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Backend",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Pagination des avis - Frontend",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Backend",
+          "id": "6",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Fonctionnalité Like des avis - Frontend",
+          "id": "7",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Backend",
+          "id": "8",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend",
+          "id": "9",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 9,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 31
+  }
+}

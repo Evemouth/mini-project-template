@@ -1,0 +1,89 @@
+{
+  "seq": 1723,
+  "received_at": "2026-11-29T23:05:04.004988+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "kJnvQIU7h",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "✅ Fonctionnalité Supprimer un avis - Backend et Frontend - COMPLETED",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "✅ Fonctionnalité Pagination des avis - Backend et Frontend - COMPLETED",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "✅ Fonctionnalité Like des avis - Backend et Frontend - COMPLETED",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Système de messages privés - Backend (déjà partiellement présent)",
+          "id": "4",
+          "priority": "low",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend (déjà partiellement présent)",
+          "id": "5",
+          "priority": "low",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "✅ Fonctionnalité Supprimer un avis - Backend et Frontend - COMPLETED",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "✅ Fonctionnalité Pagination des avis - Backend et Frontend - COMPLETED",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "✅ Fonctionnalité Like des avis - Backend et Frontend - COMPLETED",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Système de messages privés - Backend (déjà partiellement présent)",
+          "id": "4",
+          "priority": "low",
+          "status": "pending"
+        },
+        {
+          "content": "Système de messages privés - Frontend (déjà partiellement présent)",
+          "id": "5",
+          "priority": "low",
+          "status": "pending"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 40
+  }
+}

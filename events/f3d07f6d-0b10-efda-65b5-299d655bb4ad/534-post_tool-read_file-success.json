@@ -1,0 +1,60 @@
+{
+  "seq": 534,
+  "received_at": "2026-11-30T14:19:51.901568+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "ROQ0K1IR2",
+    "tool_input": {
+      "file_path": "app/front/src/app/admin/admin-pack-list.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { Component, OnInit, inject, signal } from '@angular/core';",
+        "import { RouterLink } from '@angular/router';",
+        "import { PackService, PackAdminView } from '../pack.service';",
+        "",
+        "@Component({",
+        "  selector: 'app-admin-pack-list',",
+        "  imports: [RouterLink],",
+        "  templateUrl: './admin-pack-list.html'",
+        "})",
+        "export class AdminPackList implements OnInit {",
+        "  private readonly packs = inject(PackService);",
+        "",
+        "  readonly items = signal<PackAdminView[]>([]);",
+        "",
+        "  ngOnInit(): void {",
+        "    this.refresh();",
+        "  }",
+        "",
+        "  refresh(): void {",
+        "    this.packs.adminList().subscribe((items) => this.items.set(items));",
+        "  }",
+        "",
+        "  remove(p: PackAdminView): void {",
+        "    if (!confirm(`Supprimer « ${p.name} » ?`)) return;",
+        "    this.packs.deletePack(p.id).subscribe(() => this.refresh());",
+        "  }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 743,
+      "lines_read": 27,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/admin/admin-pack-list.ts",
+      "returned_bytes": 743,
+      "total_lines": 27,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 150
+  }
+}

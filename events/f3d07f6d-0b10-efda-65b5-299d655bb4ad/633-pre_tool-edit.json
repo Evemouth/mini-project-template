@@ -1,0 +1,54 @@
+{
+  "seq": 633,
+  "received_at": "2026-11-30T14:29:15.393530+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3dptXl41w",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/fr.json",
+      "old_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"Catalogue de Prompts\",",
+        "    \"search_placeholder\": \"Rechercher des prompts...\",",
+        "    \"filter_all\": \"Tous les tags\",",
+        "    \"filter_category\": \"Catégorie\",",
+        "    \"filter_price\": \"Prix\",",
+        "    \"sort_by\": \"Trier par\",",
+        "    \"sort\": {",
+        "      \"popular\": \"Populaire\",",
+        "      \"newest\": \"Plus récent\",",
+        "      \"price_low\": \"Prix : croissant\",",
+        "      \"price_high\": \"Prix : décroissant\"",
+        "    },",
+        "    \"no_results\": \"Aucun résultat trouvé\",",
+        "    \"free\": \"Gratuit\"",
+        "  },"
+      ],
+      "new_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"Catalogue de Prompts\",",
+        "    \"search_placeholder\": \"Rechercher des prompts...\",",
+        "    \"filter_all\": \"Tous les tags\",",
+        "    \"filter_category\": \"Catégorie\",",
+        "    \"filter_price\": \"Prix\",",
+        "    \"sort_by\": \"Trier par\",",
+        "    \"sort\": {",
+        "      \"popular\": \"Populaire\",",
+        "      \"newest\": \"Plus récent\",",
+        "      \"price_low\": \"Prix : croissant\",",
+        "      \"price_high\": \"Prix : décroissant\"",
+        "    },",
+        "    \"no_results\": \"Aucun résultat trouvé\",",
+        "    \"free\": \"Gratuit\",",
+        "    \"load_error\": \"Impossible de charger le catalogue\"",
+        "  },"
+      ]
+    }
+  }
+}

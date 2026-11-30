@@ -1,0 +1,46 @@
+{
+  "seq": 1176,
+  "received_at": "2026-11-29T21:51:04.574688+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zYfaypeKD",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn package -DskipTests 2>&1 | tail -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn package -DskipTests 2>&1 | tail -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-surefire-plugin:3.6.1:test\u001b[m \u001b[1m(default-test)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Tests are skipped.",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-jar-plugin:3.5.1:jar\u001b[m \u001b[1m(default-jar)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Building jar: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mspring-boot-maven-plugin:4.2.0:repackage\u001b[m \u001b[1m(repackage)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Replacing main artifact /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.",
+        "[\u001b[1;34mINFO\u001b[m] The original artifact has been renamed to /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target/back-0.0.1-SNAPSHOT.jar.original",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;32mBUILD SUCCESS\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  18.587 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T22:51:02+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22910
+  }
+}

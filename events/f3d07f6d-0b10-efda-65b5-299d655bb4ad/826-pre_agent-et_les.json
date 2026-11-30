@@ -1,0 +1,15 @@
+{
+  "seq": 826,
+  "received_at": "2026-11-30T14:46:16.325556+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-6df99068618fd448c271c35ae7123a2b",
+    "prompt": "et les events"
+  }
+}

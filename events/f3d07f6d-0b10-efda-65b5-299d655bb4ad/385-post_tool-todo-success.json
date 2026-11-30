@@ -1,0 +1,89 @@
+{
+  "seq": 385,
+  "received_at": "2026-11-30T13:56:55.280585+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "dyksgOvzQ",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Migrer vers @ngx-translate (créer fichiers JSON, configurer)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Installer les dépendances @ngx-translate",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Adapter tous les templates",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Configurer app.config.ts",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la migration",
+          "id": "5",
+          "priority": "medium",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Migrer vers @ngx-translate (créer fichiers JSON, configurer)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Installer les dépendances @ngx-translate",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Adapter tous les templates",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Configurer app.config.ts",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la migration",
+          "id": "5",
+          "priority": "medium",
+          "status": "in_progress"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 621,
+  "received_at": "2026-11-30T14:27:39.881990+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5jZ91Xdvy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -r \"Veuillez\\|Erreur\\|error\\|Error\" app/front/src/app --include=\"*.ts\" | grep -v node_modules | grep -v \".html\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -r \"Veuillez\\|Erreur\\|error\\|Error\" app/front/src/app --include=\"*.ts\" | grep -v node_modules | grep -v \".html\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "app/front/src/app/admin/admin-order-list.ts:      error: () => this.loading.set(false)",
+        "app/front/src/app/admin/admin-review-list.ts:      error: () => this.loading.set(false)",
+        "app/front/src/app/admin/admin-pack-form.ts:  readonly error = signal<string | null>(null);",
+        "app/front/src/app/admin/admin-pack-form.ts:      error: (e) => this.error.set(e.status === 409 ? 'admin.packs.slug_used' : 'admin.packs.save_error')",
+        "app/front/src/app/orders/orders.ts:  readonly error = signal<string | null>(null);",
+        "app/front/src/app/orders/orders.ts:      error: () => this.error.set(this.translate.instant('orders.error.load_failed'))",
+        "app/front/src/app/orders/orders.ts:      error: () => this.error.set(this.translate.instant('orders.error.download_failed', {name}))",
+        "app/front/src/app/messaging/message-inbox/message-inbox.ts:  error = signal<string | null>(null);",
+        "app/front/src/app/messaging/message-inbox/message-inbox.ts:      error: () => {",
+        "app/front/src/app/messaging/message-inbox/message-inbox.ts:        this.error.set(this.translate.instant('messaging.error.load_failed'));",
+        "app/front/src/app/messaging/message-composer/message-composer.ts:  error = signal<string | null>(null);",
+        "app/front/src/app/messaging/message-composer/message-composer.ts:      this.error.set('messaging.compose.fill_all_fields');",
+        "app/front/src/app/messaging/message-composer/message-composer.ts:    this.error.set(null);",
+        "app/front/src/app/messaging/message-composer/message-composer.ts:      error: () => {",
+        "app/front/src/app/messaging/message-composer/message-composer.ts:        this.error.set('messaging.compose.send_error');",
+        "app/front/src/app/messaging/message-sent/message-sent.ts:  error = signal<string | null>(null);",
+        "app/front/src/app/messaging/message-sent/message-sent.ts:      error: () => {",
+        "app/front/src/app/messaging/message-sent/message-sent.ts:        this.error.set('messaging.sent.load_error');",
+        "app/front/src/app/translation.service.ts:      error: (err) => console.error('Failed to sync language with backend:', err)",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:  readonly error = signal<string | null>(null);",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:    this.error.set(null);",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:      error: () => {",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:        this.error.set('pack_reviews.load_error');",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:      error: () => {",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:        alert('pack_reviews.like_error');",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:      error: () => {",
+        "app/front/src/app/pack-reviews/pack-reviews.ts:        alert('pack_reviews.delete_error');",
+        "app/front/src/app/pack-detail/pack-detail.ts:  readonly error = signal<string | null>(null);",
+        "app/front/src/app/pack-detail/pack-detail.ts:      error: () => this.error.set('pack_detail.not_found')",
+        "app/front/src/app/pack-detail/pack-detail.ts:      error: () => this.hasPurchased.set(false)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 283086
+  }
+}

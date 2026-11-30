@@ -1,0 +1,18 @@
+{
+  "seq": 1425,
+  "received_at": "2026-11-29T22:38:12.487311+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ReOVafJPm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -B 50 \"ReviewService.*deleteReview\" /tmp/jar-backend2.log | grep -A 5 -B 5 \"Caused by\\|Exception\\|ERROR\" | head -40"
+    }
+  }
+}

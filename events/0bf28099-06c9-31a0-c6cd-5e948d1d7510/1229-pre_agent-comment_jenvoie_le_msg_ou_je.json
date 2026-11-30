@@ -1,0 +1,15 @@
+{
+  "seq": 1229,
+  "received_at": "2026-11-29T22:04:59.831747+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-776503a5736e3487f6483c64f56c5942",
+    "prompt": "comment jenvoie le msg ou je repond a une commentaire en graphique"
+  }
+}

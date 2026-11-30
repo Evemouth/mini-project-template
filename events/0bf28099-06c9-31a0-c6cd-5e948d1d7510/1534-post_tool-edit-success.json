@@ -1,0 +1,61 @@
+{
+  "seq": 1534,
+  "received_at": "2026-11-29T22:47:34.295553+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "DT0eoKI7u",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "new_string": [
+        "    /**",
+        "     * Récupère tous les avis pour un pack (avec pagination).",
+        "     *",
+        "     * @param slug Slug du pack",
+        "     * @param pageable Paramètres de pagination (page, size, sort)",
+        "     * @return Page d'avis",
+        "     */",
+        "    @GetMapping",
+        "    public Page<ReviewView> listReviews(@PathVariable String slug, Pageable pageable) {",
+        "        return reviewService.listReviews(slug, pageable);",
+        "    }",
+        "",
+        "    /**",
+        "     * Récupère tous les avis pour un pack (sans pagination, pour compatibilité).",
+        "     *",
+        "     * @param slug Slug du pack",
+        "     * @return Liste des avis",
+        "     */",
+        "    @GetMapping(\"/all\")",
+        "    public List<ReviewView> listAllReviews(@PathVariable String slug) {",
+        "        return reviewService.listAllReviews(slug);",
+        "    }"
+      ],
+      "old_string": [
+        "    /**",
+        "     * Récupère tous les avis pour un pack.",
+        "     *",
+        "     * @param slug Slug du pack",
+        "     * @return Liste des avis (triés par date décroissante)",
+        "     */",
+        "    @GetMapping",
+        "    public List<ReviewView> listReviews(@PathVariable String slug) {",
+        "        return reviewService.listReviews(slug);",
+        "    }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "lines_changed": 22,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 40
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 792,
+  "received_at": "2026-11-30T14:43:28.783489+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5Smuie7FX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd app/front && npx ng build 2>&1 | head -80"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd app/front && npx ng build 2>&1 | head -80",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "❯ Building...",
+        "✔ Building...",
+        "Application bundle generation failed. [2.216 seconds] - 2026-11-30T14:43:28.351Z",
+        "",
+        "✘ [ERROR] TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.",
+        "  Type 'null' is not assignable to type 'string'. [plugin angular-compiler]",
+        "",
+        "    src/app/messaging/message-composer/message-composer.html:9:32:",
+        "      9 │     <div class=\"alert error\">{{ error() | translate }}</div>",
+        "        ╵                                 ~~~~~",
+        "",
+        "  Error occurs in the template of component MessageComposer.",
+        "",
+        "    src/app/messaging/message-composer/message-composer.ts:12:15:",
+        "      12 │   templateUrl: './message-composer.html',",
+        "         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5171
+  }
+}

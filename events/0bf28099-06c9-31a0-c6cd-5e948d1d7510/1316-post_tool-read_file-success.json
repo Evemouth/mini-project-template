@@ -1,0 +1,60 @@
+{
+  "seq": 1316,
+  "received_at": "2026-11-29T22:19:27.658369+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "HEyKD45qG",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "limit": 25,
+      "offset": 18
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "/**",
+        " * Contrôleur REST pour la gestion des avis sur les packs.",
+        " * Endpoints :",
+        " * - POST /api/packs/{slug}/reviews - Créer un avis (auth requis + achat vérifié)",
+        " * - GET  /api/packs/{slug}/reviews - Lister les avis d'un pack",
+        " */",
+        "@RestController",
+        "@RequestMapping(\"/api/packs/{slug}/reviews\")",
+        "public class ReviewController {",
+        "",
+        "    private final ReviewService reviewService;",
+        "",
+        "    public ReviewController(ReviewService reviewService) {",
+        "        this.reviewService = reviewService;",
+        "    }",
+        "",
+        "    /**",
+        "     * Crée un nouvel avis pour un pack.",
+        "     * Requiert :",
+        "     * - Authentification (JWT valide)",
+        "     * - Achat du pack par l'utilisateur",
+        "     * - L'utilisateur n'a pas déjà noté ce pack",
+        "     *",
+        "     * @param slug    Slug du pack",
+        "     * @param email   Email de l'utilisateur (injected from JWT)",
+        ""
+      ],
+      "file_size_bytes": 3482,
+      "lines_read": 25,
+      "next_offset": 43,
+      "offset": 18,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "returned_bytes": 791,
+      "total_lines": 102,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 32
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "seq": 1613,
+  "received_at": "2026-11-29T22:53:01.613698+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "qkdvXyu59",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git add -A && git status | grep -E \"^\\s+modified|^\\s+new\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git add -A && git status | grep -E \"^\\s+modified|^\\s+new\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\tmodified:   app/back/src/main/java/com/promptpack/pack/PackService.java",
+        "\tmodified:   app/back/src/main/java/com/promptpack/review/ReviewController.java",
+        "\tmodified:   app/back/src/main/java/com/promptpack/review/ReviewRepository.java",
+        "\tmodified:   app/back/src/main/java/com/promptpack/review/ReviewService.java",
+        "\tmodified:   app/front/src/app/pack-detail/pack-detail.ts",
+        "\tmodified:   app/front/src/app/pack-reviews/pack-reviews.html",
+        "\tmodified:   app/front/src/app/pack-reviews/pack-reviews.ts",
+        "\tmodified:   app/front/src/app/review.service.ts",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1142-post_tool-bash-success.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1143-pre_tool-bash.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1144-notify-approval_requested-bash.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1145-post_tool-bash-success.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1146-pre_tool-bash.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1147-notify-approval_requested-bash.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1148-post_tool-bash-success.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1149-post_agent.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1150-notify-turn_completed.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1151-pre_agent-quest_ce_que_tu_as_fait.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1152-post_agent.json",
+        "\tnew file:   events/0bf28099-06c9-31a0-c6cd-5e948d1d7510/1153-notify-turn_completed.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10592
+  }
+}

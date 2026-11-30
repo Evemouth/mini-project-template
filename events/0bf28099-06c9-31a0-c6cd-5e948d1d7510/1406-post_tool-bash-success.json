@@ -1,0 +1,54 @@
+{
+  "seq": 1406,
+  "received_at": "2026-11-29T22:37:43.117302+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hy8r42I8D",
+    "tool_input": {
+      "timeout": 120,
+      "command": "TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\"}' | python3 -c \"import json,sys;print(json.load(sys.stdin).get('token',''))\") && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\"}' | python3 -c \"import json,sys;print(json.load(sys.stdin).get('token',''))\") && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[",
+        "    {",
+        "        \"id\": 9,",
+        "        \"userEmail\": \"test-delete3@example.com\",",
+        "        \"rating\": 4,",
+        "        \"comment\": \"Test avis \\u00e0 supprimer\",",
+        "        \"createdAt\": \"2026-11-29T22:23:22.317715Z\"",
+        "    },",
+        "    {",
+        "        \"id\": 8,",
+        "        \"userEmail\": \"test-delete2@example.com\",",
+        "        \"rating\": 4,",
+        "        \"comment\": \"Test avis \\u00e0 supprimer\",",
+        "        \"createdAt\": \"2026-11-29T22:19:18.218684Z\"",
+        "    },",
+        "    {",
+        "        \"id\": 1,",
+        "        \"userEmail\": \"test-avis@example.com\",",
+        "        \"rating\": 5,",
+        "        \"comment\": \"Super pack ! Tr\\u00e8s utile pour mes projets.\",",
+        "        \"createdAt\": \"2026-11-29T19:59:07.188330Z\"",
+        "    }",
+        "]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1566
+  }
+}

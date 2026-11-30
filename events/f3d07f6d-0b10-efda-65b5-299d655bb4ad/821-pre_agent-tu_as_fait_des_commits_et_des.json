@@ -1,0 +1,15 @@
+{
+  "seq": 821,
+  "received_at": "2026-11-30T14:45:54.927262+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-b95d0b0af3827da4b968f47feb909bd7",
+    "prompt": "tu as fait des commits et des push ?? juste dit moi"
+  }
+}

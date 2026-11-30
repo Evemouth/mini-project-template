@@ -1,0 +1,15 @@
+{
+  "seq": 831,
+  "received_at": "2026-11-30T14:47:10.567704+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e491eecea5e07e09bbac4acede1d8531",
+    "prompt": "du cout fait moi un add de chque chose avec des commit (plusieurs )"
+  }
+}

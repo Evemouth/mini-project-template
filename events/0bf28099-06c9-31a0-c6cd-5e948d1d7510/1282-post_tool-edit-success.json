@@ -1,0 +1,48 @@
+{
+  "seq": 1282,
+  "received_at": "2026-11-29T22:17:00.873294+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "T6KK1xlsW",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html",
+      "new_string": [
+        "          <div class=\"review-actions\">",
+        "            @if (review.userEmail === auth.email()) {",
+        "              <button (click)=\"openEditForm(review)\">✏️ Modifier</button>",
+        "              <button (click)=\"onDelete(review)\" class=\"btn-delete\">🗑️ Supprimer</button>",
+        "            } @else if (auth.isLoggedIn()) {",
+        "              <button (click)=\"openMessageModal(review.userEmail)\" title=\"Envoyer un message privé\">",
+        "                💌 Message",
+        "              </button>",
+        "            }",
+        "          </div>"
+      ],
+      "old_string": [
+        "          <div class=\"review-actions\">",
+        "            @if (review.userEmail === auth.email()) {",
+        "              <button (click)=\"openEditForm(review)\">✏️ Modifier</button>",
+        "            } @else if (auth.isLoggedIn()) {",
+        "              <button (click)=\"openMessageModal(review.userEmail)\" title=\"Envoyer un message privé\">",
+        "                💌 Message",
+        "              </button>",
+        "            }",
+        "          </div>"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 30
+  }
+}

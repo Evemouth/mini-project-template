@@ -1,0 +1,44 @@
+{
+  "seq": 1691,
+  "received_at": "2026-11-29T23:00:15.433768+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "r5dePbh9N",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+      "old_string": [
+        "  readonly reviews = signal<ReviewView[]>([]);",
+        "  readonly loading = signal(true);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly editReview = output<ReviewView>();",
+        "  ",
+        "  // Pagination",
+        "  readonly page = signal(0);",
+        "  readonly pageSize = signal(5);",
+        "  readonly totalElements = signal(0);",
+        "  readonly totalPages = signal(0);"
+      ],
+      "new_string": [
+        "  readonly reviews = signal<ReviewView[]>([]);",
+        "  readonly loading = signal(true);",
+        "  readonly error = signal<string | null>(null);",
+        "  readonly editReview = output<ReviewView>();",
+        "  ",
+        "  // Pagination",
+        "  readonly page = signal(0);",
+        "  readonly pageSize = signal(5);",
+        "  readonly totalElements = signal(0);",
+        "  readonly totalPages = signal(0);",
+        "  ",
+        "  // Like status pour chaque avis",
+        "  readonly likeStatus = signal<Map<number, LikeStatus>>(new Map());"
+      ]
+    }
+  }
+}

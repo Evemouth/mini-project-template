@@ -1,0 +1,18 @@
+{
+  "seq": 24,
+  "received_at": "2026-11-30T13:11:40.125202+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jzs9zzkIu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template -type f \\( -name \"*.json\" -o -name \"*.properties\" -o -name \"messages*\" \\) | grep -i -E \"(i18n|locale|message)\" | head -20"
+    }
+  }
+}

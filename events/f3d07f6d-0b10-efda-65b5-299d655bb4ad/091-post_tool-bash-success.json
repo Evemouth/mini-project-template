@@ -1,0 +1,44 @@
+{
+  "seq": 91,
+  "received_at": "2026-11-30T13:19:10.730926+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xFW5KxtPL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 48",
+        "drwxrwxr-x 10 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 .",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 ..",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 auth",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 3567 Nov 29 18:39 DataSeeder.java",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 mcp",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 22:49 messaging",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 order",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 23:48 pack",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  315 Nov 29 18:11 PromptPackApplication.java",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 review",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 security",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:11 user",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 21
+  }
+}

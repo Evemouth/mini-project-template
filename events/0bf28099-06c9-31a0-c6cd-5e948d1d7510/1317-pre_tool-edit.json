@@ -1,0 +1,49 @@
+{
+  "seq": 1317,
+  "received_at": "2026-11-29T22:19:30.207536+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XPSqSOXJ6",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewController.java",
+      "old_string": [
+        "    /**",
+        "     * Supprime un avis existant.",
+        "     *",
+        "     * @param slug  Slug du pack",
+        "     * @param id    ID de l'avis",
+        "     * @param email Email de l'utilisateur (injected from JWT)",
+        "     */",
+        "    @DeleteMapping(\"/{id}\")",
+        "    public void deleteReview(",
+        "            @PathVariable String slug,",
+        "            @PathVariable Long id,",
+        "            @AuthenticationPrincipal String email) {",
+        "        reviewService.deleteReview(id, email);",
+        "    }"
+      ],
+      "new_string": [
+        "    /**",
+        "     * Supprime un avis existant.",
+        "     *",
+        "     * @param slug  Slug du pack",
+        "     * @param id    ID de l'avis",
+        "     * @param email Email de l'utilisateur (injected from JWT)",
+        "     */",
+        "    @DeleteMapping(\"/{id}\")",
+        "    public void deleteReview(",
+        "            @PathVariable String slug,",
+        "            @PathVariable long id,",
+        "            @AuthenticationPrincipal String email) {",
+        "        reviewService.deleteReview(id, email);",
+        "    }"
+      ]
+    }
+  }
+}

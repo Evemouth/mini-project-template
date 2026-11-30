@@ -1,0 +1,25 @@
+{
+  "seq": 728,
+  "received_at": "2026-11-30T14:41:14.066761+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "nT7kiEVBW",
+    "tool_input": {
+      "file_path": "app/front/src/app/app.html",
+      "old_string": [
+        "      <a routerLink=\"/admin/orders\">{{ 'admin.orders' | translate }}</a>",
+        "      <a routerLink=\"/admin/reviews\">{{ 'review.title' | translate }}</a>"
+      ],
+      "new_string": [
+        "      <a routerLink=\"/admin/orders\">{{ 'admin.orders.title' | translate }}</a>",
+        "      <a routerLink=\"/admin/reviews\">{{ 'admin.reviews.title' | translate }}</a>"
+      ]
+    }
+  }
+}

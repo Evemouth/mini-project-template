@@ -1,0 +1,25 @@
+{
+  "seq": 204,
+  "received_at": "2026-11-30T13:35:03.409824+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "MtmDVG9tu",
+    "tool_input": {
+      "file_path": "app/front/src/app/translation.service.ts",
+      "old_string": [
+        "  private translate = inject(TranslateService);",
+        "  private http = inject(HttpClient);"
+      ],
+      "new_string": [
+        "  private angularLocalize = inject(TranslateService);",
+        "  private http = inject(HttpClient);"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "seq": 449,
+  "received_at": "2026-11-30T14:15:13.861960+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "KAPT0kEot",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/fr.json",
+      "old_string": [
+        "  \"auth\": {",
+        "    \"login\": \"Se connecter\",",
+        "    \"register\": \"S'inscrire\",",
+        "    \"email\": \"Email\",",
+        "    \"password\": \"Mot de passe\",",
+        "    \"username\": \"Nom d'utilisateur\",",
+        "    \"forgot_password\": \"Mot de passe oublié ?\",",
+        "    \"error\": {",
+        "      \"invalid_credentials\": \"Identifiants invalides\",",
+        "      \"email_exists\": \"Cet email est déjà utilisé\",",
+        "      \"username_exists\": \"Ce nom d'utilisateur est déjà pris\"",
+        "    }",
+        "  },"
+      ],
+      "new_string": [
+        "  \"auth\": {",
+        "    \"login\": \"Se connecter\",",
+        "    \"register\": \"S'inscrire\",",
+        "    \"email\": \"Email\",",
+        "    \"password\": \"Mot de passe\",",
+        "    \"username\": \"Nom d'utilisateur\",",
+        "    \"forgot_password\": \"Mot de passe oublié ?\",",
+        "    \"no_account\": \"Pas de compte ?\",",
+        "    \"create_account\": \"Créer un compte\",",
+        "    \"already_account\": \"Déjà un compte ?\",",
+        "    \"error\": {",
+        "      \"invalid_credentials\": \"Identifiants invalides\",",
+        "      \"email_exists\": \"Cet email est déjà utilisé\",",
+        "      \"username_exists\": \"Ce nom d'utilisateur est déjà pris\",",
+        "      \"password_too_short\": \"Le mot de passe doit contenir au moins {{min}} caractères\",",
+        "      \"passwords_dont_match\": \"Les mots de passe ne correspondent pas\"",
+        "    }",
+        "  },"
+      ]
+    }
+  }
+}

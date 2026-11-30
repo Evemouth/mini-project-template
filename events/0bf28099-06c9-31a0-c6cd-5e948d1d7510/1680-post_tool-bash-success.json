@@ -1,0 +1,44 @@
+{
+  "seq": 1680,
+  "received_at": "2026-11-29T22:59:56.769583+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IcOgMi6tj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\"}' | python3 -c \"import json,sys;print(json.load(sys.stdin).get('token',''))\") && echo \"Toggle like (remove):\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews/9/like -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool && echo -e \"\\nGet status after unlike:\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews/9/like -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test@example.com\",\"password\":\"password123\"}' | python3 -c \"import json,sys;print(json.load(sys.stdin).get('token',''))\") && echo \"Toggle like (remove):\" && curl -s -X POST http://localhost:8080/api/packs/skill-revue-code/reviews/9/like -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool && echo -e \"\\nGet status after unlike:\" && curl -s http://localhost:8080/api/packs/skill-revue-code/reviews/9/like -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Toggle like (remove):",
+        "{",
+        "    \"reviewId\": 9,",
+        "    \"likeCount\": 0,",
+        "    \"likedByCurrentUser\": false",
+        "}",
+        "",
+        "Get status after unlike:",
+        "{",
+        "    \"reviewId\": 9,",
+        "    \"likeCount\": 0,",
+        "    \"likedByCurrentUser\": false",
+        "}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2235
+  }
+}

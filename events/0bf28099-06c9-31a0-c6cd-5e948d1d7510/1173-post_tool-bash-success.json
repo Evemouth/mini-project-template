@@ -1,0 +1,53 @@
+{
+  "seq": 1173,
+  "received_at": "2026-11-29T21:50:34.909407+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Dl17CbSw5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn clean compile -DskipTests 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn clean compile -DskipTests 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;34mINFO\u001b[m] Scanning for projects...",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------< \u001b[0;36mcom.promptpack:back\u001b[0;1m >-------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1mBuilding PromptPack 0.0.1-SNAPSHOT\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--------------------------------[ jar ]---------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-clean-plugin:3.5.0:clean\u001b[m \u001b[1m(default-clean)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Deleting /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/target",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-resources-plugin:3.5.0:resources\u001b[m \u001b[1m(default-resources)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Copying 1 resource from src/main/resources to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] Copying 0 resource from src/main/resources to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] ",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m--- \u001b[0;32mmaven-compiler-plugin:3.16.0:compile\u001b[m \u001b[1m(default-compile)\u001b[m @ \u001b[36mback\u001b[0;1m ---\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Recompiling the module because of \u001b[1mchanged source code\u001b[m.",
+        "[\u001b[1;34mINFO\u001b[m] Compiling 50 source files with javac [debug parameters release 21] to target/classes",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1;32mBUILD SUCCESS\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        "[\u001b[1;34mINFO\u001b[m] Total time:  4.442 s",
+        "[\u001b[1;34mINFO\u001b[m] Finished at: 2026-11-29T22:50:34+01:00",
+        "[\u001b[1;34mINFO\u001b[m] \u001b[1m------------------------------------------------------------------------\u001b[m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9458
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 587,
+  "received_at": "2026-11-30T14:21:13.640983+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3i3smwFZA",
+    "tool_input": {
+      "file_path": "app/front/src/app/pack-reviews/pack-reviews.ts",
+      "old_string": [
+        "  deleteReview(reviewId: number, event: Event): void {",
+        "    event.stopPropagation();",
+        "    if (!confirm('Voulez-vous vraiment supprimer cet avis ?')) return;",
+        "    ",
+        "    const slug = this.slug();",
+        "    this.reviewService.delete(slug, reviewId).subscribe({",
+        "      next: () => {",
+        "        this.loadReviews();",
+        "      },",
+        "      error: () => {",
+        "        alert('Erreur lors de la suppression de l\\'avis');",
+        "      }",
+        "    });",
+        "  }"
+      ],
+      "new_string": [
+        "  deleteReview(reviewId: number, event: Event): void {",
+        "    event.stopPropagation();",
+        "    if (!confirm('pack_reviews.confirm_delete')) return;",
+        "    ",
+        "    const slug = this.slug();",
+        "    this.reviewService.delete(slug, reviewId).subscribe({",
+        "      next: () => {",
+        "        this.loadReviews();",
+        "      },",
+        "      error: () => {",
+        "        alert('pack_reviews.delete_error');",
+        "      }",
+        "    });",
+        "  }"
+      ]
+    }
+  }
+}

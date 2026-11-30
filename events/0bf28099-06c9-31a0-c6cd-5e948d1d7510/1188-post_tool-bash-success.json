@@ -1,0 +1,35 @@
+{
+  "seq": 1188,
+  "received_at": "2026-11-29T21:55:06.517091+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NNQ5iqFx7",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && nohup java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend_test2.log 2>&1 & sleep 20 && ps aux | grep \"java.*back-0.0.1\" | grep -v grep"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && nohup java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend_test2.log 2>&1 & sleep 20 && ps aux | grep \"java.*back-0.0.1\" | grep -v grep",
+      "returncode": 0,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "ben-aye+  385914  142  4.3 6861460 337632 ?      Sl   22:53   0:28 java -jar target/back-0.0.1-SNAPSHOT.jar",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 165245
+  }
+}

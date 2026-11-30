@@ -1,0 +1,55 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-30T13:11:33.898216+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5jcMuVPGk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 96",
+        "drwxrwxr-x 12 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 .",
+        "drwxrwxr-x  3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 ..",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 14:02 admin",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  595 Nov 29 18:11 app.config.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 7270 Nov 30 14:02 app.css",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  798 Nov 30 14:02 app.html",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 2019 Nov 30 14:02 app.routes.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  663 Nov 29 18:11 app.spec.ts",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1071 Nov 29 22:28 app.ts",
+        "drwxrwxr-x  4 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 20:48 auth",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 cart",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine  744 Nov 29 18:39 cart.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 catalog",
+        "drwxrwxr-x  5 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 22:34 messaging",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 18:39 orders",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1292 Nov 29 18:53 order.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 23:52 pack-detail",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 00:00 pack-reviews",
+        "-rw-rw-r--  1 ben-ayed-yasmine ben-ayed-yasmine 1956 Nov 29 18:54 pack.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 22:35 review-comment",
+        "-rw-------  1 ben-ayed-yasmine ben-ayed-yasmine 1206 Nov 29 22:30 review-comment.service.ts",
+        "drwxrwxr-x  2 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 29 22:02 review-form",
+        "-rw-------  1 ben-ayed-yasmine ben-ayed-yasmine 2592 Nov 30 00:00 review.service.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

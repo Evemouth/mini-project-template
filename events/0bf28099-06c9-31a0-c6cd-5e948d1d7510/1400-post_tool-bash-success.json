@@ -1,0 +1,36 @@
+{
+  "seq": 1400,
+  "received_at": "2026-11-29T22:37:34.732442+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CYVoEDI9w",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && setsid java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/jar-backend2.log 2>&1 < /dev/null & echo \"PID: $!\" && sleep 3 && ps aux | grep \"java -jar\" | grep -v grep"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && setsid java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/jar-backend2.log 2>&1 < /dev/null & echo \"PID: $!\" && sleep 3 && ps aux | grep \"java -jar\" | grep -v grep",
+      "returncode": 0,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "PID: 398063",
+        "ben-aye+  398065  321  3.6 5864028 283052 ?      Ssl  23:35   0:09 java -jar target/back-0.0.1-SNAPSHOT.jar",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 121791
+  }
+}

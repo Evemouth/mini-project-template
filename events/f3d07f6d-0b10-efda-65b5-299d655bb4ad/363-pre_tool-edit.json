@@ -1,0 +1,48 @@
+{
+  "seq": 363,
+  "received_at": "2026-11-30T13:54:36.932531+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "lClmrhXHT",
+    "tool_input": {
+      "file_path": "app/front/src/app/app.ts",
+      "old_string": [
+        "import { Component, inject, signal, OnInit } from '@angular/core';",
+        "import { Router, RouterLink, RouterOutlet } from '@angular/router';",
+        "import { AuthService } from './auth/auth.service';",
+        "import { CartService } from './cart.service';",
+        "import { MessageService } from './messaging/message.service';",
+        "import { LanguageSelectorComponent } from './language-selector/language-selector.component';",
+        "",
+        "@Component({",
+        "  selector: 'app-root',",
+        "  imports: [RouterLink, RouterOutlet, LanguageSelectorComponent],",
+        "  templateUrl: './app.html',",
+        "  styleUrl: './app.css'",
+        "})"
+      ],
+      "new_string": [
+        "import { Component, inject, signal, OnInit } from '@angular/core';",
+        "import { Router, RouterLink, RouterOutlet } from '@angular/router';",
+        "import { TranslateModule } from '@ngx-translate/core';",
+        "import { AuthService } from './auth/auth.service';",
+        "import { CartService } from './cart.service';",
+        "import { MessageService } from './messaging/message.service';",
+        "import { LanguageSelectorComponent } from './language-selector/language-selector.component';",
+        "",
+        "@Component({",
+        "  selector: 'app-root',",
+        "  imports: [RouterLink, RouterOutlet, LanguageSelectorComponent, TranslateModule],",
+        "  templateUrl: './app.html',",
+        "  styleUrl: './app.css'",
+        "})"
+      ]
+    }
+  }
+}

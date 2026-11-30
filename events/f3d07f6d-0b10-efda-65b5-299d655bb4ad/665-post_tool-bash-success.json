@@ -1,0 +1,40 @@
+{
+  "seq": 665,
+  "received_at": "2026-11-30T14:32:05.376355+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "U0GMFKz42",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps aux | grep -E \"ng serve|node\" | grep -v grep | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ps aux | grep -E \"ng serve|node\" | grep -v grep | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "root        2356  0.0  0.0   2716  2072 ?        Ss   09:03   0:00 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc",
+        "ben-aye+    3447  3.3  1.8 51740080 141828 ?     Sl   09:03  12:59 /opt/google/chrome/chrome --type=gpu-process --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3406 --enable-crash-reporter=39d5f539-4db5-4715-a47f-cdbcbacaaf4d, --change-stack-guard-on-fork=enable --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --metrics-shmem-handle=4,i,2066885153850383565,13227782489921827121,262144 --field-trial-handle=3,i,12986841452909019385,4478924095770509002,262144 --disable-features=EyeDropper --variations-seed-version=20261124-121535.280000-production --trace-process-track-uuid=3190708988185955192",
+        "ben-aye+    3453  0.5  1.2 50808440 100480 ?     Sl   09:03   2:02 /opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3406 --enable-crash-reporter=39d5f539-4db5-4715-a47f-cdbcbacaaf4d, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6921956386749249127,15058402381107421612,524288 --field-trial-handle=3,i,12986841452909019385,4478924095770509002,262144 --disable-features=EyeDropper --variations-seed-version=20261124-121535.280000-production --trace-process-track-uuid=3190708989122997041",
+        "ben-aye+    3474  0.0  0.6 51071972 48148 ?      Sl   09:03   0:02 /opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3406 --enable-crash-reporter=39d5f539-4db5-4715-a47f-cdbcbacaaf4d, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,17593080356977101194,286886109122798879,524288 --field-trial-handle=3,i,12986841452909019385,4478924095770509002,262144 --disable-features=EyeDropper --variations-seed-version=20261124-121535.280000-production --trace-process-track-uuid=3190708990060038890",
+        "root        5691  1.1  0.6 2792564 54288 ?       Ssl  09:04   4:33 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.23.0.2 --provider-id=kind://docker/kind/kind-worker2 --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        5692  1.1  0.7 2792564 55404 ?       Ssl  09:04   4:31 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.23.0.4 --provider-id=kind://docker/kind/kind-worker --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        5693  2.1  0.8 2793332 65704 ?       Ssl  09:04   8:29 /usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfig=/etc/kubernetes/kubelet.conf --config=/var/lib/kubelet/config.yaml --node-ip=172.23.0.3 --provider-id=kind://docker/kind/kind-control-plane --node-labels= --runtime-cgroups=/system.slice/containerd.service",
+        "root        6235  2.1  1.1 1407600 88548 ?       Ssl  09:04   8:16 kube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubernetes/controller-manager.conf --authorization-kubeconfig=/etc/kubernetes/controller-manager.conf --bind-address=127.0.0.1 --client-ca-file=/etc/kubernetes/pki/ca.crt --cluster-cidr=10.244.0.0/16 --cluster-name=kind --cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt --cluster-signing-key-file=/etc/kubernetes/pki/ca.key --controllers=*,bootstrapsigner,tokencleaner --kubeconfig=/etc/kubernetes/controller-manager.conf --leader-elect=true --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt --root-ca-file=/etc/kubernetes/pki/ca.crt --service-account-private-key-file=/etc/kubernetes/pki/sa.key --service-cluster-ip-range=10.96.0.0/16 --use-service-account-credentials=true --enable-hostpath-provisioner=true",
+        "ben-aye+    8442  0.9  0.7 50829020 56652 ?      Sl   09:05   3:48 /opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3406 --enable-crash-reporter=39d5f539-4db5-4715-a47f-cdbcbacaaf4d, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,10127201035368397049,16333002879986349738,524288 --field-trial-handle=3,i,12986841452909019385,4478924095770509002,262144 --disable-features=EyeDropper --variations-seed-version=20261124-121535.280000-production --trace-process-track-uuid=3190709010674959568",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 54
+  }
+}

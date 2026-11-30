@@ -1,0 +1,18 @@
+{
+  "seq": 1203,
+  "received_at": "2026-11-29T21:56:02.275206+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DPnezhqyN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && nohup java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend_nohup.log 2>&1 & sleep 5 && ps aux | grep \"java.*back-0.0.1\" | grep -v grep"
+    }
+  }
+}

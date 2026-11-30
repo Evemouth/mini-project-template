@@ -1,0 +1,48 @@
+{
+  "seq": 1494,
+  "received_at": "2026-11-29T22:44:21.967914+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "dy1dFu1HQ",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+      "old_string": [
+        "    private final ReviewRepository reviews;",
+        "    private final PackRepository packs;",
+        "    private final UserRepository users;",
+        "    private final OrderService orderService;",
+        "",
+        "    public ReviewService(ReviewRepository reviews, PackRepository packs,",
+        "                         UserRepository users, OrderService orderService) {",
+        "        this.reviews = reviews;",
+        "        this.packs = packs;",
+        "        this.users = users;",
+        "        this.orderService = orderService;",
+        "    }"
+      ],
+      "new_string": [
+        "    private final ReviewRepository reviews;",
+        "    private final PackRepository packs;",
+        "    private final UserRepository users;",
+        "    private final OrderService orderService;",
+        "    private final ReviewCommentRepository reviewCommentRepository;",
+        "",
+        "    public ReviewService(ReviewRepository reviews, PackRepository packs,",
+        "                         UserRepository users, OrderService orderService,",
+        "                         ReviewCommentRepository reviewCommentRepository) {",
+        "        this.reviews = reviews;",
+        "        this.packs = packs;",
+        "        this.users = users;",
+        "        this.orderService = orderService;",
+        "        this.reviewCommentRepository = reviewCommentRepository;",
+        "    }"
+      ]
+    }
+  }
+}

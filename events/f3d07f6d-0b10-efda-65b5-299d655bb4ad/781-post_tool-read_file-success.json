@@ -1,0 +1,55 @@
+{
+  "seq": 781,
+  "received_at": "2026-11-30T14:43:06.724921+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "8Au1Yd5dT",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/fr.json",
+      "limit": 20,
+      "offset": 120
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "      \"sent\": \"Message envoyé avec succès !\",",
+        "      \"redirecting\": \"Redirection...\"",
+        "    },",
+        "    \"delete\": \"Supprimer\",",
+        "    \"new\": \"Nouveau\",",
+        "    \"compose\": {",
+        "      \"title\": \"Nouveau message\",",
+        "      \"fill_all_fields\": \"Veuillez remplir tous les champs\",",
+        "      \"send_error\": \"Erreur lors de l'envoi du message\",",
+        "      \"sent_success\": \"Message envoyé avec succès\"",
+        "    },",
+        "    \"new\": \"Nouveau\",",
+        "    \"inbox\": {",
+        "      \"title\": \"Boîte de réception\",",
+        "      \"empty\": \"Aucun message dans votre boîte de réception\",",
+        "      \"load_error\": \"Échec du chargement des messages\",",
+        "      \"confirm_delete\": \"Voulez-vous vraiment supprimer ce message ?\"",
+        "    },",
+        "    \"sent\": {",
+        "      \"title\": \"Messages envoyés\",",
+        ""
+      ],
+      "file_size_bytes": 9142,
+      "lines_read": 20,
+      "next_offset": 140,
+      "offset": 120,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/fr.json",
+      "returned_bytes": 695,
+      "total_lines": 289,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 25
+  }
+}

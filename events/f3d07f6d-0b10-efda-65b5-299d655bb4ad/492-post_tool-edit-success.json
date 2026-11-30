@@ -1,0 +1,63 @@
+{
+  "seq": 492,
+  "received_at": "2026-11-30T14:17:54.070896+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "MzvXREF91",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/fr.json",
+      "new_string": [
+        "  \"orders\": {",
+        "    \"title\": \"Mes Commandes\",",
+        "    \"no_orders\": \"Vous n'avez pas de commandes\",",
+        "    \"order\": \"Commande\",",
+        "    \"order_id\": \"N° Commande\",",
+        "    \"date\": \"Date\",",
+        "    \"status\": \"Statut\",",
+        "    \"amount\": \"Montant\",",
+        "    \"total\": \"Total\",",
+        "    \"download\": \"Télécharger\",",
+        "    \"status_paid\": \"Payée\",",
+        "    \"status_pending\": \"En attente\",",
+        "    \"status_processing\": \"En cours\",",
+        "    \"status_shipped\": \"Expédiée\",",
+        "    \"status_delivered\": \"Livrée\",",
+        "    \"status_cancelled\": \"Annulée\",",
+        "    \"error\": {",
+        "      \"load_failed\": \"Impossible de charger vos commandes\",",
+        "      \"download_failed\": \"Téléchargement impossible pour {{name}}\"",
+        "    }",
+        "  },"
+      ],
+      "old_string": [
+        "  \"orders\": {",
+        "    \"title\": \"Mes Commandes\",",
+        "    \"no_orders\": \"Vous n'avez pas de commandes\",",
+        "    \"order_id\": \"N° Commande\",",
+        "    \"date\": \"Date\",",
+        "    \"status\": \"Statut\",",
+        "    \"amount\": \"Montant\",",
+        "    \"status_pending\": \"En attente\",",
+        "    \"status_processing\": \"En cours\",",
+        "    \"status_shipped\": \"Expédiée\",",
+        "    \"status_delivered\": \"Livrée\",",
+        "    \"status_cancelled\": \"Annulée\"",
+        "  },"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/fr.json",
+      "lines_changed": 21,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 23
+  }
+}

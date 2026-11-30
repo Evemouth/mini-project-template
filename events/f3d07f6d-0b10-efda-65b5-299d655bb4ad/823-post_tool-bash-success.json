@@ -1,0 +1,36 @@
+{
+  "seq": 823,
+  "received_at": "2026-11-30T14:45:58.562127+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "n64ZA6pH5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git log --oneline -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git log --oneline -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "8b092d2 chore(events): ajout des events générés par le projet",
+        "13bff48 docs: retour d'expérience Phases 6 et 7 (agent-feedback.md)",
+        "4d1e10b chore: complète .gitignore (target/, dist/, .angular/, *.log)",
+        "4ff0639 docs(readme): pointe vers docs/API.md + résumé endpoints MCP et admin",
+        "efedcb1 docs: ajoute documentation API complète (docs/API.md)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 42
+  }
+}

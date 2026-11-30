@@ -1,0 +1,38 @@
+{
+  "seq": 555,
+  "received_at": "2026-11-30T14:20:25.383990+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "5BGhoM0TV",
+    "tool_input": {
+      "file_path": "app/front/src/app/admin/admin-pack-form.html",
+      "content": [
+        "<h2>{{ packId ? ('edit' | translate) : ('admin.packs.new' | translate) }}</h2>",
+        "",
+        "@if (error(); as msg) {",
+        "  <p class=\"error\">{{ msg | translate }}</p>",
+        "}",
+        "",
+        "<form [formGroup]=\"form\" (ngSubmit)=\"submit()\">",
+        "  <label>{{ 'admin.packs.name' | translate }} <input formControlName=\"name\" /></label>",
+        "  <label>{{ 'admin.packs.slug' | translate }} ({{ 'admin.packs.slug_hint' | translate }}) <input formControlName=\"slug\" /></label>",
+        "  <label>{{ 'admin.packs.description' | translate }} <textarea formControlName=\"description\" rows=\"4\"></textarea></label>",
+        "  <label>{{ 'admin.packs.extrait' | translate }} <textarea formControlName=\"extrait\" rows=\"2\"></textarea></label>",
+        "  <label>{{ 'admin.packs.price' | translate }} (€) <input type=\"number\" step=\"0.01\" min=\"0\" formControlName=\"prix\" /></label>",
+        "  <label>{{ 'admin.packs.tags' | translate }} <input formControlName=\"tags\" /></label>",
+        "  <label>{{ 'admin.packs.content_path' | translate }} <input formControlName=\"contentPath\" /></label>",
+        "  <label>{{ 'admin.packs.version' | translate }} <input formControlName=\"version\" /></label>",
+        "  <button type=\"submit\" [disabled]=\"form.invalid\">{{ 'save' | translate }}</button>",
+        "  <a routerLink=\"/admin/packs\">{{ 'cancel' | translate }}</a>",
+        "</form>",
+        ""
+      ]
+    }
+  }
+}

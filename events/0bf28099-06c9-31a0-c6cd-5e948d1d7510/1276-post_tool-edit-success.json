@@ -1,0 +1,50 @@
+{
+  "seq": 1276,
+  "received_at": "2026-11-29T22:16:54.615549+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "j1aFPtdjp",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+      "new_string": [
+        "  /**",
+        "   * Met à jour un avis existant.",
+        "   */",
+        "  update(slug: string, reviewId: number, rating: number, comment: string): Observable<ReviewView> {",
+        "    return this.http.put<ReviewView>(`${API}/packs/${slug}/reviews/${reviewId}`, { rating, comment });",
+        "  }",
+        "",
+        "  /**",
+        "   * Supprime un avis existant.",
+        "   */",
+        "  delete(slug: string, reviewId: number): Observable<void> {",
+        "    return this.http.delete<void>(`${API}/packs/${slug}/reviews/${reviewId}`);",
+        "  }",
+        "}"
+      ],
+      "old_string": [
+        "  /**",
+        "   * Met à jour un avis existant.",
+        "   */",
+        "  update(slug: string, reviewId: number, rating: number, comment: string): Observable<ReviewView> {",
+        "    return this.http.put<ReviewView>(`${API}/packs/${slug}/reviews/${reviewId}`, { rating, comment });",
+        "  }",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/review.service.ts",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

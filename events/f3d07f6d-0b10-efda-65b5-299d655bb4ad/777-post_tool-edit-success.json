@@ -1,0 +1,44 @@
+{
+  "seq": 777,
+  "received_at": "2026-11-30T14:43:01.722962+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "fb9XPGHQY",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/en.json",
+      "new_string": [
+        "    \"compose\": {",
+        "      \"title\": \"Compose Message\",",
+        "      \"fill_all_fields\": \"Please fill in all fields\",",
+        "      \"send_error\": \"Error sending message\",",
+        "      \"sent_success\": \"Message sent successfully\"",
+        "    },",
+        "    \"inbox\": {"
+      ],
+      "old_string": [
+        "    \"compose\": {",
+        "      \"title\": \"Compose Message\",",
+        "      \"fill_all_fields\": \"Please fill in all fields\",",
+        "      \"send_error\": \"Error sending message\",",
+        "      \"sent_success\": \"Message sent successfully\"",
+        "    },",
+        "    \"new\": \"New\",",
+        "    \"inbox\": {"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/assets/i18n/en.json",
+      "lines_changed": 8,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

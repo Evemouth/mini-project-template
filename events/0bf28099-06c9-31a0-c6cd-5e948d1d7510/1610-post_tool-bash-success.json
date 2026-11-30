@@ -1,0 +1,47 @@
+{
+  "seq": 1610,
+  "received_at": "2026-11-29T22:52:48.922218+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "q9h6oWw3k",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng build 2>&1 | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && npx ng build 2>&1 | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "❯ Building...",
+        "✔ Building...",
+        "Initial chunk files   | Names         |  Raw size | Estimated transfer size",
+        "main-AFWWAEEU.js      | main          | 347.13 kB |                88.14 kB",
+        "polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB",
+        "styles-CFXIHVBQ.css   | styles        |   1.71 kB |               556 bytes",
+        "",
+        "                      | Initial total | 383.43 kB |               100.03 kB",
+        "",
+        "Application bundle generation complete. [9.153 seconds] - 2026-11-29T22:52:48.674Z",
+        "",
+        "▲ [WARNING] src/app/app.css exceeded maximum budget. Budget 4.00 kB was not met by 1.10 kB with a total of 5.10 kB.",
+        "",
+        "",
+        "Output location: /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/dist/front",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 13202
+  }
+}

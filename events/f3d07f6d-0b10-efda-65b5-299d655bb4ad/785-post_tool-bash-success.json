@@ -1,0 +1,34 @@
+{
+  "seq": 785,
+  "received_at": "2026-11-30T14:43:13.676963+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HkEof0WlN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"\\\"new\\\":\" app/front/src/assets/i18n/ar.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"\\\"new\\\":\" app/front/src/assets/i18n/ar.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "125:    \"new\": \"جديد\",",
+        "132:    \"new\": \"جديد\",",
+        "204:      \"new\": \"حزمة جديدة\",",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 32
+  }
+}

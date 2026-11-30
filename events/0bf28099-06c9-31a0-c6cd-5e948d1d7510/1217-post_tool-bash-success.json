@@ -1,0 +1,51 @@
+{
+  "seq": 1217,
+  "received_at": "2026-11-29T21:59:02.459626+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tWxxpANrX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn spring-boot:run > /tmp/backend_final_test.log 2>&1 & sleep 20 && tail -20 /tmp/backend_final_test.log"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && mvn spring-boot:run > /tmp/backend_final_test.log 2>&1 & sleep 20 && tail -20 /tmp/backend_final_test.log",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\u001b[1;31mERROR\u001b[m]   location: class com.promptpack.review.ReviewControllerTest",
+        "[\u001b[1;31mERROR\u001b[m] /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[83,27] cannot find symbol",
+        "[\u001b[1;31mERROR\u001b[m]   symbol:   class Order",
+        "[\u001b[1;31mERROR\u001b[m]   location: class com.promptpack.review.ReviewControllerTest",
+        "[\u001b[1;31mERROR\u001b[m] /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[85,25] cannot find symbol",
+        "[\u001b[1;31mERROR\u001b[m]   symbol:   variable OrderStatus",
+        "[\u001b[1;31mERROR\u001b[m]   location: class com.promptpack.review.ReviewControllerTest",
+        "[\u001b[1;31mERROR\u001b[m] /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[87,9] cannot find symbol",
+        "[\u001b[1;31mERROR\u001b[m]   symbol:   class OrderItem",
+        "[\u001b[1;31mERROR\u001b[m]   location: class com.promptpack.review.ReviewControllerTest",
+        "[\u001b[1;31mERROR\u001b[m] /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/test/java/com/promptpack/review/ReviewControllerTest.java:[87,30] cannot find symbol",
+        "[\u001b[1;31mERROR\u001b[m]   symbol:   class OrderItem",
+        "[\u001b[1;31mERROR\u001b[m]   location: class com.promptpack.review.ReviewControllerTest",
+        "[\u001b[1;31mERROR\u001b[m] -> \u001b[1m[Help 1]\u001b[m",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] To see the full stack trace of the errors, re-run Maven with the \u001b[1m-e\u001b[m switch.",
+        "[\u001b[1;31mERROR\u001b[m] Re-run Maven using the \u001b[1m-X\u001b[m switch to enable full debug logging.",
+        "[\u001b[1;31mERROR\u001b[m] ",
+        "[\u001b[1;31mERROR\u001b[m] For more information about the errors and possible solutions, please read the following articles:",
+        "[\u001b[1;31mERROR\u001b[m] \u001b[1m[Help 1]\u001b[m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26472
+  }
+}

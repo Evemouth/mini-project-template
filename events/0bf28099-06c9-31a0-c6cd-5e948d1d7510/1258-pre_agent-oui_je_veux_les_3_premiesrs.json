@@ -1,0 +1,15 @@
+{
+  "seq": 1258,
+  "received_at": "2026-11-29T22:15:55.165621+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-840ad8204a1dc90a089cc4c62a653ef5",
+    "prompt": "oui je veux les 3 premiesrs soient fornctionnels"
+  }
+}

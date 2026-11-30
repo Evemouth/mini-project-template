@@ -1,0 +1,18 @@
+{
+  "seq": 795,
+  "received_at": "2026-11-30T14:43:34.650549+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "aEtNlR1K2",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd app/front && npx ng build 2>&1 | head -50"
+    }
+  }
+}

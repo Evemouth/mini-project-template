@@ -1,0 +1,55 @@
+{
+  "seq": 260,
+  "received_at": "2026-11-30T13:40:54.251931+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "GNqTXRLEl",
+    "tool_input": {
+      "file_path": "app/front/angular.json",
+      "limit": 20,
+      "offset": 65
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "          },",
+        "          \"defaultConfiguration\": \"production\"",
+        "        },",
+        "        \"serve\": {",
+        "          \"builder\": \"@angular/build:dev-server\",",
+        "          \"configurations\": {",
+        "            \"production\": {",
+        "              \"buildTarget\": \"front:build:production\"",
+        "            },",
+        "            \"development\": {",
+        "              \"buildTarget\": \"front:build:development\"",
+        "            }",
+        "          },",
+        "          \"defaultConfiguration\": \"development\"",
+        "        },",
+        "        \"extract-i18n\": {",
+        "          \"builder\": \"@angular/build:extract-i18n\"",
+        "        },",
+        "        \"test\": {",
+        "          \"builder\": \"@angular/build:karma\",",
+        ""
+      ],
+      "file_size_bytes": 2797,
+      "lines_read": 20,
+      "next_offset": 85,
+      "offset": 65,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/angular.json",
+      "returned_bytes": 588,
+      "total_lines": 106,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 18
+  }
+}

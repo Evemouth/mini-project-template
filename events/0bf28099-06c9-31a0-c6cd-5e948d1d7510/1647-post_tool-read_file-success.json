@@ -1,0 +1,54 @@
+{
+  "seq": 1647,
+  "received_at": "2026-11-29T22:54:09.261563+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "mMdzktpXp",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+      "limit": 20,
+      "offset": 160
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    }",
+        "",
+        "    /**",
+        "     * Supprime un avis.",
+        "     * Vérifie que l'utilisateur est bien le propriétaire de l'avis.",
+        "     * Supprime aussi les commentaires associés à cet avis.",
+        "     */",
+        "    @Transactional",
+        "    public void deleteReview(Long reviewId, String email) {",
+        "        Review review = reviews.findByIdAndUserEmail(reviewId, email)",
+        "                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,",
+        "                        \"Avis introuvable ou vous n'êtes pas autorisé\"));",
+        "        ",
+        "        // Supprimer les commentaires associés à cet avis",
+        "        reviewCommentRepository.deleteByReviewId(reviewId);",
+        "        ",
+        "        reviews.deleteByIdAndUserEmail(reviewId, email);",
+        "    }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 6783,
+      "lines_read": 19,
+      "next_offset": null,
+      "offset": 160,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back/src/main/java/com/promptpack/review/ReviewService.java",
+      "returned_bytes": 694,
+      "total_lines": 179,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 38
+  }
+}

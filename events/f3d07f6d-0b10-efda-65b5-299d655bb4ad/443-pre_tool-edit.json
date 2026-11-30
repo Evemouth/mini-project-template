@@ -1,0 +1,59 @@
+{
+  "seq": 443,
+  "received_at": "2026-11-30T14:14:48.586814+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "aifpNHhk5",
+    "tool_input": {
+      "file_path": "app/front/src/app/auth/login/login.html",
+      "old_string": [
+        "<h2>Connexion</h2>",
+        "",
+        "@if (error(); as msg) {",
+        "  <p class=\"error\">{{ msg }}</p>",
+        "}",
+        "",
+        "<form [formGroup]=\"form\" (ngSubmit)=\"submit()\">",
+        "  <label>",
+        "    Email",
+        "    <input type=\"email\" formControlName=\"email\" autocomplete=\"username\" />",
+        "  </label>",
+        "  <label>",
+        "    Mot de passe",
+        "    <input type=\"password\" formControlName=\"password\" autocomplete=\"current-password\" />",
+        "  </label>",
+        "  <button type=\"submit\" [disabled]=\"form.invalid\">Se connecter</button>",
+        "</form>",
+        "",
+        "<p>Pas de compte ? <a routerLink=\"/register\">Inscription</a></p>"
+      ],
+      "new_string": [
+        "<h2>{{ 'auth.login' | translate }}</h2>",
+        "",
+        "@if (error(); as msg) {",
+        "  <p class=\"error\">{{ msg }}</p>",
+        "}",
+        "",
+        "<form [formGroup]=\"form\" (ngSubmit)=\"submit()\">",
+        "  <label>",
+        "    {{ 'auth.email' | translate }}",
+        "    <input type=\"email\" formControlName=\"email\" autocomplete=\"username\" />",
+        "  </label>",
+        "  <label>",
+        "    {{ 'auth.password' | translate }}",
+        "    <input type=\"password\" formControlName=\"password\" autocomplete=\"current-password\" />",
+        "  </label>",
+        "  <button type=\"submit\" [disabled]=\"form.invalid\">{{ 'auth.login' | translate }}</button>",
+        "</form>",
+        "",
+        "<p>{{ 'auth.no_account' | translate }} <a routerLink=\"/register\">{{ 'auth.register' | translate }}</a></p>"
+      ]
+    }
+  }
+}

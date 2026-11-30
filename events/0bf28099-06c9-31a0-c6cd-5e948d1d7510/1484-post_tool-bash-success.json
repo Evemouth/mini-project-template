@@ -1,0 +1,48 @@
+{
+  "seq": 1484,
+  "received_at": "2026-11-29T22:44:08.053159+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eecHJ2iMF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -100 /tmp/jar-final.log | grep -A 3 -B 3 \"ERROR\\|Exception\\|500\\|delete\" | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -100 /tmp/jar-final.log | grep -A 3 -B 3 \"ERROR\\|Exception\\|500\\|delete\" | head -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\tat org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat com.promptpack.review.ReviewService$$SpringCGLIB$$0.deleteReview(<generated>) ~[!/:0.0.1-SNAPSHOT]",
+        "\tat com.promptpack.review.ReviewController.deleteReview(ReviewController.java:100) ~[!/:0.0.1-SNAPSHOT]",
+        "\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]",
+        "\tat java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]",
+        "\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]",
+        "--",
+        "\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:378) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        "\tat org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.2.0.jar!/:7.2.0]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1247
+  }
+}

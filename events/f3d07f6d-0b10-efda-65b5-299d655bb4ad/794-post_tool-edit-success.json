@@ -1,0 +1,35 @@
+{
+  "seq": 794,
+  "received_at": "2026-11-30T14:43:32.106623+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "UrLKpGsBU",
+    "tool_input": {
+      "file_path": "app/front/src/app/messaging/message-composer/message-composer.html",
+      "new_string": [
+        "  @if (error()) {",
+        "    <div class=\"alert error\">{{ error()! | translate }}</div>",
+        "  }"
+      ],
+      "old_string": [
+        "  @if (error()) {",
+        "    <div class=\"alert error\">{{ error() | translate }}</div>",
+        "  }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/messaging/message-composer/message-composer.html",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 28
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "seq": 1607,
+  "received_at": "2026-11-29T22:52:33.424805+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "qXCmmCJGt",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "new_string": [
+        "  private checkIfHasReview(slug: string): void {",
+        "    const userEmail = this.auth.email();",
+        "    if (!userEmail) {",
+        "      this.hasReview.set(false);",
+        "      return;",
+        "    }",
+        "    this.reviewService.listAll(slug).subscribe({",
+        "      next: (reviews: any[]) => {",
+        "        this.hasReview.set(reviews.some((r: any) => r.userEmail === userEmail));",
+        "      },",
+        "      error: () => this.hasReview.set(false)",
+        "    });",
+        "  }"
+      ],
+      "old_string": [
+        "  private checkIfHasReview(slug: string): void {",
+        "    const userEmail = this.auth.email();",
+        "    if (!userEmail) {",
+        "      this.hasReview.set(false);",
+        "      return;",
+        "    }",
+        "    this.reviewService.list(slug).subscribe({",
+        "      next: (reviews) => {",
+        "        this.hasReview.set(reviews.some(r => r.userEmail === userEmail));",
+        "      },",
+        "      error: () => this.hasReview.set(false)",
+        "    });",
+        "  }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 37
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "seq": 317,
+  "received_at": "2026-11-30T13:49:19.207235+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YQOLvsv5e",
+    "tool_input": {
+      "timeout": 120,
+      "command": "rm -rf /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/locale/fr"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "rm -rf /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/locale/fr",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 84059
+  }
+}

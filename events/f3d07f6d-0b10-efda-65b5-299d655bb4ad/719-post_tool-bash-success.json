@@ -1,0 +1,32 @@
+{
+  "seq": 719,
+  "received_at": "2026-11-30T14:40:49.908318+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "w828pVULs",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -r \"auth.already_account\" app/front/src/app"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -r \"auth.already_account\" app/front/src/app",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "app/front/src/app/auth/register/register.html:<p>{{ 'auth.already_account' | translate }} <a routerLink=\"/login\">{{ 'auth.login' | translate }}</a></p>",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 30008
+  }
+}

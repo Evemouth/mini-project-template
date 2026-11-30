@@ -1,0 +1,61 @@
+{
+  "seq": 405,
+  "received_at": "2026-11-30T13:59:17.134379+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "aEaJ66jKI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && rm -rf node_modules/.cache dist .angular && npx ng serve 2>&1 | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front && rm -rf node_modules/.cache dist .angular && npx ng serve 2>&1 | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Prebundling has been configured but will not be used because caching has been disabled.",
+        "❯ Building...",
+        "✔ Building...",
+        "Application bundle generation failed. [2.247 seconds] - 2026-11-30T13:59:16.942Z",
+        "",
+        "▲ [WARNING] Duplicate member \"translate\" in class body [duplicate-class-member]",
+        "",
+        "    src/app/translation.service.ts:93:4:",
+        "      93 │     translate(key, params) {",
+        "         ╵     ~~~~~~~~~",
+        "",
+        "  The original member \"translate\" is here:",
+        "",
+        "    src/app/translation.service.ts:10:4:",
+        "      10 │     translate = inject(TranslateService);",
+        "         ╵     ~~~~~~~~~",
+        "",
+        "",
+        "✘ [ERROR] Could not resolve \"@ngx-translate/core\"",
+        "",
+        "    src/app/app.config.ts:4:49:",
+        "      4 │ ...rt { TranslateModule, TranslateLoader } from '@ngx-translate/core';",
+        "        ╵                                                 ~~~~~~~~~~~~~~~~~~~~~",
+        "",
+        "  You can mark the path \"@ngx-translate/core\" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.",
+        "",
+        "",
+        "✘ [ERROR] TS2307: Cannot find module '@ngx-translate/core' or its corresponding type declarations. [plugin angular-compiler]",
+        "",
+        "    src/app/app.config.ts:4:49:",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4564
+  }
+}

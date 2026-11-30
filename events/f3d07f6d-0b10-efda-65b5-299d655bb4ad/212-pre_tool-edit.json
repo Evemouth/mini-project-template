@@ -1,0 +1,49 @@
+{
+  "seq": 212,
+  "received_at": "2026-11-30T13:35:21.019956+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "uaznohVaV",
+    "tool_input": {
+      "file_path": "app/front/src/app/translation.service.ts",
+      "old_string": [
+        "import { Injectable, inject } from '@angular/core';",
+        "import { TranslateService } from '@angular/localize';",
+        "import { HttpClient } from '@angular/common/http';",
+        "",
+        "/**",
+        " * Service pour gérer la traduction et la langue dans l'application.",
+        " * Utilise @angular/localize pour la traduction côté client.",
+        " * Synchronise la langue avec le backend.",
+        " */",
+        "@Injectable({",
+        "  providedIn: 'root'",
+        "})",
+        "export class TranslationService {",
+        "  private angularLocalize = inject(TranslateService);",
+        "  private http = inject(HttpClient);"
+      ],
+      "new_string": [
+        "import { Injectable, inject } from '@angular/core';",
+        "import { HttpClient } from '@angular/common/http';",
+        "",
+        "/**",
+        " * Service pour gérer la traduction et la langue dans l'application.",
+        " * Synchronise la langue avec le backend.",
+        " * Note: @angular/localize fournit $localize directement dans les templates.",
+        " */",
+        "@Injectable({",
+        "  providedIn: 'root'",
+        "})",
+        "export class TranslationService {",
+        "  private http = inject(HttpClient);"
+      ]
+    }
+  }
+}

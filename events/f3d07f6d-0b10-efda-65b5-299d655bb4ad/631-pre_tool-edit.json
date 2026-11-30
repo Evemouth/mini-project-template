@@ -1,0 +1,54 @@
+{
+  "seq": 631,
+  "received_at": "2026-11-30T14:29:10.768633+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "eC0wLICk0",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/en.json",
+      "old_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"Prompt Catalog\",",
+        "    \"search_placeholder\": \"Search prompts...\",",
+        "    \"filter_all\": \"All tags\",",
+        "    \"filter_category\": \"Category\",",
+        "    \"filter_price\": \"Price\",",
+        "    \"sort_by\": \"Sort by\",",
+        "    \"sort\": {",
+        "      \"popular\": \"Popular\",",
+        "      \"newest\": \"Newest\",",
+        "      \"price_low\": \"Price: Low to High\",",
+        "      \"price_high\": \"Price: High to Low\"",
+        "    },",
+        "    \"no_results\": \"No results found\",",
+        "    \"free\": \"Free\"",
+        "  },"
+      ],
+      "new_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"Prompt Catalog\",",
+        "    \"search_placeholder\": \"Search prompts...\",",
+        "    \"filter_all\": \"All tags\",",
+        "    \"filter_category\": \"Category\",",
+        "    \"filter_price\": \"Price\",",
+        "    \"sort_by\": \"Sort by\",",
+        "    \"sort\": {",
+        "      \"popular\": \"Popular\",",
+        "      \"newest\": \"Newest\",",
+        "      \"price_low\": \"Price: Low to High\",",
+        "      \"price_high\": \"Price: High to Low\"",
+        "    },",
+        "    \"no_results\": \"No results found\",",
+        "    \"free\": \"Free\",",
+        "    \"load_error\": \"Failed to load catalog\"",
+        "  },"
+      ]
+    }
+  }
+}

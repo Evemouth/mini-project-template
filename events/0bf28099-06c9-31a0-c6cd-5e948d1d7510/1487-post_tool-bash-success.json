@@ -1,0 +1,48 @@
+{
+  "seq": 1487,
+  "received_at": "2026-11-29T22:44:12.394453+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Piiz7LJHp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -200 /tmp/jar-final.log | grep -B 2 \"ReviewService\\|delete\" | head -60"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -200 /tmp/jar-final.log | grep -B 2 \"ReviewService\\|delete\" | head -60",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "2026-11-29T23:42:07.741+01:00  INFO 400228 --- [PromptPack] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms",
+        "2026-11-29T23:44:01.863+01:00  WARN 400228 --- [PromptPack] [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23503",
+        "2026-11-29T23:44:01.864+01:00  WARN 400228 --- [PromptPack] [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : ERROR: update or delete on table \"reviews\" violates foreign key constraint \"fk6s1ax51thsktjrv6tqawjua9s\" on table \"review_comments\"",
+        "  Detail: Key (id)=(1) is still referenced from table \"review_comments\".",
+        "2026-11-29T23:44:01.871+01:00 ERROR 400228 --- [PromptPack] [nio-8080-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: could not execute statement [ERROR: update or delete on table \"reviews\" violates foreign key constraint \"fk6s1ax51thsktjrv6tqawjua9s\" on table \"review_comments\"",
+        "  Detail: Key (id)=(1) is still referenced from table \"review_comments\".] [delete from reviews where id=?]; SQL [delete from reviews where id=?]; constraint [fk6s1ax51thsktjrv6tqawjua9s]] with root cause",
+        "",
+        "org.postgresql.util.PSQLException: ERROR: update or delete on table \"reviews\" violates foreign key constraint \"fk6s1ax51thsktjrv6tqawjua9s\" on table \"review_comments\"",
+        "--",
+        "\tat org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:67) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]",
+        "\tat org.hibernate.persister.entity.mutation.AbstractDeleteCoordinator.doStaticDelete(AbstractDeleteCoordinator.java:277) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]",
+        "\tat org.hibernate.persister.entity.mutation.AbstractDeleteCoordinator.delete(AbstractDeleteCoordinator.java:87) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]",
+        "--",
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat com.promptpack.review.ReviewService$$SpringCGLIB$$0.deleteReview(<generated>) ~[!/:0.0.1-SNAPSHOT]",
+        "\tat com.promptpack.review.ReviewController.deleteReview(ReviewController.java:100) ~[!/:0.0.1-SNAPSHOT]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2182
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "seq": 1605,
+  "received_at": "2026-11-29T22:52:30.110086+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "8TLYxywZK",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "limit": 20,
+      "offset": 60
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "  }",
+        "",
+        "  private checkIfHasReview(slug: string): void {",
+        "    const userEmail = this.auth.email();",
+        "    if (!userEmail) {",
+        "      this.hasReview.set(false);",
+        "      return;",
+        "    }",
+        "    this.reviewService.list(slug).subscribe({",
+        "      next: (reviews) => {",
+        "        this.hasReview.set(reviews.some(r => r.userEmail === userEmail));",
+        "      },",
+        "      error: () => this.hasReview.set(false)",
+        "    });",
+        "  }",
+        "",
+        "  refreshPurchaseStatus(): void {",
+        "    const slug = this.pack()?.slug;",
+        "    if (slug) {",
+        "      this.checkIfPurchased(slug);",
+        ""
+      ],
+      "file_size_bytes": 3382,
+      "lines_read": 20,
+      "next_offset": 80,
+      "offset": 60,
+      "path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-detail/pack-detail.ts",
+      "returned_bytes": 505,
+      "total_lines": 107,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

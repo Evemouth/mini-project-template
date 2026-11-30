@@ -1,0 +1,42 @@
+{
+  "seq": 1427,
+  "received_at": "2026-11-29T22:38:13.893580+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ReOVafJPm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -B 50 \"ReviewService.*deleteReview\" /tmp/jar-backend2.log | grep -A 5 -B 5 \"Caused by\\|Exception\\|ERROR\" | head -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -B 50 \"ReviewService.*deleteReview\" /tmp/jar-backend2.log | grep -A 5 -B 5 \"Caused by\\|Exception\\|ERROR\" | head -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.2.0.jar!/:4.2.0]",
+        "\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219) ~[spring-aop-7.1.0.jar!/:7.1.0]",
+        "\tat jdk.proxy2/jdk.proxy2.$Proxy145.findByPackOrderByCreatedAtDesc(Unknown Source) ~[na:na]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1303
+  }
+}

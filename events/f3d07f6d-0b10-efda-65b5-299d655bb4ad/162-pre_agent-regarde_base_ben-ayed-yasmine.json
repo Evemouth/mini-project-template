@@ -1,0 +1,32 @@
+{
+  "seq": 162,
+  "received_at": "2026-11-30T13:28:24.490489+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-b4ef248d05712769f1d48d4c25d71224",
+    "prompt": [
+      "regarde :(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template/app/front$ npx ng serve",
+      "Prebundling has been configured but will not be used because scripts optimization is enabled.",
+      "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/rxjs/dist/cjs/internal/util/reportUnhandledError.js:13",
+      "            throw err;",
+      "            ^",
+      "",
+      "Error: Requested locale 'fr' is not defined for the project.",
+      "    at createI18nOptions (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular/build/src/utils/i18n-options.js:145:23)",
+      "    at normalizeOptions (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular/build/src/builders/application/options.js:66:62)",
+      "    at async buildApplicationInternal (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular/build/src/builders/application/index.js:86:31)",
+      "    at async serveWithVite (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular/build/src/builders/dev-server/vite-server.js:170:22)",
+      "    at async execute (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular/build/src/builders/dev-server/builder.js:36:5)",
+      "    at async handleAsyncIterator (/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/node_modules/@angular-devkit/architect/src/api.js:38:28)",
+      "",
+      "Node.js v24.13.0",
+      "(base) ben-ayed-yasmine@ben-ayed-yasmine-GF63-Thin-11SC:~/Desktop/Agentique/mini-project-template/app/front$"
+    ]
+  }
+}

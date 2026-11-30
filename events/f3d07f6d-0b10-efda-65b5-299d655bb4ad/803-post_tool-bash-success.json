@@ -1,0 +1,36 @@
+{
+  "seq": 803,
+  "received_at": "2026-11-30T14:43:46.129305+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NJjD5e7nn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la app/front/dist/front/ 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la app/front/dist/front/ 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 16",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 15:43 .",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 15:31 ..",
+        "drwxrwxr-x 3 ben-ayed-yasmine ben-ayed-yasmine 4096 Nov 30 15:43 browser",
+        "-rw-rw-r-- 1 ben-ayed-yasmine ben-ayed-yasmine   18 Nov 30 15:43 prerendered-routes.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 31
+  }
+}

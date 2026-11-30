@@ -1,0 +1,61 @@
+{
+  "seq": 79,
+  "received_at": "2026-11-30T13:16:25.312071+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "42BQ8GTCP",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Configurer i18n frontend Angular (@angular/localize, configuration)",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer fichiers de traduction frontend (fr, en, ar)",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Configurer i18n backend Spring Boot (messages.properties, LocaleResolver)",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Ajouter support multilangue dans les entités JPA (si nécessaire)",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "content": "Configurer sélection de langue (frontend + backend)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Mettre à jour les contrôleurs pour supporter la locale",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "7",
+          "content": "Tester l'implémentation",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

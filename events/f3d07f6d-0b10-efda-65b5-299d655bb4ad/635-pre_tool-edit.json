@@ -1,0 +1,54 @@
+{
+  "seq": 635,
+  "received_at": "2026-11-30T14:29:20.814751+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Ow3D3y7wE",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/ar.json",
+      "old_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"كاتالوج للبرومبت\",",
+        "    \"search_placeholder\": \"بحث عن برومبت...\",",
+        "    \"filter_all\": \"كل الوسوم\",",
+        "    \"filter_category\": \"الفئة\",",
+        "    \"filter_price\": \"السعر\",",
+        "    \"sort_by\": \"ترتيب حسب\",",
+        "    \"sort\": {",
+        "      \"popular\": \"شائع\",",
+        "      \"newest\": \"الأحدث\",",
+        "      \"price_low\": \"السعر: من الأقل إلى الأعلى\",",
+        "      \"price_high\": \"السعر: من الأعلى إلى الأقل\"",
+        "    },",
+        "    \"no_results\": \"لا يوجد نتائج\",",
+        "    \"free\": \"مجاني\"",
+        "  },"
+      ],
+      "new_string": [
+        "  \"catalog\": {",
+        "    \"title\": \"كاتالوج للبرومبت\",",
+        "    \"search_placeholder\": \"بحث عن برومبت...\",",
+        "    \"filter_all\": \"كل الوسوم\",",
+        "    \"filter_category\": \"الفئة\",",
+        "    \"filter_price\": \"السعر\",",
+        "    \"sort_by\": \"ترتيب حسب\",",
+        "    \"sort\": {",
+        "      \"popular\": \"شائع\",",
+        "      \"newest\": \"الأحدث\",",
+        "      \"price_low\": \"السعر: من الأقل إلى الأعلى\",",
+        "      \"price_high\": \"السعر: من الأعلى إلى الأقل\"",
+        "    },",
+        "    \"no_results\": \"لا يوجد نتائج\",",
+        "    \"free\": \"مجاني\",",
+        "    \"load_error\": \"فشل في تحميل الكاتالوج\"",
+        "  },"
+      ]
+    }
+  }
+}

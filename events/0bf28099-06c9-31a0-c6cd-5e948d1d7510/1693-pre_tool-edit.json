@@ -1,0 +1,50 @@
+{
+  "seq": 1693,
+  "received_at": "2026-11-29T23:00:18.486655+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "EnHeC3exi",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.ts",
+      "old_string": [
+        "    this.reviewService.list(this.slug(), page, size).subscribe({",
+        "      next: (response) => {",
+        "        this.reviews.set(response.content);",
+        "        this.totalElements.set(response.totalElements);",
+        "        this.totalPages.set(response.totalPages);",
+        "        this.loading.set(false);",
+        "      },",
+        "      error: () => {",
+        "        this.error.set('Impossible de charger les avis');",
+        "        this.loading.set(false);",
+        "      }",
+        "    });"
+      ],
+      "new_string": [
+        "    this.reviewService.list(this.slug(), page, size).subscribe({",
+        "      next: (response) => {",
+        "        this.reviews.set(response.content);",
+        "        this.totalElements.set(response.totalElements);",
+        "        this.totalPages.set(response.totalPages);",
+        "        this.loading.set(false);",
+        "        ",
+        "        // Charger le statut de like pour chaque avis si connecté",
+        "        if (this.auth.isLoggedIn()) {",
+        "          this.loadLikeStatuses(response.content);",
+        "        }",
+        "      },",
+        "      error: () => {",
+        "        this.error.set('Impossible de charger les avis');",
+        "        this.loading.set(false);",
+        "      }",
+        "    });"
+      ]
+    }
+  }
+}

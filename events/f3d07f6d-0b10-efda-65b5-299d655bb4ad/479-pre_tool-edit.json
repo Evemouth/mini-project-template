@@ -1,0 +1,51 @@
+{
+  "seq": 479,
+  "received_at": "2026-11-30T14:17:04.845603+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "x0cBPX72g",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/en.json",
+      "old_string": [
+        "  \"cart\": {",
+        "    \"title\": \"My Cart\",",
+        "    \"empty\": \"Your cart is empty\",",
+        "    \"item\": \"Item\",",
+        "    \"price\": \"Price\",",
+        "    \"quantity\": \"Quantity\",",
+        "    \"total\": \"Total\",",
+        "    \"subtotal\": \"Subtotal\",",
+        "    \"tax\": \"Tax\",",
+        "    \"checkout\": \"Checkout\",",
+        "    \"continue_shopping\": \"Continue Shopping\"",
+        "  },"
+      ],
+      "new_string": [
+        "  \"cart\": {",
+        "    \"title\": \"My Cart\",",
+        "    \"empty\": \"Your cart is empty\",",
+        "    \"view_catalog\": \"View catalog\",",
+        "    \"item\": \"Item\",",
+        "    \"price\": \"Price\",",
+        "    \"quantity\": \"Quantity\",",
+        "    \"total\": \"Total\",",
+        "    \"subtotal\": \"Subtotal\",",
+        "    \"tax\": \"Tax\",",
+        "    \"checkout\": \"Checkout\",",
+        "    \"checkout_fake\": \"Order (fake payment)\",",
+        "    \"order_in_progress\": \"Order in progress…\",",
+        "    \"remove\": \"Remove\",",
+        "    \"error\": {",
+        "      \"order_failed\": \"Error during order\"",
+        "    }",
+        "  },"
+      ]
+    }
+  }
+}

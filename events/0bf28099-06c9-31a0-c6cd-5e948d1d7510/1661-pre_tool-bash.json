@@ -1,0 +1,18 @@
+{
+  "seq": 1661,
+  "received_at": "2026-11-29T22:55:05.167189+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "K6LOULdIY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "pkill -9 -f \"back-0.0.1-SNAPSHOT\" && sleep 2 && cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && setsid java -jar target/back-0.0.1-SNAPSHOT.jar > /tmp/backend-like.log 2>&1 < /dev/null & sleep 10 && curl -s -o /dev/null -w \"HTTP: %{http_code}\\n\" http://localhost:8080/api/packs/skill-revue-code/reviews"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 1209,
+  "received_at": "2026-11-29T21:58:11.688742+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "X051RcibU",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/back && pkill -9 -f java 2>/dev/null; sleep 3; nohup mvn spring-boot:run > /tmp/backend_mvn_run.log 2>&1 & sleep 30 && curl -s --max-time 5 http://localhost:8080/actuator/health"
+    }
+  }
+}

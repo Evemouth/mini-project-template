@@ -1,0 +1,49 @@
+{
+  "seq": 1722,
+  "received_at": "2026-11-29T23:05:03.882067+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "kJnvQIU7h",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "✅ Fonctionnalité Supprimer un avis - Backend et Frontend - COMPLETED",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "✅ Fonctionnalité Pagination des avis - Backend et Frontend - COMPLETED",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "✅ Fonctionnalité Like des avis - Backend et Frontend - COMPLETED",
+          "status": "completed",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "content": "Système de messages privés - Backend (déjà partiellement présent)",
+          "status": "pending",
+          "priority": "low"
+        },
+        {
+          "id": "5",
+          "content": "Système de messages privés - Frontend (déjà partiellement présent)",
+          "status": "pending",
+          "priority": "low"
+        }
+      ]
+    }
+  }
+}

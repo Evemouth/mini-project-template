@@ -1,0 +1,39 @@
+{
+  "seq": 1278,
+  "received_at": "2026-11-29T22:16:56.667003+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/0bf28099-06c9-31a0-c6cd-5e948d1d7510",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Za6EbX0bv",
+    "tool_input": {
+      "file_path": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html",
+      "new_string": [
+        "          <div class=\"review-actions\" *ngIf=\"review.userEmail === auth.email()\">",
+        "            <button (click)=\"onEdit(review)\" class=\"btn-edit\">",
+        "              ✏️ Modifier",
+        "            </button>",
+        "            <button (click)=\"onDelete(review)\" class=\"btn-delete\">",
+        "              🗑️ Supprimer",
+        "            </button>",
+        "          </div>"
+      ],
+      "old_string": [
+        "          <div class=\"review-actions\" *ngIf=\"review.userEmail === auth.email()\">",
+        "            <button (click)=\"onEdit(review)\" class=\"btn-edit\">",
+        "              ✏️ Modifier",
+        "            </button>",
+        "          </div>"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html; read the file again and copy old_string exactly",
+    "tool_error": "old_string not found in /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/pack-reviews/pack-reviews.html; read the file again and copy old_string exactly",
+    "duration_ms": 29
+  }
+}

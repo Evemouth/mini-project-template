@@ -1,0 +1,59 @@
+{
+  "seq": 467,
+  "received_at": "2026-11-30T14:16:09.660231+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "1bdnqpSAQ",
+    "tool_input": {
+      "file_path": "app/front/src/assets/i18n/ar.json",
+      "old_string": [
+        "  \"auth\": {",
+        "    \"login\": \"تسجيل الدخول\",",
+        "    \"register\": \"إنشاء حساب\",",
+        "    \"email\": \"البريد الإلكتروني\",",
+        "    \"password\": \"كلمة المرور\",",
+        "    \"username\": \"اسم المستخدم\",",
+        "    \"forgot_password\": \"نسيت كلمة المرور؟\",",
+        "    \"no_account\": \"لا يوجد حساب؟\",",
+        "    \"create_account\": \"إنشاء حساب\",",
+        "    \"already_account\": \"هل لديك حساب بالفعل؟\",",
+        "    \"error\": {",
+        "      \"invalid_credentials\": \"بيانات اعتماد غير صحيحة\",",
+        "      \"email_exists\": \"هذا البريد الإلكتروني مستخدم بالفعل\",",
+        "      \"username_exists\": \"اسم المستخدم هذا مأخوذ بالفعل\",",
+        "      \"password_too_short\": \"يجب أن تكون كلمة المرور على الأقل {{min}} حرفًا\",",
+        "      \"passwords_dont_match\": \"كلمات المرور غير متطابقة\"",
+        "    }",
+        "  },"
+      ],
+      "new_string": [
+        "  \"auth\": {",
+        "    \"login\": \"تسجيل الدخول\",",
+        "    \"register\": \"إنشاء حساب\",",
+        "    \"email\": \"البريد الإلكتروني\",",
+        "    \"password\": \"كلمة المرور\",",
+        "    \"username\": \"اسم المستخدم\",",
+        "    \"forgot_password\": \"نسيت كلمة المرور؟\",",
+        "    \"no_account\": \"لا يوجد حساب؟\",",
+        "    \"create_account\": \"إنشاء حساب\",",
+        "    \"already_account\": \"هل لديك حساب بالفعل؟\",",
+        "    \"min_8_chars\": \"رد 8 أحرف\",",
+        "    \"error\": {",
+        "      \"invalid_credentials\": \"بيانات اعتمادية غير صحيحة\",",
+        "      \"email_exists\": \"هذا البريد الإلكتروني مستخدم بالفعل\",",
+        "      \"username_exists\": \"اسم المستخدم هذا مأخوذ بالفعل\",",
+        "      \"password_too_short\": \"يجب أن تكون كلمة المرور على الأقل {{min}} حرفًا\",",
+        "      \"passwords_dont_match\": \"كلمات المرور غير متطابقة\",",
+        "      \"registration_error\": \"خطأ في التسجيل\"",
+        "    }",
+        "  },"
+      ]
+    }
+  }
+}

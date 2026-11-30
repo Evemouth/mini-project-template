@@ -1,0 +1,37 @@
+{
+  "seq": 630,
+  "received_at": "2026-11-30T14:29:06.359958+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "1jVBBrOs1",
+    "tool_input": {
+      "file_path": "app/front/src/app/catalog/catalog.ts",
+      "new_string": [
+        "      error: () => {",
+        "        this.error.set('catalog.load_error');",
+        "        this.loading.set(false);",
+        "      }"
+      ],
+      "old_string": [
+        "      error: () => {",
+        "        this.error.set('Impossible de charger le catalogue');",
+        "        this.loading.set(false);",
+        "      }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template/app/front/src/app/catalog/catalog.ts",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

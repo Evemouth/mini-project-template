@@ -10,7 +10,9 @@
       }
     </a>
     @if (auth.role() === 'ADMIN') {
-      <a routerLink="/admin/packs">Admin</a>
+      <a routerLink="/admin/packs">Admin · Packs</a>
+      <a routerLink="/admin/orders">Commandes</a>
+      <a routerLink="/admin/reviews">Avis</a>
     }
     <span>{{ auth.email() }}</span>
     <button class="link" (click)="logout()">Déconnexion</button>

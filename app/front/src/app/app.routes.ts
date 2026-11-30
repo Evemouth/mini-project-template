@@ -9,6 +9,8 @@ import { Cart } from './cart/cart';
 import { Orders } from './orders/orders';
 import { AdminPackList } from './admin/admin-pack-list';
 import { AdminPackForm } from './admin/admin-pack-form';
+import { AdminOrderList } from './admin/admin-order-list';
+import { AdminReviewList } from './admin/admin-review-list';
 import { MessageInbox } from './messaging/message-inbox/message-inbox';
 import { MessageSent } from './messaging/message-sent/message-sent';
 import { MessageComposer } from './messaging/message-composer/message-composer';
@@ -23,6 +25,8 @@ export const routes: Routes = [
   { path: 'admin/packs', component: AdminPackList, canActivate: [authGuard, adminGuard] },
   { path: 'admin/packs/new', component: AdminPackForm, canActivate: [authGuard, adminGuard] },
   { path: 'admin/packs/:id/edit', component: AdminPackForm, canActivate: [authGuard, adminGuard] },
+  { path: 'admin/orders', component: AdminOrderList, canActivate: [authGuard, adminGuard] },
+  { path: 'admin/reviews', component: AdminReviewList, canActivate: [authGuard, adminGuard] },
   { path: 'messages/inbox', component: MessageInbox, canActivate: [authGuard] },
   { path: 'messages/sent', component: MessageSent, canActivate: [authGuard] },
   { path: 'messages/compose', component: MessageComposer, canActivate: [authGuard] },

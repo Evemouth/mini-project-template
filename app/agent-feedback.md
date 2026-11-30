@@ -91,3 +91,27 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 - Warnings "not eligible for auto-proxying" sur les beans MCP au démarrage : bénin, pas d'impact fonctionnel
 
 ### Phase 6 — Admin & polish
+
+**Ce qui va**
+- Back : `AdminOrderController` (GET /api/admin/orders) et `AdminReviewController` (GET/DELETE /api/admin/reviews) — protégés par rôle ADMIN
+- DTOs admin dédiés (AdminOrderView avec userEmail, AdminReviewView avec packSlug/packName)
+- Suppression admin d'un avis : nettoie commentaires + likes + recalcule la note moyenne du pack
+- Front : AdminService + AdminOrderList + AdminReviewList + routes /admin/orders et /admin/reviews + nav admin 3 liens
+- 7 tests MockMvc admin tous verts (200/403/401/404/204)
+- `ng build` OK
+
+**Ce qui ne va pas**
+- Double fichier CSS (styles.css + app.css) : budget CSS dépassé (warning non bloquant)
+- Pas de dashboard admin unifié : 3 routes séparées
+
+### Phase 7 — Docs
+
+**Ce qui va**
+- `docs/API.md` créé : documentation complète de tous les endpoints REST + MCP avec exemples curl
+- README mis à jour pour pointer vers docs/API.md
+- `.gitignore` complété (target/, dist/, .angular/, *.log) — aucun artefact de build tracké
+- Vérification finale : `./mvnw compile` OK, `ng build` OK, 14 tests (MCP + Admin) tous verts
+
+**Ce qui ne va pas**
+- `report.md` non touché (consigne explicite du groupe)
+- Budget CSS app.css > 4kB (warning Angular, non bloquant)

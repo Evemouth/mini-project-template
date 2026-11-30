@@ -4,12 +4,12 @@ import { AdminDashboardComponent } from './components/dashboard/admin-dashboard.
 import { PackListComponent } from './components/packs/pack-list.component';
 import { PackDetailComponent } from './components/packs/pack-detail.component';
 import { PackFormComponent } from './components/packs/pack-form.component';
-import { AuthGuard } from '../auth/auth.guard';
+import { authGuard } from '../auth/auth.guard';
 
 export const adminRoutes: Routes = [
   {
     path: 'admin',
-    canActivate: [AuthGuard],
+    canActivate: [authGuard],
     children: [
       {
         path: '',

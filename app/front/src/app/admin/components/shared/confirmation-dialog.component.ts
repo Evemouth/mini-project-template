@@ -46,7 +46,7 @@ export interface ConfirmationDialogData {
           (click)="close(false)"
           class="cancel-button"
         >
-          {{ data.cancelText | translate || ('admin.cancel' | translate) }}
+          {{ getCancelText() | translate }}
         </button>
         <button
           mat-raised-button
@@ -55,7 +55,7 @@ export interface ConfirmationDialogData {
           class="confirm-button"
           cdkFocusInitial
         >
-          {{ data.confirmText | translate || ('admin.confirm' | translate) }}
+          {{ getConfirmText() | translate }}
         </button>
       </div>
     </div>
@@ -133,6 +133,14 @@ export class ConfirmationDialogComponent {
   
   close(result: boolean = false): void {
     this.dialogRef.close(result);
+  }
+  
+  getCancelText(): string {
+    return this.data.cancelText || 'admin.cancel';
+  }
+  
+  getConfirmText(): string {
+    return this.data.confirmText || 'admin.confirm';
   }
   
   getIconColor(): string {

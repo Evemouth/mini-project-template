@@ -1,5 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { Router, RouterOutlet, ActivatedRoute } from '@angular/router';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatBadgeModule } from '@angular/material/badge';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { AuthService } from '../../../auth/auth.service';
 import { AdminService, Notification } from '../../admin.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -18,6 +19,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   imports: [
     CommonModule,
     RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
     MatSidenavModule,
     MatToolbarModule,
     MatButtonModule,
@@ -25,6 +28,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     MatListModule,
     MatMenuModule,
     MatBadgeModule,
+    MatTooltipModule,
     TranslateModule
   ],
   template: `
@@ -149,8 +153,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
           <button
             mat-icon-button
             (click)="logout()"
-            matTooltip="Logout"
-            [matTooltipPosition]="'right'"
           >
             <mat-icon>logout</mat-icon>
           </button>
@@ -394,9 +396,9 @@ export class AdminLayoutComponent implements OnInit {
   
   ngOnInit(): void {
     // Get admin info
-    const user = this.authService.currentUser();
-    if (user) {
-      this.adminEmail.set(user.email);
+    const email = this.authService.email();
+    if (email) {
+      this.adminEmail.set(email);
     }
     
     // Get current language

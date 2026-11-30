@@ -114,6 +114,9 @@ curl -X POST localhost:8080/mcp \
 
 ## API REST (principaux endpoints)
 
+Voir la documentation complète dans **[docs/API.md](docs/API.md)** — tous les endpoints REST (auth, packs, avis, likes, commentaires, commandes, messages, admin) et le serveur MCP y sont documentés avec exemples.
+
+Résumé :
 - `POST /api/auth/register`, `POST /api/auth/login`
 - `GET /api/packs?query=&tag=&sort=` — catalogue
 - `GET /api/packs/{slug}` — fiche produit
@@ -121,7 +124,8 @@ curl -X POST localhost:8080/mcp \
 - `POST /api/orders` — créer une commande depuis le panier
 - `GET /api/orders`, `GET /api/orders/{id}` — historique
 - `GET /api/packs/{slug}/download` — téléchargement (auth + achat requis)
-- Admin : `POST/PUT/DELETE /api/admin/packs`, `GET /api/admin/orders`
+- Admin : `POST/PUT/DELETE /api/admin/packs`, `GET /api/admin/orders`, `GET/DELETE /api/admin/reviews`
+- MCP : `POST /mcp` — 5 outils agent (search_packs, get_pack, buy_pack, download_pack, my_packs)
 
 ## Découpage sur les 2 semaines
 

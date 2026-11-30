@@ -1,25 +1,26 @@
 <nav>
-  <a routerLink="/"><strong>PromptPack</strong></a>
+  <a routerLink="/"><strong>{{ 'app.title' | translate }}</strong></a>
   @if (auth.isLoggedIn()) {
-    <a routerLink="/cart">Panier ({{ cart.count() }})</a>
-    <a routerLink="/orders">Mes commandes</a>
+    <a routerLink="/cart">{{ 'nav.cart' | translate }} ({{ cart.count() }})</a>
+    <a routerLink="/orders">{{ 'nav.orders' | translate }}</a>
     <a routerLink="/messages/inbox">
-      Messages
+      {{ 'nav.messages' | translate }}
       @if (unreadCount() > 0) {
         <span class="notification-badge">{{ unreadCount() }}</span>
       }
     </a>
     @if (auth.role() === 'ADMIN') {
-      <a routerLink="/admin/packs">Admin · Packs</a>
-      <a routerLink="/admin/orders">Commandes</a>
-      <a routerLink="/admin/reviews">Avis</a>
+      <a routerLink="/admin/packs">Admin · {{ 'nav.packs' | translate }}</a>
+      <a routerLink="/admin/orders">{{ 'admin.orders.title' | translate }}</a>
+      <a routerLink="/admin/reviews">{{ 'admin.reviews.title' | translate }}</a>
     }
     <span>{{ auth.email() }}</span>
-    <button class="link" (click)="logout()">Déconnexion</button>
+    <button class="link" (click)="logout()">{{ 'nav.logout' | translate }}</button>
   } @else {
-    <a routerLink="/login">Connexion</a>
-    <a routerLink="/register">Inscription</a>
+    <a routerLink="/login">{{ 'nav.login' | translate }}</a>
+    <a routerLink="/register">{{ 'nav.register' | translate }}</a>
   }
+  <app-language-selector />
 </nav>
 <main>
   <router-outlet />

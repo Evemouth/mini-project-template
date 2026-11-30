@@ -1,22 +1,22 @@
-<h2>Panier</h2>
+<h2>{{ 'cart.title' | translate }}</h2>
 
 @if (cart.items().length === 0) {
-  <p>Votre panier est vide. <a routerLink="/">Voir le catalogue</a></p>
+  <p>{{ 'cart.empty' | translate }} <a routerLink="/">{{ 'catalog.title' | translate }}</a></p>
 } @else {
   <ul>
     @for (p of cart.items(); track p.slug) {
       <li>
         <a [routerLink]="['/packs', p.slug]">{{ p.name }}</a>
-        — {{ p.prix === 0 ? 'Gratuit' : (p.prix + ' €') }}
-        <button (click)="cart.remove(p.slug)">Retirer</button>
+        — {{ p.prix === 0 ? ('general.free' | translate) : (p.prix + ' €') }}
+        <button (click)="cart.remove(p.slug)">{{ 'cart.remove' | translate }}</button>
       </li>
     }
   </ul>
-  <p><strong>Total : {{ cart.total() }} €</strong></p>
+  <p><strong>{{ 'cart.total' | translate }} : {{ cart.total() }} €</strong></p>
   @if (error(); as msg) {
     <p class="error">{{ msg }}</p>
   }
   <button (click)="checkout()" [disabled]="busy()">
-    {{ busy() ? 'Commande en cours…' : 'Commander (paiement fictif)' }}
+    {{ busy() ? ('cart.order_in_progress' | translate) : ('cart.checkout_fake' | translate) }}
   </button>
 }

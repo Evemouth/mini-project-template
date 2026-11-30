@@ -1,9 +1,9 @@
-<h2>Admin — Packs</h2>
-<p><a routerLink="/admin/packs/new">+ Nouveau pack</a></p>
+<h2>{{ 'admin.packs.title' | translate }}</h2>
+<p><a routerLink="/admin/packs/new">{{ 'admin.packs.new' | translate }}</a></p>
 
 <table>
   <thead>
-    <tr><th>Nom</th><th>Slug</th><th>Prix</th><th>Version</th><th>Fichier</th><th></th></tr>
+    <tr><th>{{ 'admin.packs.name' | translate }}</th><th>{{ 'admin.packs.slug' | translate }}</th><th>{{ 'admin.packs.price' | translate }}</th><th>{{ 'admin.packs.version' | translate }}</th><th>{{ 'admin.packs.file' | translate }}</th><th></th></tr>
   </thead>
   <tbody>
     @for (p of items(); track p.id) {
@@ -14,8 +14,8 @@
         <td>{{ p.version }}</td>
         <td>{{ p.contentPath }}</td>
         <td>
-          <a [routerLink]="['/admin/packs', p.id, 'edit']">Éditer</a>
-          <button (click)="remove(p)">Supprimer</button>
+          <a [routerLink]="['/admin/packs', p.id, 'edit']">{{ 'edit' | translate }}</a>
+          <button (click)="remove(p)">{{ 'delete' | translate }}</button>
         </td>
       </tr>
     }

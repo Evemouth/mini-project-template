@@ -1,12 +1,14 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from './auth/auth.service';
 import { CartService } from './cart.service';
 import { MessageService } from './messaging/message.service';
+import { LanguageSelectorComponent } from './language-selector/language-selector.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, LanguageSelectorComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

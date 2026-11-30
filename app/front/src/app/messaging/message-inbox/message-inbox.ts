@@ -2,16 +2,18 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { MessageService, MessageView } from '../message.service';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-message-inbox',
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, TranslateModule],
   templateUrl: './message-inbox.html',
   standalone: true
 })
 export class MessageInbox implements OnInit {
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
+  private readonly translate = inject(TranslateService);
 
   messages = signal<MessageView[]>([]);
   loading = signal(false);
@@ -29,7 +31,7 @@ export class MessageInbox implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Erreur lors du chargement des messages');
+        this.error.set(this.translate.instant('messaging.error.load_failed'));
         this.loading.set(false);
       }
     });
@@ -45,7 +47,7 @@ export class MessageInbox implements OnInit {
 
   deleteMessage(messageId: number, event: Event): void {
     event.stopPropagation();
-    if (!confirm('Voulez-vous vraiment supprimer ce message ?')) return;
+    if (!confirm(this.translate.instant('messaging.confirm_delete'))) return;
     this.messageService.delete(messageId).subscribe({
       next: () => this.loadMessages()
     });

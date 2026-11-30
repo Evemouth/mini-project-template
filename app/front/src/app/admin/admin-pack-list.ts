@@ -1,10 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { PackService, PackAdminView } from '../pack.service';
 
 @Component({
   selector: 'app-admin-pack-list',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslateModule],
   templateUrl: './admin-pack-list.html'
 })
 export class AdminPackList implements OnInit {
@@ -21,7 +22,7 @@ export class AdminPackList implements OnInit {
   }
 
   remove(p: PackAdminView): void {
-    if (!confirm(`Supprimer « ${p.name} » ?`)) return;
+    if (!confirm('admin.packs.confirm_delete')) return;
     this.packs.deletePack(p.id).subscribe(() => this.refresh());
   }
 }

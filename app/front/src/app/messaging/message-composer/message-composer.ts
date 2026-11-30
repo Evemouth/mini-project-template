@@ -1,13 +1,14 @@
 import { Component, inject, signal, OnInit, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { MessageService } from '../message.service';
 import { AuthService } from '../../auth/auth.service';
 import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-message-composer',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './message-composer.html',
   standalone: true
 })
@@ -37,7 +38,7 @@ export class MessageComposer implements OnInit {
     const messageContent = this.content().trim();
     
     if (!recipient || !messageContent) {
-      this.error.set('Veuillez remplir tous les champs');
+      this.error.set('messaging.compose.fill_all_fields');
       return;
     }
 
@@ -53,7 +54,7 @@ export class MessageComposer implements OnInit {
         setTimeout(() => this.router.navigate(['/messages/inbox']), 2000);
       },
       error: () => {
-        this.error.set('Erreur lors de l\'envoi du message');
+        this.error.set('messaging.compose.send_error');
         this.loading.set(false);
       }
     });

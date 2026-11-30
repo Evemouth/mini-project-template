@@ -1,13 +1,13 @@
 <div class="review-comments">
   <div class="comments-header">
-    <span class="comments-count">{{ commentsCount() }} réponse(s)</span>
+    <span class="comments-count">{{ commentsCount() }} {{ 'review_comment.responses' | translate }}</span>
   </div>
 
   @if (canReply()) {
     <div class="add-comment">
       <textarea
         [(ngModel)]="newComment"
-        placeholder="Répondez à cet avis..."
+        [attr.placeholder]="'review_comment.reply_placeholder' | translate"
         [maxLength]="1000"
         [disabled]="loading()"
         class="comment-input"
@@ -18,11 +18,11 @@
           [disabled]="!newComment().trim() || loading()"
           class="btn-primary"
         >
-          @if (loading()) { Envoi... } @else { Répondre }
+          @if (loading()) { {{ 'sending' | translate }}... } @else { {{ 'review_comment.reply' | translate }} }
         </button>
       </div>
       @if (error()) {
-        <p class="error">{{ error() }}</p>
+        <p class="error">{{ error()! | translate }}</p>
       }
     </div>
   }
@@ -41,7 +41,7 @@
             class="btn-delete"
             [disabled]="loading()"
           >
-            Supprimer
+            {{ 'delete' | translate }}
           </button>
         }
       </div>

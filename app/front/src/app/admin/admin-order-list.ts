@@ -1,21 +1,22 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe, CurrencyPipe } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 import { AdminService, AdminOrderView } from './admin.service';
 
 @Component({
   selector: 'app-admin-order-list',
-  imports: [DatePipe, CurrencyPipe],
+  imports: [DatePipe, CurrencyPipe, TranslateModule],
   template: `
-    <h2>Commandes</h2>
+    <h2>{{ 'admin.orders.title' | translate }}</h2>
     @if (loading()) {
-      <p class="loading">Chargement…</p>
+      <p class="loading">{{ 'loading' | translate }}</p>
     } @else if (orders().length === 0) {
-      <p class="info">Aucune commande.</p>
+      <p class="info">{{ 'admin.orders.empty' | translate }}</p>
     } @else {
       <table class="admin-table">
         <thead>
           <tr>
-            <th>#</th><th>Client</th><th>Statut</th><th>Articles</th><th>Total</th><th>Date</th>
+            <th>{{ 'admin.orders.id' | translate }}</th><th>{{ 'admin.orders.client' | translate }}</th><th>{{ 'admin.orders.status' | translate }}</th><th>{{ 'admin.orders.items' | translate }}</th><th>{{ 'admin.orders.total' | translate }}</th><th>{{ 'admin.orders.date' | translate }}</th>
           </tr>
         </thead>
         <tbody>

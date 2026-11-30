@@ -3,11 +3,12 @@ import { ReviewService, ReviewView, LikeStatus } from '../review.service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ReviewComment } from '../review-comment/review-comment';
 
 @Component({
   selector: 'app-pack-reviews',
-  imports: [DatePipe, ReviewComment],
+  imports: [DatePipe, ReviewComment, TranslateModule],
   templateUrl: './pack-reviews.html',
   standalone: true
 })
@@ -64,7 +65,7 @@ export class PackReviews implements OnInit {
         }
       },
       error: () => {
-        this.error.set('Impossible de charger les avis');
+        this.error.set('pack_reviews.load_error');
         this.loading.set(false);
       }
     });
@@ -96,7 +97,7 @@ export class PackReviews implements OnInit {
   toggleLike(reviewId: number, event: Event): void {
     event.stopPropagation();
     if (!this.auth.isLoggedIn()) {
-      alert('Vous devez être connecté pour liker un avis');
+      alert('pack_reviews.login_required');
       return;
     }
     
@@ -108,7 +109,7 @@ export class PackReviews implements OnInit {
         this.likeStatus.set(new Map(statuses));
       },
       error: () => {
-        alert('Erreur lors du like/unlike');
+        alert('pack_reviews.like_error');
       }
     });
   }
@@ -135,7 +136,7 @@ export class PackReviews implements OnInit {
 
   deleteReview(reviewId: number, event: Event): void {
     event.stopPropagation();
-    if (!confirm('Voulez-vous vraiment supprimer cet avis ?')) return;
+    if (!confirm('pack_reviews.confirm_delete')) return;
     
     const slug = this.slug();
     this.reviewService.delete(slug, reviewId).subscribe({
@@ -143,7 +144,7 @@ export class PackReviews implements OnInit {
         this.loadReviews();
       },
       error: () => {
-        alert('Erreur lors de la suppression de l\'avis');
+        alert('pack_reviews.delete_error');
       }
     });
   }

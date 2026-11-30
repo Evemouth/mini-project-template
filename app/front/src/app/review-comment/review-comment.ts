@@ -1,12 +1,13 @@
 import { Component, inject, input, signal, effect } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ReviewCommentService, ReviewCommentView } from '../review-comment.service';
 import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-review-comment',
-  imports: [CommonModule, DatePipe, FormsModule],
+  imports: [CommonModule, DatePipe, FormsModule, TranslateModule],
   templateUrl: './review-comment.html',
   standalone: true
 })
@@ -55,14 +56,14 @@ export class ReviewComment {
         this.loadComments();
       },
       error: () => {
-        this.error.set('Erreur lors de l\'ajout du commentaire');
+        this.error.set('review_comment.add_error');
         this.loading.set(false);
       }
     });
   }
 
   deleteComment(commentId: number): void {
-    if (!confirm('Voulez-vous vraiment supprimer ce commentaire ?')) return;
+    if (!confirm('review_comment.confirm_delete')) return;
 
     this.loading.set(true);
     this.commentService.delete(this.slug(), this.reviewId(), commentId).subscribe({

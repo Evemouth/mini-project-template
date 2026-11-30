@@ -1,11 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { PackService, PackSummary } from '../pack.service';
 
 @Component({
   selector: 'app-catalog',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, TranslateModule],
   templateUrl: './catalog.html'
 })
 export class Catalog implements OnInit {
@@ -34,7 +35,7 @@ export class Catalog implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Impossible de charger le catalogue');
+        this.error.set('catalog.load_error');
         this.loading.set(false);
       }
     });

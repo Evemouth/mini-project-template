@@ -1,11 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { PackService, PackAdminView, PackRequest } from '../pack.service';
 
 @Component({
   selector: 'app-admin-pack-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslateModule],
   templateUrl: './admin-pack-form.html'
 })
 export class AdminPackForm implements OnInit {
@@ -62,7 +63,7 @@ export class AdminPackForm implements OnInit {
       : this.packs.createPack(request);
     op.subscribe({
       next: () => this.router.navigate(['/admin/packs']),
-      error: (e) => this.error.set(e.status === 409 ? 'Slug déjà utilisé' : 'Erreur lors de la sauvegarde')
+      error: (e) => this.error.set(e.status === 409 ? 'admin.packs.slug_used' : 'admin.packs.save_error')
     });
   }
 }

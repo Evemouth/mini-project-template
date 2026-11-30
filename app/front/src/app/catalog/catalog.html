@@ -1,33 +1,33 @@
-<h2>Catalogue des packs</h2>
+<h2>{{ 'catalog.title' | translate }}</h2>
 
 <div class="toolbar">
   <input
     type="search"
-    placeholder="Rechercher un pack…"
+    [placeholder]="'catalog.search_placeholder' | translate"
     [(ngModel)]="query"
     (ngModelChange)="refresh()"
   />
   <select [(ngModel)]="tag" (ngModelChange)="refresh()">
-    <option value="">Tous les tags</option>
+    <option value="">{{ 'catalog.filter_all' | translate }}</option>
     @for (t of tags(); track t) {
       <option [value]="t">{{ t }}</option>
     }
   </select>
   <select [(ngModel)]="sort" (ngModelChange)="refresh()">
-    <option value="recent">Plus récents</option>
-    <option value="prix_asc">Prix croissant</option>
-    <option value="prix_desc">Prix décroissant</option>
-    <option value="note">Mieux notés</option>
-    <option value="populaire">Plus populaires</option>
+    <option value="recent">{{ 'catalog.sort.newest' | translate }}</option>
+    <option value="prix_asc">{{ 'catalog.sort.price_low' | translate }}</option>
+    <option value="prix_desc">{{ 'catalog.sort.price_high' | translate }}</option>
+    <option value="note">{{ 'catalog.sort.popular' | translate }}</option>
+    <option value="populaire">{{ 'catalog.sort.popular' | translate }}</option>
   </select>
 </div>
 
 @if (loading()) {
-  <p>Chargement…</p>
+  <p>{{ 'loading' | translate }}</p>
 } @else if (error(); as msg) {
   <p class="error">{{ msg }}</p>
 } @else if (items().length === 0) {
-  <p>Aucun pack ne correspond.</p>
+  <p>{{ 'catalog.no_results' | translate }}</p>
 } @else {
   <div class="grid">
     @for (p of items(); track p.id) {
@@ -35,7 +35,7 @@
         <h3>{{ p.name }}</h3>
         <p class="extrait">{{ p.extrait }}</p>
         <div class="meta">
-          <span class="prix">{{ p.prix === 0 ? 'Gratuit' : (p.prix + ' €') }}</span>
+          <span class="prix">{{ p.prix === 0 ? ('general.free' | translate) : (p.prix + ' €') }}</span>
           <span class="note">★ {{ p.averageRating.toFixed(1) }} ({{ p.reviewCount }})</span>
         </div>
         <div class="tags">

@@ -1,10 +1,11 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 import { MessageService, MessageView } from '../message.service';
 
 @Component({
   selector: 'app-message-sent',
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, TranslateModule],
   templateUrl: './message-sent.html',
   standalone: true
 })
@@ -27,7 +28,7 @@ export class MessageSent implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Erreur lors du chargement des messages');
+        this.error.set('messaging.sent.load_error');
         this.loading.set(false);
       }
     });
@@ -35,7 +36,7 @@ export class MessageSent implements OnInit {
 
   deleteMessage(messageId: number, event: Event): void {
     event.stopPropagation();
-    if (!confirm('Voulez-vous vraiment supprimer ce message ?')) return;
+    if (!confirm('messaging.sent.confirm_delete')) return;
     this.messageService.delete(messageId).subscribe({
       next: () => this.loadMessages()
     });

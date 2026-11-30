@@ -1,12 +1,12 @@
 <div class="reviews-section">
-  <h3>Avis clients</h3>
+  <h3>{{ 'pack_reviews.title' | translate }}</h3>
 
   @if (loading()) {
-    <p>Chargement des avis...</p>
+    <p>{{ 'loading' | translate }}...</p>
   } @else if (error()) {
-    <p class="error">{{ error() }}</p>
+    <p class="error">{{ error()! | translate }}</p>
   } @else if (reviews().length === 0) {
-    <p>Aucun avis pour ce pack.</p>
+    <p>{{ 'pack_reviews.empty' | translate }}</p>
   } @else {
     <div class="review-list">
       @for (review of reviews(); track review.id) {
@@ -30,8 +30,7 @@
             <div class="review-comment">{{ review.comment }}</div>
           }
           
-          <!-- Bouton Like -->
-          <div class="review-like" (click)="toggleLike(review.id, $event)">
+          <div class="review-like" (click)="toggleLike(review.id, $event)" title="{{ 'pack_reviews.like' | translate }}">
             @if (isLikedByCurrentUser(review.id)) {
               <span class="like-button liked">❤️ {{ getLikeCount(review.id) }}</span>
             } @else {
@@ -39,7 +38,6 @@
             }
           </div>
           
-          <!-- Composant des réponses aux avis -->
           <app-review-comment
             [slug]="slug()"
             [reviewId]="review.id"
@@ -47,11 +45,11 @@
           
           <div class="review-actions">
             @if (review.userEmail === auth.email()) {
-              <button (click)="openEditForm(review)">✏️ Modifier</button>
-              <button (click)="deleteReview(review.id, $event)" class="btn-delete">🗑️ Supprimer</button>
+              <button (click)="openEditForm(review)">✏️ {{ 'edit' | translate }}</button>
+              <button (click)="deleteReview(review.id, $event)" class="btn-delete">🗑️ {{ 'delete' | translate }}</button>
             } @else if (auth.isLoggedIn()) {
-              <button (click)="openMessageModal(review.userEmail)" title="Envoyer un message privé">
-                💌 Message
+              <button (click)="openMessageModal(review.userEmail)" [attr.title]="'pack_reviews.message_title' | translate">
+                💌 {{ 'pack_reviews.message' | translate }}
               </button>
             }
           </div>
@@ -59,18 +57,17 @@
       }
     </div>
     
-    <!-- Paginateur -->
     @if (totalPages() > 1) {
       <div class="pagination-controls">
         <button (click)="onPageChange(0)" [disabled]="page() === 0">««</button>
         <button (click)="onPageChange(page() - 1)" [disabled]="page() === 0">‹</button>
-        <span>Page {{ page() + 1 }} / {{ totalPages() }}</span>
+        <span>{{ 'pagination.page' | translate }} {{ page() + 1 }} / {{ totalPages() }}</span>
         <button (click)="onPageChange(page() + 1)" [disabled]="page() >= totalPages() - 1">›</button>
         <button (click)="onPageChange(totalPages() - 1)" [disabled]="page() >= totalPages() - 1">»»</button>
         <select (change)="onPageSizeChange($any($event.target).value)" [value]="pageSize()">
-          <option value="5">5 par page</option>
-          <option value="10">10 par page</option>
-          <option value="20">20 par page</option>
+          <option value="5">5 {{ 'pagination.per_page' | translate }}</option>
+          <option value="10">10 {{ 'pagination.per_page' | translate }}</option>
+          <option value="20">20 {{ 'pagination.per_page' | translate }}</option>
         </select>
       </div>
     }

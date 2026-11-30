@@ -1,9 +1,9 @@
 <div class="review-form">
-  <h3>Laisser un avis</h3>
+  <h3>{{ 'review_form.title' | translate }}</h3>
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="rating">Note (1-5 étoiles)</label>
+      <label for="rating">{{ 'review_form.rating' | translate }} (1-5 {{ 'review_form.stars' | translate }})</label>
       <div class="rating-selector">
         @for (star of [1,2,3,4,5]; track star) {
           <button
@@ -20,34 +20,34 @@
         }
       </div>
       @if (form.get('rating')?.errors) {
-        <span class="error">Note obligatoire (1-5)</span>
+        <span class="error">{{ 'review_form.rating_required' | translate }}</span>
       }
     </div>
 
     <div class="form-group">
-      <label for="comment">Commentaire (optionnel)</label>
+      <label for="comment">{{ 'review_form.comment' | translate }} ({{ 'review_form.optional' | translate }})</label>
       <textarea
         id="comment"
         formControlName="comment"
         [maxLength]="500"
-        placeholder="Partagez votre expérience avec ce pack..."
+        [placeholder]="'review_form.placeholder' | translate"
       ></textarea>
       <span class="char-count">{{ form.value.comment?.length || 0 }}/500</span>
       @if (form.get('comment')?.errors) {
-        <span class="error">Commentaire trop long (max 500 caractères)</span>
+        <span class="error">{{ 'review_form.comment_too_long' | translate }}</span>
       }
     </div>
 
     <button type="submit" [disabled]="form.invalid || busy()">
       @if (busy()) {
-        Envoi en cours...
+        {{ 'review_form.sending' | translate }}...
       } @else {
-        Envoyer mon avis
+        {{ 'review_form.submit' | translate }}
       }
     </button>
 
     @if (error()) {
-      <p class="error">{{ error() }}</p>
+      <p class="error">{{ error()! | translate }}</p>
     }
   </form>
 </div>

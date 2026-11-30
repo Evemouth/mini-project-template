@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { PackService, PackDetail } from '../pack.service';
 import { CartService } from '../cart.service';
 import { PackReviews } from '../pack-reviews/pack-reviews';
@@ -10,7 +11,7 @@ import { ReviewService, ReviewView } from '../review.service';
 
 @Component({
   selector: 'app-pack-detail',
-  imports: [RouterLink, PackReviews, ReviewForm],
+  imports: [RouterLink, PackReviews, ReviewForm, TranslateModule],
   templateUrl: './pack-detail.html'
 })
 export class PackDetailPage implements OnInit {
@@ -49,7 +50,7 @@ export class PackDetailPage implements OnInit {
         this.checkIfPurchased(p.slug);
         this.checkIfHasReview(p.slug);
       },
-      error: () => this.error.set('Pack introuvable')
+      error: () => this.error.set('pack_detail.not_found')
     });
   }
 

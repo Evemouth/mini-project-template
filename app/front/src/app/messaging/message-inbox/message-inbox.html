@@ -1,12 +1,12 @@
 <div class="message-inbox">
-  <h2>Boîte de réception ({{ messages().length }})</h2>
+  <h2>{{ 'messaging.inbox.title' | translate }} ({{ messages().length }})</h2>
   
   @if (loading()) {
-    <p>Chargement...</p>
+    <p>{{ 'loading' | translate }}</p>
   } @else if (error()) {
-    <p class="error">{{ error() }}</p>
+    <p class="error">{{ error()! | translate }}</p>
   } @else if (messages().length === 0) {
-    <p class="info">Aucun message reçu.</p>
+    <p class="info">{{ 'messaging.inbox.empty' | translate }}</p>
   } @else {
     <div class="message-list">
       @for (message of messages(); track message.id) {
@@ -19,13 +19,13 @@
             <span class="message-sender">{{ message.senderEmail }}</span>
             <span class="message-date">{{ message.createdAt | date:'medium' }}</span>
             @if (!message.isRead) {
-              <span class="unread-badge">Nouveau</span>
+              <span class="unread-badge">{{ 'messaging.new' | translate }}</span>
             }
           </div>
-          <div class="message-preview">{{ message.content.slice(0, 100) }}{{ message.content.length > 100 ? '...' : '' }}</div>
+          <div class="message-preview">{{ (message.content || '').slice(0, 100) }}{{ (message.content || '').length > 100 ? '...' : '' }}</div>
           <div class="message-actions">
-            <button (click)="replyTo(message, $event)">Répondre</button>
-            <button (click)="deleteMessage(message.id, $event)" class="btn-delete">Supprimer</button>
+            <button (click)="replyTo(message, $event)">{{ 'messaging.reply' | translate }}</button>
+            <button (click)="deleteMessage(message.id, $event)" class="btn-delete">{{ 'button.delete' | translate }}</button>
           </div>
         </div>
       }

@@ -1,17 +1,18 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { AdminService, AdminReviewView } from './admin.service';
 
 @Component({
   selector: 'app-admin-review-list',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, TranslateModule],
   template: `
-    <h2>Modération des avis</h2>
+    <h2>{{ 'admin.reviews.title' | translate }}</h2>
     @if (loading()) {
-      <p class="loading">Chargement…</p>
+      <p class="loading">{{ 'loading' | translate }}</p>
     } @else if (reviews().length === 0) {
-      <p class="info">Aucun avis à modérer.</p>
+      <p class="info">{{ 'admin.reviews.empty' | translate }}</p>
     } @else {
       <div class="admin-review-list">
         @for (r of reviews(); track r.id) {
@@ -19,7 +20,7 @@ import { AdminService, AdminReviewView } from './admin.service';
             <div class="review-header">
               <span>
                 <strong>{{ r.userEmail }}</strong>
-                sur
+                {{ 'admin.reviews.on' | translate }}
                 <a [routerLink]="['/packs', r.packSlug]">{{ r.packName }}</a>
               </span>
               <span>{{ r.createdAt | date:'short' }}</span>
@@ -29,7 +30,7 @@ import { AdminService, AdminReviewView } from './admin.service';
               <p class="review-comment">{{ r.comment }}</p>
             }
             <div class="review-actions">
-              <button class="btn-delete" (click)="remove(r)">Supprimer</button>
+              <button class="btn-delete" (click)="remove(r)">{{ 'delete' | translate }}</button>
             </div>
           </div>
         }
@@ -59,7 +60,7 @@ export class AdminReviewList implements OnInit {
   }
 
   remove(r: AdminReviewView): void {
-    if (!confirm(`Supprimer l'avis de ${r.userEmail} sur « ${r.packName} » ?`)) return;
+    if (!confirm('admin.reviews.confirm_delete')) return;
     this.admin.deleteReview(r.id).subscribe(() => this.refresh());
   }
 }

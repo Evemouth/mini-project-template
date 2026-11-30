@@ -1,10 +1,11 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ReviewService, ReviewView } from '../review.service';
 
 @Component({
   selector: 'app-review-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslateModule],
   templateUrl: './review-form.html',
   standalone: true
 })
@@ -78,11 +79,11 @@ export class ReviewForm {
     
     // Messages par défaut selon le status
     if (err.status === 409) {
-      return 'Vous avez déjà laissé un avis pour ce pack. Vous pouvez le modifier.';
+      return 'review_form.already_reviewed';
     }
     if (err.status === 403) {
-      return 'Vous devez acheter ce pack avant de pouvoir laisser un avis.';
+      return 'review_form.buy_required';
     }
-    return 'Une erreur est survenue.';
+    return 'review_form.generic_error';
   }
 }

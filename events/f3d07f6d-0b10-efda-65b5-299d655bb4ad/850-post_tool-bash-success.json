@@ -1,0 +1,37 @@
+{
+  "seq": 850,
+  "received_at": "2026-11-30T14:48:03.501590+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "transcript_path": "/home/ben-ayed-yasmine/.vibe/logs/session/unified/f3d07f6d-0b10-efda-65b5-299d655bb4ad",
+    "cwd": "/home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "aXurum7Rn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/ben-ayed-yasmine/Desktop/Agentique/mini-project-template && git status --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M app/postgresql/pg_hba.conf",
+        "?? app/I18N_GUIDE.md",
+        "?? app/front/extract-i18n.sh",
+        "?? events/f3d07f6d-0b10-efda-65b5-299d655bb4ad/848-post_tool-bash-success.json",
+        "?? events/f3d07f6d-0b10-efda-65b5-299d655bb4ad/849-pre_tool-bash.json",
+        "?? test_delete_review.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 34
+  }
+}

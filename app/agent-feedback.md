@@ -14,6 +14,7 @@ collaboration avec l'agent. Voir la méthodologie dans `README.md`.
 
 ## Par phase
 
+
 ### Phase 0 — Setup
 
 **Ce qui va**

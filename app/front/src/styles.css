@@ -165,3 +165,50 @@ textarea {
   border: 1px solid #ffeeba;
   text-align: center;
 }
+
+/* Cartes et conteneurs génériques */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1, h2 {
+  color: #1a1a2e;
+}
+
+/* Boutons secondaires */
+button.secondary {
+  background: #6c757d;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+/* Tables admin */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table th {
+  background: #eef0ff;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+  border-bottom: 2px solid #d5d9f0;
+}
+
+.admin-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #e2e5f0;
+}
+
+.admin-table tr:hover {
+  background: #f8f9ff;
+}

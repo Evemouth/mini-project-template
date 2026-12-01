@@ -169,9 +169,9 @@ Chart.register(...registerables);
                     <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.dashboard.sales' | translate }}</span>
                   </div>
                   <div class="pack-bar">
-                    <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount)"></div>
+                    <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount ?? 0)"></div>
                   </div>
-                  <span class="pack-revenue">{{ pack.prix * pack.salesCount | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
+                  <span class="pack-revenue">{{ (pack.prix ?? 0) * (pack.salesCount ?? 0) | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
                 </div>
               }
             </div>
@@ -562,7 +562,7 @@ export class AdminDashboardComponent implements OnInit {
   getBarWidth(maxCount: number): number {
     const topPacks = this.adminStats()?.topPacks || [];
     if (topPacks.length === 0) return 0;
-    const max = Math.max(...topPacks.map(p => p.salesCount));
+    const max = Math.max(...topPacks.map(p => p.salesCount ?? 0));
     return (maxCount / max) * 100;
   }
 }

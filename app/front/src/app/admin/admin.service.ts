@@ -30,15 +30,19 @@ export interface PackAdminView {
   slug: string;
   nom: string;
   description: string;
+  extrait?: string;
   prix: number;
-  image: string;
-  categorie: string;
+  image?: string;
+  categorie?: string;
+  tags?: string[];
+  version?: string;
+  contentPath?: string;
   isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-  salesCount: number;
-  ratingAverage: number;
-  reviewCount: number;
+  createdAt?: string;
+  updatedAt?: string;
+  salesCount?: number;
+  ratingAverage?: number;
+  reviewCount?: number;
 }
 
 export interface UserAdminView {
@@ -90,6 +94,14 @@ export interface PackStats {
   wishlistCount: number;
 }
 
+export interface PackDeleteImpact {
+  packId: number;
+  packName: string;
+  buyerCount: number;
+  cartCount: number;
+  warningMessage: string;
+}
+
 export interface Notification {
   id: number;
   userId: number;
@@ -104,10 +116,14 @@ export interface Notification {
 
 export interface CreatePackRequest {
   nom: string;
+  slug: string;
   description: string;
   prix: number;
   image: string;
   categorie: string;
+  extrait?: string;
+  contentPath?: string;
+  version?: string;
 }
 
 export interface UpdatePackRequest extends CreatePackRequest {
@@ -192,6 +208,13 @@ export class AdminService {
 
   getAllPacksAdmin(): Observable<PackAdminView[]> {
     return this.http.get<PackAdminView[]>(`${API}/admin/packs`);
+  }
+
+  /**
+   * Récupère l'impact de la suppression d'un pack.
+   */
+  getDeleteImpact(packId: number): Observable<PackDeleteImpact> {
+    return this.http.get<PackDeleteImpact>(`${API}/admin/packs/${packId}/delete-impact`);
   }
 
   getPackStats(packId: number): Observable<PackStats> {

@@ -1,4 +1,4 @@
-import { Component, input, output, signal, SimpleChanges, OnChanges } from '@angular/core';
+import { Component, input, output, signal, SimpleChanges, OnChanges, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
@@ -43,6 +43,7 @@ export interface DataTableColumn<T = unknown> {
   width?: string;
   align?: 'left' | 'center' | 'right';
   cell?: (item: T) => string;
+  cellTemplate?: TemplateRef<any>;
 }
 
 export interface SortDirection {
@@ -164,7 +165,9 @@ export interface SortDirection {
                       class="data-table-cell"
                       [style.text-align]="col.align || 'left'"
                     >
-                      @if (col.cell) {
+                      @if (col.cellTemplate) {
+                        <ng-container *ngTemplateOutlet="col.cellTemplate; context: {$implicit: item}"></ng-container>
+                      } @else if (col.cell) {
                         {{ col.cell(item) }}
                       } @else {
                         {{ getValue(item, col.key) }}

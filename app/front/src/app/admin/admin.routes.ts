@@ -21,7 +21,7 @@ export const adminRoutes: Routes = [
       {
         path: 'dashboard',
         component: AdminDashboardComponent,
-        data: { title: 'admin.dashboard', roles: ['ADMIN'] }
+        data: { title: 'admin.nav.dashboard', roles: ['ADMIN'] }
       },
       {
         path: 'packs',
@@ -29,7 +29,7 @@ export const adminRoutes: Routes = [
           {
             path: '',
             component: PackListComponent,
-            data: { title: 'admin.packs', roles: ['ADMIN'] }
+            data: { title: 'admin.nav.packs', roles: ['ADMIN'] }
           },
           {
             path: 'new',
@@ -46,12 +46,12 @@ export const adminRoutes: Routes = [
       {
         path: 'orders',
         loadComponent: () => import('./components/orders/order-list.component').then(m => m.OrderListComponent),
-        data: { title: 'admin.orders', roles: ['ADMIN'] }
+        data: { title: 'admin.nav.orders', roles: ['ADMIN'] }
       },
       {
         path: 'reviews',
         loadComponent: () => import('./components/reviews/review-list.component').then(m => m.ReviewListComponent),
-        data: { title: 'admin.reviews', roles: ['ADMIN'] }
+        data: { title: 'admin.nav.reviews', roles: ['ADMIN'] }
       },
       {
         path: 'users',
@@ -59,7 +59,7 @@ export const adminRoutes: Routes = [
           {
             path: '',
             loadComponent: () => import('./components/users/user-list.component').then(m => m.UserListComponent),
-            data: { title: 'admin.users', roles: ['ADMIN'] }
+            data: { title: 'admin.nav.users', roles: ['ADMIN'] }
           },
           {
             path: ':id',

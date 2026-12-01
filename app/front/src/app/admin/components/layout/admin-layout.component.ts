@@ -131,14 +131,14 @@ export class AdminLayoutComponent implements OnInit {
   private readonly router = inject(Router);
   
   sidebarCollapsed = signal(false);
-  pageTitle = signal('admin.dashboard');
+  pageTitle = signal('admin.nav.dashboard');
   
   ngOnInit(): void {
     // Mettre à jour le titre de la page en fonction de la route
     this.router.events.subscribe(() => {
       const route = this.route.firstChild;
       if (route) {
-        const title = route.snapshot.data['title'] || 'admin.dashboard';
+        const title = route.snapshot.data['title'] || 'admin.nav.dashboard';
         this.pageTitle.set(title);
       }
     });

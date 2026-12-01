@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { Component, inject, signal, OnInit, computed, ViewChild, TemplateRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -6,6 +6,7 @@ import { AdminService, AdminOrderView } from '../../admin.service';
 import { DataTableComponent, DataTableColumn } from '../shared/data-table.component';
 import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
 import { AnimatedCounterComponent } from '../shared/animated-counter.component';
+import { BadgeComponent } from '../shared/badge.component';
 
 @Component({
   selector: 'app-user-orders',
@@ -16,7 +17,8 @@ import { AnimatedCounterComponent } from '../shared/animated-counter.component';
     TranslateModule,
     DataTableComponent,
     SkeletonLoaderComponent,
-    AnimatedCounterComponent
+    AnimatedCounterComponent,
+    BadgeComponent
   ],
   template: `
     <div class="user-orders">
@@ -68,7 +70,14 @@ import { AnimatedCounterComponent } from '../shared/animated-counter.component';
             [showSearch]="true"
             [searchPlaceholder]="'admin.search_orders'"
             [trackByKey]="'id'"
-          />
+          >
+            <!-- Status badge template -->
+            <ng-template #statusTemplate let-order>
+              <app-badge [variant]="getStatusVariant(order.status)" [rounded]="true">
+                {{ getStatusText(order.status) | translate }}
+              </app-badge>
+            </ng-template>
+          </app-data-table>
         </div>
       }
     </div>
@@ -171,9 +180,11 @@ import { AnimatedCounterComponent } from '../shared/animated-counter.component';
     }
   `]
 })
-export class UserOrdersComponent implements OnInit {
+export class UserOrdersComponent implements OnInit, AfterViewInit {
   private readonly adminService = inject(AdminService);
   private readonly route = inject(ActivatedRoute);
+  
+  @ViewChild('statusTemplate', { static: false }) statusTemplate!: TemplateRef<any>;
   
   orders = signal<AdminOrderView[]>([]);
   loading = signal(true);
@@ -182,43 +193,7 @@ export class UserOrdersComponent implements OnInit {
   userEmail = signal<string>('');
   
   // Colonnes du tableau
-  orderColumns: DataTableColumn<AdminOrderView>[] = [
-    {
-      key: 'id',
-      header: 'admin.id',
-      sortable: true,
-      width: '80px',
-      align: 'center'
-    },
-    {
-      key: 'createdAt',
-      header: 'admin.date',
-      sortable: true,
-      width: '180px',
-      cell: (order) => this.formatDate(order.createdAt)
-    },
-    {
-      key: 'status',
-      header: 'admin.status',
-      sortable: true,
-      width: '150px',
-      cell: (order) => this.getStatusBadge(order.status)
-    },
-    {
-      key: 'total',
-      header: 'admin.total',
-      sortable: true,
-      width: '120px',
-      align: 'right',
-      cell: (order) => `${order.total.toFixed(2)} ${this.getCurrency()}`
-    },
-    {
-      key: 'items',
-      header: 'admin.items',
-      sortable: false,
-      cell: (order) => String(order.items.length)
-    }
-  ];
+  orderColumns: DataTableColumn<AdminOrderView>[] = [];
 
   // Total dépensé calculé
   totalSpent = computed(() => {
@@ -229,6 +204,46 @@ export class UserOrdersComponent implements OnInit {
     this.userId.set(this.route.snapshot.params['id']);
     this.loadOrders();
     this.loadUserEmail();
+  }
+  
+  ngAfterViewInit(): void {
+    this.orderColumns = [
+      {
+        key: 'id',
+        header: 'admin.id',
+        sortable: true,
+        width: '80px',
+        align: 'center'
+      },
+      {
+        key: 'createdAt',
+        header: 'admin.date',
+        sortable: true,
+        width: '180px',
+        cell: (order: AdminOrderView) => this.formatDate(order.createdAt)
+      },
+      {
+        key: 'status',
+        header: 'admin.status',
+        sortable: true,
+        width: '150px',
+        cellTemplate: this.statusTemplate
+      },
+      {
+        key: 'total',
+        header: 'admin.total',
+        sortable: true,
+        width: '120px',
+        align: 'right',
+        cell: (order: AdminOrderView) => `${order.total.toFixed(2)} ${this.getCurrency()}`
+      },
+      {
+        key: 'items',
+        header: 'admin.items',
+        sortable: false,
+        cell: (order: AdminOrderView) => String(order.items.length)
+      }
+    ];
   }
 
   async loadOrders(): Promise<void> {
@@ -265,22 +280,6 @@ export class UserOrdersComponent implements OnInit {
     }
   }
 
-  getStatusBadge(status: string): string {
-    const statusMap: Record<string, string> = {
-      'PENDING': 'admin.pending',
-      'PAID': 'admin.active',
-      'SHIPPED': 'admin.shipped',
-      'CANCELLED': 'admin.cancelled'
-    };
-    return this.getBadge(statusMap[status] || status, status);
-  }
-
-  getBadge(translationKey: string, fallback: string): string {
-    // Pour l'instant, on retourne juste la traduction ou le fallback
-    // On pourrait utiliser un BadgeComponent ici mais c'est plus complexe dans un template cell
-    return fallback;
-  }
-
   formatDate(dateString: string): string {
     if (!dateString) return 'N/A';
     try {
@@ -297,6 +296,26 @@ export class UserOrdersComponent implements OnInit {
   }
 
   getCurrency(): string {
-    return 'TND'; // TODO: Récupérer depuis les paramètres
+    return 'TND';
+  }
+
+  getStatusText(status: string): string {
+    const statusMap: Record<string, string> = {
+      'PENDING': 'admin.pending',
+      'PAID': 'admin.paid',
+      'SHIPPED': 'admin.shipped',
+      'CANCELLED': 'admin.cancelled'
+    };
+    return statusMap[status] || status;
+  }
+
+  getStatusVariant(status: string): 'primary' | 'success' | 'danger' | 'warning' | 'info' {
+    const variantMap: Record<string, 'primary' | 'success' | 'danger' | 'warning' | 'info'> = {
+      'PENDING': 'warning',
+      'PAID': 'success',
+      'SHIPPED': 'info',
+      'CANCELLED': 'danger'
+    };
+    return variantMap[status] || 'primary';
   }
 }

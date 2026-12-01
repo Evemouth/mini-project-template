@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { Component, inject, signal, OnInit, ViewChild, TemplateRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -102,7 +102,25 @@ import { ToastService } from '../shared/toast.service';
             [trackByKey]="'id'"
             (sortChange)="onSortChange($event)"
             (pageChange)="onPageChange($event)"
-          />
+          >
+            <!-- Status badge template -->
+            <ng-template #statusTemplate let-order>
+              <app-badge [variant]="getStatusVariant(order.status)" [rounded]="true">
+                {{ getStatusText(order.status) | translate }}
+              </app-badge>
+            </ng-template>
+            
+            <!-- Action buttons template -->
+            <ng-template #actionButtonsTemplate let-order>
+              <button class="btn-icon" (click)="showOrderDetail(order.id)" [attr.title]="'admin.view_details' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="12" x2="12" y2="16"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+              </button>
+            </ng-template>
+          </app-data-table>
         }
       </div>
 
@@ -483,13 +501,18 @@ import { ToastService } from '../shared/toast.service';
   `],
   providers: [ToastService]
 })
-export class OrderListComponent implements OnInit {
+export class OrderListComponent implements OnInit, AfterViewInit {
   private readonly adminService = inject(AdminService);
   private readonly toastService = inject(ToastService);
+  
+  @ViewChild('statusTemplate', { static: false }) statusTemplate!: TemplateRef<any>;
+  @ViewChild('actionButtonsTemplate', { static: false }) actionButtonsTemplate!: TemplateRef<any>;
   
   orders = signal<AdminOrderView[]>([]);
   loading = signal(true);
   error = signal<string | null>(null);
+  
+  orderColumns: DataTableColumn<AdminOrderView>[] = [];
   
   // Filtres
   statusFilter = '';
@@ -506,68 +529,67 @@ export class OrderListComponent implements OnInit {
   sortDirection: 'asc' | 'desc' | null = null;
   currentPage = 1;
   pageSize = 10;
-  
-  // Colonnes du tableau
-  orderColumns: DataTableColumn<AdminOrderView>[] = [
-    {
-      key: 'id',
-      header: 'admin.id',
-      sortable: true,
-      width: '80px',
-      align: 'center',
-      cell: (order) => String(order.id)
-    },
-    {
-      key: 'userEmail',
-      header: 'admin.user',
-      sortable: true,
-      cell: (order) => order.userEmail
-    },
-    {
-      key: 'createdAt',
-      header: 'admin.date',
-      sortable: true,
-      width: '180px',
-      cell: (order) => this.formatDate(order.createdAt)
-    },
-    {
-      key: 'status',
-      header: 'admin.status',
-      sortable: true,
-      width: '150px',
-      cell: (order) => this.getStatusBadge(order.status)
-    },
-    {
-      key: 'total',
-      header: 'admin.total',
-      sortable: true,
-      width: '120px',
-      align: 'right',
-      cell: (order) => `${order.total.toFixed(2)} ${this.getCurrency()}`
-    },
-    {
-      key: 'items',
-      header: 'admin.items',
-      sortable: false,
-      width: '80px',
-      align: 'center',
-      cell: (order) => String(order.items.length)
-    },
-    {
-      key: 'actions',
-      header: 'admin.actions',
-      sortable: false,
-      width: '100px',
-      align: 'center',
-      cell: (order) => this.getActionButtons(order)
-    }
-  ];
 
   // Timeout de recherche
   private searchTimeout: any;
 
   async ngOnInit(): Promise<void> {
     await this.loadOrders();
+  }
+  
+  ngAfterViewInit(): void {
+    this.orderColumns = [
+      {
+        key: 'id',
+        header: 'admin.orders.id',
+        sortable: true,
+        width: '80px',
+        align: 'center'
+      },
+      {
+        key: 'userEmail',
+        header: 'admin.orders.client',
+        sortable: true
+      },
+      {
+        key: 'createdAt',
+        header: 'admin.orders.date',
+        sortable: true,
+        width: '180px',
+        cell: (order) => this.formatDate(order.createdAt)
+      },
+      {
+        key: 'status',
+        header: 'admin.orders.status',
+        sortable: true,
+        width: '150px',
+        cellTemplate: this.statusTemplate
+      },
+      {
+        key: 'total',
+        header: 'admin.orders.total',
+        sortable: true,
+        width: '120px',
+        align: 'right',
+        cell: (order) => `${order.total.toFixed(2)} ${this.getCurrency()}`
+      },
+      {
+        key: 'items',
+        header: 'admin.orders.items',
+        sortable: false,
+        width: '80px',
+        align: 'center',
+        cell: (order) => String(order.items.length)
+      },
+      {
+        key: 'actions',
+        header: 'admin.actions',
+        sortable: false,
+        width: '100px',
+        align: 'center',
+        cellTemplate: this.actionButtonsTemplate
+      }
+    ];
   }
 
   async loadOrders(): Promise<void> {
@@ -673,11 +695,6 @@ export class OrderListComponent implements OnInit {
     }
   }
 
-  getStatusBadge(status: string): string {
-    const statusText = this.getStatusText(status);
-    return `<app-badge variant="${this.getStatusVariant(status)}" rounded="true">${statusText}</app-badge>`;
-  }
-
   getStatusText(status: string): string {
     const statusMap: Record<string, string> = {
       'PENDING': 'Pending',
@@ -719,18 +736,5 @@ export class OrderListComponent implements OnInit {
     return 'TND';
   }
 
-  /**
-   * Génère le HTML pour les boutons d'action.
-   */
-  getActionButtons(order: AdminOrderView): string {
-    return `
-      <button class="btn-icon" (click)="showOrderDetail(${order.id})" title="View details">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="12" x2="12" y2="16"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
-        </svg>
-      </button>
-    `;
-  }
+
 }

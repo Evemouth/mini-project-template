@@ -429,7 +429,7 @@ export class TopbarComponent implements OnInit {
   
   toggleSidebar = output<void>();
   
-  pageTitle = signal('admin.dashboard');
+  pageTitle = signal('admin.nav.dashboard');
   adminEmail = signal('');
   currentLang = signal('fr');
   showLanguageDropdown = signal(false);

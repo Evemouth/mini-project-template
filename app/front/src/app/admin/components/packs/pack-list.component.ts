@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, ViewChild, TemplateRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
@@ -119,7 +119,35 @@ import { ToastService } from '../shared/toast.service';
               [sortable]="true"
               [trackByKey]="'id'"
               (sortChange)="onSortChange($event)"
-            />
+            >
+              <!-- Status badge template -->
+              <ng-template #statusTemplate let-pack>
+                <app-badge [variant]="pack.isActive ? 'success' : 'danger'" [rounded]="true">
+                  {{ pack.isActive ? ('admin.active' | translate) : ('admin.inactive' | translate) }}
+                </app-badge>
+              </ng-template>
+              
+              <!-- Rating template -->
+              <ng-template #ratingTemplate let-pack>
+                <app-star-rating [value]="pack.ratingAverage || 0" [editable]="false" />
+              </ng-template>
+              
+              <!-- Action buttons template -->
+              <ng-template #actionButtonsTemplate let-pack>
+                <button class="btn-icon" (click)="openEditModal(pack)" [attr.title]="'admin.edit' | translate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button class="btn-icon btn-danger" (click)="openDeleteModal(pack)" [attr.title]="'admin.delete' | translate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3,6 5,6 21,6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </ng-template>
+            </app-data-table>
           }
         </div>
       }
@@ -623,9 +651,13 @@ import { ToastService } from '../shared/toast.service';
   `],
   providers: [ToastService]
 })
-export class PackListComponent implements OnInit {
+export class PackListComponent implements OnInit, AfterViewInit {
   private readonly adminService = inject(AdminService);
   private readonly toastService = inject(ToastService);
+  
+  @ViewChild('statusTemplate', { static: false }) statusTemplate!: TemplateRef<any>;
+  @ViewChild('ratingTemplate', { static: false }) ratingTemplate!: TemplateRef<any>;
+  @ViewChild('actionButtonsTemplate', { static: false }) actionButtonsTemplate!: TemplateRef<any>;
   
   // Données
   packs = signal<PackAdminView[]>([]);
@@ -639,6 +671,8 @@ export class PackListComponent implements OnInit {
   
   // Mode d'affichage
   viewMode = signal<'table' | 'grid'>('table');
+  
+  packColumns: DataTableColumn<PackAdminView>[] = [];
   
   // Modal
   showPackModal = signal(false);
@@ -659,70 +693,69 @@ export class PackListComponent implements OnInit {
   // Pack à supprimer
   packToDelete: PackAdminView | null = null;
   
-  // Colonnes du tableau
-  packColumns: DataTableColumn<PackAdminView>[] = [
-    {
-      key: 'nom',
-      header: 'admin.name',
-      sortable: true,
-      cell: (pack) => pack.nom
-    },
-    {
-      key: 'categorie',
-      header: 'admin.category',
-      sortable: true,
-      cell: (pack) => pack.categorie?.toString() || 'Non catégorisé'
-    },
-    {
-      key: 'prix',
-      header: 'admin.price',
-      sortable: true,
-      align: 'right',
-      cell: (pack) => `${(pack.prix ?? 0).toFixed(2)} ${this.getCurrency()}`
-    },
-    {
-      key: 'salesCount',
-      header: 'admin.sales',
-      sortable: true,
-      align: 'right',
-      cell: (pack) => String(pack.salesCount ?? 0)
-    },
-    {
-      key: 'ratingAverage',
-      header: 'admin.rating',
-      sortable: true,
-      align: 'center',
-      cell: (pack) => `<app-star-rating [value]="${pack.ratingAverage ?? 0}" [maxStars]="5" />`
-    },
-    {
-      key: 'createdAt',
-      header: 'admin.date',
-      sortable: true,
-      cell: (pack) => this.formatDate(pack.createdAt ?? '')
-    },
-    {
-      key: 'isActive',
-      header: 'admin.status',
-      sortable: true,
-      align: 'center',
-      cell: (pack) => `<app-badge variant="${pack.isActive ? 'success' : 'danger'}" [rounded]="true">${pack.isActive ? 'Active' : 'Inactive'}</app-badge>`
-    },
-    {
-      key: 'actions',
-      header: 'admin.actions',
-      sortable: false,
-      align: 'center',
-      width: '120px',
-      cell: (pack) => this.getActionButtons(pack)
-    }
-  ];
-
   // Filtres appliqués
   filteredPacks = signal<PackAdminView[]>([]);
 
   async ngOnInit(): Promise<void> {
     await this.loadPacks();
     await this.loadTags();
+  }
+  
+  ngAfterViewInit(): void {
+    this.packColumns = [
+      {
+        key: 'nom',
+        header: 'admin.packs.name',
+        sortable: true
+      },
+      {
+        key: 'prix',
+        header: 'admin.packs.price',
+        sortable: true,
+        width: '120px',
+        align: 'right',
+        cell: (pack) => `${pack.prix.toFixed(2)} ${this.getCurrency()}`
+      },
+      {
+        key: 'ratingAverage',
+        header: 'admin.rating',
+        sortable: true,
+        width: '150px',
+        align: 'center',
+        cellTemplate: this.ratingTemplate
+      },
+      {
+        key: 'salesCount',
+        header: 'admin.sales',
+        sortable: true,
+        width: '100px',
+        align: 'center',
+        cell: (pack) => String(pack.salesCount || 0)
+      },
+      {
+        key: 'isActive',
+        header: 'admin.status',
+        sortable: true,
+        width: '120px',
+        align: 'center',
+        cellTemplate: this.statusTemplate
+      },
+      {
+        key: 'createdAt',
+        header: 'admin.created_at',
+        sortable: true,
+        width: '180px',
+        cell: (pack) => this.formatDate(pack.createdAt || '')
+      },
+      {
+        key: 'actions',
+        header: 'admin.actions',
+        sortable: false,
+        width: '150px',
+        align: 'center',
+        cellTemplate: this.actionButtonsTemplate
+      }
+    ];
   }
 
   async loadPacks(): Promise<void> {
@@ -932,28 +965,7 @@ export class PackListComponent implements OnInit {
     return categorie.split(',').map(t => t.trim()).filter(t => t);
   }
 
-  getActionButtons(pack: PackAdminView): string {
-    return `
-      <div class="action-buttons">
-        <button class="btn-icon" (click)="openEditModal(${JSON.stringify(pack).replace(/"/g, '&quot;')})" title="Edit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-          </svg>
-        </button>
-        <button class="btn-icon btn-danger" (click)="openDeleteModal(${JSON.stringify(pack).replace(/"/g, '&quot;')})" title="Delete">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="3,6 5,6 21,6"/>
-            <path d="M19,6 17,6 15,6 13,6 11,6 9,6 7,6 5,6"/>
-            <line x1="10" y1="11" x2="10" y2="17"/>
-            <line x1="14" y1="11" x2="14" y2="17"/>
-            <path d="M9,6 10,6 10,4 12,4 12,6 13,6 13,4 15,4 15,6 16,6"/>
-            <polyline points="3,17 5,15 7,17 9,15 11,17 13,15 15,17 17,15 19,17 21,15"/>
-          </svg>
-        </button>
-      </div>
-    `;
-  }
+
 
   formatDate(dateString: string): string {
     if (!dateString) return 'N/A';

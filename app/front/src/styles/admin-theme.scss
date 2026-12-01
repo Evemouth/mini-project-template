@@ -1,0 +1,1231 @@
+/* ============================================
+   Admin Theme - Variables CSS
+   ============================================ */
+
+/* Import Google Fonts - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================
+   Legacy Variables Mapping (for backward compatibility)
+   ============================================ */
+:root {
+  /* Background */
+  --bg-primary: var(--admin-bg);
+  --bg-secondary: var(--admin-surface-2);
+  --surface: var(--admin-surface);
+  --surface-hover: var(--admin-surface-2);
+  
+  /* Border */
+  --border: var(--admin-border);
+  --border-light: var(--admin-border-light);
+  --border-dark: var(--admin-border-dark);
+  
+  /* Text */
+  --text-primary: var(--admin-text);
+  --text-secondary: var(--admin-text-muted);
+  --text-tertiary: var(--admin-text-muted);
+  
+  /* Colors */
+  --accent: var(--admin-accent);
+  --accent-2: var(--admin-accent-2);
+  --accent-500: var(--admin-accent);
+  --accent-600: var(--admin-accent);
+  --accent-gradient: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-2) 100%);
+  --accent-light: var(--admin-accent-light);
+  
+  /* Status */
+  --success: var(--admin-success);
+  --success-bg: var(--admin-success-bg);
+  --warning: var(--admin-warning);
+  --warning-bg: var(--admin-warning-bg);
+  --danger: var(--admin-danger);
+  --danger-bg: var(--admin-danger-bg);
+  --info: var(--admin-info);
+  
+  /* Spacing */
+  --space-xs: var(--admin-space-xs);
+  --space-sm: var(--admin-space-sm);
+  --space-md: var(--admin-space-md);
+  --space-lg: var(--admin-space-lg);
+  --space-xl: var(--admin-space-xl);
+  --space-2xl: var(--admin-space-2xl);
+  
+  /* Typography */
+  --font-size-xs: var(--admin-font-size-xs);
+  --font-size-sm: var(--admin-font-size-sm);
+  --font-size-md: var(--admin-font-size-md);
+  --font-size-lg: var(--admin-font-size-lg);
+  --font-size-xl: var(--admin-font-size-xl);
+  --font-size-2xl: var(--admin-font-size-2xl);
+  --font-weight-normal: var(--admin-font-weight-normal);
+  --font-weight-medium: var(--admin-font-weight-medium);
+  --font-weight-semibold: var(--admin-font-weight-semibold);
+  --font-weight-bold: var(--admin-font-weight-bold);
+  
+  /* Radius */
+  --radius: var(--admin-radius);
+  --radius-sm: var(--admin-radius-sm);
+  --radius-lg: var(--admin-radius-lg);
+  
+  /* Shadows */
+  --shadow: var(--admin-shadow);
+  --shadow-sm: var(--admin-shadow-sm);
+  --shadow-md: var(--admin-shadow-md);
+  --shadow-lg: var(--admin-shadow-lg);
+  
+  /* Transitions */
+  --transition: var(--admin-transition);
+  --transition-slow: var(--admin-transition-slow);
+  
+  /* Z-index */
+  --z-fixed: 100;
+  --z-modal: 1000;
+  --z-tooltip: 2000;
+  
+  /* Sidebar */
+  --sidebar-width: var(--admin-sidebar-width);
+  --sidebar-collapsed: 80px;
+  
+  /* ============================================
+   Theme Variables - Light Mode (default)
+   ============================================ */
+  /* Background colors */
+  --admin-bg: #f8fafc;
+  --admin-surface: #ffffff;
+  --admin-surface-2: #f1f5f9;
+  
+  /* Border colors */
+  --admin-border: #e2e8f0;
+  --admin-border-light: #f1f5f9;
+  --admin-border-dark: #cbd5e1;
+  
+  /* Text colors */
+  --admin-text: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-text-inverse: #ffffff;
+  
+  /* Accent colors */
+  --admin-accent: #6366f1;
+  --admin-accent-2: #06b6d4;
+  --admin-accent-light: rgba(99, 102, 241, 0.1);
+  --admin-accent-text: #4f46e5;
+  
+  /* Status colors */
+  --admin-success: #10b981;
+  --admin-success-bg: rgba(16, 185, 129, 0.1);
+  --admin-warning: #f59e0b;
+  --admin-warning-bg: rgba(245, 158, 11, 0.1);
+  --admin-danger: #ef4444;
+  --admin-danger-bg: rgba(239, 68, 68, 0.1);
+  --admin-info: #3b82f6;
+  --admin-info-bg: rgba(59, 130, 246, 0.1);
+  
+  /* Border radius */
+  --admin-radius: 14px;
+  --admin-radius-sm: 8px;
+  --admin-radius-lg: 16px;
+  --admin-radius-xl: 24px;
+  
+  /* Shadows */
+  --admin-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --admin-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --admin-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  
+  /* Transitions */
+  --admin-transition: all 0.2s ease;
+  --admin-transition-slow: all 0.3s ease;
+  
+  /* Spacing */
+  --admin-space-xs: 8px;
+  --admin-space-sm: 12px;
+  --admin-space-md: 16px;
+  --admin-space-lg: 20px;
+  --admin-space-xl: 24px;
+  --admin-space-2xl: 32px;
+  
+  /* Typography */
+  --admin-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --admin-font-size-xs: 12px;
+  --admin-font-size-sm: 14px;
+  --admin-font-size-md: 16px;
+  --admin-font-size-lg: 18px;
+  --admin-font-size-xl: 20px;
+  --admin-font-size-2xl: 24px;
+  --admin-font-weight-normal: 400;
+  --admin-font-weight-medium: 500;
+  --admin-font-weight-semibold: 600;
+  --admin-font-weight-bold: 700;
+  
+  /* Sizing */
+  --admin-sidebar-width: 260px;
+  --admin-topbar-height: 64px;
+}
+
+/* ============================================
+   Theme Variables - Dark Mode
+   ============================================ */
+[data-theme="dark"] {
+  /* Legacy variables for dark mode */
+  --bg-primary: var(--admin-bg);
+  --bg-secondary: var(--admin-surface-2);
+  --surface: var(--admin-surface);
+  --surface-hover: var(--admin-surface);
+  
+  --border: var(--admin-border);
+  --border-light: var(--admin-border-light);
+  --border-dark: var(--admin-border-dark);
+  
+  --text-primary: var(--admin-text);
+  --text-secondary: var(--admin-text-muted);
+  --text-tertiary: var(--admin-text-muted);
+  
+  --accent: var(--admin-accent);
+  --accent-2: var(--admin-accent-2);
+  --accent-500: var(--admin-accent);
+  --accent-600: var(--admin-accent);
+  --accent-gradient: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-2) 100%);
+  --accent-light: var(--admin-accent-light);
+  
+  --success: var(--admin-success);
+  --warning: var(--admin-warning);
+  --danger: var(--admin-danger);
+  --info: var(--admin-info);
+  
+  --success-bg: var(--admin-success-bg);
+  --warning-bg: var(--admin-warning-bg);
+  --danger-bg: var(--admin-danger-bg);
+  
+  --radius: var(--admin-radius);
+  --radius-sm: var(--admin-radius-sm);
+  --radius-lg: var(--admin-radius-lg);
+  
+  --shadow: var(--admin-shadow);
+  --shadow-sm: var(--admin-shadow-sm);
+  --shadow-md: var(--admin-shadow-md);
+  --shadow-lg: var(--admin-shadow-lg);
+  
+  --transition: var(--admin-transition);
+  --transition-slow: var(--admin-transition-slow);
+  
+  --z-fixed: 100;
+  --z-modal: 1000;
+  --z-tooltip: 2000;
+  
+  --sidebar-width: var(--admin-sidebar-width);
+  --sidebar-collapsed: 80px;
+  /* Background colors */
+  --admin-bg: #0f172a;
+  --admin-surface: #1e293b;
+  --admin-surface-2: #0f172a;
+  
+  /* Border colors */
+  --admin-border: #334155;
+  --admin-border-light: #475569;
+  --admin-border-dark: #1e293b;
+  
+  /* Text colors */
+  --admin-text: #e2e8f0;
+  --admin-text-muted: #94a3b8;
+  --admin-text-inverse: #ffffff;
+  
+  /* Accent colors - keep same but adjust if needed */
+  --admin-accent: #6366f1;
+  --admin-accent-2: #06b6d4;
+  --admin-accent-light: rgba(99, 102, 241, 0.15);
+  
+  /* Status colors - slightly muted for dark mode */
+  --admin-success: #10b981;
+  --admin-success-bg: rgba(16, 185, 129, 0.2);
+  --admin-warning: #f59e0b;
+  --admin-warning-bg: rgba(245, 158, 11, 0.2);
+  --admin-danger: #ef4444;
+  --admin-danger-bg: rgba(239, 68, 68, 0.2);
+  --admin-info: #3b82f6;
+  --admin-info-bg: rgba(59, 130, 246, 0.2);
+  
+  /* Shadows - darker for contrast */
+  --admin-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --admin-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --admin-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   Base Styles - Apply Inter font to admin
+   ============================================ */
+:root {
+  font-family: var(--admin-font-family, system-ui, sans-serif);
+}
+
+[data-theme="dark"] {
+  font-family: var(--admin-font-family, system-ui, sans-serif);
+}
+
+/* ============================================
+   Reusable Component Styles
+   ============================================ */
+
+/* Card Component */
+.admin-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  padding: var(--admin-space-lg);
+  box-shadow: var(--admin-shadow);
+  transition: var(--admin-transition);
+}
+
+.admin-card:hover {
+  box-shadow: var(--admin-shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Button Styles */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-space-xs);
+  padding: var(--admin-space-sm) var(--admin-space-md);
+  border: none;
+  border-radius: var(--admin-radius-sm);
+  font-family: inherit;
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+/* Primary Button - Indigo to Cyan gradient */
+.admin-btn-primary {
+  background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-2) 100%);
+  color: var(--admin-text-inverse);
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.4);
+}
+
+.admin-btn-primary:active:not(:disabled) {
+  filter: brightness(0.95);
+  transform: translateY(1px);
+}
+
+/* Secondary Button */
+.admin-btn-secondary {
+  background: var(--admin-surface-2);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+}
+
+.admin-btn-secondary:hover:not(:disabled) {
+  background: var(--admin-surface);
+  border-color: var(--admin-border-dark);
+}
+
+/* Danger Button */
+.admin-btn-danger {
+  background: var(--admin-danger);
+  color: var(--admin-text-inverse);
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* Icon Button */
+.admin-btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--admin-surface-2);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-sm);
+  color: var(--admin-text);
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.admin-btn-icon:hover:not(:disabled) {
+  background: var(--admin-surface);
+  border-color: var(--admin-border-dark);
+  color: var(--admin-accent);
+}
+
+.admin-btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-btn-icon.btn-danger svg {
+  stroke: var(--admin-danger);
+}
+
+/* Input Styles */
+.admin-input,
+.admin-textarea {
+  width: 100%;
+  padding: var(--admin-space-sm) var(--admin-space-md);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-sm);
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: var(--admin-font-size-sm);
+  transition: var(--admin-transition);
+}
+
+.admin-input:focus,
+.admin-textarea:focus {
+  outline: none;
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 3px var(--admin-accent-light);
+}
+
+.admin-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Badge Styles */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--admin-font-size-xs);
+  font-weight: var(--admin-font-weight-medium);
+  line-height: 1;
+}
+
+.admin-badge.success {
+  background: var(--admin-success-bg);
+  color: var(--admin-success);
+}
+
+.admin-badge.warning {
+  background: var(--admin-warning-bg);
+  color: var(--admin-warning);
+}
+
+.admin-badge.danger {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger);
+}
+
+.admin-badge.info {
+  background: var(--admin-info-bg);
+  color: var(--admin-info);
+}
+
+.admin-badge.primary {
+  background: var(--admin-accent-light);
+  color: var(--admin-accent);
+}
+
+/* ============================================
+   Layout Components Styles
+   ============================================ */
+
+/* Sidebar */
+.admin-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--admin-sidebar-width);
+  background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+  color: var(--admin-text-inverse);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-header {
+  padding: var(--admin-space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+}
+
+.admin-sidebar-header h2 {
+  margin: 0;
+  font-size: var(--admin-font-size-lg);
+  font-weight: var(--admin-font-weight-bold);
+  color: var(--admin-text-inverse);
+}
+
+.admin-sidebar-nav {
+  flex: 1;
+  padding: var(--admin-space-lg) var(--admin-space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-xs);
+}
+
+.admin-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  padding: var(--admin-space-sm) var(--admin-space-md);
+  border-radius: var(--admin-radius-sm);
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  transition: var(--admin-transition);
+}
+
+.admin-sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--admin-text-inverse);
+}
+
+.admin-sidebar-nav a.active {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--admin-text-inverse);
+  border-left: 3px solid var(--admin-accent);
+}
+
+.admin-sidebar-nav a svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar-footer {
+  padding: var(--admin-space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-footer a {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: var(--admin-font-size-sm);
+  transition: var(--admin-transition);
+}
+
+.admin-sidebar-footer a:hover {
+  color: var(--admin-text-inverse);
+}
+
+/* Topbar */
+.admin-topbar {
+  position: fixed;
+  top: 0;
+  left: var(--admin-sidebar-width);
+  right: 0;
+  height: var(--admin-topbar-height);
+  background: var(--admin-surface);
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--admin-space-xl);
+  z-index: 90;
+}
+
+.admin-topbar h1 {
+  margin: 0;
+  font-size: var(--admin-font-size-xl);
+  font-weight: var(--admin-font-weight-bold);
+  color: var(--admin-text);
+}
+
+.admin-topbar-actions {
+  display: flex;
+  gap: var(--admin-space-sm);
+}
+
+/* Main Content Area */
+.admin-main {
+  margin-left: var(--admin-sidebar-width);
+  padding-top: var(--admin-topbar-height);
+  min-height: 100vh;
+  background: var(--admin-bg);
+}
+
+.admin-content {
+  padding: var(--admin-space-xl);
+}
+
+/* Footer */
+.admin-footer {
+  padding: var(--admin-space-lg) var(--admin-space-xl);
+  text-align: center;
+  color: var(--admin-text-muted);
+  font-size: var(--admin-font-size-sm);
+  border-top: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+  margin-top: auto;
+}
+
+/* ============================================
+   Modal Styles
+   ============================================ */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.admin-modal {
+  background: var(--admin-surface);
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-lg);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: admin-modal-fade-in 0.2s ease;
+}
+
+@keyframes admin-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-modal-header {
+  padding: var(--admin-space-lg);
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-modal-header h2 {
+  margin: 0;
+  font-size: var(--admin-font-size-xl);
+  font-weight: var(--admin-font-weight-bold);
+  color: var(--admin-text);
+}
+
+.admin-modal-body {
+  padding: var(--admin-space-lg);
+}
+
+.admin-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-lg);
+}
+
+.admin-modal-form .admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-xs);
+}
+
+.admin-modal-form label {
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  color: var(--admin-text);
+}
+
+.admin-modal-form .admin-hint {
+  font-size: var(--admin-font-size-xs);
+  color: var(--admin-text-muted);
+}
+
+.admin-modal-form .admin-currency {
+  position: absolute;
+  right: var(--admin-space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--admin-text-muted);
+  pointer-events: none;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--admin-space-md);
+  padding-top: var(--admin-space-md);
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-modal-actions .admin-btn {
+  min-width: 100px;
+}
+
+/* ============================================
+   DataTable Styles
+   ============================================ */
+.admin-data-table {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  overflow: hidden;
+}
+
+.admin-data-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--admin-space-md) var(--admin-space-lg);
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-data-table-header h3 {
+  margin: 0;
+  font-size: var(--admin-font-size-md);
+  font-weight: var(--admin-font-weight-semibold);
+  color: var(--admin-text);
+}
+
+.admin-data-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-data-table th {
+  padding: var(--admin-space-md) var(--admin-space-lg);
+  text-align: left;
+  font-size: var(--admin-font-size-xs);
+  font-weight: var(--admin-font-weight-semibold);
+  color: var(--admin-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--admin-surface-2);
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-data-table td {
+  padding: var(--admin-space-md) var(--admin-space-lg);
+  border-bottom: 1px solid var(--admin-border);
+  color: var(--admin-text);
+  font-size: var(--admin-font-size-sm);
+}
+
+.admin-data-table tr:hover {
+  background: var(--admin-surface-2);
+}
+
+.admin-data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-data-table .admin-table-actions {
+  display: flex;
+  gap: var(--admin-space-xs);
+  justify-content: center;
+}
+
+/* ============================================
+   Header Content & Page Layout
+   ============================================ */
+.admin-page-header {
+  margin-bottom: var(--admin-space-xl);
+}
+
+.admin-page-title {
+  font-size: var(--admin-font-size-2xl);
+  font-weight: var(--admin-font-weight-bold);
+  color: var(--admin-text);
+  margin: 0 0 var(--admin-space-xs);
+}
+
+.admin-page-subtitle {
+  color: var(--admin-text-muted);
+  font-size: var(--admin-font-size-sm);
+  margin: 0;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: var(--admin-space-sm);
+  align-items: center;
+}
+
+/* Filters Panel */
+.admin-filters-panel {
+  display: flex;
+  gap: var(--admin-space-md);
+  margin-bottom: var(--admin-space-xl);
+  flex-wrap: wrap;
+}
+
+.admin-filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-sm);
+  padding: var(--admin-space-xs) var(--admin-space-md);
+}
+
+.admin-filter-group input,
+.admin-filter-group select {
+  border: none;
+  background: transparent;
+  color: var(--admin-text);
+  font-size: var(--admin-font-size-sm);
+  padding: var(--admin-space-xs);
+  width: 100%;
+}
+
+.admin-filter-group input:focus,
+.admin-filter-group select:focus {
+  outline: none;
+}
+
+.admin-filter-group input::placeholder {
+  color: var(--admin-text-muted);
+}
+
+.admin-filter-group svg {
+  width: 18px;
+  height: 18px;
+  color: var(--admin-text-muted);
+}
+
+/* ============================================
+   Stats Cards (for Dashboard)
+   ============================================ */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--admin-space-lg);
+  margin-bottom: var(--admin-space-xl);
+}
+
+.admin-stat-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-space-xl);
+  transition: var(--admin-transition);
+}
+
+.admin-stat-card:hover {
+  box-shadow: var(--admin-shadow-md);
+}
+
+.admin-stat-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  margin-bottom: var(--admin-space-md);
+}
+
+.admin-stat-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--admin-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-stat-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.admin-stat-card-icon.revenue {
+  background: var(--admin-accent-light);
+  color: var(--admin-accent);
+}
+
+.admin-stat-card-icon.orders {
+  background: var(--admin-info-bg);
+  color: var(--admin-info);
+}
+
+.admin-stat-card-icon.users {
+  background: var(--admin-success-bg);
+  color: var(--admin-success);
+}
+
+.admin-stat-card-icon.packs {
+  background: var(--admin-warning-bg);
+  color: var(--admin-warning);
+}
+
+.admin-stat-card-label {
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  color: var(--admin-text-muted);
+}
+
+.admin-stat-card-value {
+  font-size: var(--admin-font-size-2xl);
+  font-weight: var(--admin-font-weight-bold);
+  color: var(--admin-text);
+  margin: 0;
+}
+
+/* ============================================
+   Legacy Class Compatibility
+   Map old class names to new admin theme classes
+   ============================================ */
+
+/* Sidebar */
+.sidebar {
+  @extend .admin-sidebar;
+}
+
+.sidebar-header {
+  @extend .admin-sidebar-header;
+}
+
+.toggle-btn {
+  @extend .admin-btn-icon;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--admin-space-lg) 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: var(--admin-space-md) var(--admin-space-lg);
+  color: var(--admin-text-muted);
+  text-decoration: none;
+  transition: var(--admin-transition);
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--admin-surface-2);
+  color: var(--admin-text);
+}
+
+.nav-item.active {
+  background: var(--admin-accent-light);
+  color: var(--admin-accent);
+  border-left-color: var(--admin-accent);
+}
+
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.nav-label {
+  margin-left: var(--admin-space-md);
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity var(--admin-transition);
+}
+
+.sidebar.collapsed .nav-label {
+  display: none;
+}
+
+.nav-tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: var(--admin-space-sm);
+  padding: var(--admin-space-xs) var(--admin-space-sm);
+  background: var(--admin-text);
+  color: var(--admin-surface);
+  font-size: var(--admin-font-size-xs);
+  font-weight: var(--admin-font-weight-medium);
+  border-radius: var(--admin-radius);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--admin-transition);
+  z-index: var(--z-tooltip);
+}
+
+.nav-item:hover .nav-tooltip {
+  opacity: 1;
+}
+
+.nav-divider {
+  height: 1px;
+  background: var(--admin-border);
+  margin: var(--admin-space-md) var(--admin-space-lg);
+}
+
+.nav-item-back {
+  color: var(--admin-text-muted);
+}
+
+.nav-item-back:hover {
+  color: var(--admin-text-muted);
+  background: transparent;
+  border-left-color: transparent;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--admin-space-xs);
+  font-size: var(--admin-font-size-xs);
+  font-weight: var(--admin-font-weight-semibold);
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.badge {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger);
+}
+
+.badge-warning {
+  background: var(--admin-warning-bg);
+  color: var(--admin-warning);
+}
+
+.badge-info {
+  background: var(--admin-info-bg);
+  color: var(--admin-info);
+}
+
+.badge-success {
+  background: var(--admin-success-bg);
+  color: var(--admin-success);
+}
+
+.sidebar-footer {
+  padding: var(--admin-space-lg);
+  border-top: 1px solid var(--admin-border);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+}
+
+.user-info .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--admin-accent-light);
+  color: var(--admin-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--admin-font-weight-bold);
+  flex-shrink: 0;
+}
+
+.user-info .avatar-text {
+  font-size: var(--admin-font-size-sm);
+}
+
+.user-info .user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info .user-name {
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-semibold);
+  color: var(--admin-text);
+}
+
+.user-info .user-role {
+  font-size: var(--admin-font-size-xs);
+  color: var(--admin-text-muted);
+}
+
+/* Topbar */
+.topbar {
+  @extend .admin-topbar;
+}
+
+/* Footer */
+.footer {
+  @extend .admin-footer;
+}
+
+/* Modal */
+.modal-overlay {
+  @extend .admin-modal-overlay;
+}
+
+.modal {
+  @extend .admin-modal;
+}
+
+.modal-header {
+  @extend .admin-modal-header;
+}
+
+.modal-body {
+  @extend .admin-modal-body;
+}
+
+.modal-actions {
+  @extend .admin-modal-actions;
+}
+
+/* Form styles */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-xs);
+}
+
+.form-group label {
+  font-size: var(--admin-font-size-sm);
+  font-weight: var(--admin-font-weight-medium);
+  color: var(--admin-text);
+}
+
+.form-group .hint {
+  font-size: var(--admin-font-size-xs);
+  color: var(--admin-text-muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  @extend .admin-input;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Buttons */
+.btn {
+  @extend .admin-btn;
+}
+
+.btn-primary {
+  @extend .admin-btn-primary;
+}
+
+.btn-secondary {
+  @extend .admin-btn-secondary;
+}
+
+.btn-danger {
+  @extend .admin-btn-danger;
+}
+
+.btn-icon {
+  @extend .admin-btn-icon;
+}
+
+/* Card */
+.card {
+  @extend .admin-card;
+}
+
+/* DataTable */
+.data-table {
+  @extend .admin-data-table;
+}
+
+/* ============================================
+   Toast Notifications
+   ============================================ */
+.admin-toast-container {
+  position: fixed;
+  top: var(--admin-space-xl);
+  right: var(--admin-space-xl);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-sm);
+}
+
+.admin-toast {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  padding: var(--admin-space-md) var(--admin-space-lg);
+  box-shadow: var(--admin-shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-sm);
+  animation: admin-toast-slide-in 0.3s ease;
+}
+
+@keyframes admin-toast-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.admin-toast.success {
+  border-left: 4px solid var(--admin-success);
+}
+
+.admin-toast.warning {
+  border-left: 4px solid var(--admin-warning);
+}
+
+.admin-toast.danger {
+  border-left: 4px solid var(--admin-danger);
+}
+
+.admin-toast.info {
+  border-left: 4px solid var(--admin-info);
+}

@@ -1,3 +1,6 @@
+/* Import admin theme */
+@import './styles/admin-theme.scss';
+
 :root {
   font-family: system-ui, sans-serif;
   color: #1a1a2e;
@@ -6,6 +9,15 @@
 body {
   margin: 0;
   background: #f6f7fb;
+}
+
+/* Apply Inter font to admin section */
+.admin-layout,
+.admin-sidebar,
+.admin-main,
+.admin-topbar,
+.admin-content {
+  font-family: var(--admin-font-family, system-ui, sans-serif);
 }
 
 nav {

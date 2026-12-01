@@ -67,10 +67,9 @@ import { AuthService } from '../../../auth/auth.service';
     
     .content {
       flex: 1;
-      padding: var(--space-lg);
-      max-width: 1400px;
-      margin: 0 auto;
+      padding: 0 var(--admin-space-xl);
       width: 100%;
+      max-width: 1400px;
     }
     
     /* Animation d'entrée de page */

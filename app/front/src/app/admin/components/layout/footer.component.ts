@@ -22,23 +22,23 @@ import { TranslateModule } from '@ngx-translate/core';
   `,
   styles: [`
     .footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border-light);
-      padding: var(--space-lg) var(--space-xl);
+      background: var(--admin-surface);
+      border-top: 1px solid var(--admin-border);
+      padding: var(--admin-space-lg) var(--admin-space-xl);
       margin-top: auto;
+      width: 100%;
+      max-width: 1400px;
     }
     
     .footer-content {
       display: flex;
       align-items: center;
       justify-content: center;
-      max-width: 1200px;
-      margin: 0 auto;
     }
     
     .footer-text {
-      font-size: var(--font-size-sm);
-      color: var(--text-tertiary);
+      font-size: var(--admin-font-size-sm);
+      color: var(--admin-text-muted);
       text-align: center;
     }
     

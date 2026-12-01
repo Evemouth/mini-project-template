@@ -7,12 +7,14 @@ import com.promptpack.config.locale.TranslationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -27,41 +29,43 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
-        try {
-            AuthResponse response = authService.register(request);
-            return ResponseEntity.ok(response);
-        } catch (RuntimeException e) {
-            String errorMessage = e.getMessage();
-            if (errorMessage.contains("email")) {
-                return ResponseEntity.badRequest().body(
-                    translationService.translate("auth.error.email_exists")
-                );
-            } else if (errorMessage.contains("username")) {
-                return ResponseEntity.badRequest().body(
-                    translationService.translate("auth.error.username_exists")
-                );
-            }
-            return ResponseEntity.internalServerError().body(
-                translationService.translate("api.error.unknown")
-            );
-        }
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+        AuthResponse response = authService.register(request);
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
-        try {
-            AuthResponse response = authService.login(request);
-            return ResponseEntity.ok(response);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                translationService.translate("auth.error.invalid_credentials")
-            );
-        }
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        AuthResponse response = authService.login(request);
+        return ResponseEntity.ok(response);
     }
 
     /**
-     * Gestion des exceptions pour retourner des messages traduits
+     * Gestion des exceptions de validation
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleValidationException(MethodArgumentNotValidException e) {
+        return translationService.translate("api.error.validation");
+    }
+
+    /**
+     * Gestion des exceptions ResponseStatusException (laisser Spring gérer le code HTTP)
+     * mais avec message traduit
+     */
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<String> handleResponseStatusException(ResponseStatusException e) {
+        String message = e.getReason();
+        if (message != null && message.contains("Email") || message.contains("email")) {
+            message = translationService.translate("auth.error.email_exists");
+        } else if (message != null && message.contains("Identifiants") || message.contains("credentials")) {
+            message = translationService.translate("auth.error.invalid_credentials");
+        }
+        return ResponseEntity.status(e.getStatusCode()).body(message);
+    }
+
+    /**
+     * Gestion des exceptions générales
      */
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)

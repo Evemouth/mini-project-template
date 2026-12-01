@@ -35,7 +35,7 @@
         <h3>{{ p.name }}</h3>
         <p class="extrait">{{ p.extrait }}</p>
         <div class="meta">
-          <span class="prix">{{ p.prix === 0 ? ('general.free' | translate) : (p.prix + ' €') }}</span>
+          <span class="prix">{{ p.prix === 0 ? ('catalog.free' | translate) : (p.prix + ' €') }}</span>
           <span class="note">★ {{ p.averageRating.toFixed(1) }} ({{ p.reviewCount }})</span>
         </div>
         <div class="tags">

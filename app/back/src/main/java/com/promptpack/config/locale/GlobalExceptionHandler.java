@@ -2,9 +2,11 @@ package com.promptpack.config.locale;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +21,18 @@ public class GlobalExceptionHandler {
 
     public GlobalExceptionHandler(TranslationService translationService) {
         this.translationService = translationService;
+    }
+
+    /**
+     * Gère les ResponseStatusException (lancées par les services pour des codes HTTP spécifiques).
+     * Doit être avant le handler général pour ne pas être intercepté.
+     */
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiResponse<Void>> handleResponseStatusException(ResponseStatusException ex) {
+        String message = ex.getReason() != null ? ex.getReason() : 
+            translationService.translate("api.error.unknown");
+        ApiResponse<Void> response = ApiResponse.error(message, "ERROR");
+        return new ResponseEntity<>(response, ex.getStatusCode());
     }
 
     /**
@@ -60,10 +74,25 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Gère toutes les autres exceptions.
+     * Gère les exceptions 405 (Method Not Allowed).
+     */
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
+        String message = translationService.translate("api.error.405");
+        ApiResponse<Void> response = ApiResponse.error(message, "METHOD_NOT_ALLOWED");
+        return new ResponseEntity<>(response, HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
+    /**
+     * Gère toutes les autres exceptions non spécifiques.
+     * Doit être en dernier car c'est le plus générique.
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneralException(Exception ex) {
+        // Ne pas intercepter ResponseStatusException (déjà géré ci-dessus)
+        if (ex instanceof ResponseStatusException) {
+            throw (ResponseStatusException) ex;
+        }
         String message = translationService.translate("api.error.unknown");
         ApiResponse<Void> response = ApiResponse.error(message, "INTERNAL_ERROR");
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);

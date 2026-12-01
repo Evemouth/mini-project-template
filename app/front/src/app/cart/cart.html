@@ -7,7 +7,7 @@
     @for (p of cart.items(); track p.slug) {
       <li>
         <a [routerLink]="['/packs', p.slug]">{{ p.name }}</a>
-        — {{ p.prix === 0 ? ('general.free' | translate) : (p.prix + ' €') }}
+        — {{ p.prix === 0 ? ('catalog.free' | translate) : (p.prix + ' €') }}
         <button (click)="cart.remove(p.slug)">{{ 'cart.remove' | translate }}</button>
       </li>
     }

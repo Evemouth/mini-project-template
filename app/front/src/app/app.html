@@ -10,11 +10,9 @@
       }
     </a>
     @if (auth.role() === 'ADMIN') {
-      <a routerLink="/admin/packs">Admin · {{ 'nav.packs' | translate }}</a>
-      <a routerLink="/admin/orders">{{ 'admin.orders.title' | translate }}</a>
-      <a routerLink="/admin/reviews">{{ 'admin.reviews.title' | translate }}</a>
+      <a routerLink="/admin">{{ 'nav.admin' | translate }}</a>
     }
-    <span>{{ auth.email() }}</span>
+    <span class="user-email">{{ auth.email() }}</span>
     <button class="link" (click)="logout()">{{ 'nav.logout' | translate }}</button>
   } @else {
     <a routerLink="/login">{{ 'nav.login' | translate }}</a>

@@ -5,14 +5,17 @@ import com.promptpack.user.User;
 import com.promptpack.user.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /**
  * Initialise un utilisateur admin par défaut si aucun admin n'existe.
  * Utilise les propriétés admin.email et admin.password du application.properties.
+ * Désactivé dans le profil 'test' pour éviter les conflits avec H2.
  */
 @Component
+@Profile("!test")
 public class AdminUserInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;

@@ -21,6 +21,12 @@ nav a:hover {
   background-color: #e9ecef;
 }
 
+nav .user-email {
+  color: #333;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
 nav a.router-link-active {
   background-color: #007bff;
   color: white;

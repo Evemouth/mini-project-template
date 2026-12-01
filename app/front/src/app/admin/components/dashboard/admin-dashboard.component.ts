@@ -264,6 +264,8 @@ Chart.register(...registerables);
           </div>
           @if (loading()) {
             <app-skeleton-loader type="custom" height="150px" />
+          } @else if (ordersError()) {
+            <div class="empty-state error-state">{{ ordersError() }}</div>
           } @else if (recentOrders().length === 0) {
             <div class="empty-state">{{ 'admin.dashboard.no_orders' | translate }}</div>
           } @else {
@@ -299,6 +301,8 @@ Chart.register(...registerables);
           </div>
           @if (loading()) {
             <app-skeleton-loader type="custom" height="150px" />
+          } @else if (reviewsError()) {
+            <div class="empty-state error-state">{{ reviewsError() }}</div>
           } @else if (recentReviews().length === 0) {
             <div class="empty-state">{{ 'admin.dashboard.no_reviews' | translate }}</div>
           } @else {
@@ -826,6 +830,9 @@ export class AdminDashboardComponent implements OnInit {
   period = signal<'7d' | '30d' | '12m'>('30d');
   recentOrders = signal<AdminOrderView[]>([]);
   recentReviews = signal<AdminReviewView[]>([]);
+  // Erreurs par bloc : une erreur sur les commandes/avis ne doit jamais vider les cartes
+  ordersError = signal<string | null>(null);
+  reviewsError = signal<string | null>(null);
   
   // Données pour le graphique
   revenueChartData = signal<any>(null);
@@ -838,10 +845,12 @@ export class AdminDashboardComponent implements OnInit {
     this.setupChartOptions();
   }
 
-  async ngOnInit(): Promise<void> {
-    await this.loadStats();
-    await this.loadRecentOrders();
-    await this.loadRecentReviews();
+  ngOnInit(): void {
+    // Chaque bloc se charge indépendamment : une erreur sur l'un ne doit pas
+    // empêcher ni vider les autres (cartes, graphique, commandes, avis).
+    void this.loadStats();
+    void this.loadRecentOrders();
+    void this.loadRecentReviews();
   }
 
   async loadStats(): Promise<void> {
@@ -886,22 +895,25 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   async loadRecentOrders(): Promise<void> {
+    this.ordersError.set(null);
     try {
       const orders = await this.adminService.getRecentOrders(5).toPromise();
       this.recentOrders.set(orders || []);
     } catch (err: any) {
       console.error('Error loading recent orders:', err);
-      // Ne pas bloquer le reste du dashboard
+      this.ordersError.set(this.translate.instant('admin.dashboard.load_error'));
     }
   }
 
   async loadRecentReviews(): Promise<void> {
+    this.reviewsError.set(null);
     try {
+      // GET /api/admin/reviews, puis on garde les 3 plus récents (pas d'endpoint /pending côté back)
       const reviews = await this.adminService.getRecentReviews(3).toPromise();
       this.recentReviews.set(reviews || []);
     } catch (err: any) {
       console.error('Error loading recent reviews:', err);
-      // Ne pas bloquer le reste du dashboard
+      this.reviewsError.set(this.translate.instant('admin.dashboard.load_error'));
     }
   }
 

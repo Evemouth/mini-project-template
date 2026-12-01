@@ -61,8 +61,7 @@ import { AuthService } from '../../../auth/auth.service';
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      margin-left: 260px;
-      transition: margin-left var(--transition-slow);
+      min-width: 0;
     }
     
     .content {
@@ -88,33 +87,14 @@ import { AuthService } from '../../../auth/auth.service';
       }
     }
     
-    /* Sidebar fermée --> contenu prend toute la largeur */
-    .admin-layout.sidebar-collapsed .main-container {
-      margin-left: var(--sidebar-collapsed);
-    }
-    
     /* Responsive - Mobile */
-    @media (max-width: 1024px) {
-      .main-container {
-        margin-left: var(--sidebar-width);
-      }
-      
-      .admin-layout.sidebar-collapsed .main-container {
-        margin-left: var(--sidebar-collapsed);
-      }
-    }
-    
     @media (max-width: 768px) {
       .admin-layout {
         flex-direction: column;
       }
       
-      .main-container {
-        margin-left: 0;
-      }
-      
       .content {
-        padding: var(--space-md);
+        padding: 0 var(--admin-space-md);
       }
     }
   `],

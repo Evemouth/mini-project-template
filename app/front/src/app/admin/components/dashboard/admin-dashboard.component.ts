@@ -840,6 +840,8 @@ export class AdminDashboardComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.loadStats();
+    await this.loadRecentOrders();
+    await this.loadRecentReviews();
   }
 
   async loadStats(): Promise<void> {
@@ -855,25 +857,20 @@ export class AdminDashboardComponent implements OnInit {
       }
       
       this.adminStats.set(statsData);
-      this.stats.set(statsData.dashboard);
       
-      // Extraire les commandes récentes
-      if (statsData.recentOrders) {
-        this.recentOrders.set(statsData.recentOrders.slice(0, 5));
-      } else {
-        // Si recentOrders n'est pas dans la réponse, le charger séparément
-        const orders = await this.adminService.adminOrders().toPromise();
-        this.recentOrders.set(orders?.slice(0, 5) || []);
-      }
-      
-      // Extraire les avis récents
-      if (statsData.pendingReviews) {
-        this.recentReviews.set(statsData.pendingReviews.slice(0, 3));
-      } else {
-        // Si pendingReviews n'est pas dans la réponse, charger les reviews
-        const reviews = await this.adminService.getPendingReviews().toPromise();
-        this.recentReviews.set(reviews?.slice(0, 3) || []);
-      }
+      // Adapter au format DashboardStats attendu par le template
+      // Le backend retourne {totalRevenue, totalOrders, totalUsers, totalPacks, previousPeriod, series, topPacks}
+      this.stats.set({
+        totalRevenue: statsData.totalRevenue,
+        totalOrders: statsData.totalOrders,
+        totalUsers: statsData.totalUsers,
+        totalPacks: statsData.totalPacks,
+        pendingOrders: 0,
+        activePacks: statsData.totalPacks,
+        newUsersLast30Days: 0,
+        revenueLast30Days: statsData.totalRevenue,
+        previousPeriod: statsData.previousPeriod
+      });
       
       this.updateChartData();
       
@@ -885,6 +882,26 @@ export class AdminDashboardComponent implements OnInit {
       });
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  async loadRecentOrders(): Promise<void> {
+    try {
+      const orders = await this.adminService.getRecentOrders(5).toPromise();
+      this.recentOrders.set(orders || []);
+    } catch (err: any) {
+      console.error('Error loading recent orders:', err);
+      // Ne pas bloquer le reste du dashboard
+    }
+  }
+
+  async loadRecentReviews(): Promise<void> {
+    try {
+      const reviews = await this.adminService.getRecentReviews(3).toPromise();
+      this.recentReviews.set(reviews || []);
+    } catch (err: any) {
+      console.error('Error loading recent reviews:', err);
+      // Ne pas bloquer le reste du dashboard
     }
   }
 

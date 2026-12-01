@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 // ============ INTERFACES ============
 
@@ -90,15 +91,20 @@ export interface SeriesData {
 }
 
 export interface AdminStats {
-  dashboard: DashboardStats;
+  totalRevenue: number;
+  totalOrders: number;
+  totalUsers: number;
+  totalPacks: number;
   previousPeriod: PreviousPeriod;
   series: SeriesData[];
+  topPacks: TopPackStats[];
+  // Champs pour la compatibilité avec admin-analytics.component
   salesByDay?: SalesChartData;
   salesByCategory?: SalesChartData;
-  topPacks: TopPackStats[];
-  topUsers: UserAdminView[];
-  recentOrders: AdminOrderView[];
-  pendingReviews: AdminReviewView[];
+  dashboard?: DashboardStats;
+  topUsers?: UserAdminView[];
+  recentOrders?: AdminOrderView[];
+  pendingReviews?: AdminReviewView[];
 }
 
 export interface PackStats {
@@ -203,8 +209,28 @@ export class AdminService {
     return this.http.get<AdminReviewView[]>(`${API}/admin/reviews`);
   }
 
-  getPendingReviews(): Observable<AdminReviewView[]> {
-    return this.http.get<AdminReviewView[]>(`${API}/admin/reviews/pending`);
+  /**
+   * Récupère les avis récents (3 derniers)
+   */
+  getRecentReviews(limit: number = 3): Observable<AdminReviewView[]> {
+    return this.adminReviews().pipe(
+      map(reviews => reviews
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+        .slice(0, limit)
+      )
+    );
+  }
+
+  /**
+   * Récupère les commandes récentes (5 dernières)
+   */
+  getRecentOrders(limit: number = 5): Observable<AdminOrderView[]> {
+    return this.adminOrders().pipe(
+      map(orders => orders
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+        .slice(0, limit)
+      )
+    );
   }
 
   deleteReview(id: number): Observable<void> {

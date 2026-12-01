@@ -679,8 +679,10 @@ export class SidebarComponent implements OnInit {
       this.pendingOrdersCount.set(pending);
     });
     
-    this.adminService.getPendingReviews().subscribe(reviews => {
-      this.pendingReviewsCount.set(reviews.length);
+    // Compter les reviews sans réponse (pas de adminReply)
+    this.adminService.adminReviews().subscribe(reviews => {
+      const pending = reviews.filter(r => !r.adminReply).length;
+      this.pendingReviewsCount.set(pending);
     });
   }
 }

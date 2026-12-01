@@ -115,16 +115,17 @@ import { AuthService } from '../../../auth/auth.service';
     .topbar {
       position: sticky;
       top: 0;
-      height: var(--topbar-height);
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-light);
+      height: var(--admin-topbar-height);
+      background: var(--admin-surface);
+      border-bottom: 1px solid var(--admin-border);
       display: flex;
       align-items: center;
-      gap: var(--space-md);
-      padding: 0 var(--space-xl);
-      z-index: var(--z-sticky);
-      box-shadow: var(--shadow-sm);
+      gap: var(--admin-space-md);
+      padding: 0 var(--admin-space-xl);
+      z-index: var(--z-fixed);
+      box-shadow: var(--admin-shadow-sm);
       width: 100%;
+      max-width: 1400px;
       box-sizing: border-box;
     }
     

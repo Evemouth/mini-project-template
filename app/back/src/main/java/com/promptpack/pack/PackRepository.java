@@ -17,4 +17,19 @@ public interface PackRepository extends JpaRepository<Pack, Long> {
               AND LOWER(p.tags) LIKE LOWER(CONCAT('%', :tag, '%'))
             """)
     List<Pack> search(@Param("q") String q, @Param("tag") String tag);
+
+    /**
+     * Top 5 packs les plus vendus
+     */
+    @Query("""
+        SELECT p.id, p.name, COUNT(oi) as purchaseCount, COALESCE(SUM(o.total / oi.quantity), 0) as totalRevenue
+        FROM Pack p
+        LEFT JOIN OrderItem oi ON oi.pack = p
+        LEFT JOIN Order o ON oi.order = o
+        WHERE o.status = com.promptpack.order.OrderStatus.PAID
+        GROUP BY p.id, p.name
+        ORDER BY purchaseCount DESC, totalRevenue DESC
+        LIMIT 5
+        """)
+    List<Object[]> findTop5ByPurchaseCount();
 }

@@ -2,6 +2,8 @@ package com.promptpack.user;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -44,4 +46,19 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * Compte les utilisateurs par rôle
      */
     long countByRole(Role role);
+
+    /**
+     * Trouve les utilisateurs avec pagination
+     */
+    Page<User> findAll(Pageable pageable);
+
+    /**
+     * Trouve les utilisateurs par email (recherche)
+     */
+    Page<User> findByEmailContainingIgnoreCase(Pageable pageable, String email);
+
+    /**
+     * Trouve les utilisateurs par rôle avec pagination
+     */
+    Page<User> findByRole(Pageable pageable, Role role);
 }

@@ -1,5 +1,9 @@
 package com.promptpack.admin;
 
+import com.promptpack.order.Order;
+import com.promptpack.order.OrderRepository;
+import com.promptpack.order.OrderStatus;
+import com.promptpack.order.dto.AdminOrderView;
 import com.promptpack.user.Role;
 import com.promptpack.user.User;
 import com.promptpack.user.UserService;
@@ -12,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,19 +31,37 @@ import java.util.stream.Collectors;
 public class AdminUserController {
 
     private final UserService userService;
+    private final OrderRepository orderRepository;
 
-    public AdminUserController(UserService userService) {
+    public AdminUserController(UserService userService, OrderRepository orderRepository) {
         this.userService = userService;
+        this.orderRepository = orderRepository;
     }
 
     /**
-     * Récupère tous les utilisateurs (avec pagination)
+     * Récupère tous les utilisateurs avec filtres (avec pagination).
+     * query: recherche par email
+     * role: filtre par rôle (USER, ADMIN)
      */
     @GetMapping
-    public ResponseEntity<Page<UserAdminView>> getAllUsers(Pageable pageable) {
-        Page<User> usersPage = userService.findAllWithPagination(pageable);
+    public ResponseEntity<Page<UserAdminView>> getAllUsers(
+            Pageable pageable,
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) Role role) {
+        Page<User> usersPage;
+        
+        if (query != null && role != null) {
+            usersPage = userService.findByEmailContainingAndRole(pageable, query, role);
+        } else if (query != null) {
+            usersPage = userService.findByEmailContaining(pageable, query);
+        } else if (role != null) {
+            usersPage = userService.findByRole(pageable, role);
+        } else {
+            usersPage = userService.findAllWithPagination(pageable);
+        }
+        
         List<UserAdminView> userViews = usersPage.getContent().stream()
-                .map(UserAdminView::from)
+                .map(this::toUserAdminViewWithStats)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(new PageImpl<>(userViews, pageable, usersPage.getTotalElements()));
     }
@@ -54,13 +77,31 @@ public class AdminUserController {
     }
 
     /**
-     * Récupère un utilisateur par son ID
+     * Récupère un utilisateur par son ID avec statistiques
      */
     @GetMapping("/{id}")
     public ResponseEntity<UserAdminView> getUser(@PathVariable Long id) {
         User user = userService.findById(id)
                 .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
-        return ResponseEntity.ok(UserAdminView.from(user));
+        return ResponseEntity.ok(toUserAdminViewWithStats(user));
+    }
+
+    /**
+     * Récupère les commandes d'un utilisateur
+     */
+    @GetMapping("/{id}/orders")
+    public ResponseEntity<Page<AdminOrderView>> getUserOrders(
+            @PathVariable Long id,
+            Pageable pageable) {
+        User user = userService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        Page<Order> ordersPage = orderRepository.findByUser(pageable, user);
+        List<AdminOrderView> orderViews = ordersPage.getContent().stream()
+                .map(AdminOrderView::from)
+                .collect(Collectors.toList());
+        
+        return ResponseEntity.ok(new PageImpl<>(orderViews, pageable, ordersPage.getTotalElements()));
     }
 
     /**
@@ -142,5 +183,20 @@ public class AdminUserController {
         stats.put("admins", userService.countAdmins());
         stats.put("customers", userService.countUsers());
         return ResponseEntity.ok(stats);
+    }
+
+    /**
+     * Convertit un utilisateur en UserAdminView avec statistiques.
+     */
+    private UserAdminView toUserAdminViewWithStats(User user) {
+        // Calculer le nombre de commandes
+        long orderCount = orderRepository.countByUser(user);
+        
+        // Calculer le total dépensé (PAID seulement)
+        BigDecimal totalSpent = orderRepository.findByUserAndStatus(user, OrderStatus.PAID).stream()
+                .map(Order::getTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        
+        return UserAdminView.from(user, orderCount, totalSpent);
     }
 }

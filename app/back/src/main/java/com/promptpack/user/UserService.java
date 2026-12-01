@@ -1,12 +1,14 @@
 package com.promptpack.user;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Service pour gérer les utilisateurs.
@@ -163,5 +165,33 @@ public class UserService {
     @Transactional(readOnly = true)
     public Page<User> findAllWithPagination(Pageable pageable) {
         return userRepository.findAll(pageable);
+    }
+
+    /**
+     * Trouve les utilisateurs par email avec pagination
+     */
+    @Transactional(readOnly = true)
+    public Page<User> findByEmailContaining(Pageable pageable, String email) {
+        return userRepository.findByEmailContainingIgnoreCase(pageable, email);
+    }
+
+    /**
+     * Trouve les utilisateurs par rôle avec pagination
+     */
+    @Transactional(readOnly = true)
+    public Page<User> findByRole(Pageable pageable, Role role) {
+        return userRepository.findByRole(pageable, role);
+    }
+
+    /**
+     * Trouve les utilisateurs par email et rôle avec pagination
+     */
+    @Transactional(readOnly = true)
+    public Page<User> findByEmailContainingAndRole(Pageable pageable, String email, Role role) {
+        Page<User> usersPage = userRepository.findByEmailContainingIgnoreCase(pageable, email);
+        List<User> filtered = usersPage.getContent().stream()
+                .filter(u -> u.getRole() == role)
+                .collect(Collectors.toList());
+        return new PageImpl<>(filtered, pageable, filtered.size());
     }
 }

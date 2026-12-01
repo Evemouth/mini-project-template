@@ -28,7 +28,7 @@ import { AuthService } from '../../../auth/auth.service';
       <button 
         class="menu-btn"
         (click)="toggleSidebar.emit()"
-        [attr.aria-label]="'admin.toggle_sidebar' | translate"
+        [attr.aria-label]="'admin.nav.toggle_sidebar' | translate"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M3 12h18M3 6h18M3 18h18"/>
@@ -51,7 +51,7 @@ import { AuthService } from '../../../auth/auth.service';
             <circle cx="11" cy="11" r="8"/>
             <path d="M21 21l-4.35-4.35"/>
           </svg>
-          <span class="search-hint">{{ 'admin.search' | translate }}</span>
+          <span class="search-hint">{{ 'admin.nav.search' | translate }}</span>
           <kbd>Ctrl+K</kbd>
         </div>
         

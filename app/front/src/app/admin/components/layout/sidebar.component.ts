@@ -30,7 +30,7 @@ import { AdminService } from '../../admin.service';
       <!-- Logo -->
       <div class="sidebar-header">
         <app-logo [size]="collapsed() ? 'icon' : 'full'" />
-        <button class="toggle-btn" (click)="toggleCollapse()" [attr.aria-label]="collapsed() ? ('admin.expand_sidebar' | translate) : ('admin.collapse_sidebar' | translate)">
+        <button class="toggle-btn" (click)="toggleCollapse()" [attr.aria-label]="collapsed() ? ('admin.nav.expand_sidebar' | translate) : ('admin.nav.collapse_sidebar' | translate)">
           @if (collapsed()) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 12h18M3 6h18M3 18h18"/>
@@ -57,9 +57,9 @@ import { AdminService } from '../../admin.service';
             <rect x="3" y="14" width="7" height="7" rx="1"/>
             <rect x="14" y="14" width="7" height="7" rx="1"/>
           </svg>
-          <span class="nav-label">{{ 'admin.dashboard' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.dashboard' | translate }}</span>
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.dashboard' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.dashboard' | translate }}</span>
           }
         </a>
         
@@ -73,12 +73,12 @@ import { AdminService } from '../../admin.service';
             <circle cx="9" cy="7" r="4"/>
             <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          <span class="nav-label">{{ 'admin.users' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.users' | translate }}</span>
           @if (pendingUsersCount() > 0) {
             <span class="badge">{{ pendingUsersCount() }}</span>
           }
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.users' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.users' | translate }}</span>
           }
         </a>
         
@@ -92,9 +92,9 @@ import { AdminService } from '../../admin.service';
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
             <line x1="12" y1="22.08" x2="12" y2="12"/>
           </svg>
-          <span class="nav-label">{{ 'admin.packs' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.packs' | translate }}</span>
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.packs' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.packs' | translate }}</span>
           }
         </a>
         
@@ -108,12 +108,12 @@ import { AdminService } from '../../admin.service';
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
-          <span class="nav-label">{{ 'admin.orders' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.orders' | translate }}</span>
           @if (pendingOrdersCount() > 0) {
             <span class="badge badge-warning">{{ pendingOrdersCount() }}</span>
           }
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.orders' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.orders' | translate }}</span>
           }
         </a>
         
@@ -125,12 +125,12 @@ import { AdminService } from '../../admin.service';
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
           </svg>
-          <span class="nav-label">{{ 'admin.reviews' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.reviews' | translate }}</span>
           @if (pendingReviewsCount() > 0) {
             <span class="badge badge-danger">{{ pendingReviewsCount() }}</span>
           }
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.reviews' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.reviews' | translate }}</span>
           }
         </a>
         
@@ -143,9 +143,9 @@ import { AdminService } from '../../admin.service';
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span class="nav-label">{{ 'admin.back_to_store' | translate }}</span>
+          <span class="nav-label">{{ 'admin.nav.back_to_store' | translate }}</span>
           @if (!collapsed()) {
-            <span class="nav-tooltip">{{ 'admin.back_to_store' | translate }}</span>
+            <span class="nav-tooltip">{{ 'admin.nav.back_to_store' | translate }}</span>
           }
         </a>
       </nav>

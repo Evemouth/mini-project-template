@@ -1,10 +1,11 @@
-import { Component, inject, signal, OnInit, computed } from '@angular/core';
-import { Router, RouterLink, RouterOutlet, ActivatedRoute } from '@angular/router';
+import { Component, inject, signal, OnInit, computed, DestroyRef } from '@angular/core';
+import { Router, RouterLink, RouterOutlet, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from './auth/auth.service';
 import { CartService } from './cart.service';
 import { MessageService } from './messaging/message.service';
 import { LanguageSelectorComponent } from './language-selector/language-selector.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
@@ -19,18 +20,36 @@ export class App implements OnInit {
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
   
   unreadCount = signal(0);
-  isAdminRoute = computed(() => {
-    // Check both router.url and window.location.pathname for initial load
-    return this.router.url.startsWith('/admin') || 
-           window.location.pathname.startsWith('/admin');
-  });
+  isAdminRoute = signal(false);
+
+  constructor() {
+    // Check initial URL
+    this.updateAdminRoute();
+    
+    // Listen to navigation events
+    this.router.events.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.updateAdminRoute();
+      }
+    });
+  }
 
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {
       this.loadUnreadCount();
     }
+  }
+
+  private updateAdminRoute(): void {
+    this.isAdminRoute.set(
+      this.router.url.startsWith('/admin') || 
+      window.location.pathname.startsWith('/admin')
+    );
   }
 
   loadUnreadCount(): void {

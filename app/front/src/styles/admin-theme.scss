@@ -1,9 +1,15 @@
 /* ============================================
    Admin Theme - Variables CSS
+   Scoped to .admin-shell container to avoid affecting shop styles
    ============================================ */
 
 /* Import Google Fonts - Inter */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================
+   Admin shell container - all admin styles are scoped here
+   ============================================ */
+.admin-shell {
 
 /* ============================================
    Legacy Variables Mapping (for backward compatibility)
@@ -165,7 +171,8 @@
 /* ============================================
    Theme Variables - Dark Mode
    ============================================ */
-[data-theme="dark"] {
+
+&[data-theme="dark"] {
   /* Legacy variables for dark mode */
   --bg-primary: var(--admin-bg);
   --bg-secondary: var(--admin-surface-2);
@@ -214,6 +221,7 @@
   
   --sidebar-width: var(--admin-sidebar-width);
   --sidebar-collapsed: 80px;
+  
   /* Background colors */
   --admin-bg: #0f172a;
   --admin-surface: #1e293b;
@@ -254,11 +262,9 @@
 /* ============================================
    Base Styles - Apply Inter font to admin
    ============================================ */
-:root {
-  font-family: var(--admin-font-family, system-ui, sans-serif);
-}
+font-family: var(--admin-font-family, system-ui, sans-serif);
 
-[data-theme="dark"] {
+&[data-theme="dark"] {
   font-family: var(--admin-font-family, system-ui, sans-serif);
 }
 
@@ -1228,4 +1234,6 @@ textarea {
 
 .admin-toast.info {
   border-left: 4px solid var(--admin-info);
+}
+
 }

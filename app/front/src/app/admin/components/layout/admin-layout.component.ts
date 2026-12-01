@@ -28,7 +28,7 @@ import { AuthService } from '../../../auth/auth.service';
     FooterComponent
   ],
   template: `
-    <div class="admin-layout">
+    <div class="admin-shell admin-layout">
       <!-- Sidebar -->
       <app-admin-sidebar />
       
@@ -47,6 +47,7 @@ import { AuthService } from '../../../auth/auth.service';
       </div>
     </div>
   `,
+  styleUrls: ['../../../../styles/admin-theme.scss'],  
   styles: [`
     .admin-layout {
       display: flex;

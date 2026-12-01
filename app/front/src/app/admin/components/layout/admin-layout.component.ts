@@ -30,12 +30,12 @@ import { AuthService } from '../../../auth/auth.service';
   template: `
     <div class="admin-layout">
       <!-- Sidebar -->
-      <app-admin-sidebar />
+      <app-admin-sidebar #sidebar />
       
       <!-- Contenu principal -->
       <div class="main-container">
         <!-- Topbar -->
-        <app-admin-topbar (toggleSidebar)="toggleSidebar()" />
+        <app-admin-topbar (toggleSidebar)="toggleSidebar(sidebar)" />
         
         <!-- Contenu -->
         <main class="content">
@@ -144,7 +144,11 @@ export class AdminLayoutComponent implements OnInit {
     });
   }
   
-  toggleSidebar(): void {
+  toggleSidebar(sidebar: SidebarComponent): void {
     this.sidebarCollapsed.update(v => !v);
+    // Pour mobile : ouvrir/fermer le menu tiroir
+    if (window.innerWidth <= 900) {
+      sidebar.mobileOpen.update(v => !v);
+    }
   }
 }

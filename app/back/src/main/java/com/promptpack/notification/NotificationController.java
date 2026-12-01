@@ -1,6 +1,11 @@
 package com.promptpack.notification;
 
+import com.promptpack.security.SecurityUtils;
+import com.promptpack.user.User;
+import com.promptpack.user.UserRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,9 +23,11 @@ import java.util.List;
 public class NotificationController {
 
     private final NotificationService notificationService;
+    private final UserRepository userRepository;
 
-    public NotificationController(NotificationService notificationService) {
+    public NotificationController(NotificationService notificationService, UserRepository userRepository) {
         this.notificationService = notificationService;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -33,12 +40,16 @@ public class NotificationController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         
-        // L'utilisateur est récupéré depuis le contexte Spring Security (JWT)
-        // Pour l'instant, on retourne une page vide - à implémenter avec SecurityContext
-        // Pageable pageable = PageRequest.of(page, size);
-        // return ResponseEntity.ok(notificationService.getUserNotifications(userId, pageable));
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
         
-        return ResponseEntity.ok(Page.empty());
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        Pageable pageable = PageRequest.of(page, size);
+        return ResponseEntity.ok(notificationService.getUserNotifications(user.getId(), pageable));
     }
 
     /**
@@ -47,8 +58,15 @@ public class NotificationController {
      */
     @GetMapping("/unread")
     public ResponseEntity<List<Notification>> getUnreadNotifications() {
-        // À implémenter avec l'ID utilisateur depuis le JWT
-        return ResponseEntity.ok(List.of());
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        return ResponseEntity.ok(notificationService.getUnreadNotifications(user.getId()));
     }
 
     /**
@@ -57,8 +75,15 @@ public class NotificationController {
      */
     @GetMapping("/count-unread")
     public ResponseEntity<Long> countUnreadNotifications() {
-        // À implémenter avec l'ID utilisateur depuis le JWT
-        return ResponseEntity.ok(0L);
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        return ResponseEntity.ok(notificationService.countUnreadNotifications(user.getId()));
     }
 
     /**
@@ -77,7 +102,15 @@ public class NotificationController {
      */
     @PutMapping("/mark-all-read")
     public ResponseEntity<Void> markAllAsRead() {
-        // À implémenter avec l'ID utilisateur depuis le JWT
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        notificationService.markAllAsRead(user.getId());
         return ResponseEntity.ok().build();
     }
 
@@ -97,7 +130,15 @@ public class NotificationController {
      */
     @DeleteMapping
     public ResponseEntity<Void> deleteAllNotifications() {
-        // À implémenter avec l'ID utilisateur depuis le JWT
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        notificationService.deleteAllUserNotifications(user.getId());
         return ResponseEntity.noContent().build();
     }
 
@@ -107,7 +148,24 @@ public class NotificationController {
      */
     @DeleteMapping("/read")
     public ResponseEntity<Void> deleteReadNotifications() {
-        // À implémenter avec l'ID utilisateur depuis le JWT
+        String email = SecurityUtils.getAuthenticatedUserEmail();
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        
+        notificationService.deleteReadNotifications(user.getId());
         return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * Marque toutes les notifications comme lues (alternative POST)
+     * POST /api/notifications/read-all
+     */
+    @PostMapping("/read-all")
+    public ResponseEntity<Void> markAllAsReadPost() {
+        return this.markAllAsRead();
     }
 }

@@ -179,4 +179,28 @@ public class ReviewService {
         
         reviews.deleteByIdAndUserEmail(reviewId, email);
     }
+
+    /**
+     * Supprime tous les avis pour un pack.
+     * Appelé quand un pack est supprimé.
+     */
+    @Transactional
+    public void deleteAllByPack(Pack pack) {
+        List<Review> reviewsToDelete = reviews.findByPack(pack);
+        
+        for (Review review : reviewsToDelete) {
+            // Supprimer les commentaires associés
+            reviewCommentRepository.deleteByReviewId(review.getId());
+            
+            // Supprimer les likes associés
+            reviewLikeRepository.deleteByReviewId(review.getId());
+        }
+        
+        // Supprimer tous les avis du pack
+        reviews.deleteByPack(pack);
+        
+        // Mettre à jour les stats du pack (bien qu'il va être supprimé)
+        pack.setAverageRating(0.0);
+        pack.setReviewCount(0);
+    }
 }

@@ -61,4 +61,14 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
      * Supprime un avis par son ID et l'email de l'utilisateur.
      */
     void deleteByIdAndUserEmail(Long id, String email);
+
+    /**
+     * Récupère tous les avis pour un pack.
+     */
+    List<Review> findByPack(Pack pack);
+
+    /**
+     * Supprime tous les avis pour un pack.
+     */
+    void deleteByPack(Pack pack);
 }

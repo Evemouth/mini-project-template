@@ -48,4 +48,15 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
      */
     @Query("SELECT COUNT(oi) FROM OrderItem oi WHERE oi.pack.slug = :packSlug")
     long countSalesByPackSlug(@Param("packSlug") String packSlug);
+
+    /**
+     * Compte les OrderItem d'un pack avec un statut de commande spécifique
+     */
+    @Query("""
+        SELECT COUNT(oi) 
+        FROM OrderItem oi
+        JOIN oi.order o
+        WHERE oi.pack = :pack AND o.status = :status
+        """)
+    long countByPackAndOrderStatus(@Param("pack") Pack pack, @Param("status") OrderStatus status);
 }

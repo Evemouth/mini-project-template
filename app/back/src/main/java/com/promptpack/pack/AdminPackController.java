@@ -1,6 +1,7 @@
 package com.promptpack.pack;
 
 import com.promptpack.pack.dto.PackAdminView;
+import com.promptpack.pack.dto.PackDeleteImpact;
 import com.promptpack.pack.dto.PackRequest;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -45,5 +46,15 @@ public class AdminPackController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         packService.delete(id);
+    }
+
+    /**
+     * Récupère l'impact de la suppression d'un pack.
+     * GET /api/admin/packs/{id}/delete-impact
+     * Retourne le nombre d'acheteurs et de paniers concernés.
+     */
+    @GetMapping("/{id}/delete-impact")
+    public PackDeleteImpact getDeleteImpact(@PathVariable Long id) {
+        return packService.getDeleteImpact(id);
     }
 }

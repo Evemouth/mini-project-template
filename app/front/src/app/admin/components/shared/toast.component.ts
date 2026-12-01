@@ -3,6 +3,16 @@ import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 
 /**
+ * Types de toast pour les notifications.
+ */
+export type ToastType = 'success' | 'error' | 'warning' | 'info';
+
+/**
+ * Position du toast.
+ */
+export type ToastPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+
+/**
  * Composant Toast (notification animée)
  * 
  * Affiche une notification qui apparaît depuis le coin droit de l'écran.

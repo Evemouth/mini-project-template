@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AdminService, AdminOrderView } from '../../admin.service';
 import { DataTableComponent, DataTableColumn } from '../shared/data-table.component';
 import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
-import { BadgeComponent } from '../shared/badge.component';
 import { AnimatedCounterComponent } from '../shared/animated-counter.component';
 
 @Component({
@@ -17,7 +16,6 @@ import { AnimatedCounterComponent } from '../shared/animated-counter.component';
     TranslateModule,
     DataTableComponent,
     SkeletonLoaderComponent,
-    BadgeComponent,
     AnimatedCounterComponent
   ],
   template: `

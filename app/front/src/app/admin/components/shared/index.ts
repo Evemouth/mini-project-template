@@ -14,3 +14,7 @@ export { ModalComponent } from './modal.component';
 export { ConfirmDialogComponent } from './confirm-dialog.component';
 export { ToastComponent } from './toast.component';
 export { DataTableComponent, type DataTableColumn, type SortDirection } from './data-table.component';
+
+// Services
+export { ToastService } from './toast.service';
+

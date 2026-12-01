@@ -115,8 +115,6 @@ import { AuthService } from '../../../auth/auth.service';
     .topbar {
       position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
       height: var(--topbar-height);
       background: var(--surface);
       border-bottom: 1px solid var(--border-light);
@@ -126,6 +124,8 @@ import { AuthService } from '../../../auth/auth.service';
       padding: 0 var(--space-xl);
       z-index: var(--z-sticky);
       box-shadow: var(--shadow-sm);
+      width: 100%;
+      box-sizing: border-box;
     }
     
     .menu-btn {

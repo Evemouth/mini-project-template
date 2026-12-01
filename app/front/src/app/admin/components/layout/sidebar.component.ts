@@ -63,7 +63,7 @@ import { AdminService } from '../../admin.service';
             <rect x="14" y="14" width="7" height="7" rx="1"/>
           </svg>
           <span class="nav-label">{{ 'admin.nav.dashboard' | translate }}</span>
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.dashboard' | translate }}</span>
           }
         </a>
@@ -82,7 +82,7 @@ import { AdminService } from '../../admin.service';
           @if (pendingUsersCount() > 0) {
             <span class="badge">{{ pendingUsersCount() }}</span>
           }
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.users' | translate }}</span>
           }
         </a>
@@ -98,7 +98,7 @@ import { AdminService } from '../../admin.service';
             <line x1="12" y1="22.08" x2="12" y2="12"/>
           </svg>
           <span class="nav-label">{{ 'admin.nav.packs' | translate }}</span>
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.packs' | translate }}</span>
           }
         </a>
@@ -117,7 +117,7 @@ import { AdminService } from '../../admin.service';
           @if (pendingOrdersCount() > 0) {
             <span class="badge badge-warning">{{ pendingOrdersCount() }}</span>
           }
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.orders' | translate }}</span>
           }
         </a>
@@ -134,7 +134,7 @@ import { AdminService } from '../../admin.service';
           @if (pendingReviewsCount() > 0) {
             <span class="badge badge-danger">{{ pendingReviewsCount() }}</span>
           }
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.reviews' | translate }}</span>
           }
         </a>
@@ -149,7 +149,7 @@ import { AdminService } from '../../admin.service';
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
           <span class="nav-label">{{ 'admin.nav.back_to_store' | translate }}</span>
-          @if (!collapsed()) {
+          @if (collapsed()) {
             <span class="nav-tooltip">{{ 'admin.nav.back_to_store' | translate }}</span>
           }
         </a>
@@ -178,6 +178,7 @@ import { AdminService } from '../../admin.service';
       top: 0;
       bottom: 0;
       width: 260px;
+      max-width: 260px;
       background: var(--surface);
       border-right: 1px solid var(--border-light);
       display: flex;
@@ -185,6 +186,8 @@ import { AdminService } from '../../admin.service';
       transition: width var(--transition-slow);
       z-index: var(--z-fixed);
       box-shadow: var(--shadow);
+      overflow-x: hidden;
+      box-sizing: border-box;
     }
     
     .sidebar.collapsed {

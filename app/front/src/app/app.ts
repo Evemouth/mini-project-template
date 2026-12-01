@@ -21,7 +21,11 @@ export class App implements OnInit {
   private readonly route = inject(ActivatedRoute);
   
   unreadCount = signal(0);
-  isAdminRoute = computed(() => this.router.url.startsWith('/admin'));
+  isAdminRoute = computed(() => {
+    // Check both router.url and window.location.pathname for initial load
+    return this.router.url.startsWith('/admin') || 
+           window.location.pathname.startsWith('/admin');
+  });
 
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {

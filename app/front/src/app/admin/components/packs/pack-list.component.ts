@@ -120,16 +120,9 @@ import { ToastService } from '../shared/toast.service';
               [trackByKey]="'id'"
               (sortChange)="onSortChange($event)"
             >
-              <!-- Status badge template -->
-              <ng-template #statusTemplate let-pack>
-                <app-badge [variant]="pack.isActive ? 'success' : 'danger'" [rounded]="true">
-                  {{ pack.isActive ? ('admin.active' | translate) : ('admin.inactive' | translate) }}
-                </app-badge>
-              </ng-template>
-              
               <!-- Rating template -->
               <ng-template #ratingTemplate let-pack>
-                <app-star-rating [value]="pack.ratingAverage || 0" [editable]="false" />
+                <app-star-rating [value]="pack.averageRating || 0" [editable]="false" />
               </ng-template>
               
               <!-- Action buttons template -->
@@ -161,9 +154,9 @@ import { ToastService } from '../shared/toast.service';
             @for (pack of filteredPacks(); track pack.id) {
               <div class="pack-card">
                 <div class="pack-card-header">
-                  <h3>{{ pack.nom }}</h3>
+                  <h3>{{ pack.name }}</h3>
                   <div class="pack-tags">
-                    @for (tag of getTags(pack.categorie ?? ''); track tag) {
+                    @for (tag of pack.tags; track tag) {
                       <app-badge variant="primary" [rounded]="true">{{ tag }}</app-badge>
                     }
                   </div>
@@ -173,8 +166,8 @@ import { ToastService } from '../shared/toast.service';
                   <p class="pack-description">{{ pack.description | slice:0:100 }}{{ pack.description.length > 100 ? '...' : '' }}</p>
                   <div class="pack-meta">
                     <span class="pack-price">{{ pack.prix | number:'1.2-2' }} {{ getCurrency() }}</span>
-                    <app-star-rating [value]="pack.ratingAverage ?? 0" [maxStars]="5" />
-                    <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.sales' | translate }}</span>
+                    <app-star-rating [value]="pack.averageRating ?? 0" [maxStars]="5" />
+                    <span class="pack-sales">{{ pack.reviewCount }} {{ 'admin.reviews' | translate }}</span>
                   </div>
                 </div>
                 
@@ -217,8 +210,8 @@ import { ToastService } from '../shared/toast.service';
                 <input 
                   type="text" 
                   id="packName" 
-                  [(ngModel)]="currentPack.nom" 
-                  name="nom"
+                  [(ngModel)]="currentPack.name" 
+                  name="name"
                   required
                   [placeholder]="'admin.pack_name_placeholder' | translate"
                 />
@@ -276,21 +269,12 @@ import { ToastService } from '../shared/toast.service';
               </div>
               
               <div class="form-group">
-                <label for="packCategory">{{ 'admin.category' | translate }}</label>
-                <select id="packCategory" [(ngModel)]="currentPack.categorie" name="categorie">
-                  <option value="">{{ 'admin.select_category' | translate }}</option>
-                  @for (tag of allTags(); track tag) {
-                    <option [value]="tag">{{ tag }}</option>
-                  }
-                </select>
-              </div>
-              
-              <div class="form-group">
                 <label for="packTags">{{ 'admin.tags' | translate }}</label>
                 <input 
                   type="text" 
                   id="packTags" 
-                  [(ngModel)]="currentPack.tags" 
+                  [value]="currentPack.tags?.join(', ') || ''" 
+                  (input)="updateTags($event)"
                   name="tags"
                   [placeholder]="'admin.tags_placeholder' | translate"
                 />
@@ -318,7 +302,7 @@ import { ToastService } from '../shared/toast.service';
                   [placeholder]="'admin.content_placeholder' | translate"
                   rows="3"
                 ></textarea>
-              </div>
+              </div>>
               
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" [disabled]="!isFormValid()">
@@ -684,10 +668,9 @@ export class PackListComponent implements OnInit, AfterViewInit {
   currentPack: PackAdminView = {
     id: 0,
     slug: '',
-    nom: '',
+    name: '',
     description: '',
-    prix: 0,
-    isActive: true
+    prix: 0
   };
   
   // Pack à supprimer
@@ -704,7 +687,7 @@ export class PackListComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.packColumns = [
       {
-        key: 'nom',
+        key: 'name',
         header: 'admin.packs.name',
         sortable: true
       },
@@ -717,7 +700,7 @@ export class PackListComponent implements OnInit, AfterViewInit {
         cell: (pack) => `${pack.prix.toFixed(2)} ${this.getCurrency()}`
       },
       {
-        key: 'ratingAverage',
+        key: 'averageRating',
         header: 'admin.rating',
         sortable: true,
         width: '150px',
@@ -725,20 +708,12 @@ export class PackListComponent implements OnInit, AfterViewInit {
         cellTemplate: this.ratingTemplate
       },
       {
-        key: 'salesCount',
-        header: 'admin.sales',
+        key: 'reviewCount',
+        header: 'admin.reviews',
         sortable: true,
         width: '100px',
         align: 'center',
-        cell: (pack) => String(pack.salesCount || 0)
-      },
-      {
-        key: 'isActive',
-        header: 'admin.status',
-        sortable: true,
-        width: '120px',
-        align: 'center',
-        cellTemplate: this.statusTemplate
+        cell: (pack) => String(pack.reviewCount || 0)
       },
       {
         key: 'createdAt',
@@ -772,9 +747,9 @@ export class PackListComponent implements OnInit, AfterViewInit {
   }
 
   async loadTags(): Promise<void> {
-    // Pour l'instant, on récupère les catégories depuis les packs
+    // Récupère tous les tags uniques depuis les packs
     const packs = this.packs();
-    const tags = Array.from(new Set(packs.map(p => p.categorie).filter((c): c is string => c != null && c.trim() !== '')));
+    const tags = Array.from(new Set(packs.flatMap(p => p.tags || []).filter(t => t && t.trim() !== '')));
     this.allTags.set(tags);
   }
 
@@ -786,25 +761,24 @@ export class PackListComponent implements OnInit, AfterViewInit {
     if (this.searchQuery && this.searchQuery.trim()) {
       const query = this.searchQuery.toLowerCase();
       filtered = filtered.filter(pack => 
-        pack.nom.toLowerCase().includes(query) ||
+        pack.name.toLowerCase().includes(query) ||
         pack.description.toLowerCase().includes(query) ||
-        (pack.categorie?.toLowerCase()?.includes(query) ?? false) ||
         (pack.tags && pack.tags.some(tag => tag.toLowerCase().includes(query)))
       );
     }
     
     // Filtre par tag
     if (this.tagFilter && this.tagFilter.trim()) {
-      filtered = filtered.filter(pack => pack.categorie === this.tagFilter);
+      filtered = filtered.filter(pack => pack.tags?.includes(this.tagFilter));
     }
     
     // Tri
     filtered.sort((a, b) => {
       switch (this.sortFilter) {
         case 'sales':
-          return (b.salesCount ?? 0) - (a.salesCount ?? 0);
+          return (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
         case 'rating':
-          return (b.ratingAverage ?? 0) - (a.ratingAverage ?? 0);
+          return (b.averageRating ?? 0) - (a.averageRating ?? 0);
         case 'price_asc':
           return (a.prix ?? 0) - (b.prix ?? 0);
         case 'price_desc':
@@ -834,17 +808,15 @@ export class PackListComponent implements OnInit, AfterViewInit {
     this.currentPack = {
       id: 0,
       slug: '',
-      nom: '',
+      name: '',
       description: '',
       prix: 0,
-      image: '',
-      categorie: '',
-      isActive: true,
-      createdAt: '',
-      updatedAt: '',
-      salesCount: 0,
-      ratingAverage: 0,
-      reviewCount: 0
+      tags: [],
+      version: '1.0.0',
+      contentPath: '',
+      averageRating: 0,
+      reviewCount: 0,
+      createdAt: ''
     };
     this.showPackModal.set(true);
   }
@@ -864,12 +836,11 @@ export class PackListComponent implements OnInit, AfterViewInit {
     if (!this.isFormValid()) return;
     
     const packData = {
-      nom: this.currentPack.nom || '',
+      name: this.currentPack.name || '',
       slug: this.currentPack.slug || '',
       description: this.currentPack.description || '',
       prix: this.currentPack.prix || 0,
-      image: this.currentPack.image || '',
-      categorie: this.currentPack.categorie || '',
+      tags: this.currentPack.tags?.join(', ') || '',
       extrait: this.currentPack.extrait || '',
       contentPath: this.currentPack.contentPath || '',
       version: this.currentPack.version || '1.0.0'
@@ -920,7 +891,7 @@ export class PackListComponent implements OnInit, AfterViewInit {
 
   deleteWarning(): string {
     if (!this.packToDelete) return '';
-    return `Le pack "${this.packToDelete.nom}" sera supprimé. Cette action est irréversible.`;
+    return `Le pack "${this.packToDelete.name}" sera supprimé. Cette action est irréversible.`;
   }
 
   confirmDelete(): void {
@@ -945,15 +916,20 @@ export class PackListComponent implements OnInit, AfterViewInit {
   }
 
   // Utilitaires
+  updateTags(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.currentPack.tags = input.value.split(',').map(t => t.trim()).filter(t => t);
+  }
+
   isFormValid(): boolean {
-    return !!(this.currentPack.nom?.trim()) &&
+    return !!(this.currentPack.name?.trim()) &&
            !!(this.currentPack.slug?.trim()) &&
            (this.currentPack.prix ?? 0) > 0;
   }
 
   generateSlug(): void {
-    if (this.currentPack.nom) {
-      this.currentPack.slug = this.currentPack.nom
+    if (this.currentPack.name) {
+      this.currentPack.slug = this.currentPack.name
         .toLowerCase()
         .replace(/\s+/g, '-')
         .replace(/[^a-z0-9-]/g, '');

@@ -189,6 +189,7 @@
     "delete_error": "خطأ في حذف التقييم"
   },
   "admin": {
+    "add_pack": "حزمة جديدة",
     "role": "مسؤول",
     "account_info": "معلومات الحساب",
     "active": "نشط",
@@ -401,5 +402,9 @@
     "yes": "نعم",
     "no": "لا",
     "or": "أو"
-  }
+  },
+  "status_pending": "قيد الانتظار",
+  "status_paid": "مدفوعة",
+  "status_shipped": "تم الشحن",
+  "status_cancelled": "ملغاة"
 }

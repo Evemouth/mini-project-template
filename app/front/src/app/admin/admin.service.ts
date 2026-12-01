@@ -27,22 +27,17 @@ export interface AdminReviewView {
 
 export interface PackAdminView {
   id: number;
+  name: string;
   slug: string;
-  nom: string;
   description: string;
   extrait?: string;
   prix: number;
-  image?: string;
-  categorie?: string;
   tags?: string[];
   version?: string;
   contentPath?: string;
-  isActive: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-  salesCount?: number;
-  ratingAverage?: number;
+  averageRating?: number;
   reviewCount?: number;
+  createdAt?: string;
 }
 
 export interface UserAdminView {
@@ -75,11 +70,18 @@ export interface SalesChartData {
   label: string;
 }
 
+export interface TopPackStats {
+  packId: number;
+  name: string;
+  salesCount: number;
+  revenue: number;
+}
+
 export interface AdminStats {
   dashboard: DashboardStats;
   salesByDay: SalesChartData;
   salesByCategory: SalesChartData;
-  topPacks: PackAdminView[];
+  topPacks: TopPackStats[];
   topUsers: UserAdminView[];
   recentOrders: AdminOrderView[];
   pendingReviews: AdminReviewView[];
@@ -115,19 +117,17 @@ export interface Notification {
 }
 
 export interface CreatePackRequest {
-  nom: string;
+  name: string;
   slug: string;
   description: string;
   prix: number;
-  image: string;
-  categorie: string;
+  tags: string;
+  contentPath: string;
   extrait?: string;
-  contentPath?: string;
   version?: string;
 }
 
 export interface UpdatePackRequest extends CreatePackRequest {
-  isActive?: boolean;
 }
 
 export interface ReviewReplyRequest {

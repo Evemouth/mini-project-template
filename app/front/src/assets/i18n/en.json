@@ -189,6 +189,7 @@
     "delete_error": "Error deleting review"
   },
   "admin": {
+    "add_pack": "New Pack",
     "role": "Administrator",
     "account_info": "Account Information",
     "active": "Active",
@@ -401,5 +402,9 @@
     "yes": "Yes",
     "no": "No",
     "or": "or"
-  }
+  },
+  "status_pending": "Pending",
+  "status_paid": "Paid",
+  "status_shipped": "Shipped",
+  "status_cancelled": "Cancelled"
 }

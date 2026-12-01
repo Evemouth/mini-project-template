@@ -1,6 +1,5 @@
 import { Component, inject, signal, OnInit, ViewChild, TemplateRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
 import { AdminService, AdminOrderView } from '../../admin.service';
@@ -15,7 +14,6 @@ import { ToastService } from '../shared/toast.service';
   standalone: true,
   imports: [
     CommonModule,
-    RouterLink,
     TranslateModule,
     FormsModule,
     DataTableComponent,
@@ -697,10 +695,10 @@ export class OrderListComponent implements OnInit, AfterViewInit {
 
   getStatusText(status: string): string {
     const statusMap: Record<string, string> = {
-      'PENDING': 'Pending',
-      'PAID': 'Paid',
-      'SHIPPED': 'Shipped',
-      'CANCELLED': 'Cancelled'
+      'PENDING': 'status_pending',
+      'PAID': 'status_paid',
+      'SHIPPED': 'status_shipped',
+      'CANCELLED': 'status_cancelled'
     };
     return statusMap[status] || status;
   }

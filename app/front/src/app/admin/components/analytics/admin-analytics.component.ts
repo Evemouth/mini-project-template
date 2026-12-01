@@ -101,12 +101,12 @@ Chart.register(...registerables);
               <div *ngFor="let pack of adminStats()?.topPacks | slice:0:5; let i = index" class="list-item">
                 <div class="item-rank">#{{ i + 1 }}</div>
                 <div class="item-info">
-                  <div class="item-name">{{ pack.nom }}</div>
+                  <div class="item-name">{{ pack.name }}</div>
                   <div class="item-details">
                     <span>{{ pack.salesCount | number:'1.0-0' }} {{ 'admin.sales' | translate }}</span>
                   </div>
                 </div>
-                <div class="item-revenue">{{ (pack.prix ?? 0) * (pack.salesCount ?? 0) | currency:'€':'symbol':'1.0-0' }}</div>
+                <div class="item-revenue">{{ pack.revenue | currency:'€':'symbol':'1.0-0' }}</div>
               </div>
             </div>
           </mat-card>

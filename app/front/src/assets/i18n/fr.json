@@ -189,6 +189,7 @@
     "delete_error": "Erreur lors de la suppression de l'avis"
   },
   "admin": {
+    "add_pack": "Nouveau Pack",
     "role": "Administrateur",
     "account_info": "Informations du compte",
     "active": "Actif",
@@ -401,5 +402,9 @@
     "yes": "Oui",
     "no": "Non",
     "or": "ou"
-  }
+  },
+  "status_pending": "En attente",
+  "status_paid": "Payée",
+  "status_shipped": "Expédiée",
+  "status_cancelled": "Annulée"
 }

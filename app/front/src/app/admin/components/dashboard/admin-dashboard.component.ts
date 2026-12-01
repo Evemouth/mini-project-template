@@ -161,17 +161,17 @@ Chart.register(...registerables);
             <app-skeleton-loader type="custom" height="300px" />
           } @else {
             <div class="top-packs-list">
-              @for (pack of adminStats()?.topPacks || []; track pack.id; let i = $index) {
+              @for (pack of adminStats()?.topPacks || []; track pack.packId; let i = $index) {
                 <div class="top-pack-item">
                   <div class="pack-rank">{{ i + 1 }}</div>
                   <div class="pack-info">
-                    <span class="pack-name">{{ pack.nom }}</span>
+                    <span class="pack-name">{{ pack.name }}</span>
                     <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.dashboard.sales' | translate }}</span>
                   </div>
                   <div class="pack-bar">
                     <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount ?? 0)"></div>
                   </div>
-                  <span class="pack-revenue">{{ (pack.prix ?? 0) * (pack.salesCount ?? 0) | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
+                  <span class="pack-revenue">{{ pack.revenue | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
                 </div>
               }
             </div>

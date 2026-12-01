@@ -90,4 +90,11 @@ export class ReviewService {
   getLikeStatus(slug: string, reviewId: number): Observable<LikeStatus> {
     return this.http.get<LikeStatus>(`${API}/packs/${slug}/reviews/${reviewId}/like`);
   }
+
+  /**
+   * Récupère les avis de l'utilisateur avec pagination.
+   */
+  getMyReviews(offset: number = 0, limit: number = 10): Observable<ReviewView[]> {
+    return this.http.get<ReviewView[]>(`${API}/reviews/my?offset=${offset}&limit=${limit}`);
+  }
 }

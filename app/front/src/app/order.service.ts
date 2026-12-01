@@ -44,4 +44,9 @@ export class OrderService {
   hasPurchased(slug: string): Observable<boolean> {
     return this.http.get<boolean>(`${API}/orders/has-purchased?slug=${slug}`);
   }
+
+  /** Récupère les commandes de l'utilisateur avec pagination. */
+  getMyOrders(offset: number = 0, limit: number = 10): Observable<OrderView[]> {
+    return this.http.get<OrderView[]>(`${API}/orders/my?offset=${offset}&limit=${limit}`);
+  }
 }

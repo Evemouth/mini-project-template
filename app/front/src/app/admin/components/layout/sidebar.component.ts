@@ -201,9 +201,13 @@ import { AdminService } from '../../admin.service';
     }
     
     .logo-text {
-      font-size: var(--font-size-lg);
-      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
       color: white;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     
     .sidebar-header {

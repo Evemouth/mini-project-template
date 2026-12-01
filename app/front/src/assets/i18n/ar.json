@@ -1,4 +1,7 @@
 {
+  "catalog": {
+    "currency": "€"
+  },
   "app": {
     "title": "برومبت باك",
     "welcome": "مرحبًا بك في برومبت باك"
@@ -339,7 +342,11 @@
       "total_packs": "إجمالي الحزم",
       "sales_trend": "اتجاه المبيعات",
       "top_packs": "أفضل الحزم",
-      "sales": "المبيعات"
+      "sales": "المبيعات",
+      "recent_orders": "آخر الطلبات",
+      "recent_reviews": "آخر التقييمات",
+      "no_orders": "لا توجد طلبات حديثة",
+      "no_reviews": "لا توجد تقييمات حديثة"
     },
     "nav": {
       "dashboard": "لوحة التحكم",

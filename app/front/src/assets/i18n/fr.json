@@ -1,4 +1,7 @@
 {
+  "catalog": {
+    "currency": "€"
+  },
   "app": {
     "title": "PromptPack",
     "welcome": "Bienvenue sur PromptPack"
@@ -339,7 +342,11 @@
       "total_packs": "Packs totaux",
       "sales_trend": "Tendance des ventes",
       "top_packs": "Top des packs",
-      "sales": "Ventes"
+      "sales": "Ventes",
+      "recent_orders": "Dernières commandes",
+      "recent_reviews": "Avis récents",
+      "no_orders": "Aucune commande récente",
+      "no_reviews": "Aucun avis récent"
     },
     "nav": {
       "dashboard": "Tableau de bord",

@@ -53,6 +53,11 @@ export interface UserAdminView {
   totalSpent: number;
 }
 
+export interface PreviousPeriod {
+  revenue: number;
+  orders: number;
+}
+
 export interface DashboardStats {
   totalUsers: number;
   totalPacks: number;
@@ -62,6 +67,7 @@ export interface DashboardStats {
   activePacks: number;
   newUsersLast30Days: number;
   revenueLast30Days: number;
+  previousPeriod?: PreviousPeriod;
 }
 
 export interface SalesChartData {
@@ -77,10 +83,18 @@ export interface TopPackStats {
   revenue: number;
 }
 
+export interface SeriesData {
+  label: string;
+  revenue: number;
+  orders: number;
+}
+
 export interface AdminStats {
   dashboard: DashboardStats;
-  salesByDay: SalesChartData;
-  salesByCategory: SalesChartData;
+  previousPeriod: PreviousPeriod;
+  series: SeriesData[];
+  salesByDay?: SalesChartData;
+  salesByCategory?: SalesChartData;
   topPacks: TopPackStats[];
   topUsers: UserAdminView[];
   recentOrders: AdminOrderView[];
@@ -164,8 +178,9 @@ export class AdminService {
     return this.http.get<DashboardStats>(`${API}/admin/dashboard/stats`);
   }
 
-  getAdminStats(): Observable<AdminStats> {
-    return this.http.get<AdminStats>(`${API}/admin/stats`);
+  getAdminStats(period?: string): Observable<AdminStats> {
+    const url = period ? `${API}/admin/stats?period=${period}` : `${API}/admin/stats`;
+    return this.http.get<AdminStats>(url);
   }
 
   // ============ ORDERS ============

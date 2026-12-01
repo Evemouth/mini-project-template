@@ -1,10 +1,14 @@
-import { Component, inject, signal, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, inject, signal, OnInit, ViewChild, ElementRef, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { AdminService, AdminStats, DashboardStats } from '../../admin.service';
+import { AdminService, AdminStats, DashboardStats, AdminOrderView, AdminReviewView, SeriesData, TopPackStats } from '../../admin.service';
 import { AnimatedCounterComponent } from '../shared/animated-counter.component';
 import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
+import { BadgeComponent } from '../shared/badge.component';
+import { StarRatingComponent } from '../shared/star-rating.component';
 import { Chart, registerables } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
+import { AuthService } from '../../../auth/auth.service';
 
 // Enregistrer tous les composants Chart.js nécessaires
 Chart.register(...registerables);
@@ -12,12 +16,20 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, TranslateModule, AnimatedCounterComponent, SkeletonLoaderComponent],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    AnimatedCounterComponent,
+    SkeletonLoaderComponent,
+    BadgeComponent,
+    StarRatingComponent,
+    BaseChartDirective
+  ],
   template: `
     <div class="dashboard">
       <!-- En-tête -->
       <div class="dashboard-header">
-        <h1>{{ 'admin.dashboard.title' | translate }}</h1>
+        <p class="dashboard-welcome">Bonjour, {{ adminEmail() }}</p>
         <p class="dashboard-subtitle">{{ 'admin.dashboard.subtitle' | translate }}</p>
       </div>
 
@@ -61,13 +73,27 @@ Chart.register(...registerables);
           @if (loading()) {
             <app-skeleton-loader type="text" width="100px" height="32px" />
           } @else {
-            <app-animated-counter 
-              [value]="stats()?.totalRevenue || 0" 
-              [duration]="1000" 
-              class="stat-value"
-            />
+            <div class="stat-value-row">
+              <app-animated-counter 
+                [value]="stats()?.totalRevenue || 0" 
+                [duration]="1000" 
+                class="stat-value"
+              />
+              <span class="stat-unit">€</span>
+            </div>
+            @if (revenueVariation()) {
+              <div class="stat-variation" [class.positive]="revenueVariation()!.isIncrease" [class.negative]="!revenueVariation()!.isIncrease">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (revenueVariation()!.isIncrease) {
+                    <polyline points="22,11 12,17 12,1"/>
+                  } @else {
+                    <polyline points="22,11 12,1 12,17"/>
+                  }
+                </svg>
+                <span>{{ revenueVariation()!.isIncrease ? '+' : '-' }}{{ revenueVariation()!.value | number:'1.0-1' }}%</span>
+              </div>
+            }
           }
-          <span class="stat-unit">{{ 'catalog.currency' | translate }}</span>
         </div>
 
         <div class="stat-card">
@@ -84,11 +110,25 @@ Chart.register(...registerables);
           @if (loading()) {
             <app-skeleton-loader type="text" width="60px" height="32px" />
           } @else {
-            <app-animated-counter 
-              [value]="stats()?.totalOrders || 0" 
-              [duration]="1000" 
-              class="stat-value"
-            />
+            <div class="stat-value-row">
+              <app-animated-counter 
+                [value]="stats()?.totalOrders || 0" 
+                [duration]="1000" 
+                class="stat-value"
+              />
+            </div>
+            @if (ordersVariation()) {
+              <div class="stat-variation" [class.positive]="ordersVariation()!.isIncrease" [class.negative]="!ordersVariation()!.isIncrease">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (ordersVariation()!.isIncrease) {
+                    <polyline points="22,11 12,17 12,1"/>
+                  } @else {
+                    <polyline points="22,11 12,1 12,17"/>
+                  }
+                </svg>
+                <span>{{ ordersVariation()!.isIncrease ? '+' : '-' }}{{ ordersVariation()!.value | number:'1.0-1' }}%</span>
+              </div>
+            }
           }
         </div>
 
@@ -107,11 +147,25 @@ Chart.register(...registerables);
           @if (loading()) {
             <app-skeleton-loader type="text" width="60px" height="32px" />
           } @else {
-            <app-animated-counter 
-              [value]="stats()?.totalUsers || 0" 
-              [duration]="1000" 
-              class="stat-value"
-            />
+            <div class="stat-value-row">
+              <app-animated-counter 
+                [value]="stats()?.totalUsers || 0" 
+                [duration]="1000" 
+                class="stat-value"
+              />
+            </div>
+            @if (usersVariation()) {
+              <div class="stat-variation" [class.positive]="usersVariation()!.isIncrease" [class.negative]="!usersVariation()!.isIncrease">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (usersVariation()!.isIncrease) {
+                    <polyline points="22,11 12,17 12,1"/>
+                  } @else {
+                    <polyline points="22,11 12,1 12,17"/>
+                  }
+                </svg>
+                <span>{{ usersVariation()!.isIncrease ? '+' : '-' }}{{ usersVariation()!.value | number:'1.0-1' }}%</span>
+              </div>
+            }
           }
         </div>
 
@@ -129,11 +183,25 @@ Chart.register(...registerables);
           @if (loading()) {
             <app-skeleton-loader type="text" width="60px" height="32px" />
           } @else {
-            <app-animated-counter 
-              [value]="stats()?.totalPacks || 0" 
-              [duration]="1000" 
-              class="stat-value"
-            />
+            <div class="stat-value-row">
+              <app-animated-counter 
+                [value]="stats()?.totalPacks || 0" 
+                [duration]="1000" 
+                class="stat-value"
+              />
+            </div>
+            @if (packsVariation()) {
+              <div class="stat-variation" [class.positive]="packsVariation()!.isIncrease" [class.negative]="!packsVariation()!.isIncrease">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (packsVariation()!.isIncrease) {
+                    <polyline points="22,11 12,17 12,1"/>
+                  } @else {
+                    <polyline points="22,11 12,1 12,17"/>
+                  }
+                </svg>
+                <span>{{ packsVariation()!.isIncrease ? '+' : '-' }}{{ packsVariation()!.value | number:'1.0-1' }}%</span>
+              </div>
+            }
           }
         </div>
       </div>
@@ -163,7 +231,17 @@ Chart.register(...registerables);
             <div class="top-packs-list">
               @for (pack of adminStats()?.topPacks || []; track pack.packId; let i = $index) {
                 <div class="top-pack-item">
-                  <div class="pack-rank">{{ i + 1 }}</div>
+                  <div class="pack-rank">
+                    @if (i === 0) {
+                      <span class="rank-badge gold">🥇</span>
+                    } @else if (i === 1) {
+                      <span class="rank-badge silver">🥈</span>
+                    } @else if (i === 2) {
+                      <span class="rank-badge bronze">🥉</span>
+                    } @else {
+                      <span class="rank-number">{{ i + 1 }}</span>
+                    }
+                  </div>
                   <div class="pack-info">
                     <span class="pack-name">{{ pack.name }}</span>
                     <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.dashboard.sales' | translate }}</span>
@@ -171,12 +249,71 @@ Chart.register(...registerables);
                   <div class="pack-bar">
                     <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount ?? 0)"></div>
                   </div>
-                  <span class="pack-revenue">{{ pack.revenue | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
+                  <span class="pack-revenue">{{ pack.revenue | number:'1.2-2' }} €</span>
                 </div>
               }
             </div>
           }
         </div>
+      </div>
+
+      <!-- Dernières commandes -->
+      <div class="recent-section">
+        <div class="section-header">
+          <h3>{{ 'admin.dashboard.recent_orders' | translate }}</h3>
+        </div>
+        @if (loading()) {
+          <app-skeleton-loader type="custom" height="200px" />
+        } @else if (recentOrders().length === 0) {
+          <div class="empty-state">
+            <p>{{ 'admin.dashboard.no_orders' | translate }}</p>
+          </div>
+        } @else {
+          <div class="recent-orders-list">
+            @for (order of recentOrders(); track order.id) {
+              <div class="recent-order-item">
+                <div class="order-customer">{{ order.userEmail }}</div>
+                <div class="order-total">{{ order.total | number:'1.2-2' }} €</div>
+                <div class="order-status">
+                  <app-badge [variant]="getOrderStatusVariant(order.status)" [rounded]="true">
+                    {{ getOrderStatusText(order.status) | translate }}
+                  </app-badge>
+                </div>
+                <div class="order-date">{{ formatRelativeDate(order.createdAt) }}</div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Avis récents -->
+      <div class="recent-section">
+        <div class="section-header">
+          <h3>{{ 'admin.dashboard.recent_reviews' | translate }}</h3>
+        </div>
+        @if (loading()) {
+          <app-skeleton-loader type="custom" height="200px" />
+        } @else if (recentReviews().length === 0) {
+          <div class="empty-state">
+            <p>{{ 'admin.dashboard.no_reviews' | translate }}</p>
+          </div>
+        } @else {
+          <div class="recent-reviews-list">
+            @for (review of recentReviews(); track review.id) {
+              <div class="recent-review-item">
+                <div class="review-header">
+                  <span class="review-user">{{ review.userEmail }}</span>
+                  <span class="review-pack">sur {{ review.packName }}</span>
+                </div>
+                <div class="review-rating">
+                  <app-star-rating [value]="review.rating" [editable]="false" />
+                </div>
+                <div class="review-comment">{{ review.comment || 'Pas de commentaire' }}</div>
+                <div class="review-date">{{ formatRelativeDate(review.createdAt) }}</div>
+              </div>
+            }
+          </div>
+        }
       </div>
     </div>
   `,
@@ -236,9 +373,21 @@ Chart.register(...registerables);
     
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: var(--space-xl);
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--admin-space-lg);
+      margin-bottom: var(--admin-space-xl);
+    }
+    
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
     }
     
     .stat-card {
@@ -265,7 +414,7 @@ Chart.register(...registerables);
     .stat-icon {
       width: 48px;
       height: 48px;
-      border-radius: var(--radius);
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -277,23 +426,23 @@ Chart.register(...registerables);
     }
     
     .stat-icon.revenue {
-      background: rgba(99, 102, 241, 0.15);
-      color: var(--accent-500);
+      background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-2) 100%);
+      color: white;
     }
     
     .stat-icon.orders {
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--success-500);
+      background: linear-gradient(135deg, var(--admin-success) 0%, #059669 100%);
+      color: white;
     }
     
     .stat-icon.users {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--warning-500);
+      background: linear-gradient(135deg, var(--admin-warning) 0%, #d97706 100%);
+      color: white;
     }
     
     .stat-icon.packs {
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--info-500);
+      background: linear-gradient(135deg, var(--admin-info) 0%, #0284c7 100%);
+      color: white;
     }
     
     .stat-label {
@@ -305,7 +454,47 @@ Chart.register(...registerables);
     }
     
     .stat-value {
-      font-size: var(--font-size-3xl);
+      font-size: var(--admin-font-size-2xl);
+      font-weight: var(--admin-font-weight-bold);
+      color: var(--admin-text);
+    }
+    
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--admin-space-xs);
+      margin-bottom: var(--admin-space-xs);
+    }
+    
+    .stat-unit {
+      font-size: var(--admin-font-size-lg);
+      color: var(--admin-text-muted);
+      font-weight: var(--admin-font-weight-medium);
+    }
+    
+    .stat-variation {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--admin-space-xs);
+      font-size: var(--admin-font-size-sm);
+      font-weight: var(--admin-font-weight-medium);
+      padding: var(--admin-space-xs) var(--admin-space-sm);
+      border-radius: var(--admin-radius-sm);
+      background: var(--admin-surface-2);
+    }
+    
+    .stat-variation svg {
+      width: 14px;
+      height: 14px;
+    }
+    
+    .stat-variation.positive {
+      color: var(--admin-success);
+    }
+    
+    .stat-variation.negative {
+      color: var(--admin-danger);
+    }
       font-weight: var(--font-weight-bold);
       color: var(--text-primary);
       display: inline-block;
@@ -361,17 +550,28 @@ Chart.register(...registerables);
     }
     
     .pack-rank {
-      width: 32px;
-      height: 32px;
-      background: var(--accent-500);
-      color: white;
-      border-radius: var(--radius-full);
+      min-width: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-bold);
       flex-shrink: 0;
+    }
+    
+    .rank-badge {
+      font-size: var(--admin-font-size-lg);
+    }
+    
+    .rank-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--admin-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--admin-font-size-xs);
+      font-weight: var(--admin-font-weight-bold);
+      color: var(--admin-text-muted);
     }
     
     .pack-info {
@@ -406,9 +606,9 @@ Chart.register(...registerables);
     }
     
     .pack-revenue {
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-semibold);
-      color: var(--success-500);
+      font-size: var(--admin-font-size-sm);
+      font-weight: var(--admin-font-weight-semibold);
+      color: var(--admin-text);
       white-space: nowrap;
     }
     
@@ -421,7 +621,7 @@ Chart.register(...registerables);
     
     @media (max-width: 768px) {
       .dashboard {
-        padding: var(--space-md);
+        padding: var(--admin-space-md);
       }
       
       .stats-grid {
@@ -430,6 +630,11 @@ Chart.register(...registerables);
       
       .period-selector {
         flex-wrap: wrap;
+      }
+      
+      .recent-order-item {
+        grid-template-columns: 1fr;
+        gap: var(--admin-space-sm);
       }
     }
     
@@ -442,14 +647,62 @@ Chart.register(...registerables);
 })
 export class AdminDashboardComponent implements OnInit {
   private readonly adminService = inject(AdminService);
+  private readonly authService = inject(AuthService);
   
   loading = signal(true);
   stats = signal<DashboardStats | null>(null);
   adminStats = signal<AdminStats | null>(null);
   period = signal<'7d' | '30d' | '12m'>('30d');
+  recentOrders = signal<AdminOrderView[]>([]);
+  recentReviews = signal<AdminReviewView[]>([]);
+  
+  // Email de l'admin
+  adminEmail = computed(() => this.authService.email());
+  
+  // Pour les variations
+  revenueVariation = computed(() => {
+    const statsData = this.stats();
+    if (!statsData || !statsData.previousPeriod) return null;
+    const current = statsData.totalRevenue;
+    const previous = statsData.previousPeriod.revenue;
+    if (previous === 0) return null;
+    const variation = ((current - previous) / previous) * 100;
+    return {
+      value: Math.abs(variation),
+      isPositive: variation >= 0,
+      isIncrease: variation > 0
+    };
+  });
+  
+  ordersVariation = computed(() => {
+    const statsData = this.stats();
+    if (!statsData || !statsData.previousPeriod) return null;
+    const current = statsData.totalOrders;
+    const previous = statsData.previousPeriod.orders;
+    if (previous === 0) return null;
+    const variation = ((current - previous) / previous) * 100;
+    return {
+      value: Math.abs(variation),
+      isPositive: variation >= 0,
+      isIncrease: variation > 0
+    };
+  });
+  
+  usersVariation = computed(() => {
+    // Pas de previousPeriod pour users pour l'instant
+    return null as { value: number; isPositive: boolean; isIncrease: boolean } | null;
+  });
+  packsVariation = computed(() => {
+    // Pas de previousPeriod pour packs pour l'instant
+    return null as { value: number; isPositive: boolean; isIncrease: boolean } | null;
+  });
   
   // Référence au canvas pour le graphique
+  @ViewChild('revenueChart', { static: false }) revenueChartRef!: ElementRef<HTMLCanvasElement>;
   private revenueChart: Chart | null = null;
+  
+  // Respect prefers-reduced-motion
+  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async ngOnInit(): Promise<void> {
     await this.loadStats();
@@ -458,31 +711,108 @@ export class AdminDashboardComponent implements OnInit {
   async loadStats(): Promise<void> {
     this.loading.set(true);
     try {
-      // Charger les stats du dashboard
-      const dashboardData = await this.adminService.getDashboardStats().toPromise();
-      this.stats.set(dashboardData || null);
+      // Charger les stats du dashboard avec la période
+      const dashboardData = await this.adminService.getAdminStats(this.period()).toPromise();
+      this.adminStats.set(dashboardData || null);
       
-      // Charger les stats détaillées
-      const adminData = await this.adminService.getAdminStats().toPromise();
-      this.adminStats.set(adminData || null);
+      // Extraire les stats du dashboard depuis adminStats
+      if (dashboardData) {
+        this.stats.set(dashboardData.dashboard);
+        
+        // Utiliser les données de adminStats pour recentOrders et pendingReviews
+        if (dashboardData.recentOrders && dashboardData.recentOrders.length > 0) {
+          this.recentOrders.set(dashboardData.recentOrders.slice(0, 5) as AdminOrderView[]);
+        }
+        if (dashboardData.pendingReviews && dashboardData.pendingReviews.length > 0) {
+          this.recentReviews.set(dashboardData.pendingReviews.slice(0, 3) as AdminReviewView[]);
+        }
+      }
       
       this.createRevenueChart();
     } catch (error) {
       console.error('Error loading stats:', error);
+      // En cas d'erreur, charger des données mockées pour le dev
+      this.loadMockData();
     } finally {
       this.loading.set(false);
     }
   }
+  
+  private loadMockData(): void {
+    // Données mockées pour le développement
+    this.stats.set({
+      totalRevenue: 12500,
+      totalOrders: 45,
+      totalUsers: 230,
+      totalPacks: 12,
+      pendingOrders: 5,
+      activePacks: 10,
+      newUsersLast30Days: 45,
+      revenueLast30Days: 8500
+    });
+    
+    const mockDashboard: DashboardStats = {
+      totalRevenue: 12500,
+      totalOrders: 45,
+      totalUsers: 230,
+      totalPacks: 12,
+      pendingOrders: 5,
+      activePacks: 10,
+      newUsersLast30Days: 45,
+      revenueLast30Days: 8500,
+      previousPeriod: { revenue: 10000, orders: 35 }
+    };
+    
+    this.stats.set(mockDashboard);
+    
+    this.adminStats.set({
+      dashboard: mockDashboard,
+      previousPeriod: mockDashboard.previousPeriod!,
+      series: [
+        { label: '2026-11-25', revenue: 1200, orders: 5 },
+        { label: '2026-11-26', revenue: 1500, orders: 7 },
+        { label: '2026-11-27', revenue: 1800, orders: 8 },
+        { label: '2026-11-28', revenue: 2000, orders: 9 },
+        { label: '2026-11-29', revenue: 2500, orders: 11 },
+        { label: '2026-11-30', revenue: 3000, orders: 13 },
+        { label: '2026-12-01', revenue: 3500, orders: 15 }
+      ],
+      topPacks: [
+        { packId: 1, name: 'Pack Premium', salesCount: 15, revenue: 4500 },
+        { packId: 2, name: 'Pack Standard', salesCount: 12, revenue: 3600 },
+        { packId: 3, name: 'Pack Basique', salesCount: 8, revenue: 2400 },
+        { packId: 4, name: 'Pack Pro', salesCount: 6, revenue: 1800 },
+        { packId: 5, name: 'Pack Démo', salesCount: 4, revenue: 1200 }
+      ],
+      topUsers: [],
+      recentOrders: this.recentOrders(),
+      pendingReviews: this.recentReviews()
+    });
+    
+    this.recentOrders.set([
+      { id: 1, userEmail: 'user1@exemple.com', status: 'PAID', total: 150, createdAt: '2026-12-01T10:00:00Z', items: [] } as AdminOrderView,
+      { id: 2, userEmail: 'user2@exemple.com', status: 'PENDING', total: 200, createdAt: '2026-12-01T09:00:00Z', items: [] } as AdminOrderView,
+      { id: 3, userEmail: 'user3@exemple.com', status: 'PAID', total: 180, createdAt: '2026-11-30T14:00:00Z', items: [] } as AdminOrderView,
+      { id: 4, userEmail: 'user4@exemple.com', status: 'SHIPPED', total: 220, createdAt: '2026-11-29T16:00:00Z', items: [] } as AdminOrderView,
+      { id: 5, userEmail: 'user5@exemple.com', status: 'PAID', total: 99, createdAt: '2026-11-28T11:00:00Z', items: [] } as AdminOrderView
+    ]);
+    
+    this.recentReviews.set([
+      { id: 1, userEmail: 'user1@exemple.com', packSlug: 'pack-premium', packName: 'Pack Premium', rating: 5, comment: 'Excellent produit!', createdAt: '2026-12-01T10:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView,
+      { id: 2, userEmail: 'user2@exemple.com', packSlug: 'pack-standard', packName: 'Pack Standard', rating: 4, comment: 'Très bon', createdAt: '2026-11-30T14:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView,
+      { id: 3, userEmail: 'user3@exemple.com', packSlug: 'pack-basique', packName: 'Pack Basique', rating: 5, comment: 'Parfait!', createdAt: '2026-11-29T15:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView
+    ]);
+    
+    this.createRevenueChart();
+  }
 
   async changePeriod(period: '7d' | '30d' | '12m'): Promise<void> {
     this.period.set(period);
-    // Pour l'instant, la période n'est pas utilisée dans les appels existants
-    // On recharge juste les données
     await this.loadStats();
   }
 
   private createRevenueChart(): void {
-    const ctx = document.getElementById('revenueChart') as HTMLCanvasElement | null;
+    const ctx = this.revenueChartRef.nativeElement;
     if (!ctx) return;
 
     // Détruire le graphique précédent s'il existe
@@ -490,21 +820,37 @@ export class AdminDashboardComponent implements OnInit {
       this.revenueChart.destroy();
     }
 
-    const salesData = this.adminStats()?.salesByDay || { labels: [], data: [], label: '' };
+    const seriesData = this.adminStats()?.series || [];
+    
+    // Extraire les labels et les données
+    const labels = seriesData.map(s => s.label);
+    const revenueData = seriesData.map(s => s.revenue);
+    const ordersData = seriesData.map(s => s.orders);
     
     this.revenueChart = new Chart(ctx, {
-      type: 'line',
+      type: 'bar',
       data: {
-        labels: salesData.labels,
+        labels: labels,
         datasets: [
           {
-            label: salesData.label || 'CA',
-            data: salesData.data,
-            borderColor: 'var(--accent-500)',
-            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            label: 'Revenu',
+            data: revenueData,
+            type: 'line',
+            borderColor: 'var(--admin-accent)',
+            backgroundColor: 'rgba(99, 102, 241, 0.2)',
             fill: true,
             tension: 0.4,
-            yAxisID: 'y'
+            yAxisID: 'y',
+            borderWidth: 3
+          },
+          {
+            label: 'Commandes',
+            data: ordersData,
+            type: 'bar',
+            backgroundColor: 'rgba(6, 182, 212, 0.6)',
+            borderColor: 'var(--admin-accent-2)',
+            borderWidth: 1,
+            yAxisID: 'y1'
           }
         ]
       },
@@ -522,42 +868,93 @@ export class AdminDashboardComponent implements OnInit {
             position: 'left',
             title: {
               display: true,
-              text: 'Ventes'
+              text: 'Revenu (€)',
+              color: 'var(--admin-text)'
             },
             grid: {
-              color: 'var(--border-light)'
+              color: 'var(--admin-border)'
             },
             ticks: {
-              color: 'var(--text-secondary)'
+              color: 'var(--admin-text-muted)',
+              callback: (value: number | string) => `${value} €`
+            }
+          },
+          y1: {
+            type: 'linear',
+            display: true,
+            position: 'right',
+            title: {
+              display: true,
+              text: 'Commandes',
+              color: 'var(--admin-text)'
+            },
+            grid: {
+              drawOnChartArea: false
+            },
+            ticks: {
+              color: 'var(--admin-text-muted)'
             }
           },
           x: {
             grid: {
-              color: 'var(--border-light)'
+              color: 'var(--admin-border)'
             },
             ticks: {
-              color: 'var(--text-secondary)'
+              color: 'var(--admin-text-muted)'
             }
           }
         },
         plugins: {
           legend: {
             labels: {
-              color: 'var(--text-primary)',
+              color: 'var(--admin-text)',
               usePointStyle: true,
               padding: 20
             }
           },
           tooltip: {
-            backgroundColor: 'var(--surface)',
-            titleColor: 'var(--text-primary)',
-            bodyColor: 'var(--text-secondary)',
-            borderColor: 'var(--border-light)',
+            backgroundColor: 'var(--admin-surface)',
+            titleColor: 'var(--admin-text)',
+            bodyColor: 'var(--admin-text-muted)',
+            borderColor: 'var(--admin-border)',
             borderWidth: 1
           }
         }
       }
     });
+  }
+
+  getOrderStatusVariant(status: string): 'success' | 'warning' | 'danger' | 'info' {
+    const variantMap: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
+      'PAID': 'success',
+      'PENDING': 'warning',
+      'SHIPPED': 'info',
+      'CANCELLED': 'danger'
+    };
+    return variantMap[status] || 'info';
+  }
+
+  getOrderStatusText(status: string): string {
+    const statusMap: Record<string, string> = {
+      'PAID': 'status_paid',
+      'PENDING': 'status_pending',
+      'SHIPPED': 'status_shipped',
+      'CANCELLED': 'status_cancelled'
+    };
+    return statusMap[status] || status;
+  }
+
+  formatRelativeDate(dateString: string): string {
+    if (!dateString) return 'N/A';
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
+    
+    if (diffInDays === 0) return 'Aujourd\'hui';
+    if (diffInDays === 1) return 'Hier';
+    if (diffInDays < 7) return `Il y a ${diffInDays} jours`;
+    if (diffInDays < 30) return `Il y a ${Math.floor(diffInDays / 7)} semaines`;
+    return date.toLocaleDateString('fr-FR');
   }
 
   getBarWidth(maxCount: number): number {

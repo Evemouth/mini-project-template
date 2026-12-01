@@ -114,8 +114,6 @@ import { AdminService } from '../../admin.service';
               <span class="nav-label">{{ 'admin.nav.users' | translate }}</span>
               @if (pendingUsersCount() > 0) {
                 <span class="badge">{{ pendingUsersCount() }}</span>
-              } @else {
-                <span class="badge dot"></span>
               }
             } @else {
               @if (pendingUsersCount() > 0) {
@@ -160,9 +158,7 @@ import { AdminService } from '../../admin.service';
             @if (!collapsed()) {
               <span class="nav-label">{{ 'admin.nav.orders' | translate }}</span>
               @if (pendingOrdersCount() > 0) {
-                <span class="badge">{{ pendingOrdersCount() }}</span>
-              } @else {
-                <span class="badge dot"></span>
+                <span class="badge" style="margin-left: auto;">{{ pendingOrdersCount() }}</span>
               }
             } @else {
               @if (pendingOrdersCount() > 0) {
@@ -184,8 +180,6 @@ import { AdminService } from '../../admin.service';
               <span class="nav-label">{{ 'admin.nav.reviews' | translate }}</span>
               @if (pendingReviewsCount() > 0) {
                 <span class="badge">{{ pendingReviewsCount() }}</span>
-              } @else {
-                <span class="badge dot"></span>
               }
             } @else {
               @if (pendingReviewsCount() > 0) {
@@ -450,11 +444,11 @@ import { AdminService } from '../../admin.service';
       height: 20px;
       padding: 0 6px;
       font-size: 10px;
-      font-weight: var(--admin-font-weight-semibold);
+      font-weight: 600;
       border-radius: 999px;
       background: var(--admin-accent);
       color: var(--admin-text-inverse);
-      margin-left: auto;
+      margin-left: 8px;
     }
     
     .badge.dot {

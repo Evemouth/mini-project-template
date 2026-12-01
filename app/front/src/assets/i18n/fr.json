@@ -345,8 +345,12 @@
       "sales": "Ventes",
       "recent_orders": "Dernières commandes",
       "recent_reviews": "Avis récents",
-      "no_orders": "Aucune commande récente",
-      "no_reviews": "Aucun avis récent"
+      "no_orders": "Aucune commande pour l'instant",
+      "no_reviews": "Aucun avis pour l'instant",
+      "no_data": "Aucune donnée disponible",
+      "no_comment": "Pas de commentaire",
+      "view_all": "Voir tout",
+      "load_error": "Erreur de chargement des données. Veuillez réessayer."
     },
     "nav": {
       "dashboard": "Tableau de bord",

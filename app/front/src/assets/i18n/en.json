@@ -345,8 +345,12 @@
       "sales": "Sales",
       "recent_orders": "Recent Orders",
       "recent_reviews": "Recent Reviews",
-      "no_orders": "No recent orders",
-      "no_reviews": "No recent reviews"
+      "no_orders": "No orders yet",
+      "no_reviews": "No reviews yet",
+      "no_data": "No data available",
+      "no_comment": "No comment",
+      "view_all": "View all",
+      "load_error": "Error loading data. Please try again."
     },
     "nav": {
       "dashboard": "Dashboard",

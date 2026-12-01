@@ -45,9 +45,8 @@ import { FormsModule } from '@angular/forms';
     .star-rating {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      color: var(--text-tertiary);
-      transition: color var(--transition);
+      gap: 2px;
+      color: var(--admin-text-muted);
     }
     
     .star-rating-sm .star {
@@ -84,7 +83,7 @@ import { FormsModule } from '@angular/forms';
     }
     
     .star.filled {
-      color: var(--accent-500);
+      color: var(--admin-warning);
     }
     
     .star.filled svg {
@@ -92,7 +91,7 @@ import { FormsModule } from '@angular/forms';
     }
     
     .star.partial {
-      color: var(--accent-500);
+      color: var(--admin-warning);
       position: relative;
     }
     
@@ -109,15 +108,15 @@ import { FormsModule } from '@angular/forms';
     }
     
     .star-rating-accent .star.filled {
-      color: var(--accent-500);
+      color: var(--admin-accent);
     }
     
     .star-rating-warning .star.filled {
-      color: var(--warning);
+      color: var(--admin-warning);
     }
     
     .star-rating-success .star.filled {
-      color: var(--success);
+      color: var(--admin-success);
     }
     
     .star:focus {

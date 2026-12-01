@@ -1,7 +1,7 @@
 import { Component, inject, signal, OnInit, ViewChild, ElementRef, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
-import { AdminService, AdminStats, DashboardStats, AdminOrderView, AdminReviewView, SeriesData, TopPackStats } from '../../admin.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AdminService, DashboardStats, AdminOrderView, AdminReviewView, AdminStats } from '../../admin.service';
 import { AnimatedCounterComponent } from '../shared/animated-counter.component';
 import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
 import { BadgeComponent } from '../shared/badge.component';
@@ -9,6 +9,7 @@ import { StarRatingComponent } from '../shared/star-rating.component';
 import { Chart, registerables } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { AuthService } from '../../../auth/auth.service';
+import { RouterLink } from '@angular/router';
 
 // Enregistrer tous les composants Chart.js nécessaires
 Chart.register(...registerables);
@@ -19,6 +20,7 @@ Chart.register(...registerables);
   imports: [
     CommonModule,
     TranslateModule,
+    RouterLink,
     AnimatedCounterComponent,
     SkeletonLoaderComponent,
     BadgeComponent,
@@ -29,7 +31,7 @@ Chart.register(...registerables);
     <div class="dashboard">
       <!-- En-tête -->
       <div class="dashboard-header">
-        <p class="dashboard-welcome">Bonjour, {{ adminEmail() }}</p>
+        <h1>Bonjour, Admin 👋</h1>
         <p class="dashboard-subtitle">{{ 'admin.dashboard.subtitle' | translate }}</p>
       </div>
 
@@ -58,6 +60,16 @@ Chart.register(...registerables);
         </button>
       </div>
 
+      <!-- Erreur API -->
+      @if (error()) {
+        <div class="error-state">
+          <p>{{ error() }}</p>
+          <button class="btn btn-primary" (click)="loadStats()">
+            {{ 'admin.retry' | translate }}
+          </button>
+        </div>
+      }
+
       <!-- Cartes de statistiques -->
       <div class="stats-grid">
         <div class="stat-card">
@@ -83,13 +95,11 @@ Chart.register(...registerables);
             </div>
             @if (revenueVariation()) {
               <div class="stat-variation" [class.positive]="revenueVariation()!.isIncrease" [class.negative]="!revenueVariation()!.isIncrease">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  @if (revenueVariation()!.isIncrease) {
-                    <polyline points="22,11 12,17 12,1"/>
-                  } @else {
-                    <polyline points="22,11 12,1 12,17"/>
-                  }
-                </svg>
+                @if (revenueVariation()!.isIncrease) {
+                  <span class="variation-icon">▲</span>
+                } @else {
+                  <span class="variation-icon">▼</span>
+                }
                 <span>{{ revenueVariation()!.isIncrease ? '+' : '-' }}{{ revenueVariation()!.value | number:'1.0-1' }}%</span>
               </div>
             }
@@ -119,13 +129,11 @@ Chart.register(...registerables);
             </div>
             @if (ordersVariation()) {
               <div class="stat-variation" [class.positive]="ordersVariation()!.isIncrease" [class.negative]="!ordersVariation()!.isIncrease">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  @if (ordersVariation()!.isIncrease) {
-                    <polyline points="22,11 12,17 12,1"/>
-                  } @else {
-                    <polyline points="22,11 12,1 12,17"/>
-                  }
-                </svg>
+                @if (ordersVariation()!.isIncrease) {
+                  <span class="variation-icon">▲</span>
+                } @else {
+                  <span class="variation-icon">▼</span>
+                }
                 <span>{{ ordersVariation()!.isIncrease ? '+' : '-' }}{{ ordersVariation()!.value | number:'1.0-1' }}%</span>
               </div>
             }
@@ -154,18 +162,6 @@ Chart.register(...registerables);
                 class="stat-value"
               />
             </div>
-            @if (usersVariation()) {
-              <div class="stat-variation" [class.positive]="usersVariation()!.isIncrease" [class.negative]="!usersVariation()!.isIncrease">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  @if (usersVariation()!.isIncrease) {
-                    <polyline points="22,11 12,17 12,1"/>
-                  } @else {
-                    <polyline points="22,11 12,1 12,17"/>
-                  }
-                </svg>
-                <span>{{ usersVariation()!.isIncrease ? '+' : '-' }}{{ usersVariation()!.value | number:'1.0-1' }}%</span>
-              </div>
-            }
           }
         </div>
 
@@ -190,18 +186,6 @@ Chart.register(...registerables);
                 class="stat-value"
               />
             </div>
-            @if (packsVariation()) {
-              <div class="stat-variation" [class.positive]="packsVariation()!.isIncrease" [class.negative]="!packsVariation()!.isIncrease">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  @if (packsVariation()!.isIncrease) {
-                    <polyline points="22,11 12,17 12,1"/>
-                  } @else {
-                    <polyline points="22,11 12,1 12,17"/>
-                  }
-                </svg>
-                <span>{{ packsVariation()!.isIncrease ? '+' : '-' }}{{ packsVariation()!.value | number:'1.0-1' }}%</span>
-              </div>
-            }
           }
         </div>
       </div>
@@ -215,8 +199,17 @@ Chart.register(...registerables);
           </div>
           @if (loading()) {
             <app-skeleton-loader type="custom" height="300px" />
+          } @else if (error()) {
+            <div class="empty-state">{{ error() }}</div>
           } @else {
-            <canvas #revenueChart class="chart-canvas"></canvas>
+            <div class="chart-container">
+              <canvas 
+                baseChart
+                [data]="revenueChartData()"
+                [options]="revenueChartOptions"
+                [type]="'bar'"
+              ></canvas>
+            </div>
           }
         </div>
 
@@ -227,6 +220,8 @@ Chart.register(...registerables);
           </div>
           @if (loading()) {
             <app-skeleton-loader type="custom" height="300px" />
+          } @else if ((adminStats()?.topPacks || []).length === 0) {
+            <div class="empty-state">{{ 'admin.dashboard.no_data' | translate }}</div>
           } @else {
             <div class="top-packs-list">
               @for (pack of adminStats()?.topPacks || []; track pack.packId; let i = $index) {
@@ -247,7 +242,7 @@ Chart.register(...registerables);
                     <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.dashboard.sales' | translate }}</span>
                   </div>
                   <div class="pack-bar">
-                    <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount ?? 0)"></div>
+                    <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount)"></div>
                   </div>
                   <span class="pack-revenue">{{ pack.revenue | number:'1.2-2' }} €</span>
                 </div>
@@ -257,118 +252,137 @@ Chart.register(...registerables);
         </div>
       </div>
 
-      <!-- Dernières commandes -->
-      <div class="recent-section">
-        <div class="section-header">
-          <h3>{{ 'admin.dashboard.recent_orders' | translate }}</h3>
-        </div>
-        @if (loading()) {
-          <app-skeleton-loader type="custom" height="200px" />
-        } @else if (recentOrders().length === 0) {
-          <div class="empty-state">
-            <p>{{ 'admin.dashboard.no_orders' | translate }}</p>
+      <!-- Dernières commandes et Avis récents -->
+      <div class="recent-grid">
+        <!-- Dernières commandes -->
+        <div class="card recent-section">
+          <div class="section-header">
+            <h3>{{ 'admin.dashboard.recent_orders' | translate }}</h3>
+            <a [routerLink]="['/admin/orders']" class="view-all-link">
+              {{ 'admin.dashboard.view_all' | translate }} →
+            </a>
           </div>
-        } @else {
-          <div class="recent-orders-list">
-            @for (order of recentOrders(); track order.id) {
-              <div class="recent-order-item">
-                <div class="order-customer">{{ order.userEmail }}</div>
-                <div class="order-total">{{ order.total | number:'1.2-2' }} €</div>
-                <div class="order-status">
-                  <app-badge [variant]="getOrderStatusVariant(order.status)" [rounded]="true">
-                    {{ getOrderStatusText(order.status) | translate }}
-                  </app-badge>
+          @if (loading()) {
+            <app-skeleton-loader type="custom" height="150px" />
+          } @else if (recentOrders().length === 0) {
+            <div class="empty-state">{{ 'admin.dashboard.no_orders' | translate }}</div>
+          } @else {
+            <div class="recent-orders-list">
+              @for (order of recentOrders(); track order.id) {
+                <div class="recent-order-item">
+                  <div class="order-avatar">
+                    <span class="avatar-text">{{ getInitial(order.userEmail) }}</span>
+                  </div>
+                  <div class="order-details">
+                    <div class="order-customer">{{ order.userEmail }}</div>
+                    <div class="order-total">{{ order.total | number:'1.2-2' }} €</div>
+                  </div>
+                  <div class="order-status">
+                    <app-badge [variant]="getOrderStatusVariant(order.status)" [rounded]="true">
+                      {{ getOrderStatusText(order.status) | translate }}
+                    </app-badge>
+                  </div>
+                  <div class="order-date">{{ formatRelativeDate(order.createdAt) }}</div>
                 </div>
-                <div class="order-date">{{ formatRelativeDate(order.createdAt) }}</div>
-              </div>
-            }
-          </div>
-        }
-      </div>
+              }
+            </div>
+          }
+        </div>
 
-      <!-- Avis récents -->
-      <div class="recent-section">
-        <div class="section-header">
-          <h3>{{ 'admin.dashboard.recent_reviews' | translate }}</h3>
+        <!-- Avis récents -->
+        <div class="card recent-section">
+          <div class="section-header">
+            <h3>{{ 'admin.dashboard.recent_reviews' | translate }}</h3>
+            <a [routerLink]="['/admin/reviews']" class="view-all-link">
+              {{ 'admin.dashboard.view_all' | translate }} →
+            </a>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="custom" height="150px" />
+          } @else if (recentReviews().length === 0) {
+            <div class="empty-state">{{ 'admin.dashboard.no_reviews' | translate }}</div>
+          } @else {
+            <div class="recent-reviews-list">
+              @for (review of recentReviews(); track review.id) {
+                <div class="recent-review-item">
+                  <div class="review-avatar">
+                    <span class="avatar-text">{{ getInitial(review.userEmail) }}</span>
+                  </div>
+                  <div class="review-details">
+                    <div class="review-header">
+                      <span class="review-user">{{ review.userEmail }}</span>
+                      <span class="review-pack">sur {{ review.packName }}</span>
+                    </div>
+                    <div class="review-rating">
+                      <app-star-rating [value]="review.rating" [editable]="false" [size]="'sm'" [color]="'warning'" />
+                    </div>
+                    @if (review.comment) {
+                      <div class="review-comment">{{ review.comment }}</div>
+                    } @else {
+                      <div class="review-comment">{{ 'admin.dashboard.no_comment' | translate }}</div>
+                    }
+                    <div class="review-date">{{ formatRelativeDate(review.createdAt) }}</div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </div>
-        @if (loading()) {
-          <app-skeleton-loader type="custom" height="200px" />
-        } @else if (recentReviews().length === 0) {
-          <div class="empty-state">
-            <p>{{ 'admin.dashboard.no_reviews' | translate }}</p>
-          </div>
-        } @else {
-          <div class="recent-reviews-list">
-            @for (review of recentReviews(); track review.id) {
-              <div class="recent-review-item">
-                <div class="review-header">
-                  <span class="review-user">{{ review.userEmail }}</span>
-                  <span class="review-pack">sur {{ review.packName }}</span>
-                </div>
-                <div class="review-rating">
-                  <app-star-rating [value]="review.rating" [editable]="false" />
-                </div>
-                <div class="review-comment">{{ review.comment || 'Pas de commentaire' }}</div>
-                <div class="review-date">{{ formatRelativeDate(review.createdAt) }}</div>
-              </div>
-            }
-          </div>
-        }
       </div>
     </div>
   `,
   styles: [`
     .dashboard {
-      padding: var(--space-lg);
+      padding: var(--admin-space-xl);
       max-width: 1400px;
       margin: 0 auto;
     }
     
     .dashboard-header {
-      margin-bottom: var(--space-lg);
+      margin-bottom: var(--admin-space-xl);
     }
     
     .dashboard-header h1 {
-      font-size: var(--font-size-2xl);
-      font-weight: var(--font-weight-bold);
-      color: var(--text-primary);
-      margin: 0 0 var(--space-sm);
+      font-size: var(--admin-font-size-2xl);
+      font-weight: 700;
+      color: var(--admin-text);
+      margin: 0 0 var(--admin-space-sm);
     }
     
     .dashboard-subtitle {
-      color: var(--text-secondary);
-      font-size: var(--font-size-lg);
+      color: var(--admin-text-muted);
+      font-size: var(--admin-font-size-lg);
       margin: 0;
     }
     
     .period-selector {
       display: flex;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-xl);
+      gap: var(--admin-space-sm);
+      margin-bottom: var(--admin-space-xl);
     }
     
     .period-btn {
-      padding: var(--space-sm) var(--space-md);
-      border: 1px solid var(--border-light);
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-radius: var(--radius);
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-medium);
+      padding: var(--admin-space-sm) var(--admin-space-md);
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface);
+      color: var(--admin-text-secondary);
+      border-radius: var(--admin-radius);
+      font-size: var(--admin-font-size-sm);
+      font-weight: 500;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: all var(--admin-transition);
     }
     
     .period-btn:hover {
-      border-color: var(--accent-500);
-      color: var(--accent-500);
+      border-color: var(--admin-accent);
+      color: var(--admin-accent);
       background: rgba(99, 102, 241, 0.1);
     }
     
     .period-btn.active {
-      background: var(--accent-500);
-      border-color: var(--accent-500);
-      color: white;
+      background: var(--admin-accent);
+      border-color: var(--admin-accent);
+      color: var(--admin-text-inverse);
     }
     
     .stats-grid {
@@ -391,24 +405,24 @@ Chart.register(...registerables);
     }
     
     .stat-card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: var(--space-lg);
-      border: 1px solid var(--border-light);
-      transition: transform var(--transition), box-shadow var(--transition);
-      box-shadow: var(--shadow-sm);
+      background: var(--admin-surface);
+      border-radius: var(--admin-radius-lg);
+      padding: var(--admin-space-lg);
+      border: 1px solid var(--admin-border);
+      transition: transform var(--admin-transition), box-shadow var(--admin-transition);
+      box-shadow: var(--admin-shadow);
     }
     
     .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+      box-shadow: var(--admin-shadow-md);
     }
     
     .stat-card-header {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
+      gap: var(--admin-space-md);
+      margin-bottom: var(--admin-space-md);
     }
     
     .stat-icon {
@@ -446,16 +460,16 @@ Chart.register(...registerables);
     }
     
     .stat-label {
-      font-size: var(--font-size-sm);
-      color: var(--text-secondary);
-      font-weight: var(--font-weight-medium);
+      font-size: var(--admin-font-size-sm);
+      color: var(--admin-text-muted);
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     
     .stat-value {
       font-size: var(--admin-font-size-2xl);
-      font-weight: var(--admin-font-weight-bold);
+      font-weight: 700;
       color: var(--admin-text);
     }
     
@@ -469,7 +483,7 @@ Chart.register(...registerables);
     .stat-unit {
       font-size: var(--admin-font-size-lg);
       color: var(--admin-text-muted);
-      font-weight: var(--admin-font-weight-medium);
+      font-weight: 500;
     }
     
     .stat-variation {
@@ -477,15 +491,15 @@ Chart.register(...registerables);
       align-items: center;
       gap: var(--admin-space-xs);
       font-size: var(--admin-font-size-sm);
-      font-weight: var(--admin-font-weight-medium);
-      padding: var(--admin-space-xs) var(--admin-space-sm);
+      font-weight: 500;
+      padding: 4px 8px;
       border-radius: var(--admin-radius-sm);
       background: var(--admin-surface-2);
     }
     
-    .stat-variation svg {
-      width: 14px;
-      height: 14px;
+    .variation-icon {
+      font-size: 12px;
+      font-weight: 700;
     }
     
     .stat-variation.positive {
@@ -495,58 +509,56 @@ Chart.register(...registerables);
     .stat-variation.negative {
       color: var(--admin-danger);
     }
-      font-weight: var(--font-weight-bold);
-      color: var(--text-primary);
-      display: inline-block;
-    }
-    
-    .stat-unit {
-      font-size: var(--font-size-lg);
-      color: var(--text-secondary);
-      margin-left: var(--space-xs);
-    }
     
     .charts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-      gap: var(--space-lg);
+      gap: var(--admin-space-lg);
+      margin-bottom: var(--admin-space-xl);
+    }
+    
+    @media (max-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
     }
     
     .chart-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: var(--space-lg);
-      border: 1px solid var(--border-light);
+      background: var(--admin-surface);
+      border-radius: var(--admin-radius-lg);
+      padding: var(--admin-space-lg);
+      border: 1px solid var(--admin-border);
     }
     
     .chart-header {
-      margin-bottom: var(--space-md);
+      margin-bottom: var(--admin-space-md);
     }
     
     .chart-header h3 {
-      font-size: var(--font-size-lg);
-      font-weight: var(--font-weight-semibold);
-      color: var(--text-primary);
+      font-size: var(--admin-font-size-lg);
+      font-weight: 600;
+      color: var(--admin-text);
       margin: 0;
     }
     
-    .chart-canvas {
-      max-height: 300px;
+    .chart-container {
+      position: relative;
+      height: 300px;
     }
     
     .top-packs-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: var(--admin-space-md);
     }
     
     .top-pack-item {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
-      padding: var(--space-md);
-      background: var(--bg-tertiary);
-      border-radius: var(--radius);
+      gap: var(--admin-space-md);
+      padding: var(--admin-space-md);
+      background: var(--admin-surface-2);
+      border-radius: var(--admin-radius);
     }
     
     .pack-rank {
@@ -565,82 +577,239 @@ Chart.register(...registerables);
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--admin-surface-2);
+      background: var(--admin-surface);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: var(--admin-font-size-xs);
-      font-weight: var(--admin-font-weight-bold);
+      font-weight: 600;
       color: var(--admin-text-muted);
     }
     
     .pack-info {
       flex: 1;
+      min-width: 0;
     }
     
     .pack-name {
       display: block;
-      font-size: var(--font-size-md);
-      font-weight: var(--font-weight-semibold);
-      color: var(--text-primary);
+      font-size: var(--admin-font-size-sm);
+      font-weight: 600;
+      color: var(--admin-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     
     .pack-sales {
-      font-size: var(--font-size-sm);
-      color: var(--text-secondary);
+      font-size: var(--admin-font-size-xs);
+      color: var(--admin-text-muted);
     }
     
     .pack-bar {
       flex: 2;
       height: 8px;
-      background: var(--bg-tertiary);
-      border-radius: var(--radius);
+      background: var(--admin-border);
+      border-radius: var(--admin-radius);
       overflow: hidden;
     }
     
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent-500), var(--cyan-500));
-      border-radius: var(--radius);
-      transition: width var(--transition);
+      background: linear-gradient(90deg, var(--admin-accent), var(--admin-accent-2));
+      border-radius: var(--admin-radius);
+      transition: width var(--admin-transition);
     }
     
     .pack-revenue {
       font-size: var(--admin-font-size-sm);
-      font-weight: var(--admin-font-weight-semibold);
+      font-weight: 600;
       color: var(--admin-text);
       white-space: nowrap;
     }
     
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .charts-grid {
+    /* Dernières commandes et Avis récents */
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--admin-space-lg);
+    }
+    
+    @media (max-width: 900px) {
+      .recent-grid {
         grid-template-columns: 1fr;
       }
     }
     
+    .card {
+      background: var(--admin-surface);
+      border-radius: var(--admin-radius-lg);
+      padding: var(--admin-space-lg);
+      border: 1px solid var(--admin-border);
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--admin-space-md);
+    }
+    
+    .section-header h3 {
+      font-size: var(--admin-font-size-lg);
+      font-weight: 600;
+      color: var(--admin-text);
+      margin: 0;
+    }
+    
+    .view-all-link {
+      font-size: var(--admin-font-size-sm);
+      color: var(--admin-accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--admin-transition);
+    }
+    
+    .view-all-link:hover {
+      color: var(--admin-accent-2);
+    }
+    
+    .recent-orders-list,
+    .recent-reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--admin-space-md);
+    }
+    
+    .recent-order-item,
+    .recent-review-item {
+      display: flex;
+      align-items: center;
+      gap: var(--admin-space-md);
+      padding: var(--admin-space-md);
+      background: var(--admin-surface-2);
+      border-radius: var(--admin-radius);
+    }
+    
+    .order-avatar,
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--admin-accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .avatar-text {
+      font-size: var(--admin-font-size-xs);
+      font-weight: 700;
+      color: var(--admin-text-inverse);
+    }
+    
+    .order-details {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .order-customer,
+    .review-user {
+      display: block;
+      font-size: var(--admin-font-size-sm);
+      font-weight: 600;
+      color: var(--admin-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .order-total {
+      font-size: var(--admin-font-size-xs);
+      color: var(--admin-text-muted);
+    }
+    
+    .order-status {
+      flex-shrink: 0;
+    }
+    
+    .order-date,
+    .review-date {
+      font-size: var(--admin-font-size-xs);
+      color: var(--admin-text-muted);
+      white-space: nowrap;
+    }
+    
+    .review-details {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--admin-space-xs);
+      margin-bottom: var(--admin-space-xs);
+    }
+    
+    .review-pack {
+      font-size: var(--admin-font-size-xs);
+      color: var(--admin-text-muted);
+    }
+    
+    .review-rating {
+      margin-bottom: var(--admin-space-xs);
+    }
+    
+    .review-comment {
+      font-size: var(--admin-font-size-sm);
+      color: var(--admin-text-muted);
+      margin-bottom: var(--admin-space-xs);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    /* Empty and error states */
+    .empty-state,
+    .error-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--admin-space-xl);
+      text-align: center;
+      color: var(--admin-text-muted);
+      background: var(--admin-surface-2);
+      border-radius: var(--admin-radius);
+      margin: var(--admin-space-md) 0;
+    }
+    
+    .error-state {
+      color: var(--admin-danger);
+    }
+    
+    .error-state button {
+      margin-top: var(--admin-space-md);
+    }
+    
+    /* Responsive */
     @media (max-width: 768px) {
       .dashboard {
         padding: var(--admin-space-md);
       }
       
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .period-selector {
+      .recent-order-item,
+      .recent-review-item {
         flex-wrap: wrap;
       }
       
-      .recent-order-item {
-        grid-template-columns: 1fr;
-        gap: var(--admin-space-sm);
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .stats-grid {
-        grid-template-columns: 1fr;
+      .order-status,
+      .order-date,
+      .review-date {
+        margin-top: var(--admin-space-xs);
       }
     }
   `]
@@ -648,18 +817,187 @@ Chart.register(...registerables);
 export class AdminDashboardComponent implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly authService = inject(AuthService);
+  private readonly translate = inject(TranslateService);
   
   loading = signal(true);
+  error = signal<string | null>(null);
   stats = signal<DashboardStats | null>(null);
   adminStats = signal<AdminStats | null>(null);
   period = signal<'7d' | '30d' | '12m'>('30d');
   recentOrders = signal<AdminOrderView[]>([]);
   recentReviews = signal<AdminReviewView[]>([]);
   
-  // Email de l'admin
-  adminEmail = computed(() => this.authService.email());
+  // Données pour le graphique
+  revenueChartData = signal<any>(null);
+  revenueChartOptions: any;
   
-  // Pour les variations
+  // Respect prefers-reduced-motion
+  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  constructor() {
+    this.setupChartOptions();
+  }
+
+  async ngOnInit(): Promise<void> {
+    await this.loadStats();
+  }
+
+  async loadStats(): Promise<void> {
+    this.loading.set(true);
+    this.error.set(null);
+    
+    try {
+      // Charger les stats avec la période
+      const statsData = await this.adminService.getAdminStats(this.period()).toPromise();
+      
+      if (!statsData) {
+        throw new Error('No data received');
+      }
+      
+      this.adminStats.set(statsData);
+      this.stats.set(statsData.dashboard);
+      
+      // Extraire les commandes récentes
+      if (statsData.recentOrders) {
+        this.recentOrders.set(statsData.recentOrders.slice(0, 5));
+      } else {
+        // Si recentOrders n'est pas dans la réponse, le charger séparément
+        const orders = await this.adminService.adminOrders().toPromise();
+        this.recentOrders.set(orders?.slice(0, 5) || []);
+      }
+      
+      // Extraire les avis récents
+      if (statsData.pendingReviews) {
+        this.recentReviews.set(statsData.pendingReviews.slice(0, 3));
+      } else {
+        // Si pendingReviews n'est pas dans la réponse, charger les reviews
+        const reviews = await this.adminService.getPendingReviews().toPromise();
+        this.recentReviews.set(reviews?.slice(0, 3) || []);
+      }
+      
+      this.updateChartData();
+      
+    } catch (err: any) {
+      console.error('Error loading dashboard stats:', err);
+      const errorMsg = err.message || 'Erreur de chargement';
+      this.translate.get('admin.dashboard.load_error', { error: errorMsg }).subscribe(translated => {
+        this.error.set(translated);
+      });
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  async changePeriod(period: '7d' | '30d' | '12m'): Promise<void> {
+    this.period.set(period);
+    await this.loadStats();
+  }
+
+  private setupChartOptions(): void {
+    this.revenueChartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      scales: {
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          title: {
+            display: true,
+            text: 'Revenu (€)',
+            color: 'var(--admin-text)'
+          },
+          grid: {
+            color: 'var(--admin-border)'
+          },
+          ticks: {
+            color: 'var(--admin-text-muted)',
+            callback: (value: number | string) => `${value} €`
+          }
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          title: {
+            display: true,
+            text: 'Commandes',
+            color: 'var(--admin-text)'
+          },
+          grid: {
+            drawOnChartArea: false
+          },
+          ticks: {
+            color: 'var(--admin-text-muted)'
+          }
+        },
+        x: {
+          grid: {
+            color: 'var(--admin-border)'
+          },
+          ticks: {
+            color: 'var(--admin-text-muted)'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: {
+            color: 'var(--admin-text)',
+            usePointStyle: true,
+            padding: 20
+          }
+        },
+        tooltip: {
+          backgroundColor: 'var(--admin-surface)',
+          titleColor: 'var(--admin-text)',
+          bodyColor: 'var(--admin-text-muted)',
+          borderColor: 'var(--admin-border)',
+          borderWidth: 1
+        }
+      }
+    };
+  }
+
+  private updateChartData(): void {
+    const seriesData = this.adminStats()?.series || [];
+    
+    const labels = seriesData.map(s => s.label);
+    const revenueData = seriesData.map(s => s.revenue);
+    const ordersData = seriesData.map(s => s.orders);
+    
+    this.revenueChartData.set({
+      labels: labels,
+      datasets: [
+        {
+          label: 'Revenu',
+          data: revenueData,
+          type: 'line',
+          borderColor: 'var(--admin-accent)',
+          backgroundColor: 'rgba(99, 102, 241, 0.2)',
+          fill: true,
+          tension: 0.4,
+          yAxisID: 'y',
+          borderWidth: 3
+        },
+        {
+          label: 'Commandes',
+          data: ordersData,
+          type: 'bar',
+          backgroundColor: 'rgba(6, 182, 212, 0.6)',
+          borderColor: 'var(--admin-accent-2)',
+          borderWidth: 1,
+          yAxisID: 'y1'
+        }
+      ]
+    });
+  }
+
+  // Variations calculées à partir de previousPeriod
   revenueVariation = computed(() => {
     const statsData = this.stats();
     if (!statsData || !statsData.previousPeriod) return null;
@@ -669,11 +1007,10 @@ export class AdminDashboardComponent implements OnInit {
     const variation = ((current - previous) / previous) * 100;
     return {
       value: Math.abs(variation),
-      isPositive: variation >= 0,
       isIncrease: variation > 0
     };
   });
-  
+
   ordersVariation = computed(() => {
     const statsData = this.stats();
     if (!statsData || !statsData.previousPeriod) return null;
@@ -683,246 +1020,9 @@ export class AdminDashboardComponent implements OnInit {
     const variation = ((current - previous) / previous) * 100;
     return {
       value: Math.abs(variation),
-      isPositive: variation >= 0,
       isIncrease: variation > 0
     };
   });
-  
-  usersVariation = computed(() => {
-    // Pas de previousPeriod pour users pour l'instant
-    return null as { value: number; isPositive: boolean; isIncrease: boolean } | null;
-  });
-  packsVariation = computed(() => {
-    // Pas de previousPeriod pour packs pour l'instant
-    return null as { value: number; isPositive: boolean; isIncrease: boolean } | null;
-  });
-  
-  // Référence au canvas pour le graphique
-  @ViewChild('revenueChart', { static: false }) revenueChartRef!: ElementRef<HTMLCanvasElement>;
-  private revenueChart: Chart | null = null;
-  
-  // Respect prefers-reduced-motion
-  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  async ngOnInit(): Promise<void> {
-    await this.loadStats();
-  }
-
-  async loadStats(): Promise<void> {
-    this.loading.set(true);
-    try {
-      // Charger les stats du dashboard avec la période
-      const dashboardData = await this.adminService.getAdminStats(this.period()).toPromise();
-      this.adminStats.set(dashboardData || null);
-      
-      // Extraire les stats du dashboard depuis adminStats
-      if (dashboardData) {
-        this.stats.set(dashboardData.dashboard);
-        
-        // Utiliser les données de adminStats pour recentOrders et pendingReviews
-        if (dashboardData.recentOrders && dashboardData.recentOrders.length > 0) {
-          this.recentOrders.set(dashboardData.recentOrders.slice(0, 5) as AdminOrderView[]);
-        }
-        if (dashboardData.pendingReviews && dashboardData.pendingReviews.length > 0) {
-          this.recentReviews.set(dashboardData.pendingReviews.slice(0, 3) as AdminReviewView[]);
-        }
-      }
-      
-      this.createRevenueChart();
-    } catch (error) {
-      console.error('Error loading stats:', error);
-      // En cas d'erreur, charger des données mockées pour le dev
-      this.loadMockData();
-    } finally {
-      this.loading.set(false);
-    }
-  }
-  
-  private loadMockData(): void {
-    // Données mockées pour le développement
-    this.stats.set({
-      totalRevenue: 12500,
-      totalOrders: 45,
-      totalUsers: 230,
-      totalPacks: 12,
-      pendingOrders: 5,
-      activePacks: 10,
-      newUsersLast30Days: 45,
-      revenueLast30Days: 8500
-    });
-    
-    const mockDashboard: DashboardStats = {
-      totalRevenue: 12500,
-      totalOrders: 45,
-      totalUsers: 230,
-      totalPacks: 12,
-      pendingOrders: 5,
-      activePacks: 10,
-      newUsersLast30Days: 45,
-      revenueLast30Days: 8500,
-      previousPeriod: { revenue: 10000, orders: 35 }
-    };
-    
-    this.stats.set(mockDashboard);
-    
-    this.adminStats.set({
-      dashboard: mockDashboard,
-      previousPeriod: mockDashboard.previousPeriod!,
-      series: [
-        { label: '2026-11-25', revenue: 1200, orders: 5 },
-        { label: '2026-11-26', revenue: 1500, orders: 7 },
-        { label: '2026-11-27', revenue: 1800, orders: 8 },
-        { label: '2026-11-28', revenue: 2000, orders: 9 },
-        { label: '2026-11-29', revenue: 2500, orders: 11 },
-        { label: '2026-11-30', revenue: 3000, orders: 13 },
-        { label: '2026-12-01', revenue: 3500, orders: 15 }
-      ],
-      topPacks: [
-        { packId: 1, name: 'Pack Premium', salesCount: 15, revenue: 4500 },
-        { packId: 2, name: 'Pack Standard', salesCount: 12, revenue: 3600 },
-        { packId: 3, name: 'Pack Basique', salesCount: 8, revenue: 2400 },
-        { packId: 4, name: 'Pack Pro', salesCount: 6, revenue: 1800 },
-        { packId: 5, name: 'Pack Démo', salesCount: 4, revenue: 1200 }
-      ],
-      topUsers: [],
-      recentOrders: this.recentOrders(),
-      pendingReviews: this.recentReviews()
-    });
-    
-    this.recentOrders.set([
-      { id: 1, userEmail: 'user1@exemple.com', status: 'PAID', total: 150, createdAt: '2026-12-01T10:00:00Z', items: [] } as AdminOrderView,
-      { id: 2, userEmail: 'user2@exemple.com', status: 'PENDING', total: 200, createdAt: '2026-12-01T09:00:00Z', items: [] } as AdminOrderView,
-      { id: 3, userEmail: 'user3@exemple.com', status: 'PAID', total: 180, createdAt: '2026-11-30T14:00:00Z', items: [] } as AdminOrderView,
-      { id: 4, userEmail: 'user4@exemple.com', status: 'SHIPPED', total: 220, createdAt: '2026-11-29T16:00:00Z', items: [] } as AdminOrderView,
-      { id: 5, userEmail: 'user5@exemple.com', status: 'PAID', total: 99, createdAt: '2026-11-28T11:00:00Z', items: [] } as AdminOrderView
-    ]);
-    
-    this.recentReviews.set([
-      { id: 1, userEmail: 'user1@exemple.com', packSlug: 'pack-premium', packName: 'Pack Premium', rating: 5, comment: 'Excellent produit!', createdAt: '2026-12-01T10:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView,
-      { id: 2, userEmail: 'user2@exemple.com', packSlug: 'pack-standard', packName: 'Pack Standard', rating: 4, comment: 'Très bon', createdAt: '2026-11-30T14:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView,
-      { id: 3, userEmail: 'user3@exemple.com', packSlug: 'pack-basique', packName: 'Pack Basique', rating: 5, comment: 'Parfait!', createdAt: '2026-11-29T15:00:00Z', adminReply: null, repliedAt: null } as AdminReviewView
-    ]);
-    
-    this.createRevenueChart();
-  }
-
-  async changePeriod(period: '7d' | '30d' | '12m'): Promise<void> {
-    this.period.set(period);
-    await this.loadStats();
-  }
-
-  private createRevenueChart(): void {
-    const ctx = this.revenueChartRef.nativeElement;
-    if (!ctx) return;
-
-    // Détruire le graphique précédent s'il existe
-    if (this.revenueChart) {
-      this.revenueChart.destroy();
-    }
-
-    const seriesData = this.adminStats()?.series || [];
-    
-    // Extraire les labels et les données
-    const labels = seriesData.map(s => s.label);
-    const revenueData = seriesData.map(s => s.revenue);
-    const ordersData = seriesData.map(s => s.orders);
-    
-    this.revenueChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: labels,
-        datasets: [
-          {
-            label: 'Revenu',
-            data: revenueData,
-            type: 'line',
-            borderColor: 'var(--admin-accent)',
-            backgroundColor: 'rgba(99, 102, 241, 0.2)',
-            fill: true,
-            tension: 0.4,
-            yAxisID: 'y',
-            borderWidth: 3
-          },
-          {
-            label: 'Commandes',
-            data: ordersData,
-            type: 'bar',
-            backgroundColor: 'rgba(6, 182, 212, 0.6)',
-            borderColor: 'var(--admin-accent-2)',
-            borderWidth: 1,
-            yAxisID: 'y1'
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: {
-          mode: 'index',
-          intersect: false
-        },
-        scales: {
-          y: {
-            type: 'linear',
-            display: true,
-            position: 'left',
-            title: {
-              display: true,
-              text: 'Revenu (€)',
-              color: 'var(--admin-text)'
-            },
-            grid: {
-              color: 'var(--admin-border)'
-            },
-            ticks: {
-              color: 'var(--admin-text-muted)',
-              callback: (value: number | string) => `${value} €`
-            }
-          },
-          y1: {
-            type: 'linear',
-            display: true,
-            position: 'right',
-            title: {
-              display: true,
-              text: 'Commandes',
-              color: 'var(--admin-text)'
-            },
-            grid: {
-              drawOnChartArea: false
-            },
-            ticks: {
-              color: 'var(--admin-text-muted)'
-            }
-          },
-          x: {
-            grid: {
-              color: 'var(--admin-border)'
-            },
-            ticks: {
-              color: 'var(--admin-text-muted)'
-            }
-          }
-        },
-        plugins: {
-          legend: {
-            labels: {
-              color: 'var(--admin-text)',
-              usePointStyle: true,
-              padding: 20
-            }
-          },
-          tooltip: {
-            backgroundColor: 'var(--admin-surface)',
-            titleColor: 'var(--admin-text)',
-            bodyColor: 'var(--admin-text-muted)',
-            borderColor: 'var(--admin-border)',
-            borderWidth: 1
-          }
-        }
-      }
-    });
-  }
 
   getOrderStatusVariant(status: string): 'success' | 'warning' | 'danger' | 'info' {
     const variantMap: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -957,10 +1057,14 @@ export class AdminDashboardComponent implements OnInit {
     return date.toLocaleDateString('fr-FR');
   }
 
-  getBarWidth(maxCount: number): number {
+  getBarWidth(value: number): number {
     const topPacks = this.adminStats()?.topPacks || [];
     if (topPacks.length === 0) return 0;
-    const max = Math.max(...topPacks.map(p => p.salesCount ?? 0));
-    return (maxCount / max) * 100;
+    const max = Math.max(...topPacks.map(p => p.salesCount));
+    return (value / max) * 100;
+  }
+
+  getInitial(email: string): string {
+    return email ? email.charAt(0).toUpperCase() : '?';
   }
 }

@@ -4,6 +4,8 @@ import { AdminDashboardComponent } from './components/dashboard/admin-dashboard.
 import { PackListComponent } from './components/packs/pack-list.component';
 import { PackDetailComponent } from './components/packs/pack-detail.component';
 import { PackFormComponent } from './components/packs/pack-form.component';
+import { UserDetailComponent } from './components/users/user-detail.component';
+import { UserOrdersComponent } from './components/users/user-orders.component';
 import { authGuard } from '../auth/auth.guard';
 
 export const adminRoutes: Routes = [
@@ -57,8 +59,23 @@ export const adminRoutes: Routes = [
           },
           {
             path: 'users',
-            loadComponent: () => import('./components/users/user-list.component').then(m => m.UserListComponent),
-            data: { title: 'admin.users', roles: ['ADMIN'] }
+            children: [
+              {
+                path: '',
+                loadComponent: () => import('./components/users/user-list.component').then(m => m.UserListComponent),
+                data: { title: 'admin.users', roles: ['ADMIN'] }
+              },
+              {
+                path: ':id',
+                component: UserDetailComponent,
+                data: { title: 'admin.user_details', roles: ['ADMIN'] }
+              },
+              {
+                path: ':id/orders',
+                component: UserOrdersComponent,
+                data: { title: 'admin.orders', roles: ['ADMIN'] }
+              }
+            ]
           },
           {
             path: 'notifications',

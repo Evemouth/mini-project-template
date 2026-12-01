@@ -121,7 +121,14 @@ export class AnimatedCounterComponent implements OnInit, OnChanges {
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId);
     }
-    
+
+    // prefers-reduced-motion : pas d'animation, valeur finale directement
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.displayValue.set(this.formatValue(this.value()));
+      this.animationFrameId = null;
+      return;
+    }
+
     this.startTime = null;
     this.startValue = 0;
     this.endValue = this.value();

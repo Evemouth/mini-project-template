@@ -17,11 +17,9 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <span 
+    <span
       class="badge"
-      [class]="variant()"
-      [class.rounded]="rounded()"
-      [class]="'size-' + size()"
+      [class]="'badge ' + variant() + ' size-' + size() + (rounded() ? ' rounded' : '')"
     >
       <ng-content />
     </span>

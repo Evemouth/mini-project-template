@@ -10,6 +10,7 @@ import { Chart, registerables } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { AuthService } from '../../../auth/auth.service';
 import { RouterLink } from '@angular/router';
+import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
 
 // Enregistrer tous les composants Chart.js nécessaires
 Chart.register(...registerables);
@@ -25,7 +26,8 @@ Chart.register(...registerables);
     SkeletonLoaderComponent,
     BadgeComponent,
     StarRatingComponent,
-    BaseChartDirective
+    BaseChartDirective,
+    FormatDatePipe
   ],
   template: `
     <div class="dashboard">
@@ -88,7 +90,7 @@ Chart.register(...registerables);
             <div class="stat-value-row">
               <app-animated-counter 
                 [value]="stats()?.totalRevenue || 0" 
-                [duration]="1000" 
+                [duration]="900" 
                 class="stat-value"
               />
               <span class="stat-unit">€</span>
@@ -123,7 +125,7 @@ Chart.register(...registerables);
             <div class="stat-value-row">
               <app-animated-counter 
                 [value]="stats()?.totalOrders || 0" 
-                [duration]="1000" 
+                [duration]="900" 
                 class="stat-value"
               />
             </div>
@@ -158,7 +160,7 @@ Chart.register(...registerables);
             <div class="stat-value-row">
               <app-animated-counter 
                 [value]="stats()?.totalUsers || 0" 
-                [duration]="1000" 
+                [duration]="900" 
                 class="stat-value"
               />
             </div>
@@ -182,7 +184,7 @@ Chart.register(...registerables);
             <div class="stat-value-row">
               <app-animated-counter 
                 [value]="stats()?.totalPacks || 0" 
-                [duration]="1000" 
+                [duration]="900" 
                 class="stat-value"
               />
             </div>
@@ -225,7 +227,7 @@ Chart.register(...registerables);
           } @else {
             <div class="top-packs-list">
               @for (pack of adminStats()?.topPacks || []; track pack.packId; let i = $index) {
-                <div class="top-pack-item">
+                <div class="top-pack-item" [style.animation-delay.ms]="i * 60">
                   <div class="pack-rank">
                     @if (i === 0) {
                       <span class="rank-badge gold">🥇</span>
@@ -270,9 +272,9 @@ Chart.register(...registerables);
             <div class="empty-state">{{ 'admin.dashboard.no_orders' | translate }}</div>
           } @else {
             <div class="recent-orders-list">
-              @for (order of recentOrders(); track order.id) {
-                <div class="recent-order-item">
-                  <div class="order-avatar">
+              @for (order of recentOrders(); track order.id; let i = $index) {
+                <div class="recent-order-item" [style.animation-delay.ms]="i * 60">
+                  <div class="order-avatar" [style.background]="avatarColor(order.userEmail)">
                     <span class="avatar-text">{{ getInitial(order.userEmail) }}</span>
                   </div>
                   <div class="order-details">
@@ -284,7 +286,12 @@ Chart.register(...registerables);
                       {{ getOrderStatusText(order.status) | translate }}
                     </app-badge>
                   </div>
-                  <div class="order-date">{{ formatRelativeDate(order.createdAt) }}</div>
+                  <div class="order-date">
+                    <span class="date-cell" [title]="order.createdAt | formatDate:'full'">
+                      <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      {{ order.createdAt | formatDate }}
+                    </span>
+                  </div>
                 </div>
               }
             </div>
@@ -307,9 +314,9 @@ Chart.register(...registerables);
             <div class="empty-state">{{ 'admin.dashboard.no_reviews' | translate }}</div>
           } @else {
             <div class="recent-reviews-list">
-              @for (review of recentReviews(); track review.id) {
-                <div class="recent-review-item">
-                  <div class="review-avatar">
+              @for (review of recentReviews(); track review.id; let i = $index) {
+                <div class="recent-review-item" [style.animation-delay.ms]="i * 60">
+                  <div class="review-avatar" [style.background]="avatarColor(review.userEmail)">
                     <span class="avatar-text">{{ getInitial(review.userEmail) }}</span>
                   </div>
                   <div class="review-details">
@@ -325,7 +332,12 @@ Chart.register(...registerables);
                     } @else {
                       <div class="review-comment">{{ 'admin.dashboard.no_comment' | translate }}</div>
                     }
-                    <div class="review-date">{{ formatRelativeDate(review.createdAt) }}</div>
+                    <div class="review-date">
+                      <span class="date-cell" [title]="review.createdAt | formatDate:'full'">
+                        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        {{ review.createdAt | formatDate }}
+                      </span>
+                    </div>
                   </div>
                 </div>
               }
@@ -798,6 +810,91 @@ Chart.register(...registerables);
     .error-state button {
       margin-top: var(--admin-space-md);
     }
+
+    /* Badges de statut : pastille ronde + fond à 15% d'opacité, texte couleur pleine */
+    app-badge ::ng-deep .badge {
+      gap: 6px;
+    }
+    app-badge ::ng-deep .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    app-badge ::ng-deep .badge.success {
+      background: color-mix(in srgb, var(--admin-success) 15%, transparent);
+      color: var(--admin-success);
+    }
+    app-badge ::ng-deep .badge.warning {
+      background: color-mix(in srgb, var(--admin-warning) 15%, transparent);
+      color: var(--admin-warning);
+    }
+
+    /* Avatars : initiale blanche et grasse, centrée dans un cercle de 36px
+       (la couleur de fond est posée en inline via avatarColor(email)) */
+    .order-avatar,
+    .review-avatar {
+      background: var(--admin-accent);
+    }
+    .avatar-text {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Dates relatives : petit texte gris avec icône d'horloge */
+    .date-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--admin-font-size-xs);
+      color: var(--admin-text-muted);
+      white-space: nowrap;
+    }
+    .clock-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Lift au survol des cartes de contenu */
+    .chart-card,
+    .card {
+      transition: transform var(--admin-transition), box-shadow var(--admin-transition);
+    }
+    .chart-card:hover,
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--admin-shadow-md);
+    }
+
+    /* Animations d'entrée (désactivées si prefers-reduced-motion) */
+    @media (prefers-reduced-motion: no-preference) {
+      .stat-card {
+        animation: dashFadeIn 0.5s ease backwards;
+      }
+      .stats-grid .stat-card:nth-child(2) { animation-delay: 60ms; }
+      .stats-grid .stat-card:nth-child(3) { animation-delay: 120ms; }
+      .stats-grid .stat-card:nth-child(4) { animation-delay: 180ms; }
+      .top-pack-item,
+      .recent-order-item,
+      .recent-review-item {
+        animation: slideIn 0.4s ease backwards;
+      }
+      .bar-fill {
+        animation: barGrow 0.8s ease-out backwards;
+      }
+    }
+    @keyframes dashFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+    }
+    @keyframes barGrow {
+      from { width: 0; }
+    }
     
     /* Responsive */
     @media (max-width: 768px) {
@@ -926,6 +1023,7 @@ export class AdminDashboardComponent implements OnInit {
     this.revenueChartOptions = {
       responsive: true,
       maintainAspectRatio: false,
+      animation: this.prefersReducedMotion ? false : { duration: 900, easing: 'easeOutQuart' },
       interaction: {
         mode: 'index',
         intersect: false
@@ -941,10 +1039,10 @@ export class AdminDashboardComponent implements OnInit {
             color: 'var(--admin-text)'
           },
           grid: {
-            color: 'var(--admin-border)'
+            color: 'rgba(100, 116, 139, 0.12)'
           },
           ticks: {
-            color: 'var(--admin-text-muted)',
+            color: this.cssVar('--admin-text-muted', '#64748b'),
             callback: (value: number | string) => `${value} €`
           }
         },
@@ -961,15 +1059,15 @@ export class AdminDashboardComponent implements OnInit {
             drawOnChartArea: false
           },
           ticks: {
-            color: 'var(--admin-text-muted)'
+            color: this.cssVar('--admin-text-muted', '#64748b')
           }
         },
         x: {
           grid: {
-            color: 'var(--admin-border)'
+            color: 'rgba(100, 116, 139, 0.12)'
           },
           ticks: {
-            color: 'var(--admin-text-muted)'
+            color: this.cssVar('--admin-text-muted', '#64748b')
           }
         }
       },
@@ -994,11 +1092,14 @@ export class AdminDashboardComponent implements OnInit {
 
   private updateChartData(): void {
     const seriesData = this.adminStats()?.series || [];
-    
-    const labels = seriesData.map(s => s.label);
+
+    const labels = seriesData.map(s => this.formatSeriesLabel(s.label));
     const revenueData = seriesData.map(s => s.revenue);
     const ordersData = seriesData.map(s => s.orders);
-    
+
+    const accent = this.cssVar('--admin-accent', '#6366f1');
+    const accent2 = this.cssVar('--admin-accent-2', '#06b6d4');
+
     this.revenueChartData.set({
       labels: labels,
       datasets: [
@@ -1006,24 +1107,55 @@ export class AdminDashboardComponent implements OnInit {
           label: 'Revenu',
           data: revenueData,
           type: 'line',
-          borderColor: 'var(--admin-accent)',
-          backgroundColor: 'rgba(99, 102, 241, 0.2)',
+          borderColor: accent,
+          backgroundColor: accent + '33',
           fill: true,
           tension: 0.4,
           yAxisID: 'y',
-          borderWidth: 3
+          borderWidth: 3,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: accent
         },
         {
           label: 'Commandes',
           data: ordersData,
           type: 'bar',
-          backgroundColor: 'rgba(6, 182, 212, 0.6)',
-          borderColor: 'var(--admin-accent-2)',
+          backgroundColor: accent2 + '99',
+          borderColor: accent2,
           borderWidth: 1,
           yAxisID: 'y1'
         }
       ]
     });
+  }
+
+  /** "2026-11-29" -> "01 nov." ; "2026-12" (période 12m) -> "nov. 2026" */
+  private formatSeriesLabel(label: string): string {
+    const lang = (this.translate.currentLang || 'fr').split('-')[0];
+    const locale = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-EG' : 'fr-FR';
+    const parts = label.split('-').map(Number);
+    if (this.period() === '12m' || parts.length === 2) {
+      return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' })
+        .format(new Date(Date.UTC(parts[0], parts[1] - 1, 1)));
+    }
+    return new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short' })
+      .format(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])));
+  }
+
+  /** Lit une variable CSS du thème (les canvas Chart.js ne résolvent pas var()) */
+  private cssVar(name: string, fallback: string): string {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  /** Couleur de pastille d'avatar dérivée de l'email (hash -> teinte HSL) */
+  avatarColor(email: string): string {
+    let hash = 0;
+    for (let i = 0; i < email.length; i++) {
+      hash = (hash * 31 + email.charCodeAt(i)) >>> 0;
+    }
+    return `hsl(${hash % 360}, 65%, 45%)`;
   }
 
   // Variations calculées à partir de previousPeriod
@@ -1071,19 +1203,6 @@ export class AdminDashboardComponent implements OnInit {
       'CANCELLED': 'status_cancelled'
     };
     return statusMap[status] || status;
-  }
-
-  formatRelativeDate(dateString: string): string {
-    if (!dateString) return 'N/A';
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffInDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
-    
-    if (diffInDays === 0) return 'Aujourd\'hui';
-    if (diffInDays === 1) return 'Hier';
-    if (diffInDays < 7) return `Il y a ${diffInDays} jours`;
-    if (diffInDays < 30) return `Il y a ${Math.floor(diffInDays / 7)} semaines`;
-    return date.toLocaleDateString('fr-FR');
   }
 
   getBarWidth(value: number): number {

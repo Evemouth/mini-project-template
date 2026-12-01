@@ -29,7 +29,12 @@ import { AdminService } from '../../admin.service';
     <aside class="sidebar" [class.collapsed]="collapsed()">
       <!-- Logo -->
       <div class="sidebar-header">
-        <app-logo [size]="collapsed() ? 'icon' : 'full'" />
+        <div class="logo-container">
+          <app-logo [size]="collapsed() ? 'icon' : 'full'" />
+          @if (!collapsed()) {
+            <span class="logo-text">PromptPack Admin</span>
+          }
+        </div>
         <button class="toggle-btn" (click)="toggleCollapse()" [attr.aria-label]="collapsed() ? ('admin.nav.expand_sidebar' | translate) : ('admin.nav.collapse_sidebar' | translate)">
           @if (collapsed()) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -172,7 +177,7 @@ import { AdminService } from '../../admin.service';
       left: 0;
       top: 0;
       bottom: 0;
-      width: var(--sidebar-width);
+      width: 260px;
       background: var(--surface);
       border-right: 1px solid var(--border-light);
       display: flex;
@@ -184,6 +189,18 @@ import { AdminService } from '../../admin.service';
     
     .sidebar.collapsed {
       width: var(--sidebar-collapsed);
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .logo-text {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: white;
     }
     
     .sidebar-header {
@@ -225,6 +242,8 @@ import { AdminService } from '../../admin.service';
       flex: 1;
       padding: var(--space-lg) 0;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
     }
     
     .nav-item {

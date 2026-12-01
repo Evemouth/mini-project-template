@@ -236,17 +236,18 @@ Chart.register(...registerables);
     
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--space-lg);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
       margin-bottom: var(--space-xl);
     }
     
     .stat-card {
       background: var(--surface);
-      border-radius: var(--radius-lg);
+      border-radius: 16px;
       padding: var(--space-lg);
       border: 1px solid var(--border-light);
       transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
     }
     
     .stat-card:hover {

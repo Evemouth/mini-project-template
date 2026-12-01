@@ -15,8 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
     <footer class="footer">
       <div class="footer-content">
         <span class="footer-text">
-          &copy; {{ currentYear }} PromptPack &mdash; 
-          <span class="footer-names">{{ 'admin.footer_by' | translate }}</span>
+          &copy; 2026 PromptPack &mdash; Con&ccedil;u et d&eacute;velopp&eacute; par BEN AYED Yasmine & Eve TURCHET
         </span>
       </div>
     </footer>

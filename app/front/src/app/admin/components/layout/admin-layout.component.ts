@@ -61,13 +61,13 @@ import { AuthService } from '../../../auth/auth.service';
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      margin-left: var(--sidebar-width);
+      margin-left: 260px;
       transition: margin-left var(--transition-slow);
     }
     
     .content {
       flex: 1;
-      padding: var(--space-xl);
+      padding: var(--space-lg);
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;

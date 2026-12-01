@@ -1,5 +1,5 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { Router, RouterLink, RouterOutlet, ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from './auth/auth.service';
 import { CartService } from './cart.service';
@@ -18,8 +18,10 @@ export class App implements OnInit {
   protected readonly cart = inject(CartService);
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   
   unreadCount = signal(0);
+  isAdminRoute = computed(() => this.router.url.startsWith('/admin'));
 
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {

@@ -318,7 +318,7 @@ Chart.register(...registerables);
                       <span class="review-pack">sur {{ review.packName }}</span>
                     </div>
                     <div class="review-rating">
-                      <app-star-rating [value]="review.rating" [editable]="false" [size]="'sm'" [color]="'warning'" />
+                      <app-star-rating [value]="review.rating" [editable]="false" [size]="16" [color]="'warning'" />
                     </div>
                     @if (review.comment) {
                       <div class="review-comment">{{ review.comment }}</div>

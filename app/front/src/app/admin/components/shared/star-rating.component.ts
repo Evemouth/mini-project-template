@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
  * Options :
  * - value: note actuelle (0-5)
  * - maxStars: nombre maximum d'étoiles (par défaut 5)
- * - size: taille ('sm' | 'md' | 'lg')
+ * - size: taille d'une étoile en px (défaut 16)
  * - editable: permet de cliquer pour changer la note
  * - color: couleur des étoiles ('accent' | 'warning' | 'success')
  * 
@@ -22,11 +22,13 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <div class="star-rating" [class]="size() + ' star-rating-' + color()">
+    <div class="star-rating" [class]="'star-rating-' + color()">
       @for (star of stars(); track star) {
-        <button 
+        <button
           type="button"
           class="star"
+          [style.width.px]="size()"
+          [style.height.px]="size()"
           [class.filled]="star <= value()"
           [class.partial]="isPartial(star)"
           [attr.aria-label]="star + ' star'"
@@ -46,24 +48,9 @@ import { FormsModule } from '@angular/forms';
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      color: var(--admin-text-muted);
+      color: #d1d5db; /* étoiles vides : gris clair */
     }
-    
-    .star-rating-sm .star {
-      width: 16px;
-      height: 16px;
-    }
-    
-    .star-rating-md .star {
-      width: 20px;
-      height: 20px;
-    }
-    
-    .star-rating-lg .star {
-      width: 28px;
-      height: 28px;
-    }
-    
+
     .star {
       display: flex;
       align-items: center;
@@ -151,9 +138,9 @@ import { FormsModule } from '@angular/forms';
 export class StarRatingComponent {
   value = input<number>(0);
   maxStars = input<number>(5);
-  size = input<'sm' | 'md' | 'lg'>('md');
+  size = input<number>(16);
   editable = input<boolean>(false);
-  color = input<'accent' | 'warning' | 'success'>('accent');
+  color = input<'accent' | 'warning' | 'success'>('warning');
   
   ratingChange = output<number>();
   

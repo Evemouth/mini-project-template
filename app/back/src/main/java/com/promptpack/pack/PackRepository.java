@@ -22,7 +22,7 @@ public interface PackRepository extends JpaRepository<Pack, Long> {
      * Top 5 packs les plus vendus
      */
     @Query("""
-        SELECT p.id, p.name, COUNT(oi) as purchaseCount, COALESCE(SUM(o.total / oi.quantity), 0) as totalRevenue
+        SELECT p.id, p.name, COUNT(oi) as purchaseCount, COALESCE(SUM(oi.prixSnapshot), 0) as totalRevenue
         FROM Pack p
         LEFT JOIN OrderItem oi ON oi.pack = p
         LEFT JOIN Order o ON oi.order = o

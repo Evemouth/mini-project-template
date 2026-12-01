@@ -82,29 +82,20 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     BigDecimal sumTotalByStatusPaid();
 
     /**
-     * Chiffre d'affaires par jour
+     * Chiffre d'affaires total (PAID seulement) pour une période
      */
-    @Query("""
-        SELECT DATE(o.createdAt) as date, COALESCE(SUM(o.total), 0) as revenue
-        FROM Order o
-        WHERE o.status = com.promptpack.order.OrderStatus.PAID
-          AND o.createdAt BETWEEN :start AND :end
-        GROUP BY DATE(o.createdAt)
-        ORDER BY DATE(o.createdAt)
-        """)
-    List<Object[]> findRevenueByDate(@Param("start") Instant start, @Param("end") Instant end);
+    @Query("SELECT COALESCE(SUM(o.total), 0) FROM Order o WHERE o.status = com.promptpack.order.OrderStatus.PAID AND o.createdAt BETWEEN :start AND :end")
+    BigDecimal sumTotalByStatusPaidAndPeriod(@Param("start") Instant start, @Param("end") Instant end);
 
     /**
-     * Nombre de commandes par jour
+     * Compte les commandes PAID pour une période
      */
-    @Query("""
-        SELECT DATE(o.createdAt) as date, COUNT(o) as count
-        FROM Order o
-        WHERE o.createdAt BETWEEN :start AND :end
-        GROUP BY DATE(o.createdAt)
-        ORDER BY DATE(o.createdAt)
-        """)
-    List<Object[]> findOrdersByDate(@Param("start") Instant start, @Param("end") Instant end);
+    long countByStatusAndCreatedAtBetween(@Param("status") OrderStatus status, @Param("start") Instant start, @Param("end") Instant end);
+
+    /**
+     * Trouve toutes les commandes PAID entre deux dates (pour regroupement en Java)
+     */
+    List<Order> findByStatusAndCreatedAtBetween(OrderStatus status, Instant start, Instant end);
 
 
 
@@ -152,11 +143,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
      * Trouve les commandes par période (sans pagination)
      */
     List<Order> findByCreatedAtBetween(Instant start, Instant end);
-
-    /**
-     * Trouve les commandes par statut et période (sans pagination)
-     */
-    List<Order> findByStatusAndCreatedAtBetween(OrderStatus status, Instant start, Instant end);
 
     /**
      * Trouve les commandes par utilisateur et période (sans pagination)

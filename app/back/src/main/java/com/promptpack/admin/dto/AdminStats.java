@@ -2,29 +2,34 @@ package com.promptpack.admin.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 /**
  * DTO pour les statistiques admin du dashboard.
  */
 public record AdminStats(
-    // Totaux
     long totalRevenue,
     long totalOrders,
     long totalUsers,
     long totalPacks,
-    
-    // Série temporelle
-    Map<String, BigDecimal> revenueByDate,
-    Map<String, Long> ordersByDate,
-    
-    // Top packs
+    PreviousPeriod previousPeriod,
+    List<SeriesData> series,
     List<TopPackStats> topPacks
 ) {
+    public record PreviousPeriod(
+        long revenue,
+        long orders
+    ) {}
+
+    public record SeriesData(
+        String label,
+        long revenue,
+        long orders
+    ) {}
+
     public record TopPackStats(
         Long packId,
-        String packName,
-        long purchaseCount,
-        BigDecimal totalRevenue
+        String name,
+        long salesCount,
+        long revenue
     ) {}
 }

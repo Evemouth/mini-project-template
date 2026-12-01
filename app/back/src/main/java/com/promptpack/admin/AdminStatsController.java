@@ -6,11 +6,13 @@ import com.promptpack.order.OrderService;
 import com.promptpack.pack.PackService;
 import com.promptpack.pack.dto.PackStats;
 import com.promptpack.user.UserService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -18,6 +20,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Contrôleur pour les statistiques avancées de l'admin.
@@ -26,6 +29,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/admin/stats")
 public class AdminStatsController {
+
+    private static final Set<String> VALID_PERIODS = Set.of("7d", "30d", "12m");
 
     private final AdminStatsService adminStatsService;
     private final PackService packService;
@@ -45,24 +50,22 @@ public class AdminStatsController {
 
     /**
      * Récupère les statistiques du dashboard avec les données réelles.
-     * period: 7d, 30d, 12m
+     * period: 7d, 30d, 12m (valeur par défaut: 30d)
+     * 
+     * @param period Période pour les statistiques (7d, 30d, 12m)
+     * @return Statistiques admin avec revenue, orders, users, packs, series et topPacks
      */
     @GetMapping
     public ResponseEntity<AdminStats> getDashboardStats(@RequestParam(defaultValue = "30d") String period) {
-        AdminStats stats = adminStatsService.getDashboardStats();
-        TimeSeriesStats timeSeries = adminStatsService.getTimeSeriesStats(period);
+        // Valider le paramètre period
+        if (!VALID_PERIODS.contains(period)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, 
+                    "Invalid period. Must be one of: 7d, 30d, 12m");
+        }
         
-        AdminStats result = new AdminStats(
-                stats.totalRevenue(),
-                stats.totalOrders(),
-                stats.totalUsers(),
-                stats.totalPacks(),
-                timeSeries.revenueByDate(),
-                timeSeries.ordersByDate(),
-                stats.topPacks()
-        );
+        AdminStats stats = adminStatsService.getDashboardStats(period);
         
-        return ResponseEntity.ok(result);
+        return ResponseEntity.ok(stats);
     }
 
     /**

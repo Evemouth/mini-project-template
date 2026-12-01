@@ -1,5 +1,5 @@
 @if (!isAdminRoute()) {
-  <nav class="shop-navbar">
+  <nav>
     <a routerLink="/"><strong>{{ 'app.title' | translate }}</strong></a>
     @if (auth.isLoggedIn()) {
       <a routerLink="/cart">{{ 'nav.cart' | translate }} ({{ cart.count() }})</a>

@@ -1,304 +1,568 @@
-import { Component, inject, signal, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, inject, signal, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { MatGridListModule } from '@angular/material/grid-list';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatMenuModule } from '@angular/material/menu';
-import { AdminService, AdminStats, DashboardStats, SalesChartData } from '../../admin.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { AdminService, AdminStats, DashboardStats } from '../../admin.service';
+import { AnimatedCounterComponent } from '../shared/animated-counter.component';
+import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
 import { Chart, registerables } from 'chart.js';
 
+// Enregistrer tous les composants Chart.js nécessaires
 Chart.register(...registerables);
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [
-    CommonModule,
-    MatCardModule,
-    MatGridListModule,
-    MatIconModule,
-    MatButtonModule,
-    MatProgressSpinnerModule,
-    MatMenuModule,
-    TranslateModule
-  ],
+  imports: [CommonModule, TranslateModule, AnimatedCounterComponent, SkeletonLoaderComponent],
   template: `
-    <div class="dashboard-container">
-      <div class="page-header">
-        <div class="page-title">
-          <mat-icon class="title-icon">dashboard</mat-icon>
-          <h1>{{ 'admin.dashboard' | translate }}</h1>
+    <div class="dashboard">
+      <!-- En-tête -->
+      <div class="dashboard-header">
+        <h1>{{ 'admin.dashboard.title' | translate }}</h1>
+        <p class="dashboard-subtitle">{{ 'admin.dashboard.subtitle' | translate }}</p>
+      </div>
+
+      <!-- Sélecteur de période -->
+      <div class="period-selector">
+        <button 
+          class="period-btn"
+          [class.active]="period() === '7d'"
+          (click)="changePeriod('7d')"
+        >
+          {{ 'admin.dashboard.7d' | translate }}
+        </button>
+        <button 
+          class="period-btn"
+          [class.active]="period() === '30d'"
+          (click)="changePeriod('30d')"
+        >
+          {{ 'admin.dashboard.30d' | translate }}
+        </button>
+        <button 
+          class="period-btn"
+          [class.active]="period() === '12m'"
+          (click)="changePeriod('12m')"
+        >
+          {{ 'admin.dashboard.12m' | translate }}
+        </button>
+      </div>
+
+      <!-- Cartes de statistiques -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon revenue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <span class="stat-label">{{ 'admin.dashboard.total_revenue' | translate }}</span>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="text" width="100px" height="32px" />
+          } @else {
+            <app-animated-counter 
+              [value]="stats()?.totalRevenue || 0" 
+              [duration]="1000" 
+              class="stat-value"
+            />
+          }
+          <span class="stat-unit">{{ 'catalog.currency' | translate }}</span>
         </div>
-        <div class="header-actions">
-          <button mat-raised-button color="primary" routerLink="/admin/packs/new">
-            <mat-icon>add</mat-icon>
-            <span>{{ 'admin.add_pack' | translate }}</span>
-          </button>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon orders">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <span class="stat-label">{{ 'admin.dashboard.total_orders' | translate }}</span>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="text" width="60px" height="32px" />
+          } @else {
+            <app-animated-counter 
+              [value]="stats()?.totalOrders || 0" 
+              [duration]="1000" 
+              class="stat-value"
+            />
+          }
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon users">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <span class="stat-label">{{ 'admin.dashboard.total_users' | translate }}</span>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="text" width="60px" height="32px" />
+          } @else {
+            <app-animated-counter 
+              [value]="stats()?.totalUsers || 0" 
+              [duration]="1000" 
+              class="stat-value"
+            />
+          }
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon packs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <span class="stat-label">{{ 'admin.dashboard.total_packs' | translate }}</span>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="text" width="60px" height="32px" />
+          } @else {
+            <app-animated-counter 
+              [value]="stats()?.totalPacks || 0" 
+              [duration]="1000" 
+              class="stat-value"
+            />
+          }
         </div>
       </div>
-      
-      <div *ngIf="loading()" class="loading-container">
-        <mat-spinner diameter="50"></mat-spinner>
-        <p>{{ 'admin.loading' | translate }}</p>
-      </div>
-      
-      <div *ngIf="!loading() && !error()" class="dashboard-content">
-        <div class="stats-row">
-          <mat-card class="stat-card users-card">
-            <div class="stat-header">
-              <mat-icon class="stat-icon">group</mat-icon>
-              <span class="stat-label">{{ 'admin.total_users' | translate }}</span>
-            </div>
-            <div class="stat-value">{{ stats().totalUsers | number:'1.0-0' }}</div>
-          </mat-card>
-          
-          <mat-card class="stat-card packs-card">
-            <div class="stat-header">
-              <mat-icon class="stat-icon">inventory_2</mat-icon>
-              <span class="stat-label">{{ 'admin.total_packs' | translate }}</span>
-            </div>
-            <div class="stat-value">{{ stats().totalPacks | number:'1.0-0' }}</div>
-          </mat-card>
-          
-          <mat-card class="stat-card orders-card">
-            <div class="stat-header">
-              <mat-icon class="stat-icon">shopping_cart</mat-icon>
-              <span class="stat-label">{{ 'admin.total_orders' | translate }}</span>
-            </div>
-            <div class="stat-value">{{ stats().totalOrders | number:'1.0-0' }}</div>
-          </mat-card>
-          
-          <mat-card class="stat-card revenue-card">
-            <div class="stat-header">
-              <mat-icon class="stat-icon">paid</mat-icon>
-              <span class="stat-label">{{ 'admin.total_revenue' | translate }}</span>
-            </div>
-            <div class="stat-value">{{ stats().totalRevenue | currency:'€':'symbol':'1.0-0' }}</div>
-          </mat-card>
+
+      <!-- Graphiques -->
+      <div class="charts-grid">
+        <!-- Graphique CA et commandes -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>{{ 'admin.dashboard.sales_trend' | translate }}</h3>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="custom" height="300px" />
+          } @else {
+            <canvas #revenueChart class="chart-canvas"></canvas>
+          }
         </div>
-        
-        <div class="charts-row">
-          <mat-card class="chart-card">
-            <div class="chart-header">
-              <h3>{{ 'admin.sales_by_day' | translate }}</h3>
-            </div>
-            <div class="chart-container">
-              <canvas #salesChart></canvas>
-            </div>
-          </mat-card>
-          
-          <mat-card class="chart-card">
-            <div class="chart-header">
-              <h3>{{ 'admin.sales_by_category' | translate }}</h3>
-            </div>
-            <div class="chart-container">
-              <canvas #categoryChart></canvas>
-            </div>
-          </mat-card>
-        </div>
-        
-        <div class="lists-row">
-          <mat-card class="list-card">
-            <div class="list-header">
-              <h3>{{ 'admin.top_packs' | translate }}</h3>
-              <button mat-raised-button color="primary" size="small" routerLink="/admin/packs">
-                {{ 'admin.view_all' | translate }}
-              </button>
-            </div>
-            <div class="list-content">
-              <div *ngFor="let pack of adminStats().topPacks | slice:0:5; let i = index" class="list-item">
-                <div class="item-rank">#{{ i + 1 }}</div>
-                <div class="item-info">
-                  <div class="item-name">{{ pack.nom }}</div>
+
+        <!-- Top 5 packs -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>{{ 'admin.dashboard.top_packs' | translate }}</h3>
+          </div>
+          @if (loading()) {
+            <app-skeleton-loader type="custom" height="300px" />
+          } @else {
+            <div class="top-packs-list">
+              @for (pack of adminStats()?.topPacks || []; track pack.id; let i = $index) {
+                <div class="top-pack-item">
+                  <div class="pack-rank">{{ i + 1 }}</div>
+                  <div class="pack-info">
+                    <span class="pack-name">{{ pack.nom }}</span>
+                    <span class="pack-sales">{{ pack.salesCount }} {{ 'admin.dashboard.sales' | translate }}</span>
+                  </div>
+                  <div class="pack-bar">
+                    <div class="bar-fill" [style.width.%]="getBarWidth(pack.salesCount)"></div>
+                  </div>
+                  <span class="pack-revenue">{{ pack.prix * pack.salesCount | number:'1.0-0' }} {{ 'catalog.currency' | translate }}</span>
                 </div>
-                <div class="item-revenue">{{ pack.prix * pack.salesCount | currency:'€':'symbol':'1.0-0' }}</div>
-              </div>
+              }
             </div>
-          </mat-card>
-          
-          <mat-card class="list-card">
-            <div class="list-header">
-              <h3>{{ 'admin.top_users' | translate }}</h3>
-              <button mat-raised-button color="primary" size="small" routerLink="/admin/users">
-                {{ 'admin.view_all' | translate }}
-              </button>
-            </div>
-            <div class="list-content">
-              <div *ngFor="let user of adminStats().topUsers | slice:0:5; let i = index" class="list-item">
-                <div class="item-rank">#{{ i + 1 }}</div>
-                <div class="item-info">
-                  <div class="item-name">{{ user.email }}</div>
-                </div>
-                <div class="item-amount">{{ user.totalSpent | currency:'€':'symbol':'1.0-0' }}</div>
-              </div>
-            </div>
-          </mat-card>
+          }
         </div>
       </div>
     </div>
   `,
   styles: [`
-    .dashboard-container { max-width: 100%; padding: 0; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px; }
-    .page-title { display: flex; align-items: center; gap: 12px; }
-    .title-icon { font-size: 32px; color: #3498db; }
-    .page-title h1 { font-size: 24px; font-weight: 600; color: #2c3e50; margin: 0; }
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 24px; }
-    .stat-card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); padding: 20px; }
-    .stat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .stat-icon { font-size: 24px; }
-    .stat-label { font-size: 14px; color: #7f8c8d; font-weight: 500; text-transform: uppercase; }
-    .stat-value { font-size: 32px; font-weight: 700; color: #2c3e50; }
-    .users-card .stat-icon { color: #3498db; }
-    .packs-card .stat-icon { color: #2ecc71; }
-    .orders-card .stat-icon { color: #f39c12; }
-    .revenue-card .stat-icon { color: #e74c3c; }
-    .charts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 24px; }
-    .chart-card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); padding: 20px; }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .chart-header h3 { font-size: 16px; font-weight: 600; color: #2c3e50; margin: 0; }
-    .chart-container { position: relative; height: 280px; }
-    .lists-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
-    .list-card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
-    .list-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e0e0e0; }
-    .list-header h3 { font-size: 16px; font-weight: 600; color: #2c3e50; margin: 0; }
-    .list-content { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
-    .list-item { display: flex; align-items: center; gap: 16px; padding: 12px; background: #f8f9fa; border-radius: 8px; }
-    .item-rank { font-size: 14px; font-weight: 600; color: #7f8c8d; min-width: 30px; }
-    .item-info { flex: 1; }
-    .item-name { font-size: 14px; font-weight: 500; color: #2c3e50; }
-    .item-revenue, .item-amount { font-size: 14px; font-weight: 600; color: #27ae60; }
-    .loading-container { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; }
-    .loading-container mat-spinner { margin-bottom: 16px; }
-    .loading-container p { color: #7f8c8d; }
-    mat-card { background: white; }
-    button[mat-raised-button] { border-radius: 8px; }
-  `]
-})
-export class AdminDashboardComponent implements OnInit, AfterViewInit {
-  private readonly adminService = inject(AdminService);
-  
-  @ViewChild('salesChart') salesChartRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('categoryChart') categoryChartRef!: ElementRef<HTMLCanvasElement>;
-  
-  stats = signal<DashboardStats>({
-    totalUsers: 0,
-    totalPacks: 0,
-    totalOrders: 0,
-    totalRevenue: 0,
-    pendingOrders: 0,
-    activePacks: 0,
-    newUsersLast30Days: 0,
-    revenueLast30Days: 0
-  });
-  
-  adminStats = signal<AdminStats>({
-    dashboard: this.stats(),
-    salesByDay: { labels: [], data: [], label: '' },
-    salesByCategory: { labels: [], data: [], label: '' },
-    topPacks: [],
-    topUsers: [],
-    recentOrders: [],
-    pendingReviews: []
-  });
-  
-  loading = signal(true);
-  error = signal<string | null>(null);
-  
-  private salesChart: Chart | null = null;
-  private categoryChart: Chart | null = null;
-  
-  ngOnInit(): void {
-    this.loadData();
-  }
-  
-  ngAfterViewInit(): void {
-    this.initCharts();
-  }
-  
-  loadData(): void {
-    this.loading.set(true);
-    
-    this.adminService.getAdminStats().subscribe({
-      next: (data) => {
-        this.stats.set(data.dashboard);
-        this.adminStats.set(data);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        this.error.set('Failed to load dashboard data');
-        this.loading.set(false);
-        console.error('Error loading dashboard:', err);
-      }
-    });
-  }
-  
-  private initCharts(): void {
-    if (!this.adminStats()) return;
-    
-    setTimeout(() => {
-      this.createSalesChart();
-      this.createCategoryChart();
-    }, 0);
-  }
-  
-  private createSalesChart(): void {
-    const ctx = this.salesChartRef.nativeElement.getContext('2d');
-    if (!ctx) return;
-    
-    if (this.salesChart) {
-      this.salesChart.destroy();
+    .dashboard {
+      padding: var(--space-lg);
+      max-width: 1400px;
+      margin: 0 auto;
     }
     
-    const salesData = this.adminStats().salesByDay;
+    .dashboard-header {
+      margin-bottom: var(--space-lg);
+    }
     
-    this.salesChart = new Chart(ctx as any, {
+    .dashboard-header h1 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin: 0 0 var(--space-sm);
+    }
+    
+    .dashboard-subtitle {
+      color: var(--text-secondary);
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+    
+    .period-selector {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    
+    .period-btn {
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-light);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    
+    .period-btn:hover {
+      border-color: var(--accent-500);
+      color: var(--accent-500);
+      background: rgba(99, 102, 241, 0.1);
+    }
+    
+    .period-btn.active {
+      background: var(--accent-500);
+      border-color: var(--accent-500);
+      color: white;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      border: 1px solid var(--border-light);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .stat-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .stat-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    .stat-icon.revenue {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-500);
+    }
+    
+    .stat-icon.orders {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success-500);
+    }
+    
+    .stat-icon.users {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning-500);
+    }
+    
+    .stat-icon.packs {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--info-500);
+    }
+    
+    .stat-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .stat-value {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      display: inline-block;
+    }
+    
+    .stat-unit {
+      font-size: var(--font-size-lg);
+      color: var(--text-secondary);
+      margin-left: var(--space-xs);
+    }
+    
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      border: 1px solid var(--border-light);
+    }
+    
+    .chart-header {
+      margin-bottom: var(--space-md);
+    }
+    
+    .chart-header h3 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin: 0;
+    }
+    
+    .chart-canvas {
+      max-height: 300px;
+    }
+    
+    .top-packs-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    
+    .top-pack-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--bg-tertiary);
+      border-radius: var(--radius);
+    }
+    
+    .pack-rank {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-500);
+      color: white;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+    
+    .pack-info {
+      flex: 1;
+    }
+    
+    .pack-name {
+      display: block;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+    }
+    
+    .pack-sales {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    
+    .pack-bar {
+      flex: 2;
+      height: 8px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-500), var(--cyan-500));
+      border-radius: var(--radius);
+      transition: width var(--transition);
+    }
+    
+    .pack-revenue {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--success-500);
+      white-space: nowrap;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: var(--space-md);
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .period-selector {
+        flex-wrap: wrap;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  `]
+})
+export class AdminDashboardComponent implements OnInit {
+  private readonly adminService = inject(AdminService);
+  
+  loading = signal(true);
+  stats = signal<DashboardStats | null>(null);
+  adminStats = signal<AdminStats | null>(null);
+  period = signal<'7d' | '30d' | '12m'>('30d');
+  
+  // Référence au canvas pour le graphique
+  private revenueChart: Chart | null = null;
+
+  async ngOnInit(): Promise<void> {
+    await this.loadStats();
+  }
+
+  async loadStats(): Promise<void> {
+    this.loading.set(true);
+    try {
+      // Charger les stats du dashboard
+      const dashboardData = await this.adminService.getDashboardStats().toPromise();
+      this.stats.set(dashboardData || null);
+      
+      // Charger les stats détaillées
+      const adminData = await this.adminService.getAdminStats().toPromise();
+      this.adminStats.set(adminData || null);
+      
+      this.createRevenueChart();
+    } catch (error) {
+      console.error('Error loading stats:', error);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  async changePeriod(period: '7d' | '30d' | '12m'): Promise<void> {
+    this.period.set(period);
+    // Pour l'instant, la période n'est pas utilisée dans les appels existants
+    // On recharge juste les données
+    await this.loadStats();
+  }
+
+  private createRevenueChart(): void {
+    const ctx = document.getElementById('revenueChart') as HTMLCanvasElement | null;
+    if (!ctx) return;
+
+    // Détruire le graphique précédent s'il existe
+    if (this.revenueChart) {
+      this.revenueChart.destroy();
+    }
+
+    const salesData = this.adminStats()?.salesByDay || { labels: [], data: [], label: '' };
+    
+    this.revenueChart = new Chart(ctx, {
       type: 'line',
       data: {
         labels: salesData.labels,
-        datasets: [{
-          label: salesData.label || 'Sales',
-          data: salesData.data,
-          borderColor: '#3498db',
-          backgroundColor: 'rgba(52, 152, 219, 0.1)',
-          borderWidth: 2,
-          fill: true,
-          tension: 0.4
-        }]
+        datasets: [
+          {
+            label: salesData.label || 'CA',
+            data: salesData.data,
+            borderColor: 'var(--accent-500)',
+            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            fill: true,
+            tension: 0.4,
+            yAxisID: 'y'
+          }
+        ]
       },
       options: {
         responsive: true,
-        maintainAspectRatio: false
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        scales: {
+          y: {
+            type: 'linear',
+            display: true,
+            position: 'left',
+            title: {
+              display: true,
+              text: 'Ventes'
+            },
+            grid: {
+              color: 'var(--border-light)'
+            },
+            ticks: {
+              color: 'var(--text-secondary)'
+            }
+          },
+          x: {
+            grid: {
+              color: 'var(--border-light)'
+            },
+            ticks: {
+              color: 'var(--text-secondary)'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: 'var(--text-primary)',
+              usePointStyle: true,
+              padding: 20
+            }
+          },
+          tooltip: {
+            backgroundColor: 'var(--surface)',
+            titleColor: 'var(--text-primary)',
+            bodyColor: 'var(--text-secondary)',
+            borderColor: 'var(--border-light)',
+            borderWidth: 1
+          }
+        }
       }
     });
   }
-  
-  private createCategoryChart(): void {
-    const ctx = this.categoryChartRef.nativeElement.getContext('2d');
-    if (!ctx) return;
-    
-    if (this.categoryChart) {
-      this.categoryChart.destroy();
-    }
-    
-    const categoryData = this.adminStats().salesByCategory;
-    
-    this.categoryChart = new Chart(ctx as any, {
-      type: 'doughnut',
-      data: {
-        labels: categoryData.labels,
-        datasets: [{
-          data: categoryData.data,
-          backgroundColor: ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6']
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false
-      }
-    });
+
+  getBarWidth(maxCount: number): number {
+    const topPacks = this.adminStats()?.topPacks || [];
+    if (topPacks.length === 0) return 0;
+    const max = Math.max(...topPacks.map(p => p.salesCount));
+    return (maxCount / max) * 100;
   }
 }

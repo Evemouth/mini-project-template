@@ -1,6 +1,19 @@
 {
   "admin": {
-    "dashboard": "Dashboard",
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Overview of your store",
+      "7d": "7 days",
+      "30d": "30 days",
+      "12m": "12 months",
+      "total_revenue": "Total Revenue",
+      "total_orders": "Total Orders",
+      "total_users": "Total Users",
+      "total_packs": "Total Packs",
+      "sales_trend": "Sales Trend",
+      "top_packs": "Top Packs",
+      "sales": "sales"
+    },
     "packs": "Packs",
     "orders": "Orders",
     "reviews": "Reviews",

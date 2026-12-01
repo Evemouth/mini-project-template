@@ -1,6 +1,19 @@
 {
   "admin": {
-    "dashboard": "Tableau de bord",
+    "dashboard": {
+      "title": "Tableau de bord",
+      "subtitle": "Vue d'ensemble de votre boutique",
+      "7d": "7 jours",
+      "30d": "30 jours",
+      "12m": "12 mois",
+      "total_revenue": "Revenu total",
+      "total_orders": "Commandes totales",
+      "total_users": "Utilisateurs totaux",
+      "total_packs": "Packs totaux",
+      "sales_trend": "Tendance des ventes",
+      "top_packs": "Top des packs",
+      "sales": "ventes"
+    },
     "packs": "Packs",
     "orders": "Commandes",
     "reviews": "Avis",
@@ -24,7 +37,6 @@
     "sales": "Ventes",
     "revenue": "Revenu",
     "rating": "Note",
-    "reviews": "Avis",
     "in_cart": "Dans le panier",
     "wishlist": "Liste de souhaits",
     "loading": "Chargement...",
@@ -114,7 +126,6 @@
     "recent_orders": "Commandes récentes",
     "sales_chart": "Graphique des ventes",
     "sales_history": "Historique des ventes",
-    "orders": "Commandes",
     "spent": "Dépensé",
     "regular": "Régulier",
     "vip": "VIP",

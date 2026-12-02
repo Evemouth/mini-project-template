@@ -16,13 +16,17 @@ export interface AdminOrderView {
 
 export interface AdminReviewView {
   id: number;
+  userId: number;
   userEmail: string;
+  packId: number;
   packSlug: string;
   packName: string;
   rating: number;
   comment: string | null;
   createdAt: string;
   adminReply: string | null;
+  adminReplyAt: string | null;
+  /** Alias de adminReplyAt (compat) */
   repliedAt: string | null;
 }
 
@@ -241,6 +245,14 @@ export class AdminService {
 
   replyToReview(id: number, request: ReviewReplyRequest): Observable<AdminReviewView> {
     return this.http.post<AdminReviewView>(`${API}/admin/reviews/${id}/reply`, request);
+  }
+
+  updateReviewReply(id: number, request: ReviewReplyRequest): Observable<AdminReviewView> {
+    return this.http.put<AdminReviewView>(`${API}/admin/reviews/${id}/reply`, request);
+  }
+
+  deleteReviewReply(id: number): Observable<void> {
+    return this.http.delete<void>(`${API}/admin/reviews/${id}/reply`);
   }
 
   approveReview(id: number): Observable<AdminReviewView> {

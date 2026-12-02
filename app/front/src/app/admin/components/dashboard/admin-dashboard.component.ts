@@ -11,6 +11,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { AuthService } from '../../../auth/auth.service';
 import { RouterLink } from '@angular/router';
 import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
+import { ReviewReplyDialogComponent } from '../reviews/review-reply-dialog.component';
 
 // Enregistrer tous les composants Chart.js nécessaires
 Chart.register(...registerables);
@@ -27,7 +28,8 @@ Chart.register(...registerables);
     BadgeComponent,
     StarRatingComponent,
     BaseChartDirective,
-    FormatDatePipe
+    FormatDatePipe,
+    ReviewReplyDialogComponent
   ],
   template: `
     <div class="dashboard">
@@ -323,6 +325,11 @@ Chart.register(...registerables);
                     <div class="review-header">
                       <span class="review-user">{{ review.userEmail }}</span>
                       <span class="review-pack">sur {{ review.packName }}</span>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-secondary reply-btn"
+                        (click)="openReply(review)"
+                      >{{ 'admin.reviews.reply' | translate }}</button>
                     </div>
                     <div class="review-rating">
                       <app-star-rating [value]="review.rating" [editable]="false" [size]="16" [color]="'warning'" />
@@ -345,6 +352,16 @@ Chart.register(...registerables);
           }
         </div>
       </div>
+
+      <!-- Pop-up de réponse à un avis (réutilisé depuis la page Avis) -->
+      @if (replyReview()) {
+        <app-review-reply-dialog
+          [review]="replyReview()!"
+          [editMode]="false"
+          (saved)="onReplySaved($event)"
+          (cancelled)="replyReview.set(null)"
+        />
+      }
     </div>
   `,
   styles: [`
@@ -773,7 +790,11 @@ Chart.register(...registerables);
       font-size: var(--admin-font-size-xs);
       color: var(--admin-text-muted);
     }
-    
+
+    .reply-btn {
+      margin-left: auto;
+    }
+
     .review-rating {
       margin-bottom: var(--admin-space-xs);
     }
@@ -927,6 +948,8 @@ export class AdminDashboardComponent implements OnInit {
   period = signal<'7d' | '30d' | '12m'>('30d');
   recentOrders = signal<AdminOrderView[]>([]);
   recentReviews = signal<AdminReviewView[]>([]);
+  // Avis en cours de réponse (pop-up partagé avec la page Avis)
+  replyReview = signal<AdminReviewView | null>(null);
   // Erreurs par bloc : une erreur sur les commandes/avis ne doit jamais vider les cartes
   ordersError = signal<string | null>(null);
   reviewsError = signal<string | null>(null);
@@ -1012,6 +1035,15 @@ export class AdminDashboardComponent implements OnInit {
       console.error('Error loading recent reviews:', err);
       this.reviewsError.set(this.translate.instant('admin.dashboard.load_error'));
     }
+  }
+
+  openReply(review: AdminReviewView): void {
+    this.replyReview.set(review);
+  }
+
+  onReplySaved(updated: AdminReviewView): void {
+    this.recentReviews.update(list => list.map(r => (r.id === updated.id ? { ...r, ...updated } : r)));
+    this.replyReview.set(null);
   }
 
   async changePeriod(period: '7d' | '30d' | '12m'): Promise<void> {

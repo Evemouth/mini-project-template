@@ -272,3 +272,43 @@
     transition: none !important;
   }
 }
+
+/* --- Bannière discrète (packs retirés car plus disponibles) --- */
+
+.cd-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.7rem 1.3rem 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: cdItemIn 0.3s ease both;
+}
+
+:host-context([data-theme="dark"]) .cd-notice {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+.cd-notice svg { width: 15px; height: 15px; flex: none; }
+.cd-notice span { flex: 1; }
+
+.cd-notice-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cd-notice-close:hover { background: rgba(0, 0, 0, 0.08); }
+.cd-notice-close svg { width: 12px; height: 12px; }

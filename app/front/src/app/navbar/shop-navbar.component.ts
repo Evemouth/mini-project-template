@@ -8,6 +8,7 @@ import { MessageService } from '../messaging/message.service';
 import { ThemeToggleComponent } from '../admin/components/shared/theme-toggle.component';
 import { LangMenuComponent } from './lang-menu.component';
 import { CartUiService } from '../cart-ui.service';
+import { FavoritesService } from '../favorites.service';
 
 /**
  * Navbar de la boutique (partie client).
@@ -27,6 +28,7 @@ import { CartUiService } from '../cart-ui.service';
 export class ShopNavbarComponent implements OnInit {
   readonly auth = inject(AuthService);
   readonly cart = inject(CartService);
+  readonly favs = inject(FavoritesService);
   readonly ui = inject(CartUiService);
   private readonly messages = inject(MessageService);
   private readonly router = inject(Router);
@@ -36,6 +38,7 @@ export class ShopNavbarComponent implements OnInit {
   readonly drawerOpen = signal(false);
   readonly unreadCount = signal(0);
   readonly cartBump = signal(false);
+  readonly favBump = signal(false);
 
   constructor() {
     // Petite animation de la pastille panier quand le nombre change
@@ -44,6 +47,14 @@ export class ShopNavbarComponent implements OnInit {
       if (c >= 0) {
         this.cartBump.set(false);
         setTimeout(() => this.cartBump.set(true), 20);
+      }
+    });
+    // idem pour la pastille favoris
+    effect(() => {
+      const c = this.favs.count();
+      if (c >= 0) {
+        this.favBump.set(false);
+        setTimeout(() => this.favBump.set(true), 20);
       }
     });
   }

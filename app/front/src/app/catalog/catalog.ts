@@ -7,10 +7,9 @@ import { PackService, PackSummary } from '../pack.service';
 import { CartService } from '../cart.service';
 import { TranslationService } from '../translation.service';
 import { CartUiService } from '../cart-ui.service';
+import { FavoritesService } from '../favorites.service';
 import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
 import { QuickViewComponent } from './quick-view.component';
-
-const FAVS_KEY = 'pp_favs';
 
 /**
  * Page d'accueil / catalogue de la boutique.
@@ -29,6 +28,7 @@ export class Catalog implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly translation = inject(TranslationService);
   readonly ui = inject(CartUiService);
+  readonly favs = inject(FavoritesService);
 
   readonly items = signal<PackSummary[]>([]);
   readonly allPacks = signal<PackSummary[]>([]);
@@ -42,8 +42,6 @@ export class Catalog implements OnInit {
   readonly view = signal<'grid' | 'list'>('grid');
   /** incrémenté à chaque changement de filtre pour rejouer l'animation des cartes */
   readonly animKey = signal(0);
-
-  readonly favs = signal<Set<string>>(this.readFavs());
 
   // Chiffres du hero (animés de 0 à la valeur)
   readonly statPacks = signal(0);
@@ -167,25 +165,11 @@ export class Catalog implements OnInit {
   }
 
   toggleFav(slug: string): void {
-    this.favs.update(set => {
-      const next = new Set(set);
-      if (next.has(slug)) next.delete(slug); else next.add(slug);
-      try { localStorage.setItem(FAVS_KEY, JSON.stringify([...next])); } catch {}
-      return next;
-    });
+    this.favs.toggle(slug);
   }
 
   isFav(slug: string): boolean {
-    return this.favs().has(slug);
-  }
-
-  private readFavs(): Set<string> {
-    try {
-      const raw = localStorage.getItem(FAVS_KEY);
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch {
-      return new Set();
-    }
+    return this.favs.has(slug);
   }
 
   /** Teinte de la couverture dérivée du premier tag */

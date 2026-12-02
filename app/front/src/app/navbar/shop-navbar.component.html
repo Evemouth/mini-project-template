@@ -25,6 +25,18 @@
       @if (auth.isLoggedIn()) {
         <button
           type="button"
+          class="icon-btn fav-btn"
+          (click)="ui.toggleFavDrawer()"
+          [attr.aria-label]="'nav.favorites_aria' | translate:{ count: favs.count() }"
+          [attr.aria-expanded]="ui.favDrawerOpen()"
+        >
+          <svg viewBox="0 0 24 24" [attr.fill]="favs.count() > 0 ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          @if (favs.count() > 0) {
+            <span class="badge cart-badge fav-badge" [class.bump]="favBump()">{{ favs.count() }}</span>
+          }
+        </button>
+        <button
+          type="button"
           class="icon-btn cart-btn"
           (click)="ui.toggleDrawer()"
           [attr.aria-label]="'nav.cart_aria' | translate:{ count: cart.count() }"

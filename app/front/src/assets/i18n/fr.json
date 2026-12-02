@@ -64,7 +64,9 @@
     "admin_space": "Espace admin",
     "menu": "Ouvrir le menu",
     "close_menu": "Fermer le menu",
-    "cart_aria": "Panier, {{count}} article(s)"
+    "cart_aria": "Panier, {{count}} article(s)",
+    "favorites": "Mes favoris",
+    "favorites_aria": "Mes favoris, {{count}} pack(s)"
   },
   "auth": {
     "login": "Connexion",
@@ -140,9 +142,14 @@
     "empty_message": "Ajoutez des packs pour commencer.",
     "order": "Commander",
     "continue": "Continuer mes achats",
+    "unavailable_removed": "{{count}} pack(s) n'est plus disponible et a été retiré du panier",
     "error": {
       "order_failed": "Erreur lors de la commande"
     }
+  },
+  "favs": {
+    "title": "Mes favoris",
+    "empty": "Aucun favori pour l'instant"
   },
   "orders": {
     "title": "Mes Commandes",

@@ -1,12 +1,15 @@
 import { Injectable, signal } from '@angular/core';
 
 /**
- * État UI du panier et de l'aperçu rapide (front uniquement) :
- * tiroir latéral, pop-up d'aperçu, et blocage du scroll de fond.
+ * État UI du panier, des favoris et de l'aperçu rapide (front uniquement) :
+ * les deux tiroirs (panier / favoris) sont mutuellement exclusifs, le pop-up
+ * d'aperçu est indépendant, et le scroll de fond est bloqué tant qu'un
+ * overlay est ouvert.
  */
 @Injectable({ providedIn: 'root' })
 export class CartUiService {
   readonly drawerOpen = signal(false);
+  readonly favDrawerOpen = signal(false);
   readonly quickViewSlug = signal<string | null>(null);
   /** slug du dernier pack ajouté (pour l'animation de la ligne dans le tiroir) */
   readonly lastAddedSlug = signal<string | null>(null);
@@ -14,6 +17,7 @@ export class CartUiService {
   private scrollLocked = false;
 
   openDrawer(): void {
+    this.favDrawerOpen.set(false);
     this.drawerOpen.set(true);
     this.lockScroll();
   }
@@ -27,6 +31,21 @@ export class CartUiService {
     this.drawerOpen() ? this.closeDrawer() : this.openDrawer();
   }
 
+  openFavDrawer(): void {
+    this.drawerOpen.set(false);
+    this.favDrawerOpen.set(true);
+    this.lockScroll();
+  }
+
+  closeFavDrawer(): void {
+    this.favDrawerOpen.set(false);
+    this.unlockScroll();
+  }
+
+  toggleFavDrawer(): void {
+    this.favDrawerOpen() ? this.closeFavDrawer() : this.openFavDrawer();
+  }
+
   openQuickView(slug: string): void {
     this.quickViewSlug.set(slug);
     this.lockScroll();
@@ -34,7 +53,7 @@ export class CartUiService {
 
   closeQuickView(): void {
     this.quickViewSlug.set(null);
-    if (!this.drawerOpen()) this.unlockScroll();
+    this.unlockScroll();
   }
 
   markAdded(slug: string): void {
@@ -50,7 +69,7 @@ export class CartUiService {
   }
 
   private unlockScroll(): void {
-    if (this.scrollLocked && !this.drawerOpen() && !this.quickViewSlug()) {
+    if (this.scrollLocked && !this.drawerOpen() && !this.favDrawerOpen() && !this.quickViewSlug()) {
       document.body.style.overflow = '';
       this.scrollLocked = false;
     }

@@ -64,7 +64,9 @@
     "admin_space": "Admin area",
     "menu": "Open menu",
     "close_menu": "Close menu",
-    "cart_aria": "Cart, {{count}} item(s)"
+    "cart_aria": "Cart, {{count}} item(s)",
+    "favorites": "My favorites",
+    "favorites_aria": "My favorites, {{count}} pack(s)"
   },
   "auth": {
     "login": "Login",
@@ -140,9 +142,14 @@
     "empty_message": "Add packs to get started.",
     "order": "Checkout",
     "continue": "Continue shopping",
+    "unavailable_removed": "{{count}} pack(s) no longer available, removed from your cart",
     "error": {
       "order_failed": "Error placing order"
     }
+  },
+  "favs": {
+    "title": "My favorites",
+    "empty": "No favorites yet"
   },
   "orders": {
     "title": "My Orders",

@@ -64,7 +64,9 @@
     "admin_space": "منطقة الإدارة",
     "menu": "فتح القائمة",
     "close_menu": "إغلاق القائمة",
-    "cart_aria": "السلة، {{count}} عنصرًا"
+    "cart_aria": "السلة، {{count}} عنصرًا",
+    "favorites": "مفضلاتي",
+    "favorites_aria": "مفضلاتي، {{count}} حزمة"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -140,9 +142,14 @@
     "empty_message": "أضف حزمًا للبدء.",
     "order": "اطلب الآن",
     "continue": "متابعة التسوق",
+    "unavailable_removed": "{{count}} حزم لم تعد متاحة وأُزيلت من السلة",
     "error": {
       "order_failed": "خطأ في الدفع"
     }
+  },
+  "favs": {
+    "title": "مفضلاتي",
+    "empty": "لا توجد مفضلات بعد"
   },
   "orders": {
     "title": "طلباتي",

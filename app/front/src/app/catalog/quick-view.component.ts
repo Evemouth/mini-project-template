@@ -6,6 +6,7 @@ import { PackService, PackDetail } from '../pack.service';
 import { CartService } from '../cart.service';
 import { TranslationService } from '../translation.service';
 import { CartUiService } from '../cart-ui.service';
+import { FavoritesService } from '../favorites.service';
 import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
 import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
 
@@ -24,6 +25,7 @@ import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
 export class QuickViewComponent {
   private readonly packs = inject(PackService);
   readonly cart = inject(CartService);
+  readonly favs = inject(FavoritesService);
   readonly ui = inject(CartUiService);
   private readonly translation = inject(TranslationService);
 
@@ -32,8 +34,6 @@ export class QuickViewComponent {
   readonly error = signal(false);
 
   @ViewChild('dialog') dialog?: ElementRef<HTMLElement>;
-
-  readonly favsKey = 'pp_favs';
 
   constructor() {
     // Charge le détail quand un slug est ouvert, focus la boîte de dialogue
@@ -76,17 +76,11 @@ export class QuickViewComponent {
   }
 
   isFav(slug: string): boolean {
-    try { return (JSON.parse(localStorage.getItem(this.favsKey) || '[]') as string[]).includes(slug); } catch { return false; }
+    return this.favs.has(slug);
   }
 
   toggleFav(slug: string): void {
-    try {
-      const arr: string[] = JSON.parse(localStorage.getItem(this.favsKey) || '[]');
-      const next = arr.includes(slug) ? arr.filter(s => s !== slug) : [...arr, slug];
-      localStorage.setItem(this.favsKey, JSON.stringify(next));
-      // force le re-rendu
-      this.detail.update(d => d ? { ...d } : d);
-    } catch { /* stockage indisponible */ }
+    this.favs.toggle(slug);
   }
 
   addToCart(p: PackDetail): void {

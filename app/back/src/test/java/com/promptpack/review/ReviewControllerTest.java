@@ -122,7 +122,8 @@ class ReviewControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.rating", is(5)))
                 .andExpect(jsonPath("$.comment", is("Super pack!")))
-                .andExpect(jsonPath("$.userEmail", is("alice@example.com")));
+                .andExpect(jsonPath("$.authorName", is("alice")))
+                .andExpect(jsonPath("$.authorId").isNumber());
     }
 
     @Test
@@ -182,7 +183,8 @@ class ReviewControllerTest {
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].rating", is(5)))
                 .andExpect(jsonPath("$[0].comment", is("Super pack!")))
-                .andExpect(jsonPath("$[0].userEmail", is("alice@example.com")));
+                .andExpect(jsonPath("$[0].authorName", is("alice")))
+                .andExpect(jsonPath("$[0].authorId").isNumber());
     }
 
     @Test

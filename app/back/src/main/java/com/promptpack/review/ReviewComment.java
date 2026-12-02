@@ -28,12 +28,5 @@ public class ReviewComment {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    public ReviewCommentView toView() {
-        return new ReviewCommentView(
-            this.id,
-            this.userEmail,
-            this.content,
-            this.createdAt.toString()
-        );
-    }
+    // La vue publique est construite dans ReviewCommentService (authorId/authorName, jamais l'email).
 }

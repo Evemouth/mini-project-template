@@ -3,20 +3,13 @@ package com.promptpack.review.dto;
 import java.time.Instant;
 
 /**
- * DTO pour l'affichage d'un avis.
- * Utilisé dans GET /api/packs/{slug}/reviews
- *
- * authorId + authorName permettent d'identifier/écrire à l'auteur sans exposer son email.
+ * DTO public d'un avis. N'expose JAMAIS l'email de l'auteur :
+ * uniquement son identifiant public (authorId) et son nom affiché (authorName).
  */
 public record ReviewView(
         Long id,
         Long authorId,
         String authorName,
-        /**
-         * DÉPRÉCIÉ : exposé pour compatibilité front le temps de la migration — à retirer à l'étape M3.
-         * Ne plus utiliser côté client : utiliser authorId/authorName.
-         */
-        String userEmail,
         int rating,
         String comment,
         Instant createdAt
@@ -27,7 +20,6 @@ public record ReviewView(
                 review.getId(),
                 review.getUser().getId(),
                 displayName(email),
-                email,
                 review.getRating(),
                 review.getComment(),
                 review.getCreatedAt()

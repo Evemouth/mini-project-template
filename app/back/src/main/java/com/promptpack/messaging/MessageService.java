@@ -35,24 +35,12 @@ public class MessageService {
 
     @Transactional
     public MessageView sendMessage(String senderEmail, MessageRequest request) {
-        if (request.recipientUserId() == null && request.recipientEmail() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Indiquez recipientUserId (ou recipientEmail en migration)");
-        }
-        if (request.recipientUserId() != null && request.recipientEmail() != null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Indiquez soit recipientUserId, soit recipientEmail, pas les deux");
-        }
         checkRateLimit(senderEmail);
 
         User sender = user(senderEmail);
-        User recipient = request.recipientUserId() != null
-                ? userRepository.findById(request.recipientUserId())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                            "Destinataire introuvable : " + request.recipientUserId()))
-                : userRepository.findByEmail(request.recipientEmail())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                            "Destinataire introuvable : " + request.recipientEmail()));
+        User recipient = userRepository.findById(request.recipientUserId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Destinataire introuvable : " + request.recipientUserId()));
 
         if (sender.getId().equals(recipient.getId())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,

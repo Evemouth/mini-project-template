@@ -69,7 +69,7 @@ Chaque ligne de commande (`items[]` dans `OrderView` et `AdminOrderView`) expose
 
 | Méthode | Route | Description | Auth |
 |---------|-------|-------------|------|
-| POST | `/api/messages` | Envoyer `{recipientUserId, content}` (content 1–2000). Ancienne forme `{recipientEmail, content}` encore acceptée (dépréciée, retirée en M3). Auto-message → 400, destinataire inconnu → 404, blocage → 403, > 20 msg/min → 429 | Oui |
+| POST | `/api/messages` | Envoyer `{recipientUserId, content}` (content 1–2000, seule forme acceptée depuis M3). Auto-message → 400, destinataire inconnu → 404, blocage → 403, > 20 msg/min → 429 | Oui |
 | GET | `/api/messages/conversations` | Conversations de l'utilisateur : autre participant en `{otherUserId, otherUserName}` (jamais d'email), aperçu du dernier message, date, `unreadCount`, `blocked`. Tri par dernier message | Oui |
 | GET | `/api/messages/conversations/{userId}` | Fil complet avec cet utilisateur, ordre chrono, marques les reçus comme lus. Uniquement ses propres échanges | Oui |
 | POST | `/api/messages/block/{userId}` | Bloquer un utilisateur (envoi refusé dans les deux sens) | Oui |
@@ -84,8 +84,10 @@ Chaque ligne de commande (`items[]` dans `OrderView` et `AdminOrderView`) expose
 > Messagerie **privée entre clients** : aucune route `/api/admin/**` ne lit ou liste les messages ;
 > chaque utilisateur ne voit que les siens (filtrés par l'email du JWT).
 
-Avis publics (`ReviewView`) : chaque avis expose `authorId` (id public de l'auteur) et `authorName`
-(partie avant le @). Le champ `userEmail` est encore présent mais **déprécié** (à retirer en M3).
+Avis publics (`ReviewView`) et réponses (`ReviewCommentView`) : exposent uniquement `authorId` (id public)
+et `authorName` (partie avant le @) — **jamais d'email**. Les réponses à un avis ne comptent pas dans la
+note moyenne ni le nombre d'avis, et n'empêchent pas leur auteur de publier son propre avis.
+`AdminReviewView` (admin) conserve l'email de l'auteur.
 
 ## Admin (rôle ADMIN requis)
 

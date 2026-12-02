@@ -99,12 +99,13 @@ class MessageControllerTest {
     }
 
     @Test
-    void legacyEmailFormStillAccepted() throws Exception {
+    void legacyEmailFormRejected() throws Exception {
+        // depuis M3, seule la forme { recipientUserId } est acceptée
         mvc.perform(post("/api/messages").header("Authorization", auth(aliceToken))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(om.writeValueAsString(Map.of(
                                 "recipientEmail", "bob@test.com", "content", "Hello"))))
-                .andExpect(status().isOk());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -252,7 +253,7 @@ class MessageControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].authorId", is(alice.getId().intValue())))
                 .andExpect(jsonPath("$[0].authorName", is("alice")))
-                // userEmail encore présent (déprécié, retiré en M3)
-                .andExpect(jsonPath("$[0].userEmail", is("alice@test.com")));
+                // aucun email exposé dans la vue publique
+                .andExpect(jsonPath("$[0].userEmail").doesNotExist());
     }
 }

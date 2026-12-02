@@ -1,15 +1,13 @@
 package com.promptpack.messaging;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record MessageRequest(
-    /** destinataire par identifiant public (préféré) */
+    /** destinataire par identifiant public (seule forme acceptée depuis M3) */
+    @NotNull
     Long recipientUserId,
-    /**
-     * ANCIENNE FORME, dépréciée : acceptée uniquement le temps de la migration — à retirer à l'étape M3.
-     */
-    String recipientEmail,
     @NotBlank
     @Size(max = 2000)
     String content

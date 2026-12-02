@@ -447,8 +447,13 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 9;
-  text-decoration: none;
   overflow: hidden;
+  cursor: pointer;
+}
+
+.catalog-page .cover:focus-visible {
+  outline: 3px solid var(--cat-accent);
+  outline-offset: -3px;
 }
 
 .catalog-page .cover-icon {

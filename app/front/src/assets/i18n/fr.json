@@ -35,6 +35,10 @@
     "in_cart": "Dans le panier",
     "fav_add": "Ajouter aux favoris",
     "fav_remove": "Retirer des favoris",
+    "close": "Fermer",
+    "description": "Description",
+    "reviews": "Avis récents",
+    "see_details": "Voir les détails",
     "no_results_title": "Aucun pack ne correspond à votre recherche",
     "no_results_message": "Essayez un autre mot-clé ou réinitialisez les filtres.",
     "footer_copy": "© 2026 PromptPack — Conçu et développé par BEN AYED Yasmine & Eve TURCHET"
@@ -132,6 +136,10 @@
     "checkout_fake": "Commander (paiement fictif)",
     "order_in_progress": "Commande en cours...",
     "remove": "Retirer",
+    "items_count": "{{count}} article(s)",
+    "empty_message": "Ajoutez des packs pour commencer.",
+    "order": "Commander",
+    "continue": "Continuer mes achats",
     "error": {
       "order_failed": "Erreur lors de la commande"
     }

@@ -5,10 +5,11 @@ import { filter } from 'rxjs';
 import { ThemeService } from './theme/theme.service';
 import { ShopNavbarComponent } from './navbar/shop-navbar.component';
 import { ShopFooterComponent } from './footer/shop-footer.component';
+import { CartDrawerComponent } from './navbar/cart-drawer.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslateModule, ShopNavbarComponent, ShopFooterComponent],
+  imports: [RouterOutlet, TranslateModule, ShopNavbarComponent, ShopFooterComponent, CartDrawerComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

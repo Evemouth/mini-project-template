@@ -6,7 +6,9 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PackService, PackSummary } from '../pack.service';
 import { CartService } from '../cart.service';
 import { TranslationService } from '../translation.service';
+import { CartUiService } from '../cart-ui.service';
 import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
+import { QuickViewComponent } from './quick-view.component';
 
 const FAVS_KEY = 'pp_favs';
 
@@ -17,7 +19,7 @@ const FAVS_KEY = 'pp_favs';
  */
 @Component({
   selector: 'app-catalog',
-  imports: [CommonModule, RouterLink, FormsModule, TranslateModule, StarRatingComponent],
+  imports: [CommonModule, RouterLink, FormsModule, TranslateModule, StarRatingComponent, QuickViewComponent],
   templateUrl: './catalog.html',
   styleUrl: './catalog.css'
 })
@@ -26,6 +28,7 @@ export class Catalog implements OnInit {
   readonly cart = inject(CartService);
   private readonly translate = inject(TranslateService);
   private readonly translation = inject(TranslationService);
+  readonly ui = inject(CartUiService);
 
   readonly items = signal<PackSummary[]>([]);
   readonly allPacks = signal<PackSummary[]>([]);
@@ -155,6 +158,12 @@ export class Catalog implements OnInit {
 
   addToCart(p: PackSummary): void {
     this.cart.add(p);
+    // ouvre le tiroir avec l'animation sur la ligne ajoutée
+    this.ui.markAdded(p.slug);
+  }
+
+  openQuickView(slug: string): void {
+    this.ui.openQuickView(slug);
   }
 
   toggleFav(slug: string): void {

@@ -1,0 +1,62 @@
+@if (ui.drawerOpen()) {
+  <div class="cd-backdrop" (click)="close()" aria-hidden="true"></div>
+  <aside
+    class="cd-drawer"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'cart.title' | translate"
+  >
+    <header class="cd-head">
+      <h2>
+        {{ 'cart.title' | translate }}
+        <span class="cd-count">({{ 'cart.items_count' | translate:{ count: cart.count() } }})</span>
+      </h2>
+      <button type="button" class="cd-close" (click)="close()" [attr.aria-label]="'catalog.close' | translate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+
+    @if (cart.items().length === 0) {
+      <div class="cd-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h3>{{ 'cart.empty' | translate }}</h3>
+        <p>{{ 'cart.empty_message' | translate }}</p>
+        <a class="cd-cta" routerLink="/" (click)="close()">{{ 'cart.view_catalog' | translate }}</a>
+      </div>
+    } @else {
+      <ul class="cd-list">
+        @for (item of cart.items(); track item.slug) {
+          <li class="cd-item" [class.just-added]="isJustAdded(item.slug)">
+            <span class="cd-thumb" [style.background]="coverGradient(item.slug)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <span class="cd-item-info">
+              <a class="cd-item-name" [routerLink]="['/packs', item.slug]" (click)="close()">{{ item.name }}</a>
+              <span class="cd-item-price">{{ formatPrice(item.prix) }}</span>
+            </span>
+            <button
+              type="button"
+              class="cd-remove"
+              (click)="remove(item.slug)"
+              [attr.aria-label]="'cart.remove' | translate"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <footer class="cd-foot">
+        <div class="cd-total">
+          <span>{{ 'cart.total' | translate }}</span>
+          <strong>{{ formatPrice(cart.total()) }}</strong>
+        </div>
+        <button type="button" class="cd-cta" (click)="goToCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          {{ 'cart.order' | translate }}
+        </button>
+        <button type="button" class="cd-continue" (click)="close()">{{ 'cart.continue' | translate }}</button>
+      </footer>
+    }
+  </aside>
+}

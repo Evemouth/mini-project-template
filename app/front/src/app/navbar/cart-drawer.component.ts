@@ -1,0 +1,60 @@
+import { Component, HostListener, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { CartService } from '../cart.service';
+import { TranslationService } from '../translation.service';
+import { CartUiService } from '../cart-ui.service';
+
+/**
+ * Tiroir du panier : glisse depuis la droite (gauche en arabe),
+ * fond assombri, fermeture par croix / Échap / clic dehors.
+ */
+@Component({
+  selector: 'app-cart-drawer',
+  standalone: true,
+  imports: [CommonModule, RouterLink, TranslateModule],
+  templateUrl: './cart-drawer.component.html',
+  styleUrl: './cart-drawer.component.css'
+})
+export class CartDrawerComponent {
+  readonly cart = inject(CartService);
+  readonly ui = inject(CartUiService);
+  private readonly router = inject(Router);
+  private readonly translation = inject(TranslationService);
+
+  formatPrice(prix: number): string {
+    const lang = this.translation.getCurrentLanguage();
+    if (lang === 'en') return `€${prix.toFixed(2)}`;
+    return `${prix.toFixed(2).replace('.', ',')} €`;
+  }
+
+  coverGradient(slug: string): string {
+    let hash = 0;
+    for (let i = 0; i < slug.length; i++) hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+    const h = hash % 360;
+    return `linear-gradient(135deg, hsl(${h}, 70%, 55%), hsl(${(h + 40) % 360}, 75%, 45%))`;
+  }
+
+  remove(slug: string): void {
+    this.cart.remove(slug);
+  }
+
+  isJustAdded(slug: string): boolean {
+    return this.ui.lastAddedSlug() === slug;
+  }
+
+  goToCart(): void {
+    this.ui.closeDrawer();
+    this.router.navigate(['/cart']);
+  }
+
+  close(): void {
+    this.ui.closeDrawer();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.ui.drawerOpen()) this.close();
+  }
+}

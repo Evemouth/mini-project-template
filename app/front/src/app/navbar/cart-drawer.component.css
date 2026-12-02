@@ -1,0 +1,274 @@
+/* Tiroir du panier — sélecteurs scopés .cd-* ; glisse depuis la droite (gauche en RTL) */
+
+.cd-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 45, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 3000;
+  animation: cdFade 0.25s ease-out both;
+}
+
+.cd-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(400px, 100vw);
+  z-index: 3001;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #1a1a2e);
+  border-inline-start: 1px solid var(--border-light, #e5e7eb);
+  box-shadow: -24px 0 60px rgba(5, 8, 25, 0.35);
+  animation: cdSlide 0.32s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:host-context([dir="rtl"]) .cd-drawer {
+  box-shadow: 24px 0 60px rgba(5, 8, 25, 0.35);
+}
+
+.cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.3rem;
+  border-bottom: 1px solid var(--border-light, #e5e7eb);
+}
+
+.cd-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary, #1a1a2e);
+}
+
+.cd-count {
+  color: var(--text-secondary, #6b7280);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.cd-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cd-close:hover { background: var(--surface-hover, #eef0ff); color: var(--text-primary, #1a1a2e); }
+.cd-close:focus-visible { outline: 2px solid var(--accent-500, #6366f1); outline-offset: 2px; }
+.cd-close svg { width: 17px; height: 17px; flex: none; }
+
+.cd-list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.8rem 1.3rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cd-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border-light, #e5e7eb);
+  border-radius: 14px;
+  background: var(--bg-primary, #f6f7fb);
+  animation: cdItemIn 0.3s ease both;
+}
+
+.cd-item.just-added {
+  border-color: var(--accent-500, #6366f1);
+  animation: cdItemAdded 0.5s cubic-bezier(0.22, 0.9, 0.3, 1.3) both;
+}
+
+.cd-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cd-thumb svg { width: 24px; height: 24px; color: rgba(255, 255, 255, 0.9); flex: none; }
+
+.cd-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.cd-item-name {
+  color: var(--text-primary, #1a1a2e);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cd-item-name:hover { color: var(--accent-500, #6366f1); }
+
+.cd-item-price {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cd-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-tertiary, #9ca3af);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cd-remove:hover { color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+.cd-remove:focus-visible { outline: 2px solid #dc2626; outline-offset: 1px; }
+.cd-remove svg { width: 16px; height: 16px; flex: none; }
+
+.cd-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary, #6b7280);
+}
+
+.cd-empty svg { width: 56px; height: 56px; color: var(--border-light, #e5e7eb); flex: none; }
+.cd-empty h3 { margin: 0.4rem 0 0; color: var(--text-primary, #1a1a2e); font-size: 1.05rem; }
+.cd-empty p { margin: 0 0 1rem; font-size: 0.88rem; }
+
+.cd-foot {
+  border-top: 1px solid var(--border-light, #e5e7eb);
+  padding: 1rem 1.3rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cd-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+.cd-total strong {
+  font-size: 1.15rem;
+  color: var(--text-primary, #1a1a2e);
+  font-weight: 800;
+}
+
+.cd-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cd-cta svg { width: 18px; height: 18px; flex: none; }
+.cd-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+.cd-cta:focus-visible { outline: 2px solid var(--accent-500, #6366f1); outline-offset: 2px; }
+
+.cd-continue {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 8px;
+}
+
+.cd-continue:hover { color: var(--accent-500, #6366f1); }
+
+@keyframes cdFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cdSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+:host-context([dir="rtl"]) .cd-drawer {
+  animation-name: cdSlideRtl;
+}
+
+@keyframes cdSlideRtl {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes cdItemIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cdItemAdded {
+  0% { opacity: 0; transform: translateX(30px) scale(0.96); background: rgba(99, 102, 241, 0.18); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+:host-context([dir="rtl"]) .cd-item.just-added {
+  animation-name: cdItemAddedRtl;
+}
+
+@keyframes cdItemAddedRtl {
+  0% { opacity: 0; transform: translateX(-30px) scale(0.96); background: rgba(99, 102, 241, 0.18); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-backdrop, .cd-drawer, .cd-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}

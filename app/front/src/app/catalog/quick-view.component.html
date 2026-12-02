@@ -1,0 +1,114 @@
+<div class="qv-backdrop" (click)="close()" aria-hidden="true"></div>
+<div
+  #dialog
+  class="qv-dialog"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="detail()?.name || ('catalog.quick_view' | translate)"
+  tabindex="-1"
+  (click)="$event.stopPropagation()"
+>
+  <button type="button" class="qv-close" (click)="close()" [attr.aria-label]="'catalog.close' | translate">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+
+  @if (loading()) {
+    <div class="qv-body qv-loading" aria-busy="true">
+      <div class="sk cover-sk"></div>
+      <div class="sk line w60"></div>
+      <div class="sk line"></div>
+      <div class="sk line w80"></div>
+    </div>
+  } @else if (error()) {
+    <div class="qv-body qv-error">
+      <p>{{ 'catalog.load_error' | translate }}</p>
+    </div>
+  } @else if (detail(); as p) {
+      <div class="qv-body">
+        <!-- Couverture -->
+        <div class="qv-cover" [style.background]="coverGradient(p)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+          @if (p.prix === 0) {
+            <span class="price-badge free">{{ 'catalog.free' | translate }}</span>
+          } @else {
+            <span class="price-badge">{{ formatPrice(p.prix) }}</span>
+          }
+          <button
+            type="button"
+            class="fav"
+            [class.faved]="isFav(p.slug)"
+            (click)="toggleFav(p.slug)"
+            [attr.aria-pressed]="isFav(p.slug)"
+            [attr.aria-label]="(isFav(p.slug) ? 'catalog.fav_remove' : 'catalog.fav_add') | translate"
+          >
+            @if (isFav(p.slug)) {
+              <svg class="heart" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            } @else {
+              <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            }
+          </button>
+        </div>
+
+        <div class="qv-content">
+          <h2 class="qv-name">{{ p.name }}</h2>
+
+          <div class="qv-rating">
+            <app-star-rating [value]="p.averageRating" [editable]="false" [size]="16" color="warning" />
+            <span>{{ p.averageRating | number:'1.1-1' }} ({{ p.reviewCount }})</span>
+          </div>
+
+          <div class="qv-tags">
+            @for (t of p.tags; track t) {
+              @if (t) {
+                <span class="tag" [style.background]="tagStyle(t).background" [style.color]="tagStyle(t).color">{{ t }}</span>
+              }
+            }
+          </div>
+
+          <h3 class="qv-section">{{ 'catalog.description' | translate }}</h3>
+          <p class="qv-description">{{ p.description }}</p>
+
+          @if (recentReviews().length > 0) {
+            <h3 class="qv-section">{{ 'catalog.reviews' | translate }}</h3>
+            <ul class="qv-reviews">
+              @for (r of recentReviews(); track r.id) {
+                <li class="qv-review">
+                  <div class="qv-review-head">
+                    <strong>{{ r.userEmail }}</strong>
+                    <app-star-rating [value]="r.rating" [editable]="false" [size]="14" color="warning" />
+                    <span class="qv-review-date" [title]="r.createdAt | formatDate:'full'">{{ r.createdAt | formatDate }}</span>
+                  </div>
+                  @if (r.comment) {
+                    <p class="qv-review-comment">{{ r.comment }}</p>
+                  }
+                </li>
+              }
+            </ul>
+          }
+
+          <div class="qv-actions">
+            <button
+              type="button"
+              class="add-btn"
+              [class.in-cart]="cart.has(p.slug)"
+              (click)="addToCart(p)"
+            >
+              @if (cart.has(p.slug)) {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ 'catalog.in_cart' | translate }}
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                {{ 'catalog.add_to_cart' | translate }}
+              }
+            </button>
+            <a class="details-link" [routerLink]="['/packs', p.slug]" (click)="close()">
+              {{ 'catalog.see_details' | translate }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+  }
+</div>

@@ -7,6 +7,7 @@ import { CartService } from '../cart.service';
 import { MessageService } from '../messaging/message.service';
 import { ThemeToggleComponent } from '../admin/components/shared/theme-toggle.component';
 import { LangMenuComponent } from './lang-menu.component';
+import { CartUiService } from '../cart-ui.service';
 
 /**
  * Navbar de la boutique (partie client).
@@ -26,6 +27,7 @@ import { LangMenuComponent } from './lang-menu.component';
 export class ShopNavbarComponent implements OnInit {
   readonly auth = inject(AuthService);
   readonly cart = inject(CartService);
+  readonly ui = inject(CartUiService);
   private readonly messages = inject(MessageService);
   private readonly router = inject(Router);
 

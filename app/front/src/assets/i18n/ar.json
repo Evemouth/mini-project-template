@@ -35,6 +35,10 @@
     "in_cart": "في السلة",
     "fav_add": "أضف إلى المفضلة",
     "fav_remove": "أزل من المفضلة",
+    "close": "إغلاق",
+    "description": "الوصف",
+    "reviews": "آخر التقييمات",
+    "see_details": "عرض التفاصيل",
     "no_results_title": "لا توجد حزمة مطابقة لبحثك",
     "no_results_message": "جرّب كلمة مفتاحية أخرى أو أعد تعيين المرشحات.",
     "footer_copy": "© 2026 PromptPack — صُمّم وطُوّر بواسطة BEN AYED Yasmine و Eve TURCHET"
@@ -132,6 +136,10 @@
     "checkout_fake": "اطلب (دفع وهمي)",
     "order_in_progress": "جاري معالج طلبك...",
     "remove": "إزالة",
+    "items_count": "{{count}} عنصرًا",
+    "empty_message": "أضف حزمًا للبدء.",
+    "order": "اطلب الآن",
+    "continue": "متابعة التسوق",
     "error": {
       "order_failed": "خطأ في الدفع"
     }

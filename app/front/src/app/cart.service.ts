@@ -1,4 +1,6 @@
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { PackService, PackSummary } from './pack.service';
 import { AuthService } from './auth/auth.service';
 
@@ -101,6 +103,18 @@ export class CartService {
     this.notice.set(null);
   }
 
+  /**
+   * Revérifie le panier courant contre /api/packs (packs publiés) :
+   * les packs supprimés ou dépubliés sont retirés, le total est recalculé
+   * via les computed, et `notice` reçoit le nombre de packs retirés.
+   * Retourne le nombre de lignes retirées (0 si l'API est indisponible).
+   * Appelé au chargement, à l'ouverture du tiroir et avant le paiement.
+   */
+  revalidate(): Observable<number> {
+    // untracked : ne doit pas créer de dépendance de signal (appelé depuis un effect)
+    return this.checkAgainstApi(untracked(this.items));
+  }
+
   private loadFor(email: string | null): void {
     this.storageKey = CART_KEY_PREFIX + (email ?? 'guest');
     let saved: CartLine[] = [];
@@ -116,8 +130,23 @@ export class CartService {
       return;
     }
     // revérifie les packs avec l'API existante
-    this.packs.list().subscribe({
-      next: (all) => {
+    this.checkAgainstApi(saved).subscribe({
+      error: () => {
+        // API indisponible : garde le panier sauvegardé tel quel
+        this.items.set(saved);
+        this.notice.set(null);
+      }
+    });
+  }
+
+  private checkAgainstApi(saved: CartLine[]): Observable<number> {
+    if (saved.length === 0) {
+      this.items.set([]);
+      this.notice.set(null);
+      return of(0);
+    }
+    return this.packs.list().pipe(
+      map((all) => {
         const bySlug = new Map(all.map((p) => [p.slug, p]));
         const valid = saved
           .filter((l) => bySlug.has(l.pack.slug))
@@ -125,13 +154,13 @@ export class CartService {
         const removed = saved.length - valid.length;
         this.items.set(valid);
         this.notice.set(removed > 0 ? removed : null);
-      },
-      error: () => {
-        // API indisponible : garde le panier sauvegardé tel quel
-        this.items.set(saved);
+        return removed;
+      }),
+      catchError(() => {
         this.notice.set(null);
-      }
-    });
+        return of(0);
+      })
+    );
   }
 
   /** Ancien format = liste plate de PackSummary → lignes quantité 1. */

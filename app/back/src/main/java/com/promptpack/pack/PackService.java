@@ -130,7 +130,11 @@ public class PackService {
         
         // Supprimer proprement le pack et ses dépendances
         deletePackWithDependencies(pack);
-        
+
+        // Plus aucun lien vers ce pack : on nettoie l'actionUrl des notifications
+        // qui pointaient vers /packs/<slug> (les notifications elles-mêmes sont gardées)
+        notificationService.clearActionUrlsForPackSlug(pack.getSlug());
+
         // TODO: Écrire une ligne dans le journal d'activité
     }
 

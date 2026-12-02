@@ -91,4 +91,14 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
      * Trouve les notifications par entité liée et type
      */
     List<Notification> findByRelatedEntityAndType(String relatedEntity, Notification.NotificationType type);
+
+    /**
+     * Supprime l'actionUrl des notifications qui pointent vers un pack donné
+     * (le pack est supprimé : plus de lien cassé / 404). La notification elle-même
+     * est conservée, le compteur de non lues reste donc inchangé.
+     */
+    @Modifying
+    @Transactional
+    @Query("UPDATE Notification n SET n.actionUrl = null WHERE n.actionUrl = CONCAT('/packs/', :slug) OR n.actionUrl LIKE CONCAT('/packs/', :slug, '/%')")
+    void clearActionUrlByPackSlug(@Param("slug") String slug);
 }

@@ -160,6 +160,15 @@ public class NotificationService {
     }
 
     /**
+     * Supprime l'actionUrl des notifications pointant vers le pack supprimé
+     * (évite tout lien cassé / 404). Les notifications sont conservées :
+     * le compteur de non lues reste inchangé.
+     */
+    public void clearActionUrlsForPackSlug(String slug) {
+        notificationRepository.clearActionUrlByPackSlug(slug);
+    }
+
+    /**
      * Récupérer toutes les notifications d'un utilisateur
      */
     public List<Notification> getUserNotifications(Long userId) {

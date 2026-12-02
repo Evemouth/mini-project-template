@@ -90,6 +90,31 @@
   color: #f87171;
 }
 
+.cart-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  animation: none;
+}
+
+:host-context([data-theme="dark"]) .cart-notice {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+.cart-notice-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
 /* --- Layout 2 colonnes --- */
 
 .cart-layout {

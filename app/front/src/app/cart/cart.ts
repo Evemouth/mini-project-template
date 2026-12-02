@@ -101,6 +101,27 @@ export class Cart {
     if (lines.length === 0 || this.busy()) return;
     this.busy.set(true);
     this.error.set(null);
+    // Avant le paiement, revérifie que chaque pack existe encore et est publié :
+    // si un pack a disparu, on retire la ligne, on recalcule et on bloque la
+    // commande pour que l'utilisateur revoie son panier (message traduit).
+    this.cart.revalidate().subscribe({
+      next: (removed) => {
+        if (removed > 0) {
+          this.error.set(this.translate.instant('cart.unavailable_removed', { count: removed }));
+          this.busy.set(false);
+          return;
+        }
+        const fresh = this.selectedLines().map((l) => ({ slug: l.pack.slug, quantity: l.quantity }));
+        if (fresh.length === 0) {
+          this.busy.set(false);
+          return;
+        }
+        this.placeOrder(fresh);
+      }
+    });
+  }
+
+  private placeOrder(lines: { slug: string; quantity: number }[]): void {
     this.orders.createFromLines(lines).subscribe({
       next: (order) => {
         this.orders.pay(order.id).subscribe({

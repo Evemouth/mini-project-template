@@ -89,6 +89,22 @@ et `authorName` (partie avant le @) — **jamais d'email**. Les réponses à un 
 note moyenne ni le nombre d'avis, et n'empêchent pas leur auteur de publier son propre avis.
 `AdminReviewView` (admin) conserve l'email de l'auteur.
 
+## Notifications (auth requise)
+
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| GET | `/api/notifications?page=&size=` | Liste paginée de SES notifications |
+| GET | `/api/notifications/unread` | Non lues seules |
+| GET | `/api/notifications/count-unread` | Compteur de non lues (cloche) |
+| PUT | `/api/notifications/{id}/read` | Marquer une notification lue |
+| PUT | `/api/notifications/mark-all-read` | Tout marquer lu |
+| DELETE | `/api/notifications/{id}` | Supprimer une notification |
+
+Champ `actionUrl` : lien de redirection au clic. Il vaut **`null`** quand l'entité liée a été
+supprimée (ex. pack supprimé par l'admin via `DELETE /api/admin/packs/{id}`) : aucune
+notification ne pointe vers un lien cassé, et la notification reste comptabilisée dans le
+compteur de non lues.
+
 ## Admin (rôle ADMIN requis)
 
 | Méthode | Route | Description |
@@ -96,7 +112,7 @@ note moyenne ni le nombre d'avis, et n'empêchent pas leur auteur de publier son
 | GET | `/api/admin/packs` | Liste tous les packs (avec contentPath) |
 | POST | `/api/admin/packs` | Créer un pack |
 | PUT | `/api/admin/packs/{id}` | Modifier un pack |
-| DELETE | `/api/admin/packs/{id}` | Supprimer un pack |
+| DELETE | `/api/admin/packs/{id}` | Supprimer un pack (nettoie aussi l'`actionUrl` des notifications pointant vers `/packs/{slug}` : la notification est conservée, le compteur de non lues est inchangé, aucun lien cassé) |
 | GET | `/api/admin/orders` | Toutes les commandes (avec email client) |
 | GET | `/api/admin/reviews` | Avis avec filtres/pagination (voir détail ci-dessous) |
 | PUT | `/api/admin/reviews/{id}/reply` | Répondre à un avis (notifie l'auteur) |

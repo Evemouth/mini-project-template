@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -24,6 +24,14 @@ export class CartDrawerComponent {
   readonly pulsing = signal<string | null>(null);
   private readonly router = inject(Router);
   private readonly translation = inject(TranslationService);
+
+  constructor() {
+    // À chaque ouverture du tiroir, revérifie que les packs existent encore
+    // (supprimés / dépubliés retirés + notice affichée)
+    effect(() => {
+      if (this.ui.drawerOpen()) this.cart.revalidate().subscribe();
+    });
+  }
 
   formatPrice(prix: number): string {
     const lang = this.translation.getCurrentLanguage();

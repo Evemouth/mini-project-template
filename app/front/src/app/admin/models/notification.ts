@@ -10,7 +10,8 @@ export interface Notification {
   isRead: boolean;
   relatedEntity: string;
   relatedEntityId: number;
-  actionUrl: string;
+  /** null si l'entité liée (ex. pack) a été supprimée : aucun lien cassé */
+  actionUrl: string | null;
   createdAt: string;
   readAt?: string;
 }

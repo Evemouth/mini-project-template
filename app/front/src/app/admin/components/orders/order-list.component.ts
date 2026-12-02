@@ -72,9 +72,9 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
 
         <div class="filter-group date-range">
           <div class="date-inputs">
-            <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event); applyFilters()" [attr.aria-label]="'admin.from' | translate" />
+            <input type="date" lang="fr" [attr.lang]="currentLang()" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event); applyFilters()" [attr.aria-label]="'admin.from' | translate" />
             <span>{{ 'admin.to' | translate }}</span>
-            <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event); applyFilters()" [attr.aria-label]="'admin.to' | translate" />
+            <input type="date" lang="fr" [attr.lang]="currentLang()" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event); applyFilters()" [attr.aria-label]="'admin.to' | translate" />
           </div>
         </div>
 
@@ -158,6 +158,8 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
           [title]="'admin.order_details' | translate"
           [open]="showDetailModal()"
           (closeEvent)="closeDetail()"
+          (cancelEvent)="closeDetail()"
+          [cancelText]="'admin.close' | translate"
           [size]="'lg'"
         >
           @if (selectedOrder(); as order) {
@@ -200,11 +202,10 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
                   @for (item of order.items; track item.id) {
                     <div class="item-row">
                       <div class="item-info">
-                        <span class="item-name">{{ item.packName }}</span>
+                        <span class="item-name" [title]="item.packName">{{ item.packName }}</span>
                         <span class="item-slug">{{ item.packSlug }}</span>
                       </div>
-                      <div class="item-quantity">{{ 'admin.quantity' | translate }}: {{ itemQty(item) }}</div>
-                      <div class="item-price">{{ 'admin.paid_price' | translate }}: {{ formatPrice(item.prix) }}</div>
+                      <div class="item-qty-price">{{ itemQty(item) }} × {{ formatPrice(item.prix) }}</div>
                       <div class="item-total">{{ formatPrice(item.prix * itemQty(item)) }}</div>
                     </div>
                   }
@@ -213,12 +214,6 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
                   <span class="summary-label">{{ 'admin.total' | translate }}</span>
                   <span class="summary-value">{{ formatPrice(order.total) }}</span>
                 </div>
-              </div>
-
-              <div class="form-actions">
-                <button type="button" class="btn btn-secondary" (click)="closeDetail()">
-                  {{ 'admin.close' | translate }}
-                </button>
               </div>
             </div>
           }
@@ -467,6 +462,21 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
       padding: 0;
     }
 
+    /* Pop-up : 560px min, contenu scrollable, footer (Fermer) toujours visible */
+    app-modal ::ng-deep .modal {
+      min-width: 560px;
+      max-height: 85vh;
+    }
+    app-modal ::ng-deep .modal-content {
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+    app-modal ::ng-deep .modal-header,
+    app-modal ::ng-deep .modal-actions {
+      flex: 0 0 auto;
+    }
+
     .order-detail-header {
       display: flex;
       justify-content: space-between;
@@ -552,13 +562,13 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
       margin-bottom: var(--space-md);
     }
 
+    /* Ligne de pack en flex : nom+slug à gauche, qtés/prix à droite sans coupure */
     .item-row {
-      display: grid;
-      grid-template-columns: 1fr 110px 140px 120px;
+      display: flex;
+      align-items: center;
       gap: var(--space-md);
       padding: var(--space-md);
       border-bottom: 1px solid var(--border-light);
-      align-items: center;
     }
 
     .item-row:last-child {
@@ -566,30 +576,40 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
     }
 
     .item-info {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
-      min-width: 0;
+      gap: 2px;
     }
 
     .item-name {
       font-size: var(--font-size-md);
       font-weight: var(--font-weight-semibold);
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .item-slug {
       font-size: var(--font-size-xs);
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .item-quantity,
-    .item-price {
+    .item-qty-price {
+      margin-left: auto;
+      white-space: nowrap;
       font-size: var(--font-size-sm);
       color: var(--text-secondary);
     }
 
     .item-total {
+      white-space: nowrap;
+      min-width: 90px;
       text-align: right;
       font-weight: var(--font-weight-semibold);
       font-size: var(--font-size-sm);
@@ -616,14 +636,6 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
       font-size: var(--font-size-xl);
       font-weight: var(--font-weight-bold);
       color: var(--success-500);
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--space-md);
-      padding: var(--space-md) var(--space-lg);
-      border-top: 1px solid var(--border-light);
     }
 
     /* Responsive */
@@ -706,7 +718,19 @@ export class OrderListComponent implements OnInit, AfterViewInit {
     !!this.searchQuery().trim() || !!this.statusFilter() || !!this.dateFrom() || !!this.dateTo()
   );
 
+  /** Langue courante (pour le format d'affichage des champs date : jj/mm/aaaa, etc.) */
+  currentLang = signal<string>(this.readStoredLang());
+
+  private readStoredLang(): string {
+    try {
+      return localStorage.getItem('app_language') || this.translate.currentLang || 'fr';
+    } catch {
+      return 'fr';
+    }
+  }
+
   async ngOnInit(): Promise<void> {
+    this.translate.onLangChange.subscribe(e => this.currentLang.set(e.lang));
     await this.loadOrders();
     void this.loadUsers();
   }

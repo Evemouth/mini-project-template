@@ -328,20 +328,32 @@ export interface SortDirection {
     
     .sort-indicator {
       display: inline-flex;
-      margin-left: var(--space-xs);
-      width: 14px;
-      height: 14px;
+      align-items: center;
+      margin-left: 4px;
+      width: 12px;
+      height: 12px;
       opacity: 0.5;
       transition: opacity var(--transition);
     }
-    
+
     .data-table-header.sortable .sort-indicator {
       opacity: 1;
     }
-    
+
+    /* Colonne de tri active : libellé + flèche en couleur accent */
+    .data-table-header.sort-asc,
+    .data-table-header.sort-desc {
+      color: var(--accent-500);
+    }
+
+    .data-table-header.sort-asc .sort-indicator,
+    .data-table-header.sort-desc .sort-indicator {
+      opacity: 1;
+    }
+
     .sort-indicator svg {
-      width: 100%;
-      height: 100%;
+      width: 12px;
+      height: 12px;
       stroke: currentColor;
     }
     

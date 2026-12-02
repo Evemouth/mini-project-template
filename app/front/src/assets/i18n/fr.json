@@ -567,7 +567,10 @@
       "no_data": "Aucune donnée disponible",
       "no_comment": "Pas de commentaire",
       "view_all": "Voir tout",
-      "load_error": "Erreur de chargement des données. Veuillez réessayer."
+      "load_error": "Erreur de chargement des données. Veuillez réessayer.",
+      "hello": "Bonjour, Admin 👋",
+      "revenue": "Revenu",
+      "orders_label": "Commandes"
     },
     "nav": {
       "dashboard": "Tableau de bord",

@@ -35,7 +35,7 @@ Chart.register(...registerables);
     <div class="dashboard">
       <!-- En-tête -->
       <div class="dashboard-header">
-        <h1>Bonjour, Admin 👋</h1>
+        <h1>{{ 'admin.dashboard.hello' | translate }}</h1>
         <p class="dashboard-subtitle">{{ 'admin.dashboard.subtitle' | translate }}</p>
       </div>
 
@@ -1136,7 +1136,7 @@ export class AdminDashboardComponent implements OnInit {
       labels: labels,
       datasets: [
         {
-          label: 'Revenu',
+          label: this.translate.instant('admin.dashboard.revenue'),
           data: revenueData,
           type: 'line',
           borderColor: accent,
@@ -1150,7 +1150,7 @@ export class AdminDashboardComponent implements OnInit {
           pointBackgroundColor: accent
         },
         {
-          label: 'Commandes',
+          label: this.translate.instant('admin.dashboard.orders_label'),
           data: ordersData,
           type: 'bar',
           backgroundColor: accent2 + '99',

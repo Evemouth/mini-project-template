@@ -567,7 +567,10 @@
       "no_data": "No data available",
       "no_comment": "No comment",
       "view_all": "View all",
-      "load_error": "Error loading data. Please try again."
+      "load_error": "Error loading data. Please try again.",
+      "hello": "Hello, Admin 👋",
+      "revenue": "Revenue",
+      "orders_label": "Orders"
     },
     "nav": {
       "dashboard": "Dashboard",

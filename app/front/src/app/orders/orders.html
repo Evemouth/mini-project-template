@@ -1,27 +1,117 @@
-<h2>{{ 'orders.title' | translate }}</h2>
+<div class="orders-page">
+  <!-- En-tête -->
+  <header class="orders-head">
+    <h1>{{ 'orders.title' | translate }}</h1>
+    @if (!loading() && orders().length > 0) {
+      <p class="orders-summary">
+        {{ 'orders.count_summary' | translate:{ count: orders().length, total: formatPrice(totalSpent()) } }}
+      </p>
+    }
+  </header>
 
-@if (error(); as msg) {
-  <p class="error">{{ msg }}</p>
-}
-@if (orders().length === 0) {
-  <p>{{ 'orders.no_orders' | translate }}. <a routerLink="/">{{ 'catalog.title' | translate }}</a></p>
-} @else {
-  @for (o of orders(); track o.id) {
-    <section class="order">
-      <h3>{{ 'orders.order' | translate }} #{{ o.id }} — {{ o.status === 'PAID' ? ('orders.status.paid' | translate) : ('orders.status.pending' | translate) }}
-        <small>({{ o.createdAt | date: 'short' }})</small></h3>
-      <ul>
-        @for (item of o.items; track item.id) {
-          <li>
-            <a [routerLink]="['/packs', item.packSlug]">{{ item.packName }}</a>
-            — {{ item.quantity }} × {{ item.prix }} € = {{ item.subtotal }} €
-            @if (o.status === 'PAID') {
-              <button (click)="download(item.packSlug, item.packName)">{{ 'orders.download' | translate }}</button>
-            }
-          </li>
-        }
-      </ul>
-      <p><strong>{{ 'orders.total' | translate }} : {{ o.total }} €</strong></p>
-    </section>
+  @if (error(); as msg) {
+    <p class="orders-error" role="alert">{{ msg }}</p>
   }
-}
+
+  @if (loading()) {
+    <!-- Squelettes -->
+    <div class="orders-skel">
+      <div class="sk card-sk"></div>
+      <div class="sk card-sk"></div>
+      <div class="sk card-sk"></div>
+    </div>
+  } @else if (orders().length === 0) {
+    <!-- État vide illustré -->
+    <div class="orders-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <h2>{{ 'orders.empty_title' | translate }}</h2>
+      <p>{{ 'orders.empty_message' | translate }}</p>
+      <a class="od-btn-primary" routerLink="/">{{ 'cart.view_catalog' | translate }}</a>
+    </div>
+  } @else {
+    <!-- Filtres en pastilles -->
+    <div class="orders-filters" role="group" [attr.aria-label]="'orders.status' | translate">
+      <button type="button" class="pill" [class.active]="filter() === 'ALL'" (click)="setFilter('ALL')">
+        {{ 'orders.filter_all' | translate }} <span class="pill-count">{{ orders().length }}</span>
+      </button>
+      <button type="button" class="pill" [class.active]="filter() === 'PAID'" (click)="setFilter('PAID')">
+        {{ 'orders.status_paid' | translate }} <span class="pill-count">{{ countBy('PAID') }}</span>
+      </button>
+      <button type="button" class="pill" [class.active]="filter() === 'PENDING'" (click)="setFilter('PENDING')">
+        {{ 'orders.status_pending' | translate }} <span class="pill-count">{{ countBy('PENDING') }}</span>
+      </button>
+    </div>
+
+    @if (visible().length === 0) {
+      <p class="orders-none">{{ 'orders.none_for_filter' | translate }}</p>
+    } @else {
+      <!-- Une carte par commande -->
+      <div class="orders-list">
+        @for (o of visible(); track o.id; let i = $index) {
+          <article class="od-card" [class.open]="isOpen(o.id)" [style.animation-delay.ms]="i * 60">
+            <button type="button" class="od-card-head" (click)="toggle(o.id)" [attr.aria-expanded]="isOpen(o.id)">
+              <div class="od-head-left">
+                <span class="od-title">{{ 'orders.order_id' | translate }}{{ o.id }}</span>
+                <span class="od-date" [title]="o.createdAt | formatDate:'full'">{{ o.createdAt | formatDate }}</span>
+              </div>
+              <span class="od-status" [class.paid]="o.status === 'PAID'" [class.pending]="o.status === 'PENDING'" [class.cancelled]="o.status === 'CANCELLED'">
+                @if (o.status === 'PAID') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                } @else if (o.status === 'PENDING') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                }
+                {{ (o.status === 'PAID' ? 'orders.status_paid' : o.status === 'PENDING' ? 'orders.status_pending' : 'orders.status_cancelled') | translate }}
+              </span>
+              <strong class="od-total">{{ formatPrice(o.total) }}</strong>
+              <svg class="od-chevron" [class.rot]="isOpen(o.id)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            @if (isOpen(o.id)) {
+              <div class="od-body">
+                <ul class="od-items">
+                  @for (item of o.items; track item.id) {
+                    <li class="od-item">
+                      <span class="od-thumb" [style.background]="coverGradient(item.packSlug)" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                      </span>
+                      <span class="od-item-main">
+                        <a class="od-item-name" [routerLink]="['/packs', item.packSlug]">{{ item.packName }}</a>
+                        <span class="od-item-meta">×{{ item.quantity }} · {{ formatPrice(item.prix) }} / {{ 'orders.unit' | translate }}</span>
+                      </span>
+                      <span class="od-item-subtotal">{{ formatPrice(item.subtotal) }}</span>
+                      @if (o.status === 'PAID') {
+                        <button type="button" class="od-download" (click)="download(item.packSlug, item.packName)" [attr.aria-label]="'orders.download' | translate" [title]="'orders.download' | translate">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </button>
+                      }
+                    </li>
+                  }
+                </ul>
+
+                <div class="od-actions">
+                  @if (o.status === 'PAID') {
+                    @for (item of o.items; track item.id) {
+                      <a class="od-review-link" [routerLink]="['/packs', item.packSlug]">✍️ {{ 'pack_detail.leave_review' | translate }}</a>
+                    }
+                  }
+                  @if (o.status === 'PENDING') {
+                    <button type="button" class="od-btn-primary od-pay" (click)="payNow(o)">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                      {{ 'orders.pay_now' | translate }}
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </article>
+        }
+      </div>
+
+      @if (hasMore()) {
+        <button type="button" class="od-btn-ghost od-more" (click)="loadMore()">{{ 'orders.load_more' | translate }}</button>
+      }
+    }
+  }
+</div>

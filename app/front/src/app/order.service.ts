@@ -13,7 +13,7 @@ export interface OrderItemView {
 
 export interface OrderView {
   id: number;
-  status: 'PENDING' | 'PAID';
+  status: string;
   total: number;
   createdAt: string;
   items: OrderItemView[];

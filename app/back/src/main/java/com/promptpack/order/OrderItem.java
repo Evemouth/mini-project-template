@@ -43,4 +43,8 @@ public class OrderItem {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal prixSnapshot;
+
+    /** Quantité achetée (prixSnapshot reste le prix UNITAIRE). ddl-auto=update : default 1 pour les anciennes lignes. */
+    @Column(nullable = false, columnDefinition = "integer default 1")
+    private int quantity = 1;
 }

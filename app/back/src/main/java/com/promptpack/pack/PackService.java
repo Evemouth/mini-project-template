@@ -141,8 +141,8 @@ public class PackService {
         Pack pack = packs.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
         
-        // Compter les acheteurs (utilisateurs ayant acheté ce pack via des commandes PAID)
-        long buyerCount = orderItemRepository.countByPackAndOrderStatus(pack, OrderStatus.PAID);
+        // Compter les acheteurs DISTINCTS (utilisateurs ayant acheté ce pack via des commandes PAID)
+        long buyerCount = orderItemRepository.countDistinctBuyersByPackAndOrderStatus(pack, OrderStatus.PAID);
         
         // Compter les paniers (à implémenter quand Cart sera disponible)
         // Pour l'instant, on retourne 0
@@ -186,10 +186,8 @@ public class PackService {
         Pack pack = packs.findById(packId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pack introuvable"));
         
-        long salesCount = orderItemRepository.countSalesByPackId(packId);
-        BigDecimal totalRevenue = orderItemRepository.findByPackId(packId).stream()
-                .map(item -> item.getPrixSnapshot())
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        long salesCount = orderItemRepository.sumQuantityByPackId(packId);
+        BigDecimal totalRevenue = orderItemRepository.sumRevenueByPackId(packId);
         
         return PackStats.from(
                 pack.getId(),
@@ -208,10 +206,9 @@ public class PackService {
     public List<PackStats> getAllPackStats() {
         return packs.findAll().stream()
                 .map(pack -> {
-                    long salesCount = orderItemRepository.countSalesByPackId(pack.getId());
-                    BigDecimal totalRevenue = orderItemRepository.findByPackId(pack.getId()).stream()
-                            .map(item -> item.getPrixSnapshot())
-                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                    // "nombre d'achats" = somme des quantités vendues ; CA = SUM(prix unitaire × quantité)
+                    long salesCount = orderItemRepository.sumQuantityByPackId(pack.getId());
+                    BigDecimal totalRevenue = orderItemRepository.sumRevenueByPackId(pack.getId());
                     
                     return PackStats.from(
                             pack.getId(),

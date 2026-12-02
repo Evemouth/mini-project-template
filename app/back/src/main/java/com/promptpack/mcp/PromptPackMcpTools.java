@@ -62,7 +62,7 @@ public class PromptPackMcpTools {
     public OrderView buyPack(
             @McpArg(description = "Slug du pack à acheter") String slug) {
         String email = currentEmail();
-        OrderView order = orderService.create(email, new CreateOrderRequest(List.of(slug)));
+        OrderView order = orderService.create(email, CreateOrderRequest.ofSlugs(List.of(slug)));
         return orderService.pay(email, order.id());
     }
 

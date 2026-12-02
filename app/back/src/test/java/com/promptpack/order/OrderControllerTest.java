@@ -145,4 +145,82 @@ class OrderControllerTest {
         mvc.perform(post("/api/orders/" + id + "/pay").header("Authorization", "Bearer " + token("bob@example.com"))).andExpect(status().isNotFound());
         mvc.perform(get("/api/orders").header("Authorization", "Bearer " + token("bob@example.com"))).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
     }
+
+    @Test
+    void createOrderWithQuantities() throws Exception {
+        // nouvelle forme : items avec quantités, total = Σ prix × quantité (skill-revue-code = 9.90)
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "items", List.of(
+                                        Map.of("slug", "skill-revue-code", "quantity", 2),
+                                        Map.of("slug", "prompts-expert-sql", "quantity", 1))))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status", is("PENDING")))
+                .andExpect(jsonPath("$.total", is(25.8)))
+                .andExpect(jsonPath("$.items", hasSize(2)))
+                .andExpect(jsonPath("$.items[0].packSlug", is("skill-revue-code")))
+                .andExpect(jsonPath("$.items[0].quantity", is(2)))
+                .andExpect(jsonPath("$.items[0].prix", is(9.9)))
+                .andExpect(jsonPath("$.items[0].subtotal", is(19.8)));
+    }
+
+    @Test
+    void createOrderMergesDuplicateSlugs() throws Exception {
+        // même slug deux fois → une seule ligne, quantités additionnées (2+3=5 × 9.90 = 49.50)
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "items", List.of(
+                                        Map.of("slug", "skill-revue-code", "quantity", 2),
+                                        Map.of("slug", "skill-revue-code", "quantity", 3))))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total", is(49.5)))
+                .andExpect(jsonPath("$.items", hasSize(1)))
+                .andExpect(jsonPath("$.items[0].quantity", is(5)));
+    }
+
+    @Test
+    void createOrderRejectsInvalidQuantities() throws Exception {
+        // quantité 0 → 400 (@Min(1))
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "items", List.of(Map.of("slug", "skill-revue-code", "quantity", 0))))))
+                .andExpect(status().isBadRequest());
+        // quantité 11 → 400 (@Max(10))
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "items", List.of(Map.of("slug", "skill-revue-code", "quantity", 11))))))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createOrderRejectsBothOrNeitherForm() throws Exception {
+        // les deux formes → 400
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "packSlugs", List.of("skill-revue-code"),
+                                "items", List.of(Map.of("slug", "skill-doc-api", "quantity", 1))))))
+                .andExpect(status().isBadRequest());
+        // aucune forme → 400
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void oldFormStillWorksWithQuantityOne() throws Exception {
+        // ancienne forme : chaque slug = quantité 1
+        mvc.perform(post("/api/orders").header("Authorization", "Bearer " + token("alice@example.com"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of("packSlugs", List.of("skill-revue-code")))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total", is(9.9)))
+                .andExpect(jsonPath("$.items[0].quantity", is(1)))
+                .andExpect(jsonPath("$.items[0].subtotal", is(9.9)));
+    }
 }

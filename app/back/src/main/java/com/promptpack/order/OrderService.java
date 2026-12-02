@@ -8,7 +8,9 @@ import com.promptpack.pack.PackRepository;
 import com.promptpack.user.User;
 import com.promptpack.user.UserRepository;
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,15 +36,34 @@ public class OrderService {
     @Transactional
     public OrderView create(String email, CreateOrderRequest request) {
         User user = userOrThrow(email);
-        List<String> slugs = request.packSlugs().stream().distinct().toList();
-        if (slugs.isEmpty()) {
+        // Deux formes acceptées (exactement une) : packSlugs (qty 1) ou items {slug, quantity}.
+        // Les slugs dupliqués sont fusionnés en additionnant les quantités.
+        boolean hasSlugs = request.packSlugs() != null && !request.packSlugs().isEmpty();
+        boolean hasItems = request.items() != null && !request.items().isEmpty();
+        if (hasSlugs == hasItems) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Envoyez soit \"packSlugs\", soit \"items\" (exactement un des deux)");
+        }
+        Map<String, Integer> lines = new LinkedHashMap<>();
+        if (hasItems) {
+            for (CreateOrderRequest.CartLine line : request.items()) {
+                lines.merge(line.slug(), line.quantity(), Integer::sum);
+            }
+        } else {
+            for (String slug : request.packSlugs()) {
+                lines.merge(slug, 1, Integer::sum);
+            }
+        }
+        if (lines.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Panier vide");
         }
         Order order = new Order();
         order.setUser(user);
         order.setStatus(OrderStatus.PENDING);
         BigDecimal total = BigDecimal.ZERO;
-        for (String slug : slugs) {
+        for (Map.Entry<String, Integer> line : lines.entrySet()) {
+            String slug = line.getKey();
+            int quantity = line.getValue();
             Pack pack = packs.findBySlug(slug)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                             "Pack introuvable : " + slug));
@@ -51,9 +72,10 @@ public class OrderService {
             item.setPack(pack);
             item.setPackSlugSnapshot(pack.getSlug());
             item.setPackNameSnapshot(pack.getName());
-            item.setPrixSnapshot(pack.getPrix());
+            item.setPrixSnapshot(pack.getPrix()); // prix UNITAIRE
+            item.setQuantity(quantity);
             order.getItems().add(item);
-            total = total.add(pack.getPrix());
+            total = total.add(pack.getPrix().multiply(BigDecimal.valueOf(quantity)));
         }
         order.setTotal(total);
         return OrderView.from(orders.save(order));

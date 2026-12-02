@@ -56,11 +56,14 @@ Obtenu via `POST /api/auth/login` ou `POST /api/auth/register`.
 
 | Méthode | Route | Description | Auth |
 |---------|-------|-------------|------|
-| POST | `/api/orders` | Créer `{packSlugs: [...]}` → commande PENDING | Oui |
+| POST | `/api/orders` | Créer une commande PENDING. Deux corps acceptés (exactement un des deux, sinon 400) : ancien `{packSlugs: ["a","b"]}` (quantité 1 par slug) ou nouveau `{items: [{slug, quantity}]}` avec `1 ≤ quantity ≤ 10` (les slugs dupliqués sont fusionnés). `total = Σ prix_unitaire × quantité` | Oui |
 | POST | `/api/orders/{id}/pay` | Payer (fictif) → commande PAID | Oui (propriétaire) |
 | GET | `/api/orders` | Historique des commandes | Oui |
 | GET | `/api/orders/{id}` | Détail d'une commande | Oui (propriétaire) |
 | GET | `/api/orders/has-purchased?slug=` | Vérifier si un pack a été acheté | Oui |
+
+Chaque ligne de commande (`items[]` dans `OrderView` et `AdminOrderView`) expose désormais :
+`{id, packSlug, packName, prix, quantity, subtotal}` où `prix` est le **prix unitaire** snapshot et `subtotal = prix × quantity`.
 
 ## Messages privés
 

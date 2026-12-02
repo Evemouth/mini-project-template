@@ -2,7 +2,7 @@ import { Component, OnInit, inject, input, signal, effect, output } from '@angul
 import { ReviewService, ReviewView, LikeStatus } from '../review.service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReviewComment } from '../review-comment/review-comment';
 import { ReviewCommentService } from '../review-comment.service';
@@ -17,7 +17,7 @@ interface ReviewDisplay extends ReviewView {
 
 @Component({
   selector: 'app-pack-reviews',
-  imports: [DatePipe, ReviewComment, TranslateModule, StarRatingComponent, FormatDatePipe],
+  imports: [DatePipe, RouterLink, ReviewComment, TranslateModule, StarRatingComponent, FormatDatePipe],
   templateUrl: './pack-reviews.html',
   styleUrl: './pack-reviews.css',
   standalone: true
@@ -158,19 +158,26 @@ export class PackReviews implements OnInit {
     return this.replyCounts().get(reviewId) ?? 0;
   }
 
-  /** nom affiché = partie avant le @ de l'email (jamais l'email complet) */
-  displayName(email: string): string {
-    return email.split('@')[0] || email;
+  /** nom affiché fourni par l'API (authorName) ; fallback avant-@ si absent */
+  displayName(r: ReviewView): string {
+    return r.authorName || (r.userEmail?.split('@')[0] ?? '?');
   }
 
-  avatarInitial(email: string): string {
-    return (this.displayName(email).charAt(0) || '?').toUpperCase();
+  avatarInitial(r: ReviewView): string {
+    return (this.displayName(r).charAt(0) || '?').toUpperCase();
   }
 
-  avatarColor(email: string): string {
+  avatarColor(r: ReviewView): string {
+    const name = this.displayName(r);
     let hash = 0;
-    for (let i = 0; i < email.length; i++) hash = (hash * 31 + email.charCodeAt(i)) >>> 0;
+    for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
     return `hsl(${hash % 360}, 65%, 45%)`;
+  }
+
+  /** vrai si l'avis est le sien (comparaison sur le nom affiché, jamais sur l'email) */
+  isMine(r: ReviewView): boolean {
+    const me = this.auth.email()?.split('@')[0];
+    return !!me && this.displayName(r) === me;
   }
 
   adminReplyOf(review: ReviewView): ReviewDisplay {
@@ -191,10 +198,9 @@ export class PackReviews implements OnInit {
     this.editReview.emit(review);
   }
 
-  openMessageModal(recipientEmail: string): void {
-    this.router.navigate(['/messages/compose'], {
-      queryParams: { to: recipientEmail }
-    });
+  /** ouvre la conversation avec l'auteur de l'avis (identifiant public) */
+  openConversation(authorId: number): void {
+    this.router.navigate(['/messages', authorId]);
   }
 
   deleteReview(reviewId: number, event: Event): void {

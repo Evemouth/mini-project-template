@@ -7,9 +7,7 @@ import { Catalog } from './catalog/catalog';
 import { PackDetailPage } from './pack-detail/pack-detail';
 import { Cart } from './cart/cart';
 import { Orders } from './orders/orders';
-import { MessageInbox } from './messaging/message-inbox/message-inbox';
-import { MessageSent } from './messaging/message-sent/message-sent';
-import { MessageComposer } from './messaging/message-composer/message-composer';
+import { Messages } from './messages/messages';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -18,9 +16,12 @@ export const routes: Routes = [
   { path: 'packs/:slug', component: PackDetailPage, canActivate: [authGuard] },
   { path: 'cart', component: Cart, canActivate: [authGuard] },
   { path: 'orders', component: Orders, canActivate: [authGuard] },
-  { path: 'messages/inbox', component: MessageInbox, canActivate: [authGuard] },
-  { path: 'messages/sent', component: MessageSent, canActivate: [authGuard] },
-  { path: 'messages/compose', component: MessageComposer, canActivate: [authGuard] },
+  { path: 'messages', component: Messages, canActivate: [authGuard] },
+  // anciennes pages supprimées -> redirection vers la nouvelle messagerie (avant :userId !)
+  { path: 'messages/inbox', redirectTo: 'messages' },
+  { path: 'messages/sent', redirectTo: 'messages' },
+  { path: 'messages/compose', redirectTo: 'messages' },
+  { path: 'messages/:userId', component: Messages, canActivate: [authGuard] },
   // Admin routes will be loaded from admin.module.ts
   {
     path: 'admin',

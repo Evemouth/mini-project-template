@@ -88,14 +88,14 @@ export class PackDetailPage implements OnInit {
   }
 
   private checkIfHasReview(slug: string): void {
-    const userEmail = this.auth.email();
-    if (!userEmail) {
+    const me = this.auth.email()?.split('@')[0];
+    if (!me) {
       this.hasReview.set(false);
       return;
     }
     this.reviewService.listAll(slug).subscribe({
       next: (reviews) => {
-        this.hasReview.set(reviews.some((r) => r.userEmail === userEmail));
+        this.hasReview.set(reviews.some((r) => (r.authorName || r.userEmail?.split('@')[0]) === me));
       },
       error: () => this.hasReview.set(false)
     });
@@ -126,7 +126,7 @@ export class PackDetailPage implements OnInit {
   }
 
   contactTeam(): void {
-    this.router.navigate(['/messages/compose']);
+    this.router.navigate(['/messages']);
   }
 
   openEditForm(review: ReviewView): void {

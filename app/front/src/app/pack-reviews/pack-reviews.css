@@ -170,6 +170,19 @@
 .pr-action:hover { background: var(--surface-hover, #eef0ff); color: var(--text-primary, #1a1a2e); }
 .pr-action.danger:hover { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
 
+.pr-action.pr-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  border: 1px solid var(--border-light, #e5e7eb);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+}
+
+.pr-action.pr-msg svg { width: 14px; height: 14px; flex: none; }
+.pr-action.pr-msg:hover { border-color: var(--accent-500, #6366f1); color: var(--accent-500, #6366f1); background: transparent; }
+
 /* --- Zone de réponse (une seule ouverte) --- */
 
 .pr-reply-zone {

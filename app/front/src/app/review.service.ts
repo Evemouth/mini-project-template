@@ -4,7 +4,10 @@ import { Observable } from 'rxjs';
 
 export interface ReviewView {
   id: number;
-  userEmail: string;
+  authorId: number;
+  authorName: string;
+  /** @deprecated encore renvoyé par l'API le temps de la migration — ne plus utiliser côté front (retiré en M3) */
+  userEmail?: string;
   rating: number;
   comment: string | null;
   createdAt: string;

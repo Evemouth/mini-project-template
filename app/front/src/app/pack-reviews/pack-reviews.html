@@ -17,9 +17,9 @@
       @for (review of reviews(); track review.id; let i = $index) {
         <article class="pr-card" [style.animation-delay.ms]="i * 60">
           <header class="pr-head">
-            <span class="pr-avatar" [style.background]="avatarColor(review.userEmail)" aria-hidden="true">{{ avatarInitial(review.userEmail) }}</span>
+            <span class="pr-avatar" [style.background]="avatarColor(review)" aria-hidden="true">{{ avatarInitial(review) }}</span>
             <div class="pr-head-text">
-              <strong class="pr-author">{{ displayName(review.userEmail) }}</strong>
+              <strong class="pr-author">{{ displayName(review) }}</strong>
               <span class="pr-date" [title]="review.createdAt | formatDate:'full'">{{ review.createdAt | formatDate }}</span>
             </div>
             <app-star-rating [value]="review.rating" [editable]="false" [size]="15" color="warning" />
@@ -61,13 +61,14 @@
               {{ openReplyId() === review.id ? ('pack_reviews.hide_reply' | translate) : ('pack_reviews.reply_count' | translate:{ count: replyCount(review.id) }) }}
             </button>
 
-            @if (review.userEmail === auth.email()) {
+            @if (isMine(review)) {
               <button type="button" class="pr-action" (click)="openEditForm(review)">✏️ {{ 'edit' | translate }}</button>
               <button type="button" class="pr-action danger" (click)="deleteReview(review.id, $event)">🗑️ {{ 'delete' | translate }}</button>
             } @else if (auth.isLoggedIn()) {
-              <button type="button" class="pr-action" (click)="openMessageModal(review.userEmail)" [attr.title]="'pack_reviews.message_title' | translate">
-                💌 {{ 'pack_reviews.message' | translate }}
-              </button>
+              <a class="pr-action pr-msg" [routerLink]="['/messages', review.authorId]" [attr.title]="'pack_reviews.message_title' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                {{ 'pack_reviews.message' | translate }}
+              </a>
             }
           </footer>
 

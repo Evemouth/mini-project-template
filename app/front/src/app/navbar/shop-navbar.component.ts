@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -25,7 +25,7 @@ import { FavoritesService } from '../favorites.service';
   templateUrl: './shop-navbar.component.html',
   styleUrl: './shop-navbar.component.css'
 })
-export class ShopNavbarComponent implements OnInit {
+export class ShopNavbarComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
   readonly cart = inject(CartService);
   readonly favs = inject(FavoritesService);
@@ -36,9 +36,11 @@ export class ShopNavbarComponent implements OnInit {
   readonly scrolled = signal(false);
   readonly userMenuOpen = signal(false);
   readonly drawerOpen = signal(false);
-  readonly unreadCount = signal(0);
+  /** pastille de non lus partagée avec la page messages */
+  readonly unreadCount = this.messages.unread;
   readonly cartBump = signal(false);
   readonly favBump = signal(false);
+  private unreadTimer: any;
 
   constructor() {
     // Petite animation de la pastille panier quand le nombre change
@@ -62,14 +64,19 @@ export class ShopNavbarComponent implements OnInit {
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {
       this.loadUnreadCount();
+      // rafraîchit la pastille toutes les 15 s (elle baisse quand on lit une conversation)
+      this.unreadTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') this.loadUnreadCount();
+      }, 15000);
     }
   }
 
   loadUnreadCount(): void {
-    this.messages.getUnreadCount().subscribe({
-      next: (count) => this.unreadCount.set(count),
-      error: () => { /* pastille masquée si l'info est indisponible */ }
-    });
+    this.messages.refreshUnread();
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.unreadTimer);
   }
 
   toggleUserMenu(event?: Event): void {

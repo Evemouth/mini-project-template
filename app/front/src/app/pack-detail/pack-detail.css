@@ -467,3 +467,39 @@
   .pd-bar-fill { transition: none !important; }
   .pd-btn-fav.faved svg { animation: none !important; }
 }
+
+/* --- Lisibilité sombre : couleurs explicites sur tous les textes/titres --- */
+
+.pd-page h1,
+.pd-page h2,
+.pd-page h3 {
+  color: var(--text-primary, #1a1a2e);
+}
+
+.pd-extrait {
+  background: var(--surface, #f6f7fb);
+  color: var(--text-secondary, #6b7280);
+}
+
+:host-context([data-theme="dark"]) .pd-extrait {
+  background: var(--surface, #1e293b);
+}
+
+.pd-breadcrumb a { color: var(--text-secondary, #6b7280); }
+
+/* --- En-tête de section avec action à droite --- */
+
+.pd-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.pd-sec-head h2 { margin: 0; }
+
+.pd-leave-review { padding: 0.55rem 1.1rem; font-size: 0.88rem; white-space: nowrap; }
+
+.pd-form-slot { margin-top: 1.2rem; }

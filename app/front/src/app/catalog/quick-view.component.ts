@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, signal, computed, effect, ElementRef, ViewChild } from '@angular/core';
+import { Component, HostListener, inject, signal, effect, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -8,7 +8,6 @@ import { TranslationService } from '../translation.service';
 import { CartUiService } from '../cart-ui.service';
 import { FavoritesService } from '../favorites.service';
 import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
-import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
 
 /**
  * Pop-up d'aperçu rapide d'un pack (ouvert depuis le catalogue).
@@ -18,7 +17,7 @@ import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
 @Component({
   selector: 'app-quick-view',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslateModule, StarRatingComponent, FormatDatePipe],
+  imports: [CommonModule, RouterLink, TranslateModule, StarRatingComponent],
   templateUrl: './quick-view.component.html',
   styleUrl: './quick-view.component.css'
 })
@@ -51,8 +50,6 @@ export class QuickViewComponent {
       }
     });
   }
-
-  readonly recentReviews = computed(() => (this.detail()?.reviews ?? []).slice(0, 3));
 
   formatPrice(prix: number): string {
     const lang = this.translation.getCurrentLanguage();

@@ -253,3 +253,31 @@
     transition: none !important;
   }
 }
+
+/* --- Lisibilité sombre --- */
+
+.pr-author,
+.pr-comment {
+  color: var(--text-primary, #1a1a2e);
+}
+
+.pr-card {
+  background: var(--surface, #ffffff);
+  border-color: var(--border-light, #e5e7eb);
+}
+
+:host-context([data-theme="dark"]) .pr-card {
+  background: var(--surface, #1e293b);
+  border-color: var(--border-light, #334155);
+}
+
+.pr-reply-toggle, .pr-like, .pr-action {
+  color: var(--text-secondary, #6b7280);
+  border-color: var(--border-light, #e5e7eb);
+}
+
+.pr-pagination button, .pr-pagination select {
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #1a1a2e);
+  border-color: var(--border-light, #e5e7eb);
+}

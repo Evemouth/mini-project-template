@@ -105,3 +105,9 @@
     transition: none !important;
   }
 }
+
+.review-form h3 { color: var(--text-primary, #1a1a2e); }
+.review-form {
+  background: var(--surface, #ffffff);
+  border-color: var(--border-light, #e5e7eb);
+}

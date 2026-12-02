@@ -62,7 +62,14 @@
         </section>
 
         <section class="pd-reviews">
-          <h2>{{ 'pack_reviews.title' | translate }}</h2>
+          <div class="pd-sec-head">
+            <h2>{{ 'pack_reviews.title' | translate }}</h2>
+            @if (hasPurchased() && !hasReview() && !showReviewForm()) {
+              <button type="button" class="pd-btn-primary pd-leave-review" (click)="showReviewForm.set(true)">
+                {{ 'pack_detail.leave_review' | translate }}
+              </button>
+            }
+          </div>
 
           <!-- Résumé : note moyenne + répartition -->
           @if (allReviews().length > 0) {
@@ -91,30 +98,24 @@
             [refreshTrigger]="reviewSubmittedCount()"
             (editReview)="openEditForm($event)"
           />
-        </section>
 
-        <!-- Laisser un avis -->
-        <section class="pd-review-form-section">
-          @if (hasPurchased()) {
-            @if (showReviewForm()) {
+          <!-- Formulaire / bannière d'achat, dans la section Avis -->
+          @if (showReviewForm()) {
+            <div class="pd-form-slot">
               <app-review-form
                 [slug]="p.slug"
                 [review]="editingReview()"
                 (submitted)="onReviewSubmitted()"
               />
-            } @else if (!hasReview()) {
-              <button type="button" class="pd-btn-primary" (click)="showReviewForm.set(true)">
-                {{ 'pack_detail.leave_review' | translate }}
-              </button>
-            } @else if (!editingReview()) {
-              <p class="pd-info">{{ 'pack_detail.review_exists' | translate }}</p>
-            }
-          } @else {
+            </div>
+          } @else if (!hasPurchased()) {
             <div class="pd-buy-banner">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
               <span>{{ 'pack_detail.buy_to_review' | translate }}</span>
               <button type="button" class="pd-btn-ghost" (click)="refreshPurchaseStatus()">↻ {{ 'pack_detail.check_purchase' | translate }}</button>
             </div>
+          } @else if (hasReview() && !editingReview()) {
+            <p class="pd-info">{{ 'pack_detail.review_exists' | translate }}</p>
           }
         </section>
       </div>

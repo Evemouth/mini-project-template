@@ -12,6 +12,12 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+/* Le fond de html/body suit le thème (évite toute bande claire en sombre) */
+[data-theme="dark"] html,
+[data-theme="dark"] body {
+  background: #0f172a;
+}
+
 /* Apply Inter font to admin section */
 .admin-layout,
 .admin-sidebar,

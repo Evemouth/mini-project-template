@@ -70,24 +70,6 @@
           <h3 class="qv-section">{{ 'catalog.description' | translate }}</h3>
           <p class="qv-description">{{ p.description }}</p>
 
-          @if (recentReviews().length > 0) {
-            <h3 class="qv-section">{{ 'catalog.reviews' | translate }}</h3>
-            <ul class="qv-reviews">
-              @for (r of recentReviews(); track r.id) {
-                <li class="qv-review">
-                  <div class="qv-review-head">
-                    <strong>{{ r.userEmail }}</strong>
-                    <app-star-rating [value]="r.rating" [editable]="false" [size]="14" color="warning" />
-                    <span class="qv-review-date" [title]="r.createdAt | formatDate:'full'">{{ r.createdAt | formatDate }}</span>
-                  </div>
-                  @if (r.comment) {
-                    <p class="qv-review-comment">{{ r.comment }}</p>
-                  }
-                </li>
-              }
-            </ul>
-          }
-
           <div class="qv-actions">
             <button
               type="button"

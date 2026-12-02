@@ -28,7 +28,8 @@
 }
 
 :host-context([data-theme="dark"]) .shop-navbar {
-  --nav-bg: rgba(15, 23, 42, 0.82);
+  /* même famille que le fond de page (#0f172a) : surface un ton au-dessus + bordure fine */
+  --nav-bg: rgba(30, 41, 59, 0.88);
   --nav-surface: #1e293b;
   --nav-text: #e2e8f0;
   --nav-muted: #94a3b8;

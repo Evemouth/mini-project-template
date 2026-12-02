@@ -2,7 +2,11 @@ package com.promptpack;
 
 import com.promptpack.pack.Pack;
 import com.promptpack.pack.PackRepository;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -11,9 +15,12 @@ import org.springframework.stereotype.Component;
 public class DataSeeder implements CommandLineRunner {
 
     private final PackRepository packs;
+    private final Path storageDir;
 
-    public DataSeeder(PackRepository packs) {
+    public DataSeeder(PackRepository packs,
+                       @Value("${packs.storage-dir}") String storageDir) {
         this.packs = packs;
+        this.storageDir = Path.of(storageDir).toAbsolutePath().normalize();
     }
 
     @Override
@@ -65,5 +72,16 @@ public class DataSeeder implements CommandLineRunner {
         p.setContentPath(contentPath);
         p.setVersion(version);
         packs.save(p);
+        // Écrit un fichier de contenu de démo si absent : le pack seedé doit être
+        // téléchargeable (dev comme tests H2, qui utilisent leur propre dossier)
+        try {
+            Path file = storageDir.resolve(contentPath).normalize();
+            if (file.startsWith(storageDir) && Files.notExists(file)) {
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, "# " + name + "\n\n" + description + "\n");
+            }
+        } catch (IOException e) {
+            // Sans fichier de contenu, le téléchargement renvoie 404 : on ne bloque pas le démarrage
+        }
     }
 }

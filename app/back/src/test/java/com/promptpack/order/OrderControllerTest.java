@@ -62,6 +62,13 @@ class OrderControllerTest {
             u.setRole(Role.USER);
             users.save(u);
         }
+        if (users.findByEmail("bob@example.com").isEmpty()) {
+            User u = new User();
+            u.setEmail("bob@example.com");
+            u.setPasswordHash("x");
+            u.setRole(Role.USER);
+            users.save(u);
+        }
     }
 
     @Test

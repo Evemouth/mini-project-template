@@ -106,7 +106,8 @@ class AuthControllerTest {
 
     @Test
     void protectedEndpointWithoutTokenReturns401() throws Exception {
-        mvc.perform(get("/api/packs"))
+        // /api/packs est public (vitrine) : on teste un endpoint protégé
+        mvc.perform(get("/api/orders"))
                 .andExpect(status().isUnauthorized());
     }
 }

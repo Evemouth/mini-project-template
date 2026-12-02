@@ -84,6 +84,17 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Gère les corps de requête JSON illisibles ou incomplets
+     * (ex. champ obligatoire manquant) → 400 et non 500.
+     */
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUnreadableBody(org.springframework.http.converter.HttpMessageNotReadableException ex) {
+        String message = translationService.translate("api.error.validation");
+        ApiResponse<Void> response = ApiResponse.error(message + ": " + ex.getMostSpecificCause().getMessage(), "BAD_REQUEST");
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    /**
      * Gère toutes les autres exceptions non spécifiques.
      * Doit être en dernier car c'est le plus générique.
      */

@@ -32,8 +32,16 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Tests d'intégration du serveur MCP (Streamable-HTTP sur /mcp).
  * Vérifie le handshake initialize, la liste des outils et un appel tools/call.
+ * Le profil "test" désactive MCP par défaut : on le réactive ici pour cette
+ * classe (contexte Spring dédié grâce aux properties surchargées).
  */
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.ai.mcp.server.enabled=true",
+        "spring.ai.mcp.server.type=SYNC",
+        "spring.ai.mcp.server.protocol=STREAMABLE",
+        "spring.ai.mcp.server.name=promptpack",
+        "spring.ai.mcp.server.version=1.0.0"
+})
 @AutoConfigureMockMvc
 @Transactional
 class McpServerTest {
@@ -188,7 +196,7 @@ class McpServerTest {
                         .accept("application/json", "text/event-stream")
                         .content("{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"download_pack\",\"arguments\":{\"slug\":\"skill-revue-code\"}}}"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Revue de code")));
+                .andExpect(content().string(containsString("revue de code")));
     }
 
     @Test

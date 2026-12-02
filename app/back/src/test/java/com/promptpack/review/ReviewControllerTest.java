@@ -165,7 +165,8 @@ class ReviewControllerTest {
     void listReviewsReturnsEmptyForNewPack() throws Exception {
         mvc.perform(get("/api/packs/agent-veille-techno/reviews"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(0)));
+                .andExpect(jsonPath("$.content", hasSize(0)))
+                .andExpect(jsonPath("$.totalElements", is(0)));
     }
 
     @Test
@@ -180,11 +181,11 @@ class ReviewControllerTest {
         // Lister les avis
         mvc.perform(get("/api/packs/skill-revue-code/reviews"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].rating", is(5)))
-                .andExpect(jsonPath("$[0].comment", is("Super pack!")))
-                .andExpect(jsonPath("$[0].authorName", is("alice")))
-                .andExpect(jsonPath("$[0].authorId").isNumber());
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].rating", is(5)))
+                .andExpect(jsonPath("$.content[0].comment", is("Super pack!")))
+                .andExpect(jsonPath("$.content[0].authorName", is("alice")))
+                .andExpect(jsonPath("$.content[0].authorId").isNumber());
     }
 
     @Test

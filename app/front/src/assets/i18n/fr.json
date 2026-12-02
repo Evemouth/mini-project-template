@@ -1,6 +1,43 @@
 {
   "catalog": {
-    "currency": "€"
+    "title": "Catalogue de Prompts",
+    "currency": "MAD",
+    "search_placeholder": "Rechercher des prompts...",
+    "filter_all": "Tous les tags",
+    "filter_category": "Catégorie",
+    "filter_price": "Prix",
+    "sort_by": "Trier par",
+    "sort": {
+      "popular": "Populaire",
+      "newest": "Plus récent",
+      "price_low": "Prix : croissant",
+      "price_high": "Prix : décroissant"
+    },
+    "no_results": "Aucun résultat trouvé",
+    "free": "Gratuit",
+    "load_error": "Impossible de charger le catalogue",
+    "hero_badge": "Nouveau : packs testés par la communauté",
+    "hero_title_a": "Les meilleurs",
+    "hero_title_highlight": "prompts et skills",
+    "hero_title_b": "pour vos agents IA",
+    "hero_subtitle": "Découvrez des packs prêts à l'emploi, notés par la communauté, et dopez vos agents IA en quelques clics.",
+    "search_hint": "Appuyez sur / pour rechercher",
+    "stats_packs": "packs disponibles",
+    "stats_rating": "note moyenne",
+    "stats_reviews": "avis laissés",
+    "categories_all": "Tous",
+    "reset": "Réinitialiser",
+    "count": "{{count}} packs",
+    "view_grid": "Vue grille",
+    "view_list": "Vue liste",
+    "quick_view": "Aperçu rapide",
+    "add_to_cart": "Ajouter au panier",
+    "in_cart": "Dans le panier",
+    "fav_add": "Ajouter aux favoris",
+    "fav_remove": "Retirer des favoris",
+    "no_results_title": "Aucun pack ne correspond à votre recherche",
+    "no_results_message": "Essayez un autre mot-clé ou réinitialisez les filtres.",
+    "footer_copy": "© 2026 PromptPack — Conçu et développé par BEN AYED Yasmine & Eve TURCHET"
   },
   "app": {
     "title": "PromptPack",
@@ -65,46 +102,6 @@
       "passwords_dont_match": "Les mots de passe ne correspondent pas",
       "registration_error": "Erreur d'inscription"
     }
-  },
-  "catalog": {
-    "title": "Catalogue de Prompts",
-    "currency": "MAD",
-    "search_placeholder": "Rechercher des prompts...",
-    "filter_all": "Tous les tags",
-    "filter_category": "Catégorie",
-    "filter_price": "Prix",
-    "sort_by": "Trier par",
-    "sort": {
-      "popular": "Populaire",
-      "newest": "Plus récent",
-      "price_low": "Prix : croissant",
-      "price_high": "Prix : décroissant"
-    },
-    "no_results": "Aucun résultat trouvé",
-    "free": "Gratuit",
-    "load_error": "Impossible de charger le catalogue",
-    "hero_badge": "Nouveau : packs testés par la communauté",
-    "hero_title_a": "Les meilleurs",
-    "hero_title_highlight": "prompts et skills",
-    "hero_title_b": "pour vos agents IA",
-    "hero_subtitle": "Découvrez des packs prêts à l'emploi, notés par la communauté, et dopez vos agents IA en quelques clics.",
-    "search_hint": "Appuyez sur / pour rechercher",
-    "stats_packs": "packs disponibles",
-    "stats_rating": "note moyenne",
-    "stats_reviews": "avis laissés",
-    "categories_all": "Tous",
-    "reset": "Réinitialiser",
-    "count": "{{count}} packs",
-    "view_grid": "Vue grille",
-    "view_list": "Vue liste",
-    "quick_view": "Aperçu rapide",
-    "add_to_cart": "Ajouter au panier",
-    "in_cart": "Dans le panier",
-    "fav_add": "Ajouter aux favoris",
-    "fav_remove": "Retirer des favoris",
-    "no_results_title": "Aucun pack ne correspond à votre recherche",
-    "no_results_message": "Essayez un autre mot-clé ou réinitialisez les filtres.",
-    "footer_copy": "© 2026 PromptPack — Conçu et développé par BEN AYED Yasmine & Eve TURCHET"
   },
   "pack_detail": {
     "back_to_catalog": "← Retour au catalogue",
@@ -195,8 +192,7 @@
       "load_error": "Échec du chargement des messages envoyés",
       "to": "À",
       "confirm_delete": "Voulez-vous vraiment supprimer ce message ?"
-    },
-    "delete": "Supprimer"
+    }
   },
   "review": {
     "title": "Avis",
@@ -310,7 +306,7 @@
     "back_to_users": "Retour aux utilisateurs",
     "no_user_orders": "Ce client n'a pas encore commandé",
     "user_not_found": "Utilisateur introuvable",
-    "total_users": "Total utilisateurs",
+    "total_users": "Utilisateurs totaux",
     "total_admins": "Admins",
     "new_this_month": "Nouveaux ce mois",
     "sort_email_asc": "Email A → Z",
@@ -365,19 +361,18 @@
     "order_id": "ID Commande",
     "order_info": "Informations sur la commande",
     "orders": {
-      "title": "Gestion des commandes",
+      "title": "Commandes",
       "client": "Client",
       "date": "Date",
       "empty": "Aucune commande",
       "id": "ID",
       "items": "Articles",
       "status": "Statut",
-      "title": "Commandes",
       "total": "Total"
     },
     "pack_name_placeholder": "Saisissez le nom du pack...",
     "packs": {
-      "title": "Gestion des Packs",
+      "title": "Packs",
       "content_path": "Chemin du fichier de contenu",
       "description": "Description",
       "extrait": "Extrait public",
@@ -388,7 +383,6 @@
       "slug": "Slug",
       "slug_hint": "minuscules, tirets, pas d'espaces",
       "tags": "Tags",
-      "title": "Packs",
       "version": "Version"
     },
     "price": "Prix",
@@ -451,7 +445,6 @@
     "send_order_confirmation": "Envoyer la confirmation de commande",
     "send_promotional_emails": "Envoyer des emails promotionnels",
     "send_shipment_notification": "Envoyer la notification d'expédition",
-    "settings": "Paramètres",
     "site_description": "Description du site",
     "site_name": "Nom du site",
     "slug": "Slug",
@@ -481,7 +474,6 @@
     "total_packs": "Packs totaux",
     "total_revenue": "Revenu total",
     "total_spent": "Total dépensé",
-    "total_users": "Utilisateurs totaux",
     "twitter_url": "URL Twitter",
     "update": "Mettre à jour",
     "user_details": "Détails de l'utilisateur",
@@ -562,7 +554,9 @@
     "copyright": "© 2024 PromptPack. Tous droits réservés.",
     "terms": "Conditions d'utilisation",
     "privacy": "Politique de confidentialité",
-    "contact": "Contact"
+    "contact": "Contact",
+    "made_by": "Conçu et développé par BEN AYED Yasmine & Eve TURCHET",
+    "copy_2026": "© 2026 PromptPack"
   },
   "loading": "Chargement...",
   "sending": "Envoi",

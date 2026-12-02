@@ -19,6 +19,9 @@
   --cat-accent-2: var(--accent-2, #06b6d4);
 
   min-height: 100dvh;
+  /* pleine largeur comme le hero, même dans le conteneur main */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   background: var(--cat-bg);
   color: var(--cat-text);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -92,7 +95,7 @@
   font-weight: 600;
 }
 
-.catalog-page .hero-badge svg { width: 14px; height: 14px; }
+.catalog-page .hero-badge svg { width: 14px; height: 14px; flex: none; }
 
 .catalog-page .hero h1 {
   margin: 0;
@@ -138,7 +141,7 @@
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25), 0 14px 40px rgba(10, 14, 45, 0.25);
 }
 
-.catalog-page .search-bar svg {
+.catalog-page .search-bar svg { flex: none;
   width: 20px;
   height: 20px;
   color: var(--cat-muted);
@@ -220,14 +223,24 @@
   padding: 1.8rem 24px 3rem;
 }
 
-/* Catégories */
+/* Catégories : retour à la ligne propre sur desktop, défilement masqué avec fondu sur mobile */
 .catalog-page .cats-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  overflow-x: auto;
-  padding-bottom: 0.4rem;
   margin-bottom: 1.2rem;
-  scrollbar-width: thin;
+}
+
+@media (max-width: 900px) {
+  .catalog-page .cats-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  }
+  .catalog-page .cats-row::-webkit-scrollbar { display: none; }
 }
 
 .catalog-page .cat-pill {
@@ -247,7 +260,7 @@
   transition: all 0.2s ease;
 }
 
-.catalog-page .cat-pill svg { width: 14px; height: 14px; }
+.catalog-page .cat-pill svg { width: 14px; height: 14px; flex: none; }
 .catalog-page .cat-pill:hover { border-color: var(--cat-accent); color: var(--cat-accent); }
 .catalog-page .cat-pill.active {
   background: linear-gradient(135deg, #6366f1, #06b6d4);
@@ -271,33 +284,75 @@
   margin-inline-end: auto;
 }
 
-.catalog-page .seg {
+/* Tri : menu déroulant stylé */
+.catalog-page .sort-wrap {
+  position: relative;
+}
+
+.catalog-page .sort-btn {
   display: inline-flex;
-  padding: 3px;
-  gap: 2px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--cat-border);
+  border-radius: 11px;
+  background: var(--cat-surface);
+  color: var(--cat-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.catalog-page .sort-btn:hover { border-color: var(--cat-accent); color: var(--cat-accent); }
+.catalog-page .sort-btn:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 2px; }
+.catalog-page .sort-btn > svg:first-child { width: 15px; height: 15px; color: var(--cat-muted); flex: none; }
+.catalog-page .sort-btn .chevron { width: 13px; height: 13px; flex: none; transition: transform 0.2s ease; }
+.catalog-page .sort-btn .chevron.rotated { transform: rotate(180deg); }
+
+.catalog-page .sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
   background: var(--cat-surface);
   border: 1px solid var(--cat-border);
   border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 18, 50, 0.16);
+  z-index: 50;
+  animation: catMenuZoom 0.18s ease-out both;
 }
 
-.catalog-page .seg-btn {
+.catalog-page .sort-option {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
   border: none;
+  border-radius: 8px;
   background: transparent;
-  color: var(--cat-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
+  color: var(--cat-text);
+  font-size: 0.85rem;
   font-family: inherit;
-  padding: 0.4rem 0.7rem;
-  border-radius: 9px;
+  text-align: start;
   cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
-.catalog-page .seg-btn:hover { color: var(--cat-text); }
-.catalog-page .seg-btn.active {
-  background: linear-gradient(135deg, #6366f1, #06b6d4);
-  color: #fff;
+.catalog-page .sort-option:hover { background: var(--cat-hover); }
+.catalog-page .sort-option.active {
+  background: var(--cat-hover);
+  color: var(--cat-accent);
+  font-weight: 700;
+}
+
+@keyframes catMenuZoom {
+  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .catalog-page .view-toggle {
@@ -323,7 +378,7 @@
   transition: all 0.2s ease;
 }
 
-.catalog-page .view-toggle .icon-btn svg { width: 16px; height: 16px; }
+.catalog-page .view-toggle .icon-btn svg { width: 17px; height: 17px; flex: none; }
 .catalog-page .view-toggle .icon-btn:hover { color: var(--cat-text); }
 .catalog-page .view-toggle .icon-btn.active {
   background: var(--cat-hover);
@@ -457,10 +512,17 @@
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.catalog-page .fav svg { width: 17px; height: 17px; }
+.catalog-page .fav .heart { width: 17px; height: 17px; flex: none; }
 .catalog-page .fav:hover { transform: scale(1.12); color: #e11d48; }
 .catalog-page .fav.faved { color: #e11d48; }
+.catalog-page .fav.faved .heart.filled { animation: catFavPop 0.35s cubic-bezier(0.22, 0.9, 0.3, 1.4); }
 .catalog-page .fav:focus-visible { outline: 2px solid #e11d48; outline-offset: 2px; }
+
+@keyframes catFavPop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
 
 /* Corps de carte */
 .catalog-page .card-body {
@@ -540,7 +602,7 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-.catalog-page .add-btn svg { width: 17px; height: 17px; }
+.catalog-page .add-btn svg { width: 17px; height: 17px; flex: none; }
 .catalog-page .add-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
 .catalog-page .add-btn:disabled { opacity: 0.6; cursor: default; }
 .catalog-page .add-btn.in-cart {
@@ -615,7 +677,6 @@
 
 @media (max-width: 560px) {
   .catalog-page .toolbar { gap: 0.5rem; }
-  .catalog-page .seg { order: 3; width: 100%; overflow-x: auto; }
 }
 
 /* ================= ACCESSIBILITÉ ================= */

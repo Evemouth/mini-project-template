@@ -1,6 +1,43 @@
 {
   "catalog": {
-    "currency": "€"
+    "title": "كatalog البrompt",
+    "currency": "MAD",
+    "search_placeholder": "ابحث عن بrompt...",
+    "filter_all": "جميع العلامات",
+    "filter_category": "الفئة",
+    "filter_price": "السعر",
+    "sort_by": "ترتيب حسب",
+    "sort": {
+      "popular": "الأكثر شيوعًا",
+      "newest": "الأحدث",
+      "price_low": "السعر: من低 إلى عالي",
+      "price_high": "السعر: من عالي إلى منخفض"
+    },
+    "no_results": "لا توجد نتائج",
+    "free": "مجاني",
+    "load_error": "فشل تحميل الكاتالوج",
+    "hero_badge": "جديد: حزم مختبرة من المجتمع",
+    "hero_title_a": "أفضل",
+    "hero_title_highlight": "البرومبتات والمهارات",
+    "hero_title_b": "لوكلاء الذكاء الاصطناعي",
+    "hero_subtitle": "اكتشف حزمًا جاهزة للاستخدام، مقيّمة من المجتمع، وعزّز وكلاءك في بضع نقرات.",
+    "search_hint": "اضغط / للبحث",
+    "stats_packs": "حزمة متاحة",
+    "stats_rating": "متوسط التقييم",
+    "stats_reviews": "تقييمات",
+    "categories_all": "الكل",
+    "reset": "إعادة تعيين",
+    "count": "{{count}} حزم",
+    "view_grid": "عرض شبكي",
+    "view_list": "عرض قائمة",
+    "quick_view": "معاينة سريعة",
+    "add_to_cart": "أضف إلى السلة",
+    "in_cart": "في السلة",
+    "fav_add": "أضف إلى المفضلة",
+    "fav_remove": "أزل من المفضلة",
+    "no_results_title": "لا توجد حزمة مطابقة لبحثك",
+    "no_results_message": "جرّب كلمة مفتاحية أخرى أو أعد تعيين المرشحات.",
+    "footer_copy": "© 2026 PromptPack — صُمّم وطُوّر بواسطة BEN AYED Yasmine و Eve TURCHET"
   },
   "app": {
     "title": "برومبت باك",
@@ -65,46 +102,6 @@
       "passwords_dont_match": "كلمات المرور غير متطابقة",
       "registration_error": "خطأ في التسجيل"
     }
-  },
-  "catalog": {
-    "title": "كatalog البrompt",
-    "currency": "MAD",
-    "search_placeholder": "ابحث عن بrompt...",
-    "filter_all": "جميع العلامات",
-    "filter_category": "الفئة",
-    "filter_price": "السعر",
-    "sort_by": "ترتيب حسب",
-    "sort": {
-      "popular": "الأكثر شيوعًا",
-      "newest": "الأحدث",
-      "price_low": "السعر: من低 إلى عالي",
-      "price_high": "السعر: من عالي إلى منخفض"
-    },
-    "no_results": "لا توجد نتائج",
-    "free": "مجاني",
-    "load_error": "فشل تحميل الكاتالوج",
-    "hero_badge": "جديد: حزم مختبرة من المجتمع",
-    "hero_title_a": "أفضل",
-    "hero_title_highlight": "البرومبتات والمهارات",
-    "hero_title_b": "لوكلاء الذكاء الاصطناعي",
-    "hero_subtitle": "اكتشف حزمًا جاهزة للاستخدام، مقيّمة من المجتمع، وعزّز وكلاءك في بضع نقرات.",
-    "search_hint": "اضغط / للبحث",
-    "stats_packs": "حزمة متاحة",
-    "stats_rating": "متوسط التقييم",
-    "stats_reviews": "تقييمات",
-    "categories_all": "الكل",
-    "reset": "إعادة تعيين",
-    "count": "{{count}} حزم",
-    "view_grid": "عرض شبكي",
-    "view_list": "عرض قائمة",
-    "quick_view": "معاينة سريعة",
-    "add_to_cart": "أضف إلى السلة",
-    "in_cart": "في السلة",
-    "fav_add": "أضف إلى المفضلة",
-    "fav_remove": "أزل من المفضلة",
-    "no_results_title": "لا توجد حزمة مطابقة لبحثك",
-    "no_results_message": "جرّب كلمة مفتاحية أخرى أو أعد تعيين المرشحات.",
-    "footer_copy": "© 2026 PromptPack — صُمّم وطُوّر بواسطة BEN AYED Yasmine و Eve TURCHET"
   },
   "pack_detail": {
     "back_to_catalog": "← العودة إلى الكاتالوج",
@@ -195,8 +192,7 @@
       "load_error": "فشل تحميل الرسائل المرسلة",
       "to": "إلى",
       "confirm_delete": "هل أنت متأكد من أنك تريد حذف هذه الرسالة؟"
-    },
-    "delete": "حذف"
+    }
   },
   "review": {
     "title": "التقييمات",
@@ -365,19 +361,18 @@
     "order_id": "معرف الطلب",
     "order_info": "معلومات الطلب",
     "orders": {
-      "title": "إدارة الطلبات",
+      "title": "الطلبات",
       "client": "العميل",
       "date": "التاريخ",
       "empty": "لا توجد طلبات",
       "id": "المعرف",
       "items": "العناصر",
       "status": "الحالة",
-      "title": "الطلبات",
       "total": "المجموع"
     },
     "pack_name_placeholder": "أدخل اسم الحزمة...",
     "packs": {
-      "title": "إدارة الحزم",
+      "title": "الحزم",
       "content_path": "مسار ملف المحتوى",
       "description": "الوصف",
       "extrait": "المقتطف العام",
@@ -388,7 +383,6 @@
       "slug": "الرابط",
       "slug_hint": "حروف صغيرة، شرطات، بدون مسافات",
       "tags": "العلامات",
-      "title": "الحزم",
       "version": "الإصدار"
     },
     "price": "السعر",
@@ -451,7 +445,6 @@
     "send_order_confirmation": "إرسال تأكيد الطلب",
     "send_promotional_emails": "إرسال رسائل ترويجية",
     "send_shipment_notification": "إرسال إشعار الشحن",
-    "settings": "الإعدادات",
     "site_description": "وصف الموقع",
     "site_name": "اسم الموقع",
     "slug": "الرابط",
@@ -481,7 +474,6 @@
     "total_packs": "إجمالي الحزم",
     "total_revenue": "إجمالي الإيرادات",
     "total_spent": "إجمالي الإنفاق",
-    "total_users": "إجمالي المستخدمين",
     "twitter_url": "رابط تويتر",
     "update": "تحديث",
     "user_details": "تفاصيل المستخدم",
@@ -562,7 +554,9 @@
     "copyright": "© 2024 برومبت باك. كل الحقوق محفوظة.",
     "terms": "شروط الخدمة",
     "privacy": "سياسة الخصوصية",
-    "contact": "اتصل بنا"
+    "contact": "اتصل بنا",
+    "made_by": "صُمّم وطُوّر بواسطة BEN AYED Yasmine و Eve TURCHET",
+    "copy_2026": "© 2026 برومبت باك"
   },
   "loading": "جاري التحميل...",
   "sending": "جاري الإرسال",

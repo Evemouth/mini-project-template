@@ -2,9 +2,10 @@ import { Component, OnInit, HostListener, ViewChild, ElementRef, inject, signal,
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PackService, PackSummary } from '../pack.service';
 import { CartService } from '../cart.service';
+import { TranslationService } from '../translation.service';
 import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
 
 const FAVS_KEY = 'pp_favs';
@@ -23,6 +24,8 @@ const FAVS_KEY = 'pp_favs';
 export class Catalog implements OnInit {
   private readonly packs = inject(PackService);
   readonly cart = inject(CartService);
+  private readonly translate = inject(TranslateService);
+  private readonly translation = inject(TranslationService);
 
   readonly items = signal<PackSummary[]>([]);
   readonly allPacks = signal<PackSummary[]>([]);
@@ -50,6 +53,37 @@ export class Catalog implements OnInit {
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   readonly hasFilter = computed(() => this.query.trim() !== '' || this.tag() !== '' || this.sort() !== 'recent');
+
+  readonly sortMenuOpen = signal(false);
+
+  readonly sortOptions = [
+    { value: 'recent', labelKey: 'catalog.sort.newest' },
+    { value: 'prix_asc', labelKey: 'catalog.sort.price_low' },
+    { value: 'prix_desc', labelKey: 'catalog.sort.price_high' },
+    { value: 'note', labelKey: 'catalog.sort.popular' }
+  ];
+
+  readonly sortLabel = computed(() =>
+    this.sortOptions.find(o => o.value === this.sort())?.labelKey ?? 'catalog.sort.newest'
+  );
+
+  /** Prix formaté selon la langue : « 6,00 € » en fr/ar, « €6.00 » en anglais */
+  formatPrice(prix: number): string {
+    const lang = this.translation.getCurrentLanguage();
+    if (lang === 'en') return `€${prix.toFixed(2)}`;
+    return `${prix.toFixed(2).replace('.', ',')} €`;
+  }
+
+  toggleSortMenu(event: Event): void {
+    event.stopPropagation();
+    this.sortMenuOpen.update(v => !v);
+  }
+
+  selectSort(value: string): void {
+    this.sort.set(value);
+    this.sortMenuOpen.set(false);
+    this.refresh();
+  }
 
   readonly heroStats = computed(() => {
     const all = this.allPacks();
@@ -193,5 +227,13 @@ export class Catalog implements OnInit {
         this.searchInput.nativeElement.focus();
       }
     }
+    if (event.key === 'Escape') {
+      this.sortMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    this.sortMenuOpen.set(false);
   }
 }

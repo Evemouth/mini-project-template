@@ -71,11 +71,30 @@
     <div class="toolbar">
       <span class="count">{{ 'catalog.count' | translate:{ count: items().length } }}</span>
 
-      <div class="seg" role="group" [attr.aria-label]="'catalog.sort_by' | translate">
-        <button type="button" class="seg-btn" [class.active]="sort() === 'recent'" (click)="setSort('recent')">{{ 'catalog.sort.newest' | translate }}</button>
-        <button type="button" class="seg-btn" [class.active]="sort() === 'prix_asc'" (click)="setSort('prix_asc')">{{ 'catalog.sort.price_low' | translate }}</button>
-        <button type="button" class="seg-btn" [class.active]="sort() === 'prix_desc'" (click)="setSort('prix_desc')">{{ 'catalog.sort.price_high' | translate }}</button>
-        <button type="button" class="seg-btn" [class.active]="sort() === 'note'" (click)="setSort('note')">{{ 'catalog.sort.popular' | translate }}</button>
+      <div class="sort-wrap">
+        <button
+          type="button"
+          class="sort-btn"
+          (click)="toggleSortMenu($event)"
+          [attr.aria-expanded]="sortMenuOpen()"
+          aria-haspopup="listbox"
+          [attr.aria-label]="'catalog.sort_by' | translate"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          <span>{{ sortLabel() | translate }}</span>
+          <svg class="chevron" [class.rotated]="sortMenuOpen()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        @if (sortMenuOpen()) {
+          <ul class="sort-menu" role="listbox" [attr.aria-label]="'catalog.sort_by' | translate">
+            @for (o of sortOptions; track o.value) {
+              <li role="option" [attr.aria-selected]="sort() === o.value">
+                <button type="button" class="sort-option" [class.active]="sort() === o.value" (click)="selectSort(o.value)">
+                  {{ o.labelKey | translate }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
       </div>
 
       <div class="view-toggle" role="group" aria-label="Vue">
@@ -132,7 +151,7 @@
               @if (p.prix === 0) {
                 <span class="price-badge free">{{ 'catalog.free' | translate }}</span>
               } @else {
-                <span class="price-badge">{{ p.prix | number:'1.2-2' }} €</span>
+                <span class="price-badge">{{ formatPrice(p.prix) }}</span>
               }
               <button
                 type="button"
@@ -142,7 +161,11 @@
                 [attr.aria-pressed]="isFav(p.slug)"
                 [attr.aria-label]="(isFav(p.slug) ? 'catalog.fav_remove' : 'catalog.fav_add') | translate"
               >
-                <svg viewBox="0 0 24 24" [attr.fill]="isFav(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                @if (isFav(p.slug)) {
+                  <svg class="heart filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                } @else {
+                  <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                }
               </button>
             </a>
             <div class="card-body">

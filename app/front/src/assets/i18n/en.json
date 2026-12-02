@@ -1,6 +1,43 @@
 {
   "catalog": {
-    "currency": "€"
+    "title": "Prompt Catalog",
+    "currency": "USD",
+    "search_placeholder": "Search prompts...",
+    "filter_all": "All tags",
+    "filter_category": "Category",
+    "filter_price": "Price",
+    "sort_by": "Sort by",
+    "sort": {
+      "popular": "Popular",
+      "newest": "Newest",
+      "price_low": "Price: Low to High",
+      "price_high": "Price: High to Low"
+    },
+    "no_results": "No results found",
+    "free": "Free",
+    "load_error": "Failed to load catalog",
+    "hero_badge": "New: community-tested packs",
+    "hero_title_a": "The best",
+    "hero_title_highlight": "prompts and skills",
+    "hero_title_b": "for your AI agents",
+    "hero_subtitle": "Discover ready-to-use packs, rated by the community, and boost your AI agents in a few clicks.",
+    "search_hint": "Press / to search",
+    "stats_packs": "packs available",
+    "stats_rating": "average rating",
+    "stats_reviews": "reviews left",
+    "categories_all": "All",
+    "reset": "Reset",
+    "count": "{{count}} packs",
+    "view_grid": "Grid view",
+    "view_list": "List view",
+    "quick_view": "Quick view",
+    "add_to_cart": "Add to cart",
+    "in_cart": "In cart",
+    "fav_add": "Add to favorites",
+    "fav_remove": "Remove from favorites",
+    "no_results_title": "No pack matches your search",
+    "no_results_message": "Try another keyword or reset the filters.",
+    "footer_copy": "© 2026 PromptPack — Designed and developed by BEN AYED Yasmine & Eve TURCHET"
   },
   "app": {
     "title": "PromptPack",
@@ -65,46 +102,6 @@
       "passwords_dont_match": "Passwords don't match",
       "registration_error": "Registration error"
     }
-  },
-  "catalog": {
-    "title": "Prompt Catalog",
-    "currency": "USD",
-    "search_placeholder": "Search prompts...",
-    "filter_all": "All tags",
-    "filter_category": "Category",
-    "filter_price": "Price",
-    "sort_by": "Sort by",
-    "sort": {
-      "popular": "Popular",
-      "newest": "Newest",
-      "price_low": "Price: Low to High",
-      "price_high": "Price: High to Low"
-    },
-    "no_results": "No results found",
-    "free": "Free",
-    "load_error": "Failed to load catalog",
-    "hero_badge": "New: community-tested packs",
-    "hero_title_a": "The best",
-    "hero_title_highlight": "prompts and skills",
-    "hero_title_b": "for your AI agents",
-    "hero_subtitle": "Discover ready-to-use packs, rated by the community, and boost your AI agents in a few clicks.",
-    "search_hint": "Press / to search",
-    "stats_packs": "packs available",
-    "stats_rating": "average rating",
-    "stats_reviews": "reviews left",
-    "categories_all": "All",
-    "reset": "Reset",
-    "count": "{{count}} packs",
-    "view_grid": "Grid view",
-    "view_list": "List view",
-    "quick_view": "Quick view",
-    "add_to_cart": "Add to cart",
-    "in_cart": "In cart",
-    "fav_add": "Add to favorites",
-    "fav_remove": "Remove from favorites",
-    "no_results_title": "No pack matches your search",
-    "no_results_message": "Try another keyword or reset the filters.",
-    "footer_copy": "© 2026 PromptPack — Designed and developed by BEN AYED Yasmine & Eve TURCHET"
   },
   "pack_detail": {
     "back_to_catalog": "← Back to catalog",
@@ -195,8 +192,7 @@
       "load_error": "Failed to load sent messages",
       "to": "To",
       "confirm_delete": "Are you sure you want to delete this message?"
-    },
-    "delete": "Delete"
+    }
   },
   "review": {
     "title": "Reviews",
@@ -310,7 +306,7 @@
     "back_to_users": "Back to users",
     "no_user_orders": "This customer has not ordered yet",
     "user_not_found": "User not found",
-    "total_users": "Total users",
+    "total_users": "Total Users",
     "total_admins": "Admins",
     "new_this_month": "New this month",
     "sort_email_asc": "Email A → Z",
@@ -365,19 +361,18 @@
     "order_id": "Order ID",
     "order_info": "Order Information",
     "orders": {
-      "title": "Order Management",
+      "title": "Orders",
       "client": "Client",
       "date": "Date",
       "empty": "No orders",
       "id": "ID",
       "items": "Items",
       "status": "Status",
-      "title": "Orders",
       "total": "Total"
     },
     "pack_name_placeholder": "Enter pack name...",
     "packs": {
-      "title": "Pack Management",
+      "title": "Packs",
       "content_path": "Content file path",
       "description": "Description",
       "extrait": "Public excerpt",
@@ -388,7 +383,6 @@
       "slug": "Slug",
       "slug_hint": "lowercase, hyphens, no spaces",
       "tags": "Tags",
-      "title": "Packs",
       "version": "Version"
     },
     "price": "Price",
@@ -451,7 +445,6 @@
     "send_order_confirmation": "Send order confirmation",
     "send_promotional_emails": "Send promotional emails",
     "send_shipment_notification": "Send shipment notification",
-    "settings": "Settings",
     "site_description": "Site Description",
     "site_name": "Site Name",
     "slug": "Slug",
@@ -481,7 +474,6 @@
     "total_packs": "Total Packs",
     "total_revenue": "Total Revenue",
     "total_spent": "Total Spent",
-    "total_users": "Total Users",
     "twitter_url": "Twitter URL",
     "update": "Update",
     "user_details": "User Details",
@@ -562,7 +554,9 @@
     "copyright": "© 2024 PromptPack. All rights reserved.",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "made_by": "Designed and developed by BEN AYED Yasmine & Eve TURCHET",
+    "copy_2026": "© 2026 PromptPack"
   },
   "loading": "Loading...",
   "sending": "Sending",

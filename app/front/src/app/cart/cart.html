@@ -17,6 +17,6 @@
     <p class="error">{{ msg }}</p>
   }
   <button (click)="checkout()" [disabled]="busy()">
-    {{ busy() ? ('cart.order_in_progress' | translate) : ('cart.checkout_fake' | translate) }}
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:6px" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>{{ busy() ? ('cart.order_in_progress' | translate) : ('cart.checkout_fake' | translate) }}
   </button>
 }

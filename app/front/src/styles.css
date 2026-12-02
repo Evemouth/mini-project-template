@@ -2,13 +2,14 @@
 @import './styles/admin-theme.scss';
 
 :root {
-  font-family: system-ui, sans-serif;
   color: #1a1a2e;
 }
 
 body {
   margin: 0;
   background: #f6f7fb;
+  /* Seule déclaration globale de police : Inter partout dans la boutique */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* Apply Inter font to admin section */
@@ -62,6 +63,7 @@ input {
   padding: 0.4rem 0.6rem;
   border: 1px solid #c5c9d9;
   border-radius: 6px;
+  font-family: inherit;
 }
 
 button {
@@ -71,6 +73,7 @@ button {
   background: #4f46e5;
   color: #fff;
   cursor: pointer;
+  font-family: inherit;
 }
 
 button:disabled {

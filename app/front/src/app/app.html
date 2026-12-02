@@ -1,26 +1,5 @@
 @if (!hideShopNavbar()) {
-  <nav>
-    <a routerLink="/"><strong>{{ 'app.title' | translate }}</strong></a>
-    @if (auth.isLoggedIn()) {
-      <a routerLink="/cart">{{ 'nav.cart' | translate }} ({{ cart.count() }})</a>
-      <a routerLink="/orders">{{ 'nav.orders' | translate }}</a>
-      <a routerLink="/messages/inbox">
-        {{ 'nav.messages' | translate }}
-        @if (unreadCount() > 0) {
-          <span class="notification-badge">{{ unreadCount() }}</span>
-        }
-      </a>
-      @if (auth.role() === 'ADMIN') {
-        <a routerLink="/admin">{{ 'nav.admin' | translate }}</a>
-      }
-      <span class="user-email">{{ auth.email() }}</span>
-      <button class="link" (click)="logout()">{{ 'nav.logout' | translate }}</button>
-    } @else {
-      <a routerLink="/login">{{ 'nav.login' | translate }}</a>
-      <a routerLink="/register">{{ 'nav.register' | translate }}</a>
-    }
-    <app-language-selector />
-  </nav>
+  <app-shop-navbar />
 }
 <main [class.admin-main]="isAdminRoute()">
   <router-outlet />

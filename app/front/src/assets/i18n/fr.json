@@ -16,7 +16,14 @@
     "login": "Connexion",
     "register": "Inscription",
     "logout": "Déconnexion",
-    "admin": "Admin"
+    "admin": "Admin",
+    "user_menu": "Menu utilisateur",
+    "role_admin": "Administrateur",
+    "role_user": "Utilisateur",
+    "admin_space": "Espace admin",
+    "menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "cart_aria": "Panier, {{count}} article(s)"
   },
   "auth": {
     "login": "Connexion",

@@ -35,6 +35,7 @@ import { TranslationService } from '../translation.service';
       background-color: white;
       cursor: pointer;
       font-size: 1rem;
+      font-family: inherit;
     }
     
     .language-select:focus {

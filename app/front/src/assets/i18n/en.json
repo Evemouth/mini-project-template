@@ -16,7 +16,14 @@
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
-    "admin": "Admin"
+    "admin": "Admin",
+    "user_menu": "User menu",
+    "role_admin": "Administrator",
+    "role_user": "User",
+    "admin_space": "Admin area",
+    "menu": "Open menu",
+    "close_menu": "Close menu",
+    "cart_aria": "Cart, {{count}} item(s)"
   },
   "auth": {
     "login": "Login",

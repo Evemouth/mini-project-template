@@ -4,3 +4,6 @@
 <main [class.admin-main]="isAdminRoute()">
   <router-outlet />
 </main>
+@if (!hideShopNavbar()) {
+  <app-shop-footer />
+}

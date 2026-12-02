@@ -4,10 +4,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 import { ThemeService } from './theme/theme.service';
 import { ShopNavbarComponent } from './navbar/shop-navbar.component';
+import { ShopFooterComponent } from './footer/shop-footer.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslateModule, ShopNavbarComponent],
+  imports: [RouterOutlet, TranslateModule, ShopNavbarComponent, ShopFooterComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

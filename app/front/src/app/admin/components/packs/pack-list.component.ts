@@ -194,7 +194,7 @@ interface PackColumn {
                         </div>
                       </td>
                       <!-- Achats -->
-                      <td class="achats-cell">{{ purchases()[pack.id] ?? 0 }}</td>
+                      <td class="achats-cell" [title]="countLabel('purchase', purchases()[pack.id] ?? 0)">{{ purchases()[pack.id] ?? 0 }}</td>
                       <!-- Créé le -->
                       <td>
                         <span class="date-cell" [title]="pack.createdAt | formatDate:'full'">
@@ -213,7 +213,7 @@ interface PackColumn {
                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                           </svg>
                         </button>
-                        <button class="btn-icon btn-danger" (click)="openDeleteModal(pack)" [attr.title]="'admin.delete' | translate">
+                        <button class="btn-icon btn-danger" (click)="openDeleteModal(pack)" [attr.title]="'admin.delete' | translate" [attr.aria-label]="'admin.delete' | translate">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polyline points="3,6 5,6 21,6"/>
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -290,8 +290,8 @@ interface PackColumn {
                       />
                       <span class="rating-value">{{ (pack.averageRating || 0) | number:'1.1-1' }}</span>
                     </span>
-                    <span class="pack-sales">{{ pack.reviewCount || 0 }} {{ 'admin.reviews.title' | translate }}</span>
-                    <span class="pack-sales">{{ purchases()[pack.id] ?? 0 }} {{ 'admin.purchases' | translate }}</span>
+                    <span class="pack-sales">{{ countLabel('review', pack.reviewCount || 0) }}</span>
+                    <span class="pack-sales">{{ countLabel('purchase', purchases()[pack.id] ?? 0) }}</span>
                   </div>
                   <span class="date-cell" [title]="pack.createdAt | formatDate:'full'">
                     <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -309,7 +309,7 @@ interface PackColumn {
                       <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                     </svg>
                   </button>
-                  <button class="btn-icon btn-danger" (click)="openDeleteModal(pack)" [attr.title]="'admin.delete' | translate">
+                  <button class="btn-icon btn-danger" (click)="openDeleteModal(pack)" [attr.title]="'admin.delete' | translate" [attr.aria-label]="'admin.delete' | translate">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <polyline points="3,6 5,6 21,6"/>
                       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -384,17 +384,19 @@ interface PackColumn {
 
               <div class="form-group">
                 <label for="packPrice">{{ 'admin.price' | translate }} *</label>
-                <input
-                  type="number"
-                  id="packPrice"
-                  [(ngModel)]="currentPack.prix"
-                  name="prix"
-                  required
-                  min="0"
-                  step="0.01"
-                  [placeholder]="'admin.price_placeholder' | translate"
-                />
-                <small class="hint">€</small>
+                <div class="input-suffix">
+                  <input
+                    type="number"
+                    id="packPrice"
+                    [(ngModel)]="currentPack.prix"
+                    name="prix"
+                    required
+                    min="0"
+                    step="0.01"
+                    [placeholder]="'admin.price_placeholder' | translate"
+                  />
+                  <span class="suffix">€</span>
+                </div>
               </div>
 
               <div class="form-group">
@@ -851,8 +853,13 @@ interface PackColumn {
       height: 18px;
     }
 
-    .btn-danger svg {
-      stroke: var(--danger-500);
+    .btn-icon.btn-danger svg {
+      stroke: var(--danger);
+    }
+
+    .btn-icon.btn-danger:hover {
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+      border-radius: var(--radius);
     }
 
     /* Animations : lignes en fondu décalé, suppression avec glissement */
@@ -928,6 +935,25 @@ interface PackColumn {
     .form-group .hint {
       font-size: var(--font-size-xs);
       color: var(--text-tertiary);
+    }
+
+    /* Suffixe € à l'intérieur du champ prix */
+    .input-suffix {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-suffix input {
+      width: 100%;
+      padding-right: 2.4em;
+    }
+
+    .input-suffix .suffix {
+      position: absolute;
+      right: var(--space-md);
+      color: var(--text-secondary);
+      pointer-events: none;
     }
 
     .form-actions {
@@ -1322,6 +1348,12 @@ export class PackListComponent implements OnInit {
   /** "12,00 €" */
   formatPrice(prix: number | undefined): string {
     return `${(prix ?? 0).toFixed(2).replace('.', ',')} €`;
+  }
+
+  /** Pluriel localisé : "1 achat" / "2 achats", "1 avis" / "2 avis" */
+  countLabel(kind: 'purchase' | 'review', count: number): string {
+    const form = count === 1 ? 'one' : 'other';
+    return this.translate.instant(`admin.${kind}_${form}`, { count });
   }
 
   /** Couleur de pastille de tag dérivée du tag (hash -> HSL) */

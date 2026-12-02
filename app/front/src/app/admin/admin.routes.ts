@@ -69,7 +69,7 @@ export const adminRoutes: Routes = [
           {
             path: ':id/orders',
             component: UserOrdersComponent,
-            data: { title: 'admin.orders', roles: ['ADMIN'] }
+            data: { title: 'admin.nav.orders', roles: ['ADMIN'] }
           }
         ]
       },

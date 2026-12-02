@@ -1,6 +1,7 @@
 import { Component, inject, signal, OnInit, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeToggleComponent } from '../shared/theme-toggle.component';
 import { AuthService } from '../../../auth/auth.service';
@@ -442,6 +443,20 @@ export class TopbarComponent implements OnInit {
       this.adminEmail.set(email);
     }
     this.currentLang.set(this.translate.currentLang || 'fr');
+    this.updatePageTitle();
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(() => this.updatePageTitle());
+  }
+
+  /** Titre de la page = data.title de la route la plus profonde (clé de traduction) */
+  private updatePageTitle(): void {
+    let route = this.router.routerState.snapshot.root;
+    while (route.firstChild) route = route.firstChild;
+    const title = route.data['title'];
+    if (typeof title === 'string' && title) {
+      this.pageTitle.set(title);
+    }
   }
   
   adminInitial(): string {

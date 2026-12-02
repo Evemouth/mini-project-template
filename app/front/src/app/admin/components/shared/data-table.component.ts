@@ -148,7 +148,7 @@ export interface SortDirection {
                 <tr 
                   class="data-table-row"
                   [class.selected]="isSelected(item)"
-                  (click)="selectable() ? toggleSelect(item) : null"
+                  (click)="onRowClick(item)"
                 >
                   @if (selectable()) {
                     <td class="data-table-cell data-table-checkbox">
@@ -499,6 +499,7 @@ export class DataTableComponent<T = unknown> implements OnChanges, OnInit {
   pageChange = output<number>();
   searchChange = output<string>();
   selectionChange = output<T[]>();
+  rowClick = output<T>();
   
   searchQuery = '';
   sortKey = signal<string>('');
@@ -691,6 +692,14 @@ export class DataTableComponent<T = unknown> implements OnChanges, OnInit {
     return pages;
   });
   
+  onRowClick(item: T): void {
+    if (this.selectable()) {
+      this.toggleSelect(item);
+    } else {
+      this.rowClick.emit(item);
+    }
+  }
+
   toggleSelect(item: T): void {
     if (!this.selectable()) return;
     

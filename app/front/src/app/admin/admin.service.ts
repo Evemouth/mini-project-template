@@ -44,6 +44,8 @@ export interface PackAdminView {
 export interface UserAdminView {
   id: number;
   email: string;
+  /** Champ réellement renvoyé par le back (GET /api/admin/users) */
+  role?: string;
   firstName: string | null;
   lastName: string | null;
   roles: string[];

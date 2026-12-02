@@ -14,7 +14,7 @@
         @for (item of o.items; track item.id) {
           <li>
             <a [routerLink]="['/packs', item.packSlug]">{{ item.packName }}</a>
-            — {{ item.prix }} €
+            — {{ item.quantity }} × {{ item.prix }} € = {{ item.subtotal }} €
             @if (o.status === 'PAID') {
               <button (click)="download(item.packSlug, item.packName)">{{ 'orders.download' | translate }}</button>
             }

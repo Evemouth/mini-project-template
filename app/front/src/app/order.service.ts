@@ -7,6 +7,8 @@ export interface OrderItemView {
   packSlug: string;
   packName: string;
   prix: number;
+  quantity: number;
+  subtotal: number;
 }
 
 export interface OrderView {
@@ -25,6 +27,11 @@ export class OrderService {
 
   create(packSlugs: string[]): Observable<OrderView> {
     return this.http.post<OrderView>(`${API}/orders`, { packSlugs });
+  }
+
+  /** Nouvelle forme : lignes { slug, quantity } (1..10). */
+  createFromLines(lines: { slug: string; quantity: number }[]): Observable<OrderView> {
+    return this.http.post<OrderView>(`${API}/orders`, { items: lines });
   }
 
   pay(orderId: number): Observable<OrderView> {

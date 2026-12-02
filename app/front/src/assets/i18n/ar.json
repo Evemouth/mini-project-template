@@ -143,6 +143,20 @@
     "order": "اطلب الآن",
     "continue": "متابعة التسوق",
     "unavailable_removed": "{{count}} حزم لم تعد متاحة وأُزيلت من السلة",
+    "select_all": "تحديد الكل",
+    "clear_cart": "إفراغ السلة",
+    "summary": "الملخص",
+    "selected_count": "{{count}} عنصرًا محددًا",
+    "unit": "الوحدة",
+    "line_subtotal": "المجموع الفرعي",
+    "qty_minus": "إنقاص الكمية",
+    "qty_plus": "زيادة الكمية",
+    "place_order": "إتمام الطلب",
+    "payment_fake": "دفع وهمي (تجريبي)",
+    "trust_message": "تنزيل فوري بعد الدفع",
+    "order_success_title": "تم تأكيد الطلب!",
+    "order_success_message": "الطلب رقم {{id}} — المجموع {{total}}. شكرًا لك!",
+    "view_orders": "عرض طلباتي",
     "error": {
       "order_failed": "خطأ في الدفع"
     }

@@ -1,22 +1,112 @@
-<h2>{{ 'cart.title' | translate }}</h2>
+<div class="cart-page">
 
-@if (cart.items().length === 0) {
-  <p>{{ 'cart.empty' | translate }} <a routerLink="/">{{ 'catalog.title' | translate }}</a></p>
-} @else {
-  <ul>
-    @for (p of cart.items(); track p.slug) {
-      <li>
-        <a [routerLink]="['/packs', p.slug]">{{ p.name }}</a>
-        — {{ p.prix === 0 ? ('catalog.free' | translate) : (p.prix + ' €') }}
-        <button (click)="cart.remove(p.slug)">{{ 'cart.remove' | translate }}</button>
-      </li>
+  @if (successOrder(); as order) {
+    <!-- Écran de confirmation animé -->
+    <div class="cart-success" role="status">
+      <span class="success-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
+      <h2>{{ 'cart.order_success_title' | translate }}</h2>
+      <p>{{ 'cart.order_success_message' | translate:{ id: order.id, total: formatPrice(order.total) } }}</p>
+      <button type="button" class="btn-primary" (click)="viewOrders()">{{ 'cart.view_orders' | translate }}</button>
+    </div>
+  } @else if (cart.items().length === 0) {
+    <!-- État vide illustré -->
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <h2>{{ 'cart.empty' | translate }}</h2>
+      <p>{{ 'cart.empty_message' | translate }}</p>
+      <a class="btn-primary" routerLink="/">{{ 'cart.view_catalog' | translate }}</a>
+    </div>
+  } @else {
+    <!-- En-tête -->
+    <header class="cart-head">
+      <div>
+        <h1>{{ 'cart.title' | translate }}</h1>
+        <p class="cart-count">{{ 'cart.items_count' | translate:{ count: cart.count() } }}</p>
+      </div>
+      <div class="cart-head-actions">
+        <label class="select-all">
+          <input type="checkbox" [checked]="allSelected()" (change)="toggleAll()">
+          <span>{{ 'cart.select_all' | translate }}</span>
+        </label>
+        <button type="button" class="link-danger" (click)="clearCart()">{{ 'cart.clear_cart' | translate }}</button>
+      </div>
+    </header>
+
+    @if (error(); as msg) {
+      <p class="cart-error" role="alert">{{ msg }}</p>
     }
-  </ul>
-  <p><strong>{{ 'cart.total' | translate }} : {{ cart.total() }} €</strong></p>
-  @if (error(); as msg) {
-    <p class="error">{{ msg }}</p>
+
+    <div class="cart-layout">
+      <!-- Liste des lignes -->
+      <ul class="cart-lines">
+        @for (line of cart.items(); track line.pack.slug; let i = $index) {
+          <li
+            class="cart-line"
+            [class.removing]="removing().has(line.pack.slug)"
+            [class.unselected]="!isSelected(line.pack.slug)"
+            [style.animation-delay.ms]="i * 60"
+          >
+            <label class="line-check">
+              <input
+                type="checkbox"
+                [checked]="isSelected(line.pack.slug)"
+                (change)="toggleSelected(line.pack.slug)"
+                [attr.aria-label]="line.pack.name"
+              >
+            </label>
+            <span class="line-thumb" [style.background]="coverGradient(line.pack.slug)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <div class="line-main">
+              <a class="line-name" [routerLink]="['/packs', line.pack.slug]">{{ line.pack.name }}</a>
+              <div class="line-tags">
+                @for (t of line.pack.tags; track t) {
+                  @if (t) { <span class="tag" [style.background]="tagStyle(t).background" [style.color]="tagStyle(t).color">{{ t }}</span> }
+                }
+              </div>
+              <span class="line-unit">{{ formatPrice(line.pack.prix) }} / {{ 'cart.unit' | translate }}</span>
+            </div>
+            <div class="line-qty">
+              <button type="button" class="step" (click)="dec(line.pack.slug)" [disabled]="line.quantity <= 1" [attr.aria-label]="'cart.qty_minus' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span class="qty" [class.pulse]="pulsing() === line.pack.slug" aria-live="polite">{{ line.quantity }}</span>
+              <button type="button" class="step" (click)="inc(line.pack.slug)" [disabled]="line.quantity >= maxQty" [attr.aria-label]="'cart.qty_plus' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="line-right">
+              <span class="line-subtotal">{{ formatPrice(line.pack.prix * line.quantity) }}</span>
+              <button type="button" class="line-remove" (click)="removeLine(line.pack.slug)" [attr.aria-label]="'cart.remove' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <!-- Résumé collant -->
+      <aside class="cart-summary">
+        <h2>{{ 'cart.summary' | translate }}</h2>
+        <div class="sum-row">
+          <span>{{ 'cart.selected_count' | translate:{ count: selectedCount() } }}</span>
+        </div>
+        <div class="sum-row sum-total">
+          <span>{{ 'cart.total' | translate }}</span>
+          <strong>{{ formatPrice(selectedTotal()) }}</strong>
+        </div>
+        <button type="button" class="btn-primary checkout-btn" (click)="checkout()" [disabled]="selectedCount() === 0 || busy()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          {{ busy() ? ('cart.order_in_progress' | translate) : ('cart.place_order' | translate) }}
+        </button>
+        <p class="fake-note">{{ 'cart.payment_fake' | translate }}</p>
+        <p class="trust-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          {{ 'cart.trust_message' | translate }}
+        </p>
+      </aside>
+    </div>
   }
-  <button (click)="checkout()" [disabled]="busy()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:6px" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>{{ busy() ? ('cart.order_in_progress' | translate) : ('cart.checkout_fake' | translate) }}
-  </button>
-}
+</div>

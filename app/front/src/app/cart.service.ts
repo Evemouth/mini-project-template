@@ -3,28 +3,35 @@ import { PackService, PackSummary } from './pack.service';
 import { AuthService } from './auth/auth.service';
 
 const CART_KEY_PREFIX = 'pp_cart_';
+/** quantité max par ligne */
+export const MAX_QTY = 10;
+
+export interface CartLine {
+  pack: PackSummary;
+  quantity: number;
+}
 
 /**
- * Panier de la boutique, persisté dans localStorage par utilisateur
- * (clé pp_cart_<email>, pp_cart_guest sinon) : il survit à un F5 et revient
- * à la prochaine connexion du même compte (la sauvegarde n'est jamais
- * supprimée à la déconnexion). Au chargement, les packs sont revérifiés
- * contre /api/packs : ceux qui n'existent plus sont retirés et signalés
- * via `notice`. Le panier n'est vidé que sur commande réussie (clear())
- * ou vidage manuel.
+ * Panier de la boutique : lignes { pack, quantity } (1..10), persisté dans
+ * localStorage par utilisateur (clé pp_cart_<email>, pp_cart_guest sinon).
+ * L'ancien format sauvegardé (liste plate de packs) est migré en quantité 1.
+ * Au chargement, les packs sont revérifiés contre /api/packs : ceux qui
+ * n'existent plus sont retirés et signalés via `notice`.
  */
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly packs = inject(PackService);
   private readonly auth = inject(AuthService);
 
-  readonly items = signal<PackSummary[]>([]);
+  readonly items = signal<CartLine[]>([]);
   /** nombre de packs retirés car plus disponibles au dernier chargement */
   readonly notice = signal<number | null>(null);
 
-  readonly count = computed(() => this.items().length);
+  /** total des quantités (pastille navbar) */
+  readonly count = computed(() => this.items().reduce((s, l) => s + l.quantity, 0));
+  /** total général = Σ prix × quantité */
   readonly total = computed(() =>
-    this.items().reduce((sum, p) => sum + p.prix, 0)
+    this.items().reduce((s, l) => s + l.pack.prix * l.quantity, 0)
   );
 
   private storageKey = '';
@@ -46,17 +53,44 @@ export class CartService {
   }
 
   has(slug: string): boolean {
-    return this.items().some((p) => p.slug === slug);
+    return this.items().some((l) => l.pack.slug === slug);
   }
 
+  quantityOf(slug: string): number {
+    return this.items().find((l) => l.pack.slug === slug)?.quantity ?? 0;
+  }
+
+  /** Ajoute un pack ; s'il est déjà présent, augmente sa quantité (max 10). */
   add(pack: PackSummary): void {
-    if (!this.has(pack.slug)) {
-      this.items.update((items) => [...items, pack]);
+    this.items.update((lines) => {
+      const i = lines.findIndex((l) => l.pack.slug === pack.slug);
+      if (i === -1) return [...lines, { pack, quantity: 1 }];
+      const next = [...lines];
+      next[i] = { ...next[i], quantity: Math.min(MAX_QTY, next[i].quantity + 1) };
+      return next;
+    });
+  }
+
+  /** Fixe la quantité d'une ligne (bornée 1..10) ; quantité <= 0 supprime la ligne. */
+  setQuantity(slug: string, quantity: number): void {
+    if (quantity <= 0) {
+      this.remove(slug);
+      return;
     }
+    const q = Math.min(MAX_QTY, Math.max(1, Math.round(quantity)));
+    this.items.update((lines) =>
+      lines.map((l) => (l.pack.slug === slug ? { ...l, quantity: q } : l))
+    );
   }
 
   remove(slug: string): void {
-    this.items.update((items) => items.filter((p) => p.slug !== slug));
+    this.items.update((lines) => lines.filter((l) => l.pack.slug !== slug));
+  }
+
+  /** Retire plusieurs lignes d'un coup (après commande réussie). */
+  removeSlugs(slugs: string[]): void {
+    const set = new Set(slugs);
+    this.items.update((lines) => lines.filter((l) => !set.has(l.pack.slug)));
   }
 
   clear(): void {
@@ -69,11 +103,11 @@ export class CartService {
 
   private loadFor(email: string | null): void {
     this.storageKey = CART_KEY_PREFIX + (email ?? 'guest');
-    let saved: PackSummary[] = [];
+    let saved: CartLine[] = [];
     try {
       const raw = localStorage.getItem(this.storageKey);
       const parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) saved = parsed;
+      if (Array.isArray(parsed)) saved = this.migrate(parsed);
     } catch { /* stockage illisible : on repart à vide */ }
 
     if (saved.length === 0) {
@@ -86,8 +120,8 @@ export class CartService {
       next: (all) => {
         const bySlug = new Map(all.map((p) => [p.slug, p]));
         const valid = saved
-          .filter((p) => bySlug.has(p.slug))
-          .map((p) => bySlug.get(p.slug)!);
+          .filter((l) => bySlug.has(l.pack.slug))
+          .map((l) => ({ pack: bySlug.get(l.pack.slug)!, quantity: l.quantity }));
         const removed = saved.length - valid.length;
         this.items.set(valid);
         this.notice.set(removed > 0 ? removed : null);
@@ -98,5 +132,14 @@ export class CartService {
         this.notice.set(null);
       }
     });
+  }
+
+  /** Ancien format = liste plate de PackSummary → lignes quantité 1. */
+  private migrate(parsed: unknown[]): CartLine[] {
+    return (parsed as Array<CartLine & PackSummary>).map((el) =>
+      el && typeof el === 'object' && el.pack && typeof el.quantity === 'number'
+        ? { pack: el.pack, quantity: el.quantity }
+        : { pack: el as unknown as PackSummary, quantity: 1 }
+    );
   }
 }

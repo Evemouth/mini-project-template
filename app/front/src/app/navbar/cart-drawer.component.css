@@ -312,3 +312,51 @@
 
 .cd-notice-close:hover { background: rgba(0, 0, 0, 0.08); }
 .cd-notice-close svg { width: 12px; height: 12px; }
+
+/* --- Sélecteur de quantité − / + --- */
+
+.cd-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.cd-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-light, #e5e7eb);
+  border-radius: 50%;
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #1a1a2e);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.cd-step:hover:not(:disabled) { background: var(--surface-hover, #eef0ff); border-color: var(--accent-500, #6366f1); }
+.cd-step:active:not(:disabled) { transform: scale(0.88); }
+.cd-step:disabled { opacity: 0.4; cursor: not-allowed; }
+.cd-step:focus-visible { outline: 2px solid var(--accent-500, #6366f1); outline-offset: 1px; }
+.cd-step svg { width: 13px; height: 13px; flex: none; }
+
+.cd-qty {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text-primary, #1a1a2e);
+}
+
+.cd-qty.pulse { animation: cdQtyPulse 0.35s ease; }
+
+@keyframes cdQtyPulse {
+  0% { transform: scale(1.5); color: var(--accent-500, #6366f1); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-qty.pulse { animation: none !important; }
+}

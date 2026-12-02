@@ -1,8 +1,8 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { CartService } from '../cart.service';
+import { CartService, MAX_QTY } from '../cart.service';
 import { TranslationService } from '../translation.service';
 import { CartUiService } from '../cart-ui.service';
 
@@ -20,6 +20,8 @@ import { CartUiService } from '../cart-ui.service';
 export class CartDrawerComponent {
   readonly cart = inject(CartService);
   readonly ui = inject(CartUiService);
+  readonly maxQty = MAX_QTY;
+  readonly pulsing = signal<string | null>(null);
   private readonly router = inject(Router);
   private readonly translation = inject(TranslationService);
 
@@ -38,6 +40,21 @@ export class CartDrawerComponent {
 
   remove(slug: string): void {
     this.cart.remove(slug);
+  }
+
+  inc(slug: string): void {
+    this.cart.setQuantity(slug, this.cart.quantityOf(slug) + 1);
+    this.pulse(slug);
+  }
+
+  dec(slug: string): void {
+    this.cart.setQuantity(slug, this.cart.quantityOf(slug) - 1);
+    this.pulse(slug);
+  }
+
+  private pulse(slug: string): void {
+    this.pulsing.set(slug);
+    setTimeout(() => this.pulsing.set(null), 350);
   }
 
   isJustAdded(slug: string): boolean {

@@ -143,6 +143,20 @@
     "order": "Checkout",
     "continue": "Continue shopping",
     "unavailable_removed": "{{count}} pack(s) no longer available, removed from your cart",
+    "select_all": "Select all",
+    "clear_cart": "Clear cart",
+    "summary": "Summary",
+    "selected_count": "{{count}} selected item(s)",
+    "unit": "unit",
+    "line_subtotal": "subtotal",
+    "qty_minus": "Decrease quantity",
+    "qty_plus": "Increase quantity",
+    "place_order": "Place order",
+    "payment_fake": "Fake payment (demo)",
+    "trust_message": "Instant download after payment",
+    "order_success_title": "Order confirmed!",
+    "order_success_message": "Order #{{id}} — total {{total}}. Thank you!",
+    "view_orders": "View my orders",
     "error": {
       "order_failed": "Error placing order"
     }

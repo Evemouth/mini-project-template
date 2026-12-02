@@ -35,10 +35,14 @@
     </div>
 
     <div class="pack-actions">
+      <button (click)="addToCart(p)">
+        {{ 'pack_detail.add_to_cart' | translate }}
+        @if (cart.quantityOf(p.slug) > 0) {
+          <span class="qty-chip">×{{ cart.quantityOf(p.slug) }}</span>
+        }
+      </button>
       @if (cart.has(p.slug)) {
         <p><a routerLink="/cart">{{ 'pack_detail.already_in_cart' | translate }} → {{ 'pack_detail.view_cart' | translate }}</a></p>
-      } @else {
-        <button (click)="addToCart(p)">{{ 'pack_detail.add_to_cart' | translate }}</button>
       }
     </div>
 

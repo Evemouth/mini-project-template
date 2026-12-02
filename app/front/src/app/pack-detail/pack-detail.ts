@@ -12,7 +12,23 @@ import { ReviewService, ReviewView } from '../review.service';
 @Component({
   selector: 'app-pack-detail',
   imports: [RouterLink, PackReviews, ReviewForm, TranslateModule],
-  templateUrl: './pack-detail.html'
+  templateUrl: './pack-detail.html',
+  styles: [`
+    .pack-actions .qty-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      margin-inline-start: 6px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+  `]
 })
 export class PackDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);

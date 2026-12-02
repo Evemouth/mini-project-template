@@ -54,4 +54,16 @@ public class Review {
 
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
+
+    /**
+     * Réponse de l'admin à cet avis.
+     */
+    @Column(columnDefinition = "text")
+    private String adminReply;
+
+    /**
+     * Date de la réponse de l'admin.
+     */
+    @Column
+    private Instant adminReplyAt;
 }

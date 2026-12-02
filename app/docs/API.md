@@ -83,8 +83,82 @@ Obtenu via `POST /api/auth/login` ou `POST /api/auth/register`.
 | PUT | `/api/admin/packs/{id}` | Modifier un pack |
 | DELETE | `/api/admin/packs/{id}` | Supprimer un pack |
 | GET | `/api/admin/orders` | Toutes les commandes (avec email client) |
-| GET | `/api/admin/reviews` | Tous les avis (modération) |
+| GET | `/api/admin/reviews` | Avis avec filtres/pagination (voir détail ci-dessous) |
+| PUT | `/api/admin/reviews/{id}/reply` | Répondre à un avis (notifie l'auteur) |
+| POST | `/api/admin/reviews/{id}/reply` | Alias de PUT (compat front) |
+| DELETE | `/api/admin/reviews/{id}/reply` | Supprimer la réponse admin |
 | DELETE | `/api/admin/reviews/{id}` | Supprimer n'importe quel avis |
+| GET | `/api/admin/stats?period=7d\|30d\|12m` | **Statistiques dashboard** (voir détail ci-dessous) |
+
+### GET /api/admin/reviews
+
+**Description** : Liste les avis pour la modération admin. Réponse : tableau JSON trié par date décroissante par défaut. Le total avant pagination est exposé dans l'en-tête `X-Total-Count`.
+
+**Paramètres (tous optionnels)** :
+- `unanswered=true|false` : `true` = avis sans réponse admin, `false` = avec réponse
+- `maxRating` : note maximale incluse (ex: `maxRating=3`)
+- `packId` : filtre par pack
+- `sort` : `createdAt,desc` (défaut) | `createdAt,asc` | `rating,asc` | `rating,desc`
+- `page` (défaut `0`) et `size` (défaut `0` = tout renvoyer) : pagination
+
+**Réponse (200 OK)** : tableau d'objets `{ id, userId, userEmail, packId, packSlug, packName, rating, comment, createdAt, adminReply, adminReplyAt, repliedAt }` (`repliedAt` = alias de `adminReplyAt`). Aucune entité JPA n'est exposée.
+
+### PUT /api/admin/reviews/{id}/reply
+
+**Description** : Ajoute ou modifie la réponse admin à un avis. Si l'avis n'avait pas encore de réponse, une notification de type `REVIEW_REPLY` est créée pour l'auteur de l'avis.
+
+**Corps** :
+```json
+{ "reply": "Merci pour votre avis !" }
+```
+- `reply` : texte non vide, max 1000 caractères
+
+**Réponses** : `200 OK` (l'avis mis à jour) · `400 Bad Request` (texte vide ou > 1000 caractères) · `401 Unauthorized` · `403 Forbidden` (rôle non ADMIN) · `404 Not Found` (avis inconnu)
+
+### DELETE /api/admin/reviews/{id}/reply
+
+**Description** : Supprime la réponse admin d'un avis (l'avis est conservé). `204 No Content` · `404 Not Found` (avis inconnu).
+
+### GET /api/admin/stats
+
+**Description** : Récupère les statistiques du dashboard admin avec des données réelles agrégées depuis la base.
+
+**Paramètres** :
+- `period` (query param, optionnel, défaut: `30d`) : Période pour les statistiques. Valeurs acceptées : `7d`, `30d`, `12m`.
+
+**Réponse (200 OK)** :
+```json
+{
+  "totalRevenue": 2470,
+  "totalOrders": 15,
+  "totalUsers": 100,
+  "totalPacks": 20,
+  "previousPeriod": {
+    "revenue": 1800,
+    "orders": 10
+  },
+  "series": [
+    {"label": "2026-11-01", "revenue": 500, "orders": 2},
+    {"label": "2026-11-02", "revenue": 1000, "orders": 5},
+    {"label": "2026-11-03", "revenue": 0, "orders": 0}
+  ],
+  "topPacks": [
+    {"packId": 1, "name": "Skill revue de code", "salesCount": 8, "revenue": 7920},
+    {"packId": 2, "name": "Pack prompts emails", "salesCount": 5, "revenue": 2450}
+  ]
+}
+```
+
+**Règles de calcul** :
+- `totalRevenue` et `totalOrders` : **uniquement** les commandes avec statut `PAID` sont comptées.
+- `series` : Un point par jour pour `7d` et `30d`, un point par mois pour `12m`. Les périodes sans vente apparaissent avec `0`.
+- `previousPeriod` : Période de même durée juste avant la période demandée (ex: pour `30d`, `previousPeriod` couvre les 30 jours précédents).
+- `topPacks` : Top 5 packs les plus vendus (selon `OrderItem` des commandes `PAID`), triés par nombre de ventes décroissant.
+
+**Erreurs** :
+- `401 Unauthorized` : Pas de token JWT
+- `403 Forbidden` : Token valide mais rôle `USER` (nécessite `ADMIN`)
+- `400 Bad Request` : Paramètre `period` invalide (n'est pas `7d`, `30d` ou `12m`)
 
 ---
 

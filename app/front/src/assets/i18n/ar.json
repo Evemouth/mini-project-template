@@ -197,7 +197,10 @@
     "showing_of": "عرض {{from}} إلى {{to}} من {{total}}",
     "no_results": "لا نتائج",
     "no_results_description": "لا توجد عناصر مطابقة لبحثك.",
-    "search_placeholder": "بحث..."
+    "search_placeholder": "بحث...",
+    "per_page": "عدد الصفوف في الصفحة",
+    "previous_page": "الصفحة السابقة",
+    "next_page": "الصفحة التالية"
   },
   "admin": {
     "add_pack": "حزمة جديدة",

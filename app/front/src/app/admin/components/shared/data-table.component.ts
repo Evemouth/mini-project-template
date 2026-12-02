@@ -1,4 +1,4 @@
-import { Component, input, output, signal, SimpleChanges, OnChanges, TemplateRef } from '@angular/core';
+import { Component, input, output, signal, computed, SimpleChanges, OnChanges, OnInit, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
@@ -185,33 +185,60 @@ export interface SortDirection {
       @if (showPagination() && !loading()) {
         <div class="data-table-pagination">
           <div class="pagination-info">
-            {{ 'data_table.showing' | translate }} 
-            {{ (currentPage() - 1) * pageSize() + 1 }}-
-            {{ min(currentPage() * pageSize(), filteredData().length) }}
-            {{ 'data_table.of' | translate }} {{ filteredData().length }}
+            @if (filteredData().length === 0) {
+              {{ 'data_table.no_results' | translate }}
+            } @else {
+              {{ 'data_table.showing_of' | translate:{ from: pageFrom(), to: pageTo(), total: filteredData().length } }}
+            }
           </div>
           <div class="pagination-controls">
-            <button 
-              class="btn btn-icon"
-              (click)="prevPage()"
-              [disabled]="currentPage() === 1"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15,18 9,12 15,6"/>
-              </svg>
-            </button>
-            <span class="pagination-page">
-              {{ currentPage() }} / {{ totalPages() }}
-            </span>
-            <button 
-              class="btn btn-icon"
-              (click)="nextPage()"
-              [disabled]="currentPage() >= totalPages()"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9,18 15,12 9,6"/>
-              </svg>
-            </button>
+            <label class="page-size-select">
+              <span>{{ 'data_table.per_page' | translate }}</span>
+              <select [ngModel]="currentPageSize()" (ngModelChange)="changePageSize($event)">
+                <option [ngValue]="10">10</option>
+                <option [ngValue]="25">25</option>
+                <option [ngValue]="50">50</option>
+              </select>
+            </label>
+            @if (totalPages() > 1) {
+              <button
+                type="button"
+                class="btn btn-icon pagination-arrow"
+                (click)="prevPage()"
+                [disabled]="currentPage() === 1"
+                [attr.aria-disabled]="currentPage() === 1"
+                [attr.aria-label]="'data_table.previous_page' | translate"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15,18 9,12 15,6"/>
+                </svg>
+              </button>
+              @for (p of pageNumbers(); track $index) {
+                @if (p === '…') {
+                  <span class="pagination-ellipsis">…</span>
+                } @else {
+                  <button
+                    type="button"
+                    class="pagination-page-btn"
+                    [class.active]="p === currentPage()"
+                    [attr.aria-current]="p === currentPage() ? 'page' : null"
+                    (click)="goToPage(p)"
+                  >{{ p }}</button>
+                }
+              }
+              <button
+                type="button"
+                class="btn btn-icon pagination-arrow"
+                (click)="nextPage()"
+                [disabled]="currentPage() >= totalPages()"
+                [attr.aria-disabled]="currentPage() >= totalPages()"
+                [attr.aria-label]="'data_table.next_page' | translate"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9,18 15,12 9,6"/>
+                </svg>
+              </button>
+            }
           </div>
         </div>
       }
@@ -354,55 +381,98 @@ export interface SortDirection {
       align-items: center;
       flex-wrap: wrap;
       gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--border-light);
     }
-    
+
     .pagination-info {
       font-size: var(--font-size-sm);
       color: var(--text-secondary);
     }
-    
+
     .pagination-controls {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
-    
-    .pagination-page {
+
+    .page-size-select {
+      display: inline-flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      white-space: nowrap;
+      gap: var(--space-xs);
       font-size: var(--font-size-sm);
       color: var(--text-secondary);
-      min-width: 40px;
-      text-align: center;
     }
-    
+
+    .page-size-select select {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: var(--font-size-sm);
+    }
+
     .pagination-controls .btn-icon {
       width: 36px;
       height: 36px;
       padding: 0;
     }
-    
+
     .pagination-controls .btn-icon svg {
       width: 18px;
       height: 18px;
     }
-    
-    .pagination-controls .btn-icon:disabled {
-      opacity: 0.5;
+
+    .pagination-arrow:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
     }
-    
+
+    .pagination-page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-xs);
+      border: none;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .pagination-page-btn:hover:not(.active) {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .pagination-page-btn.active {
+      background: linear-gradient(135deg, var(--accent-500, #6366f1), var(--accent-cyan, #06b6d4));
+      color: #fff;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .pagination-ellipsis {
+      color: var(--text-tertiary);
+      padding: 0 var(--space-xs);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .data-table-search {
         max-width: 100%;
       }
-      
+    }
+
+    @media (max-width: 600px) {
       .data-table-pagination {
         flex-direction: column;
         align-items: flex-start;
-      }
-      
-      .pagination-info {
-        order: 2;
       }
     }
   `],
@@ -410,7 +480,10 @@ export interface SortDirection {
     'class': 'block',
   }
 })
-export class DataTableComponent<T = unknown> implements OnChanges {
+export class DataTableComponent<T = unknown> implements OnChanges, OnInit {
+  private static readonly PAGE_SIZE_KEY = 'data_table.pageSize';
+  private static readonly PAGE_SIZES = [10, 25, 50];
+
   data = input<T[]>([]);
   columns = input<DataTableColumn<T>[]>([]);
   pageSize = input<number>(10);
@@ -431,22 +504,44 @@ export class DataTableComponent<T = unknown> implements OnChanges {
   sortKey = signal<string>('');
   sortDirection = signal<'asc' | 'desc' | null>(null);
   currentPage = signal<number>(1);
+  /** Taille de page effective : préférence localStorage, sinon input pageSize (défaut 10) */
+  currentPageSize = signal<number>(10);
   selectedItems = signal<T[]>([]);
-  
+
   filteredData = signal<T[]>([]);
   paginatedData = signal<T[]>([]);
-  
+
   constructor() {
     this.updateFilteredData();
     this.updatePaginatedData();
   }
-  
+
+  ngOnInit(): void {
+    this.currentPageSize.set(this.readStoredPageSize() ?? this.pageSize());
+    this.updatePaginatedData();
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['data'] || changes['searchQuery'] || changes['sortKey'] || changes['sortDirection']) {
+    if (changes['data']) {
+      this.updateFilteredData();
+      // Après une suppression qui vide la dernière page, recule d'une page
+      const total = this.totalPages();
+      if (this.currentPage() > total) {
+        this.currentPage.set(Math.max(1, total));
+      }
+      this.updatePaginatedData();
+    }
+    if (changes['searchQuery'] || changes['sortKey'] || changes['sortDirection']) {
+      // Filtre / recherche / tri : retour à la page 1
+      this.currentPage.set(1);
       this.updateFilteredData();
       this.updatePaginatedData();
     }
-    if (changes['currentPage'] || changes['pageSize'] || changes['filteredData']) {
+    if (changes['pageSize']) {
+      if (this.readStoredPageSize() == null) {
+        this.currentPageSize.set(this.pageSize());
+      }
+      this.currentPage.set(1);
       this.updatePaginatedData();
     }
   }
@@ -488,20 +583,19 @@ export class DataTableComponent<T = unknown> implements OnChanges {
     }
     
     this.filteredData.set(result);
-    this.currentPage.set(1); // Réinitialiser la page après filtrage/tri
   }
-  
+
   private updatePaginatedData(): void {
-    const start = (this.currentPage() - 1) * this.pageSize();
-    const end = start + this.pageSize();
+    const start = (this.currentPage() - 1) * this.currentPageSize();
+    const end = start + this.currentPageSize();
     this.paginatedData.set(this.filteredData().slice(start, end));
   }
-  
+
   sort(key: string): void {
     if (!this.sortable()) return;
-    
+
     let direction: 'asc' | 'desc' | null = null;
-    
+
     if (this.sortKey() === key) {
       if (this.sortDirection() === null) {
         direction = 'asc';
@@ -513,17 +607,22 @@ export class DataTableComponent<T = unknown> implements OnChanges {
     } else {
       direction = 'asc';
     }
-    
+
     this.sortKey.set(key);
     this.sortDirection.set(direction);
+    this.currentPage.set(1); // tri = retour page 1
     this.sortChange.emit({ key, direction });
+    this.updateFilteredData();
+    this.updatePaginatedData();
   }
-  
+
   onSearch(): void {
     this.searchChange.emit(this.searchQuery);
+    this.currentPage.set(1); // recherche = retour page 1
     this.updateFilteredData();
+    this.updatePaginatedData();
   }
-  
+
   prevPage(): void {
     if (this.currentPage() > 1) {
       this.currentPage.update(v => v - 1);
@@ -531,7 +630,7 @@ export class DataTableComponent<T = unknown> implements OnChanges {
       this.updatePaginatedData();
     }
   }
-  
+
   nextPage(): void {
     if (this.currentPage() < this.totalPages()) {
       this.currentPage.update(v => v + 1);
@@ -539,6 +638,58 @@ export class DataTableComponent<T = unknown> implements OnChanges {
       this.updatePaginatedData();
     }
   }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages() && page !== this.currentPage()) {
+      this.currentPage.set(page);
+      this.pageChange.emit(page);
+      this.updatePaginatedData();
+    }
+  }
+
+  changePageSize(size: number): void {
+    if (!DataTableComponent.PAGE_SIZES.includes(size)) return;
+    this.currentPageSize.set(size);
+    try {
+      localStorage.setItem(DataTableComponent.PAGE_SIZE_KEY, String(size));
+    } catch { /* stockage indisponible */ }
+    this.currentPage.set(1);
+    this.updatePaginatedData();
+  }
+
+  private readStoredPageSize(): number | null {
+    try {
+      const v = Number(localStorage.getItem(DataTableComponent.PAGE_SIZE_KEY));
+      return DataTableComponent.PAGE_SIZES.includes(v) ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  pageFrom(): number {
+    return this.filteredData().length === 0 ? 0 : (this.currentPage() - 1) * this.currentPageSize() + 1;
+  }
+
+  pageTo(): number {
+    return Math.min(this.currentPage() * this.currentPageSize(), this.filteredData().length);
+  }
+
+  /** Numéros de pages affichés : 1..7 en entier, sinon fenêtre autour de la page active avec ellipses */
+  pageNumbers = computed<(number | '…')[]>(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages: (number | '…')[] = [1];
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    if (start > 2) pages.push('…');
+    for (let p = start; p <= end; p++) pages.push(p);
+    if (end < total - 1) pages.push('…');
+    pages.push(total);
+    return pages;
+  });
   
   toggleSelect(item: T): void {
     if (!this.selectable()) return;
@@ -576,7 +727,7 @@ export class DataTableComponent<T = unknown> implements OnChanges {
   isSelected = (item: T) => 
     this.selectedItems().some(sel => this.trackByFn(sel) === this.trackByFn(item));
   
-  totalPages = () => Math.ceil(this.filteredData().length / this.pageSize());
+  totalPages = () => Math.max(1, Math.ceil(this.filteredData().length / this.currentPageSize()));
   
   trackByFn = (item: T) => this.getValue(item, this.trackByKey());
   
@@ -586,9 +737,5 @@ export class DataTableComponent<T = unknown> implements OnChanges {
       return (item as Record<string, unknown>)[key];
     }
     return '';
-  }
-  
-  min(a: number, b: number): number {
-    return Math.min(a, b);
   }
 }

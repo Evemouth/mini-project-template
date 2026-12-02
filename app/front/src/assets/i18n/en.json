@@ -197,7 +197,10 @@
     "showing_of": "Showing {{from}} to {{to}} of {{total}}",
     "no_results": "No results",
     "no_results_description": "No items match your search.",
-    "search_placeholder": "Search..."
+    "search_placeholder": "Search...",
+    "per_page": "Rows per page",
+    "previous_page": "Previous page",
+    "next_page": "Next page"
   },
   "admin": {
     "add_pack": "New Pack",

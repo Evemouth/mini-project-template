@@ -227,22 +227,51 @@ interface PackColumn {
                 </tbody>
               </table>
             </div>
+          }
+          @if (!loading()) {
             <div class="pack-pagination">
               <span class="pagination-info">
-                {{ 'data_table.showing_of' | translate:{ from: pageFrom(), to: pageTo(), total: filteredPacks().length } }}
+                @if (filteredPacks().length === 0) {
+                  {{ 'data_table.no_results' | translate }}
+                } @else {
+                  {{ 'data_table.showing_of' | translate:{ from: pageFrom(), to: pageTo(), total: filteredPacks().length } }}
+                }
               </span>
               <div class="pagination-controls">
-                <button class="btn btn-icon" (click)="prevPage()" [disabled]="currentPage() === 1">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="15,18 9,12 15,6"/>
-                  </svg>
-                </button>
-                <span class="pagination-page">{{ currentPage() }} / {{ totalPages() }}</span>
-                <button class="btn btn-icon" (click)="nextPage()" [disabled]="currentPage() >= totalPages()">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9,18 15,12 9,6"/>
-                  </svg>
-                </button>
+                <label class="page-size-select">
+                  <span>{{ 'data_table.per_page' | translate }}</span>
+                  <select [ngModel]="pageSize()" (ngModelChange)="changePageSize($event)">
+                    <option [ngValue]="10">10</option>
+                    <option [ngValue]="25">25</option>
+                    <option [ngValue]="50">50</option>
+                  </select>
+                </label>
+                @if (totalPages() > 1) {
+                  <button type="button" class="btn btn-icon pagination-arrow" (click)="prevPage()"
+                    [disabled]="currentPage() === 1" [attr.aria-disabled]="currentPage() === 1"
+                    [attr.aria-label]="'data_table.previous_page' | translate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15,18 9,12 15,6"/>
+                    </svg>
+                  </button>
+                  @for (p of pageNumbers(); track $index) {
+                    @if (p === '…') {
+                      <span class="pagination-ellipsis">…</span>
+                    } @else {
+                      <button type="button" class="pagination-page-btn"
+                        [class.active]="p === currentPage()"
+                        [attr.aria-current]="p === currentPage() ? 'page' : null"
+                        (click)="goToPage(p)">{{ p }}</button>
+                    }
+                  }
+                  <button type="button" class="btn btn-icon pagination-arrow" (click)="nextPage()"
+                    [disabled]="currentPage() >= totalPages()" [attr.aria-disabled]="currentPage() >= totalPages()"
+                    [attr.aria-label]="'data_table.next_page' | translate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9,18 15,12 9,6"/>
+                    </svg>
+                  </button>
+                }
               </div>
             </div>
           }
@@ -778,13 +807,27 @@ interface PackColumn {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
 
-    .pagination-page {
+    .page-size-select {
+      display: inline-flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      white-space: nowrap;
+      gap: var(--space-xs);
       font-size: var(--font-size-sm);
       color: var(--text-secondary);
-      min-width: 48px;
-      text-align: center;
+    }
+
+    .page-size-select select {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: var(--font-size-sm);
     }
 
     .pagination-controls .btn-icon {
@@ -798,9 +841,45 @@ interface PackColumn {
       height: 18px;
     }
 
-    .pagination-controls .btn-icon:disabled {
-      opacity: 0.5;
+    .pagination-arrow:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    .pagination-page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-xs);
+      border: none;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .pagination-page-btn:hover:not(.active) {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .pagination-page-btn.active {
+      background: linear-gradient(135deg, var(--accent-500, #6366f1), var(--accent-cyan, #06b6d4));
+      color: #fff;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .pagination-ellipsis {
+      color: var(--text-tertiary);
+      padding: 0 var(--space-xs);
+    }
+
+    @media (max-width: 600px) {
+      .pack-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     /* Vue grille */
@@ -1051,7 +1130,10 @@ export class PackListComponent implements OnInit {
   sortKey = signal<string>('createdAt');
   sortDir = signal<'asc' | 'desc'>('desc');
   currentPage = signal(1);
-  readonly pageSize = 10;
+  /** Taille de page : préférence localStorage, défaut 10 */
+  pageSize = signal<number>(10);
+  private static readonly PAGE_SIZE_KEY = 'data_table.pageSize';
+  private static readonly PAGE_SIZES = [10, 25, 50];
 
   // Mode d'affichage
   viewMode = signal<'table' | 'grid'>('table');
@@ -1087,15 +1169,33 @@ export class PackListComponent implements OnInit {
   removingId = signal<number | null>(null);
 
   paginatedPacks = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
-    return this.filteredPacks().slice(start, start + this.pageSize);
+    const start = (this.currentPage() - 1) * this.pageSize();
+    return this.filteredPacks().slice(start, start + this.pageSize());
   });
 
   totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.filteredPacks().length / this.pageSize))
+    Math.max(1, Math.ceil(this.filteredPacks().length / this.pageSize()))
   );
 
+  /** Numéros de pages : tous si <= 7, sinon fenêtre autour de la page active avec ellipses */
+  pageNumbers = computed<(number | '…')[]>(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages: (number | '…')[] = [1];
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    if (start > 2) pages.push('…');
+    for (let p = start; p <= end; p++) pages.push(p);
+    if (end < total - 1) pages.push('…');
+    pages.push(total);
+    return pages;
+  });
+
   async ngOnInit(): Promise<void> {
+    this.pageSize.set(this.readStoredPageSize() ?? 10);
     await this.loadPacks();
     void this.loadPurchases();
   }
@@ -1188,6 +1288,11 @@ export class PackListComponent implements OnInit {
     });
 
     this.filteredPacks.set(filtered);
+    // Si la page courante dépasse (ex. suppression sur la dernière page), recule d'une page
+    const total = this.totalPages();
+    if (this.currentPage() > total) {
+      this.currentPage.set(Math.max(1, total));
+    }
   }
 
   private sortValue(pack: PackAdminView, key: string): string | number | null {
@@ -1202,11 +1307,11 @@ export class PackListComponent implements OnInit {
   }
 
   pageFrom(): number {
-    return (this.currentPage() - 1) * this.pageSize + 1;
+    return this.filteredPacks().length === 0 ? 0 : (this.currentPage() - 1) * this.pageSize() + 1;
   }
 
   pageTo(): number {
-    return Math.min(this.currentPage() * this.pageSize, this.filteredPacks().length);
+    return Math.min(this.currentPage() * this.pageSize(), this.filteredPacks().length);
   }
 
   prevPage(): void {
@@ -1215,6 +1320,28 @@ export class PackListComponent implements OnInit {
 
   nextPage(): void {
     if (this.currentPage() < this.totalPages()) this.currentPage.update(p => p + 1);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages()) this.currentPage.set(page);
+  }
+
+  changePageSize(size: number): void {
+    if (!PackListComponent.PAGE_SIZES.includes(size)) return;
+    this.pageSize.set(size);
+    try {
+      localStorage.setItem(PackListComponent.PAGE_SIZE_KEY, String(size));
+    } catch { /* stockage indisponible */ }
+    this.currentPage.set(1);
+  }
+
+  private readStoredPageSize(): number | null {
+    try {
+      const v = Number(localStorage.getItem(PackListComponent.PAGE_SIZE_KEY));
+      return PackListComponent.PAGE_SIZES.includes(v) ? v : null;
+    } catch {
+      return null;
+    }
   }
 
   toggleView(mode: 'table' | 'grid'): void {

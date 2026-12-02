@@ -333,17 +333,22 @@ interface PackColumn {
           [size]="'lg'"
         >
           <div class="pack-modal-content">
-            <form (ngSubmit)="savePack()" class="pack-form">
+            <form #packForm="ngForm" (ngSubmit)="savePack()" class="pack-form" novalidate>
               <div class="form-group">
                 <label for="packName">{{ 'admin.name' | translate }} *</label>
                 <input
                   type="text"
                   id="packName"
                   [(ngModel)]="currentPack.name"
+                  (ngModelChange)="onNameChange()"
                   name="name"
+                  #nameModel="ngModel"
                   required
                   [placeholder]="'admin.pack_name_placeholder' | translate"
                 />
+                @if (nameModel.touched && nameModel.invalid) {
+                  <small class="field-error">{{ 'admin.field_required' | translate }}</small>
+                }
               </div>
 
               <div class="form-group">
@@ -353,22 +358,34 @@ interface PackColumn {
                   id="packSlug"
                   [(ngModel)]="currentPack.slug"
                   name="slug"
+                  #slugModel="ngModel"
                   required
+                  pattern="^[a-z0-9-]+$"
                   [placeholder]="'admin.slug_placeholder' | translate"
-                  (blur)="generateSlug()"
                 />
                 <small class="hint">{{ 'admin.slug_hint' | translate }}</small>
+                @if (slugModel.touched && slugModel.hasError('required')) {
+                  <small class="field-error">{{ 'admin.field_required' | translate }}</small>
+                }
+                @if (slugModel.touched && slugModel.hasError('pattern')) {
+                  <small class="field-error">{{ 'admin.slug_pattern' | translate }}</small>
+                }
               </div>
 
               <div class="form-group">
-                <label for="packDescription">{{ 'admin.description' | translate }}</label>
+                <label for="packDescription">{{ 'admin.description' | translate }} *</label>
                 <textarea
                   id="packDescription"
                   [(ngModel)]="currentPack.description"
                   name="description"
+                  #descModel="ngModel"
+                  required
                   [placeholder]="'admin.description_placeholder' | translate"
                   rows="3"
                 ></textarea>
+                @if (descModel.touched && descModel.invalid) {
+                  <small class="field-error">{{ 'admin.field_required' | translate }}</small>
+                }
               </div>
 
               <div class="form-group">
@@ -390,6 +407,7 @@ interface PackColumn {
                     id="packPrice"
                     [(ngModel)]="currentPack.prix"
                     name="prix"
+                    #priceModel="ngModel"
                     required
                     min="0"
                     step="0.01"
@@ -397,6 +415,12 @@ interface PackColumn {
                   />
                   <span class="suffix">€</span>
                 </div>
+                @if (priceModel.touched && priceModel.hasError('required')) {
+                  <small class="field-error">{{ 'admin.field_required' | translate }}</small>
+                }
+                @if (priceModel.touched && priceModel.hasError('min')) {
+                  <small class="field-error">{{ 'admin.price_min' | translate }}</small>
+                }
               </div>
 
               <div class="form-group">
@@ -424,18 +448,23 @@ interface PackColumn {
               </div>
 
               <div class="form-group">
-                <label for="packContent">{{ 'admin.content' | translate }}</label>
+                <label for="packContent">{{ 'admin.content' | translate }} *</label>
                 <textarea
                   id="packContent"
                   [(ngModel)]="currentPack.contentPath"
                   name="contentPath"
+                  #contentModel="ngModel"
+                  required
                   [placeholder]="'admin.content_placeholder' | translate"
                   rows="3"
                 ></textarea>
+                @if (contentModel.touched && contentModel.invalid) {
+                  <small class="field-error">{{ 'admin.field_required' | translate }}</small>
+                }
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary" [disabled]="!isFormValid()">
+                <button type="submit" class="btn btn-primary" [disabled]="packForm.invalid">
                   <span>{{ isEditMode() ? ('admin.update' | translate) : ('admin.create' | translate) }}</span>
                 </button>
                 <button type="button" class="btn btn-secondary" (click)="closePackModal()">
@@ -937,6 +966,11 @@ interface PackColumn {
       color: var(--text-tertiary);
     }
 
+    .field-error {
+      font-size: var(--font-size-xs);
+      color: var(--danger);
+    }
+
     /* Suffixe € à l'intérieur du champ prix */
     .input-suffix {
       position: relative;
@@ -1243,7 +1277,7 @@ export class PackListComponent implements OnInit {
           this.closePackModal();
         },
         error: (err) => {
-          this.toastService.showError(this.translate.instant('admin.error_saving_pack'));
+          this.toastService.showError(this.apiErrorMessage(err, 'admin.error_saving_pack'));
           console.error('Error updating pack:', err);
         }
       });
@@ -1256,7 +1290,7 @@ export class PackListComponent implements OnInit {
           this.closePackModal();
         },
         error: (err) => {
-          this.toastService.showError(this.translate.instant('admin.error_saving_pack'));
+          this.toastService.showError(this.apiErrorMessage(err, 'admin.error_saving_pack'));
           console.error('Error creating pack:', err);
         }
       });
@@ -1311,7 +1345,7 @@ export class PackListComponent implements OnInit {
       },
       error: (err) => {
         this.removingId.set(null);
-        this.toastService.showError(this.translate.instant('admin.error_deleting_pack'));
+        this.toastService.showError(this.apiErrorMessage(err, 'admin.error_deleting_pack'));
         console.error('Error deleting pack:', err);
       }
     });
@@ -1331,9 +1365,19 @@ export class PackListComponent implements OnInit {
   }
 
   isFormValid(): boolean {
-    return !!(this.currentPack.name?.trim()) &&
-           !!(this.currentPack.slug?.trim()) &&
-           (this.currentPack.prix ?? 0) > 0;
+    return !!this.currentPack.name?.trim() &&
+           !!this.currentPack.slug?.trim() &&
+           /^[a-z0-9-]+$/.test(this.currentPack.slug) &&
+           (this.currentPack.prix ?? 0) >= 0 &&
+           !!this.currentPack.description?.trim() &&
+           !!this.currentPack.contentPath?.trim();
+  }
+
+  /** Génère le slug depuis le nom à la saisie (mode création) */
+  onNameChange(): void {
+    if (!this.isEditMode()) {
+      this.generateSlug();
+    }
   }
 
   generateSlug(): void {
@@ -1343,6 +1387,18 @@ export class PackListComponent implements OnInit {
         .replace(/\s+/g, '-')
         .replace(/[^a-z0-9-]/g, '');
     }
+  }
+
+  /** Message d'erreur renvoyé par le back (400/409...) pour le toast */
+  apiErrorMessage(err: unknown, fallbackKey: string): string {
+    const e = (err as { error?: unknown })?.error;
+    if (e && typeof e === 'object' && typeof (e as { message?: unknown }).message === 'string' && (e as { message: string }).message) {
+      return (e as { message: string }).message;
+    }
+    if (typeof e === 'string' && e) {
+      return e;
+    }
+    return this.translate.instant(fallbackKey);
   }
 
   /** "12,00 €" */

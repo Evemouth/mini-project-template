@@ -1,0 +1,107 @@
+/* Formulaire d'avis — styles scopés au composant */
+
+.review-form {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--border-light, #e5e7eb);
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+  animation: rfIn 0.3s ease both;
+  transition: background-color 0.3s ease;
+}
+
+.review-form h3 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.review-form .form-group { margin-bottom: 1rem; }
+
+.review-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-primary, #1a1a2e);
+}
+
+/* Sélecteur d'étoiles cliquables animées */
+.review-form .rating-selector {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.review-form .rating-selector button {
+  border: none;
+  background: none;
+  padding: 0.15rem;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--border-light, #d1d5db);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.review-form .rating-selector button:hover { transform: scale(1.2); }
+.review-form .rating-selector button.active { color: #f59e0b; }
+
+.review-form textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-light, #e5e7eb);
+  border-radius: 10px;
+  background: var(--bg-primary, #f6f7fb);
+  color: var(--text-primary, #1a1a2e);
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+.review-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-500, #6366f1);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.review-form .char-count {
+  display: block;
+  text-align: end;
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #9ca3af);
+  margin-top: 0.25rem;
+}
+
+.review-form button[type="submit"] {
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.review-form button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.review-form button[type="submit"]:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.review-form .error { color: #dc2626; font-weight: 600; font-size: 0.85rem; }
+
+@keyframes rfIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-form, .review-form .rating-selector button {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -5,15 +5,26 @@ import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReviewComment } from '../review-comment/review-comment';
+import { ReviewCommentService } from '../review-comment.service';
+import { StarRatingComponent } from '../admin/components/shared/star-rating.component';
+import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
+
+/** ReviewView public + champs optionnels (adminReply) si fournis par l'API */
+interface ReviewDisplay extends ReviewView {
+  adminReply?: string | null;
+  adminReplyAt?: string | null;
+}
 
 @Component({
   selector: 'app-pack-reviews',
-  imports: [DatePipe, ReviewComment, TranslateModule],
+  imports: [DatePipe, ReviewComment, TranslateModule, StarRatingComponent, FormatDatePipe],
   templateUrl: './pack-reviews.html',
+  styleUrl: './pack-reviews.css',
   standalone: true
 })
 export class PackReviews implements OnInit {
   private readonly reviewService = inject(ReviewService);
+  private readonly commentService = inject(ReviewCommentService);
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -33,6 +44,14 @@ export class PackReviews implements OnInit {
   
   // Like status pour chaque avis
   readonly likeStatus = signal<Map<number, LikeStatus>>(new Map());
+
+  /** avis dont la zone de réponse est ouverte (une seule à la fois) */
+  readonly openReplyId = signal<number | null>(null);
+  /** cœur animé au clic */
+  readonly likedPulse = signal<number | null>(null);
+
+  /** nombre de réponses par avis (pour le libellé « Répondre (N) ») */
+  readonly replyCounts = signal<Map<number, number>>(new Map());
 
   constructor() {
     effect(() => {
@@ -63,6 +82,7 @@ export class PackReviews implements OnInit {
         if (this.auth.isLoggedIn()) {
           this.loadLikeStatuses(response.content);
         }
+        this.loadReplyCounts(response.content);
       },
       error: () => {
         this.error.set('pack_reviews.load_error');
@@ -100,18 +120,61 @@ export class PackReviews implements OnInit {
       alert('pack_reviews.login_required');
       return;
     }
-    
+
     const slug = this.slug();
     this.reviewService.toggleLike(slug, reviewId).subscribe({
       next: (status) => {
         const statuses = new Map<number, LikeStatus>(this.likeStatus());
         statuses.set(reviewId, status);
         this.likeStatus.set(new Map(statuses));
+        this.likedPulse.set(reviewId);
+        setTimeout(() => this.likedPulse.set(null), 400);
       },
       error: () => {
         alert('pack_reviews.like_error');
       }
     });
+  }
+
+  toggleReply(reviewId: number): void {
+    this.openReplyId.update((cur) => (cur === reviewId ? null : reviewId));
+  }
+
+  private loadReplyCounts(reviews: ReviewView[]): void {
+    const slug = this.slug();
+    const counts = new Map<number, number>(this.replyCounts());
+    for (const r of reviews) {
+      this.commentService.list(slug, r.id).subscribe({
+        next: (cs) => {
+          counts.set(r.id, cs.length);
+          this.replyCounts.set(new Map(counts));
+        },
+        error: () => {}
+      });
+    }
+  }
+
+  replyCount(reviewId: number): number {
+    return this.replyCounts().get(reviewId) ?? 0;
+  }
+
+  /** nom affiché = partie avant le @ de l'email (jamais l'email complet) */
+  displayName(email: string): string {
+    return email.split('@')[0] || email;
+  }
+
+  avatarInitial(email: string): string {
+    return (this.displayName(email).charAt(0) || '?').toUpperCase();
+  }
+
+  avatarColor(email: string): string {
+    let hash = 0;
+    for (let i = 0; i < email.length; i++) hash = (hash * 31 + email.charCodeAt(i)) >>> 0;
+    return `hsl(${hash % 360}, 65%, 45%)`;
+  }
+
+  adminReplyOf(review: ReviewView): ReviewDisplay {
+    return review as ReviewDisplay;
   }
 
   getLikeCount(reviewId: number): number {

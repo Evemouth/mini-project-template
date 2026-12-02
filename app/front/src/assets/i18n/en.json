@@ -122,7 +122,9 @@
     "review_exists": "You have already left a review for this pack. Use the Edit button above to update it.",
     "buy_to_review": "Buy this pack to leave a review!",
     "check_purchase": "Check purchase",
-    "not_found": "Pack not found"
+    "not_found": "Pack not found",
+    "about": "About this pack",
+    "contact_team": "Contact the team"
   },
   "cart": {
     "title": "My Cart",
@@ -264,7 +266,10 @@
     "login_required": "You must be logged in to like a review",
     "like_error": "Error liking/disliking",
     "confirm_delete": "Are you sure you want to delete this review?",
-    "delete_error": "Error deleting review"
+    "delete_error": "Error deleting review",
+    "reply_count": "Reply ({{count}})",
+    "hide_reply": "Hide replies",
+    "admin_reply": "PromptPack team reply"
   },
   "data_table": {
     "showing": "Showing",

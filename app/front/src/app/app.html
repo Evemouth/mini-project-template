@@ -1,11 +1,17 @@
 @if (!hideShopNavbar()) {
-  <app-shop-navbar />
-}
-<main [class.admin-main]="isAdminRoute()">
-  <router-outlet />
-</main>
-@if (!hideShopNavbar()) {
-  <app-shop-footer />
+  <!-- Boutique : colonne flex pleine hauteur soot le footer reste en bas même si le contenu est court -->
+  <div class="shop-shell">
+    <app-shop-navbar />
+    <main class="shop-main">
+      <router-outlet />
+    </main>
+    <app-shop-footer />
+  </div>
   <app-cart-drawer />
   <app-fav-drawer />
+} @else {
+  <!-- login / register / admin : pas de shell boutique, pas de footer -->
+  <main [class.admin-main]="isAdminRoute()">
+    <router-outlet />
+  </main>
 }

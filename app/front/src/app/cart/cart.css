@@ -12,7 +12,7 @@
 
 .cart-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
@@ -40,7 +40,10 @@
 
 .select-all {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
+  white-space: nowrap;
   gap: 0.5rem;
   font-weight: 600;
   font-size: 0.92rem;

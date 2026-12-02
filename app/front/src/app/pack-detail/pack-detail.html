@@ -1,88 +1,168 @@
-<p><a routerLink="/">{{ 'pack_detail.back_to_catalog' | translate }}</a></p>
-
-@if (error(); as msg) {
-  <p class="error">{{ msg | translate }}</p>
-} @else if (pack(); as p) {
-  <div class="pack-detail">
-    <div class="pack-header">
-      <h2>{{ p.name }}</h2>
-      <p class="prix">{{ p.prix === 0 ? ('free' | translate) : (p.prix + ' €') }}</p>
-      <div class="pack-rating">
-        @for (star of [1,2,3,4,5]; track star) {
-          <span class="star">
-            @if (star <= roundedRating()) {
-              ★
-            } @else {
-              ☆
-            }
-          </span>
-        }
-        <span class="rating-text">({{ p.reviewCount }} {{ 'pack_detail.reviews' | translate }}) — {{ 'pack_detail.rating' | translate }}: {{ p.averageRating.toFixed(1) }}/5</span>
-      </div>
-      <p>{{ 'pack_detail.version' | translate }}: {{ p.version }}</p>
-    </div>
-
-    <p>{{ p.description }}</p>
-    
-    @if (p.extrait) {
-      <blockquote>{{ p.extrait }}</blockquote>
-    }
-
-    <div class="tags">
-      @for (t of p.tags; track t) {
-        <span class="tag">{{ t }}</span>
-      }
-    </div>
-
-    <div class="pack-actions">
-      <button (click)="addToCart(p)">
-        {{ 'pack_detail.add_to_cart' | translate }}
-        @if (cart.quantityOf(p.slug) > 0) {
-          <span class="qty-chip">×{{ cart.quantityOf(p.slug) }}</span>
-        }
-      </button>
-      @if (cart.has(p.slug)) {
-        <p><a routerLink="/cart">{{ 'pack_detail.already_in_cart' | translate }} → {{ 'pack_detail.view_cart' | translate }}</a></p>
-      }
-    </div>
-
-    <hr>
-
-    <div class="reviews-section">
-      <app-pack-reviews 
-        [slug]="p.slug" 
-        [refreshTrigger]="reviewSubmittedCount()"
-        (editReview)="openEditForm($event)" 
-      />
-    </div>
-
-    <div class="review-form-section">
-      @if (hasPurchased()) {
-        @if (editingReview() || !hasReview()) {
-          @if (showReviewForm() && p) {
-            <app-review-form 
-              [slug]="p.slug" 
-              [review]="editingReview()"
-              (submitted)="onReviewSubmitted()" 
-            />
-          }
-        }
-        
-        @if (!hasReview() && !editingReview()) {
-          <button (click)="showReviewForm.set(true)">{{ 'pack_detail.leave_review' | translate }}</button>
-        }
-        
-        @if (hasReview() && !editingReview()) {
-          <p class="info">{{ 'pack_detail.review_exists' | translate }}</p>
-        }
-      } @else {
-        <div class="alert">
-          ⚠️ <strong>{{ 'pack_detail.buy_to_review' | translate }}</strong>
-          <button (click)="refreshPurchaseStatus()">↻ {{ 'pack_detail.check_purchase' | translate }}</button>
-        </div>
-      }
-    </div>
+<div class="pd-page">
+  <!-- Fil d'Ariane -->
+  <div class="pd-breadcrumb" role="navigation" aria-label="breadcrumb">
+    <a routerLink="/">{{ 'pack_detail.back_to_catalog' | translate }}</a>
   </div>
-} @else {
-  <p>{{ 'loading' | translate }}</p>
-}
+
+  @if (error(); as msg) {
+    <p class="pd-error" role="alert">{{ msg | translate }}</p>
+  } @else if (loading()) {
+    <!-- Squelettes de chargement -->
+    <div class="pd-skel-hero sk"></div>
+    <div class="pd-skel-grid">
+      <div class="pd-skel-main">
+        <div class="sk line w60"></div>
+        <div class="sk line"></div>
+        <div class="sk line w80"></div>
+        <div class="sk block"></div>
+        <div class="sk block"></div>
+      </div>
+      <div class="sk pd-skel-side"></div>
+    </div>
+  } @else if (pack(); as p) {
+    <!-- Bannière de couverture -->
+    <header class="pd-hero" [style.background]="coverGradient(p)">
+      <svg class="pd-hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+      <div class="pd-hero-text">
+        <h1>{{ p.name }}</h1>
+        <div class="pd-hero-meta">
+          <span class="pd-version">v{{ p.version }}</span>
+          <div class="pd-tags">
+            @for (t of p.tags; track t) {
+              @if (t) { <span class="pd-tag">{{ t }}</span> }
+            }
+          </div>
+          <span class="pd-rating">
+            <app-star-rating [value]="p.averageRating" [editable]="false" [size]="18" color="warning" />
+            <strong>{{ averageRating() }}/5</strong>
+            <span class="pd-rating-count">({{ p.reviewCount }} {{ 'pack_detail.reviews' | translate }})</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="pd-layout">
+      <!-- Colonne gauche : à propos + avis -->
+      <div class="pd-main">
+        <section class="pd-about">
+          <h2>{{ 'pack_detail.about' | translate }}</h2>
+          <p class="pd-description">{{ p.description }}</p>
+          @if (p.extrait) {
+            <blockquote class="pd-extrait">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              <p>{{ p.extrait }}</p>
+            </blockquote>
+          }
+          <p class="pd-created">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            {{ p.createdAt | formatDate:'full' }}
+          </p>
+        </section>
+
+        <section class="pd-reviews">
+          <h2>{{ 'pack_reviews.title' | translate }}</h2>
+
+          <!-- Résumé : note moyenne + répartition -->
+          @if (allReviews().length > 0) {
+            <div class="pd-summary">
+              <div class="pd-summary-score">
+                <span class="pd-big-score">{{ averageRating() }}</span>
+                <app-star-rating [value]="p.averageRating" [editable]="false" [size]="18" color="warning" />
+                <span class="pd-summary-count">{{ allReviews().length }} {{ 'pack_detail.reviews' | translate }}</span>
+              </div>
+              <div class="pd-bars">
+                @for (d of distribution(); track d.star) {
+                  <div class="pd-bar-row">
+                    <span class="pd-bar-label">{{ d.star }}★</span>
+                    <span class="pd-bar-track">
+                      <span class="pd-bar-fill" [style.width.%]="d.pct"></span>
+                    </span>
+                    <span class="pd-bar-count">{{ d.count }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <app-pack-reviews
+            [slug]="p.slug"
+            [refreshTrigger]="reviewSubmittedCount()"
+            (editReview)="openEditForm($event)"
+          />
+        </section>
+
+        <!-- Laisser un avis -->
+        <section class="pd-review-form-section">
+          @if (hasPurchased()) {
+            @if (showReviewForm()) {
+              <app-review-form
+                [slug]="p.slug"
+                [review]="editingReview()"
+                (submitted)="onReviewSubmitted()"
+              />
+            } @else if (!hasReview()) {
+              <button type="button" class="pd-btn-primary" (click)="showReviewForm.set(true)">
+                {{ 'pack_detail.leave_review' | translate }}
+              </button>
+            } @else if (!editingReview()) {
+              <p class="pd-info">{{ 'pack_detail.review_exists' | translate }}</p>
+            }
+          } @else {
+            <div class="pd-buy-banner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>{{ 'pack_detail.buy_to_review' | translate }}</span>
+              <button type="button" class="pd-btn-ghost" (click)="refreshPurchaseStatus()">↻ {{ 'pack_detail.check_purchase' | translate }}</button>
+            </div>
+          }
+        </section>
+      </div>
+
+      <!-- Colonne droite : carte d'achat collante -->
+      <aside class="pd-buy-card">
+        <span class="pd-price">{{ p.prix === 0 ? ('pack_detail.free' | translate) : formatPrice(p.prix) }}</span>
+
+        @if (cart.quantityOf(p.slug) > 0) {
+          <div class="pd-qty-row">
+            <span class="pd-qty-label">{{ 'catalog.in_cart' | translate }} ×{{ cart.quantityOf(p.slug) }}</span>
+            <span class="pd-stepper">
+              <button type="button" class="pd-step" (click)="decQty(p.slug)" [disabled]="cart.quantityOf(p.slug) <= 1" [attr.aria-label]="'cart.qty_minus' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span class="pd-qty">{{ cart.quantityOf(p.slug) }}</span>
+              <button type="button" class="pd-step" (click)="incQty(p.slug)" [disabled]="cart.quantityOf(p.slug) >= maxQty" [attr.aria-label]="'cart.qty_plus' | translate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </span>
+          </div>
+        }
+        <button type="button" class="pd-btn-primary pd-add" (click)="addToCart(p)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          {{ cart.quantityOf(p.slug) > 0 ? ('catalog.in_cart' | translate) : ('pack_detail.add_to_cart' | translate) }}
+        </button>
+
+        <button type="button" class="pd-btn-fav" [class.faved]="favs.has(p.slug)" (click)="toggleFav(p.slug)" [attr.aria-pressed]="favs.has(p.slug)">
+          <svg viewBox="0 0 24 24" [attr.fill]="favs.has(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          {{ (favs.has(p.slug) ? 'catalog.fav_remove' : 'catalog.fav_add') | translate }}
+        </button>
+
+        <button type="button" class="pd-btn-ghost" (click)="contactTeam()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          {{ 'pack_detail.contact_team' | translate }}
+        </button>
+
+        <ul class="pd-trust">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            {{ 'cart.trust_message' | translate }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            {{ 'cart.payment_fake' | translate }}
+          </li>
+        </ul>
+      </aside>
+    </div>
+  }
+</div>

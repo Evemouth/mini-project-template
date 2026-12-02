@@ -5,6 +5,23 @@ main {
   margin: 0 auto;
 }
 
+/* Shell boutique : colonne flex min-height 100vh, le footer reste en bas
+   quand le contenu est court (jamais de position: fixed) */
+:host {
+  display: block;
+}
+
+.shop-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.shop-shell .shop-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
 /* Alerts */
 .alert {
   padding: 0.75rem 1rem;

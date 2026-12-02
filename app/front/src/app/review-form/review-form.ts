@@ -7,6 +7,7 @@ import { ReviewService, ReviewView } from '../review.service';
   selector: 'app-review-form',
   imports: [ReactiveFormsModule, TranslateModule],
   templateUrl: './review-form.html',
+  styleUrl: './review-form.css',
   standalone: true
 })
 export class ReviewForm {

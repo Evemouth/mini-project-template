@@ -122,7 +122,9 @@
     "review_exists": "Vous avez déjà laissé un avis pour ce pack. Utilisez le bouton Modifier ci-dessus pour le mettre à jour.",
     "buy_to_review": "Achetez ce pack pour laisser un avis !",
     "check_purchase": "Vérifier l'achat",
-    "not_found": "Pack introuvable"
+    "not_found": "Pack introuvable",
+    "about": "À propos de ce pack",
+    "contact_team": "Contacter l'équipe"
   },
   "cart": {
     "title": "Mon Panier",
@@ -264,7 +266,10 @@
     "login_required": "Vous devez être connecté pour aimer un avis",
     "like_error": "Erreur lors du like/dislike",
     "confirm_delete": "Voulez-vous vraiment supprimer cet avis ?",
-    "delete_error": "Erreur lors de la suppression de l'avis"
+    "delete_error": "Erreur lors de la suppression de l'avis",
+    "reply_count": "Répondre ({{count}})",
+    "hide_reply": "Masquer les réponses",
+    "admin_reply": "Réponse de l'équipe PromptPack"
   },
   "data_table": {
     "showing": "Affichage de",

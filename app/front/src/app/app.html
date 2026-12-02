@@ -1,4 +1,4 @@
-@if (!isAdminRoute()) {
+@if (!hideShopNavbar()) {
   <nav>
     <a routerLink="/"><strong>{{ 'app.title' | translate }}</strong></a>
     @if (auth.isLoggedIn()) {

@@ -1,14 +1,13 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { ThemeService } from '../../../theme/theme.service';
 
 /**
- * Composant ThemeToggle
- * 
- * Bascule entre les thèmes clair et sombre.
- * - Icônes : soleil (clair) / lune (sombre)
- * - Mémorisation : localStorage
- * - Animation : transition douce (300ms)
+ * Composant ThemeToggle (topbar admin)
+ *
+ * Branché sur le ThemeService global (thème partagé avec les pages d'auth) :
+ * le choix est mémorisé dans localStorage ("pp_theme") et posé sur <html>.
  */
 @Component({
   selector: 'app-theme-toggle',
@@ -73,35 +72,12 @@ import { TranslateModule } from '@ngx-translate/core';
     'class': 'block',
   }
 })
-export class ThemeToggleComponent implements OnInit {
-  private readonly storageKey = 'promptpack-admin-theme';
-  
-  isDark = signal(false);
-  
-  ngOnInit(): void {
-    // Charger le thème depuis localStorage ou détecter la préférence système
-    const savedTheme = localStorage.getItem(this.storageKey);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    this.isDark.set(savedTheme === 'dark' || (!savedTheme && prefersDark));
-    this.applyTheme();
-    
-    // Écouter les changements de préférence système
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem(this.storageKey)) {
-        this.isDark.set(e.matches);
-        this.applyTheme();
-      }
-    });
-  }
-  
+export class ThemeToggleComponent {
+  private readonly themeService = inject(ThemeService);
+
+  readonly isDark = this.themeService.isDark;
+
   toggleTheme(): void {
-    this.isDark.update(v => !v);
-    this.applyTheme();
-    localStorage.setItem(this.storageKey, this.isDark() ? 'dark' : 'light');
-  }
-  
-  private applyTheme(): void {
-    document.documentElement.setAttribute('data-theme', this.isDark() ? 'dark' : 'light');
+    this.themeService.toggle();
   }
 }

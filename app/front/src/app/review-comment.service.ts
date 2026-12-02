@@ -4,7 +4,8 @@ import { Observable } from 'rxjs';
 
 export interface ReviewCommentView {
   id: number;
-  userEmail: string;
+  authorId: number;
+  authorName: string;
   content: string;
   createdAt: string;
 }

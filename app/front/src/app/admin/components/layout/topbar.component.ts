@@ -1,10 +1,11 @@
-import { Component, inject, signal, OnInit, output } from '@angular/core';
+import { Component, computed, inject, signal, OnInit, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeToggleComponent } from '../shared/theme-toggle.component';
 import { AuthService } from '../../../auth/auth.service';
+import { PageTitleService } from '../../page-title.service';
 
 /**
  * Topbar de l'interface admin
@@ -38,7 +39,7 @@ import { AuthService } from '../../../auth/auth.service';
       
       <!-- Titre de la page -->
       <div class="topbar-title">
-        <span>{{ pageTitle() | translate }}</span>
+        <span>{{ pageTitle() | translate: pageTitleParams() }}</span>
       </div>
       
       <!-- Espaceur -->
@@ -431,7 +432,13 @@ export class TopbarComponent implements OnInit {
   
   toggleSidebar = output<void>();
   
-  pageTitle = signal('admin.nav.dashboard');
+  private readonly routeTitle = signal('admin.nav.dashboard');
+  private readonly pageTitleService = inject(PageTitleService);
+  /** override de page (PageTitleService) prioritaire sur le data.title de la route */
+  readonly pageTitle = computed(() => this.pageTitleService.override()?.key ?? this.routeTitle());
+  readonly pageTitleParams = computed<Record<string, unknown> | null>(
+    () => this.pageTitleService.override()?.params ?? null
+  );
   adminEmail = signal('');
   currentLang = signal('fr');
   showLanguageDropdown = signal(false);
@@ -449,13 +456,13 @@ export class TopbarComponent implements OnInit {
       .subscribe(() => this.updatePageTitle());
   }
 
-  /** Titre de la page = data.title de la route la plus profonde (clé de traduction) */
+  /** Titre de la route la plus profonde (clé de traduction) ; l'override éventuel est géré par le computed */
   private updatePageTitle(): void {
     let route = this.router.routerState.snapshot.root;
     while (route.firstChild) route = route.firstChild;
     const title = route.data['title'];
     if (typeof title === 'string' && title) {
-      this.pageTitle.set(title);
+      this.routeTitle.set(title);
     }
   }
   

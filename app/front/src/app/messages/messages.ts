@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MessageService, ConversationView, MessageThreadView } from '../messaging/message.service';
@@ -13,7 +13,7 @@ import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
  */
 @Component({
   selector: 'app-messages',
-  imports: [CommonModule, FormsModule, RouterLink, TranslateModule, FormatDatePipe],
+  imports: [CommonModule, FormsModule, TranslateModule, FormatDatePipe],
   templateUrl: './messages.html',
   styleUrl: './messages.css'
 })

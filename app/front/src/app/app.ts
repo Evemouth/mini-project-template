@@ -1,6 +1,6 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, effect, inject, signal, OnInit } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 import { ThemeService } from './theme/theme.service';
 import { ShopNavbarComponent } from './navbar/shop-navbar.component';
@@ -17,6 +17,7 @@ import { FavDrawerComponent } from './navbar/fav-drawer.component';
 export class App implements OnInit {
   protected readonly title = signal('front');
   private readonly router = inject(Router);
+  private readonly translate = inject(TranslateService);
   // Instancié au démarrage : pose data-theme sur <html> (clair/sombre)
   private readonly themeService = inject(ThemeService);
 
@@ -26,6 +27,11 @@ export class App implements OnInit {
   readonly hideShopNavbar = signal(false);
 
   constructor() {
+    // Titre d'onglet traduit (ex. « PromptPack »), mis à jour au chargement des traductions et au changement de langue
+    this.translate.get('app.title').subscribe((t) => (document.title = t));
+    this.translate.onLangChange.subscribe(() =>
+      this.translate.get('app.title').subscribe((t) => (document.title = t))
+    );
     // Mise à jour dès le premier chargement (F5 direct) puis à chaque NavigationEnd
     this.updateRouteFlags(this.router.url || window.location.pathname);
     this.router.events

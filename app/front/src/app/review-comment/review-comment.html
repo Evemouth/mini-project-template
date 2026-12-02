@@ -1,49 +1,50 @@
-<div class="review-comments">
-  <div class="comments-header">
-    <span class="comments-count">{{ commentsCount() }} {{ 'review_comment.responses' | translate }}</span>
+<div class="rc-wrap">
+  <div class="rc-header">
+    <span class="rc-count">{{ commentsCount() }} {{ 'review_comment.responses' | translate }}</span>
   </div>
 
   @if (canReply()) {
-    <div class="add-comment">
+    <div class="rc-form">
       <textarea
         [(ngModel)]="newComment"
         [attr.placeholder]="'review_comment.reply_placeholder' | translate"
         [maxLength]="1000"
         [disabled]="loading()"
-        class="comment-input"
+        class="rc-input"
+        rows="2"
       ></textarea>
-      <div class="comment-actions">
+      <div class="rc-form-actions">
         <button
+          type="button"
           (click)="addComment()"
           [disabled]="!newComment().trim() || loading()"
-          class="btn-primary"
+          class="rc-send"
         >
           @if (loading()) { {{ 'sending' | translate }}... } @else { {{ 'review_comment.reply' | translate }} }
         </button>
       </div>
       @if (error()) {
-        <p class="error">{{ error()! | translate }}</p>
+        <p class="rc-error">{{ error()! | translate }}</p>
       }
     </div>
   }
 
-  <div class="comments-list">
+  <div class="rc-list">
     @for (comment of comments(); track comment.id) {
-      <div class="comment" [class.own-comment]="auth.email() === comment.userEmail">
-        <div class="comment-header">
-          <span class="comment-author">{{ comment.userEmail }}</span>
-          <span class="comment-date">{{ comment.createdAt | date:'medium' }}</span>
+      <div class="rc-item" [class.own]="canDelete(comment)">
+        <span class="rc-avatar" [style.background]="avatarColor(comment.authorName)" aria-hidden="true">{{ avatarInitial(comment.authorName) }}</span>
+        <div class="rc-body">
+          <div class="rc-meta">
+            <strong class="rc-author">{{ comment.authorName }}</strong>
+            <span class="rc-date" [title]="comment.createdAt | formatDate:'full'">{{ comment.createdAt | formatDate }}</span>
+          </div>
+          <p class="rc-text">{{ comment.content }}</p>
+          @if (canDelete(comment)) {
+            <button type="button" class="rc-delete" (click)="deleteComment(comment.id)" [disabled]="loading()">
+              {{ 'delete' | translate }}
+            </button>
+          }
         </div>
-        <div class="comment-content">{{ comment.content }}</div>
-        @if (canDelete(comment)) {
-          <button
-            (click)="deleteComment(comment.id)"
-            class="btn-delete"
-            [disabled]="loading()"
-          >
-            {{ 'delete' | translate }}
-          </button>
-        }
       </div>
     }
   </div>

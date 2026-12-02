@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -6,6 +6,7 @@ import { AdminService, AdminOrderView, UserAdminView } from '../../admin.service
 import { BadgeComponent } from '../shared/badge.component';
 import { SkeletonLoaderComponent } from '../shared/skeleton-loader.component';
 import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
+import { PageTitleService } from '../../page-title.service';
 
 @Component({
   selector: 'app-user-orders',
@@ -453,7 +454,8 @@ import { FormatDatePipe } from '../../../shared/pipes/format-date.pipe';
     }
   `]
 })
-export class UserOrdersComponent implements OnInit {
+export class UserOrdersComponent implements OnInit, OnDestroy {
+  private readonly pageTitle = inject(PageTitleService);
   private readonly adminService = inject(AdminService);
   private readonly route = inject(ActivatedRoute);
 
@@ -465,6 +467,10 @@ export class UserOrdersComponent implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  ngOnDestroy(): void {
+    this.pageTitle.override.set(null);
   }
 
   async load(): Promise<void> {
@@ -482,6 +488,10 @@ export class UserOrdersComponent implements OnInit {
         this.adminService.getOrdersByUser(id).toPromise()
       ]);
       this.user.set(userRes ?? null);
+      // topbar : « Commandes de <email> » au lieu de « Commandes »
+      if (userRes?.email) {
+        this.pageTitle.override.set({ key: 'admin.orders_of', params: { name: userRes.email } });
+      }
       // L'API renvoie une page { content: [...] }
       const list: AdminOrderView[] = Array.isArray(ordersRes)
         ? ordersRes

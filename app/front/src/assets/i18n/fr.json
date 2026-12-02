@@ -368,6 +368,7 @@
     "orders_count": "Commandes",
     "search_users": "Rechercher par email",
     "back_to_users": "Retour aux utilisateurs",
+    "orders_of": "Commandes de {{name}}",
     "no_user_orders": "Ce client n'a pas encore commandé",
     "user_not_found": "Utilisateur introuvable",
     "total_users": "Utilisateurs totaux",

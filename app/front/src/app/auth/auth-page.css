@@ -486,3 +486,10 @@
   .auth-page .submit-btn::after { display: none; }
   .auth-page .submit-btn:hover:not(:disabled) { transform: none; }
 }
+
+/* Contraste du titre du panneau gauche (clair et sombre) */
+.auth-page .brand,
+.auth-page .slogan,
+.auth-page .features li {
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.55);
+}

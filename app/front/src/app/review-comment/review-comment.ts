@@ -1,14 +1,16 @@
 import { Component, inject, input, signal, effect } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReviewCommentService, ReviewCommentView } from '../review-comment.service';
 import { AuthService } from '../auth/auth.service';
+import { FormatDatePipe } from '../shared/pipes/format-date.pipe';
 
 @Component({
   selector: 'app-review-comment',
-  imports: [CommonModule, DatePipe, FormsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, TranslateModule, FormatDatePipe],
   templateUrl: './review-comment.html',
+  styleUrl: './review-comment.css',
   standalone: true
 })
 export class ReviewComment {
@@ -72,11 +74,23 @@ export class ReviewComment {
     });
   }
 
+  /** propre réponse : comparaison sur le nom affiché, jamais sur l'email */
   canDelete(comment: ReviewCommentView): boolean {
-    return this.auth.email() === comment.userEmail;
+    const me = this.auth.email()?.split('@')[0];
+    return !!me && comment.authorName === me;
   }
 
   canReply(): boolean {
     return this.auth.isLoggedIn();
+  }
+
+  avatarInitial(name: string): string {
+    return (name?.charAt(0) || '?').toUpperCase();
+  }
+
+  avatarColor(name: string): string {
+    let hash = 0;
+    for (let i = 0; i < (name || '').length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+    return `hsl(${hash % 360}, 65%, 45%)`;
   }
 }

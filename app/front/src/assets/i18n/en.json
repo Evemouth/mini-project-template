@@ -368,6 +368,7 @@
     "orders_count": "Orders",
     "search_users": "Search by email",
     "back_to_users": "Back to users",
+    "orders_of": "Orders of {{name}}",
     "no_user_orders": "This customer has not ordered yet",
     "user_not_found": "User not found",
     "total_users": "Total Users",

@@ -368,6 +368,7 @@
     "orders_count": "الطلبات",
     "search_users": "بحث بالبريد الإلكتروني",
     "back_to_users": "العودة إلى المستخدمين",
+    "orders_of": "طلبات {{name}}",
     "no_user_orders": "لم يقم هذا العميل بأي طلب بعد",
     "user_not_found": "المستخدم غير موجود",
     "total_users": "إجمالي المستخدمين",

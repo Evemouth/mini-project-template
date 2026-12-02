@@ -208,8 +208,8 @@ type ConfirmAction = 'deleteReview' | 'deleteReply';
                     <button type="button" class="btn btn-sm btn-secondary" (click)="openEditReply(r)">
                       {{ 'admin.edit' | translate }}
                     </button>
-                    <button type="button" class="btn btn-sm btn-danger" (click)="askDeleteReply(r)">
-                      {{ 'admin.reviews.delete_reply' | translate }}
+                    <button type="button" class="btn-icon-ghost-danger" (click)="askDeleteReply(r)" [attr.aria-label]="'admin.reviews.delete_reply' | translate" [title]="'admin.reviews.delete_reply' | translate">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                     </button>
                   </div>
                 </div>
@@ -221,8 +221,8 @@ type ConfirmAction = 'deleteReview' | 'deleteReply';
                     {{ 'admin.reviews.reply' | translate }}
                   </button>
                 }
-                <button type="button" class="btn btn-sm btn-danger" (click)="askDeleteReview(r)">
-                  {{ 'admin.reviews.delete_review' | translate }}
+                <button type="button" class="btn-icon-ghost-danger" (click)="askDeleteReview(r)" [attr.aria-label]="'admin.reviews.delete_review' | translate" [title]="'admin.reviews.delete_review' | translate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>
               </div>
             </article>
@@ -698,6 +698,38 @@ type ConfirmAction = 'deleteReview' | 'deleteReply';
     .pagination-controls .btn-icon svg {
       width: 18px;
       height: 18px;
+    }
+
+    /* Bouton suppression discret : gris, rouge uniquement au survol */
+    .btn-icon-ghost-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-tertiary, #9ca3af);
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-icon-ghost-danger:hover {
+      color: var(--danger, #dc2626);
+      background: rgba(220, 38, 38, 0.1);
+    }
+
+    .btn-icon-ghost-danger:focus-visible {
+      outline: 2px solid var(--danger, #dc2626);
+      outline-offset: 1px;
+    }
+
+    .btn-icon-ghost-danger svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
     }
 
     .pagination-arrow:disabled {

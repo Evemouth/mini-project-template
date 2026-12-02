@@ -1,6 +1,5 @@
 import { Component, OnInit, inject, input, signal, effect, output } from '@angular/core';
 import { ReviewService, ReviewView, LikeStatus } from '../review.service';
-import { DatePipe } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -17,7 +16,7 @@ interface ReviewDisplay extends ReviewView {
 
 @Component({
   selector: 'app-pack-reviews',
-  imports: [DatePipe, RouterLink, ReviewComment, TranslateModule, StarRatingComponent, FormatDatePipe],
+  imports: [RouterLink, ReviewComment, TranslateModule, StarRatingComponent, FormatDatePipe],
   templateUrl: './pack-reviews.html',
   styleUrl: './pack-reviews.css',
   standalone: true
@@ -158,9 +157,9 @@ export class PackReviews implements OnInit {
     return this.replyCounts().get(reviewId) ?? 0;
   }
 
-  /** nom affiché fourni par l'API (authorName) ; fallback avant-@ si absent */
+  /** nom affiché fourni par l'API (authorName) */
   displayName(r: ReviewView): string {
-    return r.authorName || (r.userEmail?.split('@')[0] ?? '?');
+    return r.authorName || '?';
   }
 
   avatarInitial(r: ReviewView): string {

@@ -95,7 +95,7 @@ export class PackDetailPage implements OnInit {
     }
     this.reviewService.listAll(slug).subscribe({
       next: (reviews) => {
-        this.hasReview.set(reviews.some((r) => (r.authorName || r.userEmail?.split('@')[0]) === me));
+        this.hasReview.set(reviews.some((r) => r.authorName === me));
       },
       error: () => this.hasReview.set(false)
     });
